@@ -11,6 +11,11 @@ import type { Valg } from "./argumenter";
 import { lesFasit, lesSjekkliste } from "./fasit";
 import { lagRapport, type RapportData } from "./rapport";
 
+// Brevet er ikke med i testsettet ennå (story 3.2).
+const ikkeBrev = async (): Promise<never> => {
+  throw new Error("Brevet er ikke med i testsettet.");
+};
+
 const NOKKEL = "sk-falsk-hemmelig-nokkel-123";
 
 const fasit = lesFasit(readFileSync("testdata/par-2-it-support/fasit.md", "utf8"));
@@ -278,6 +283,7 @@ describe("rapporten og hemmeligheter", () => {
 
   it("NFR-10: en falsk nøkkel i env havner ikke i rapporten eller konsollen", async () => {
     const klient: LlmKlient = {
+      skrivSoknadsbrev: ikkeBrev,
       analyseGap: async () => ({ svar: null, inputTokens: 10, outputTokens: 1 }),
     };
     const valg: Valg = {

@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { soknadsbrev } from "@/lib/kontrakt/brev";
 import { DEMO_ANNONSE, DEMO_CV } from "@/lib/kontrakt/demo";
 import { generer } from "@/lib/pipeline/generer";
 
@@ -84,7 +85,22 @@ describe("POST /api/generer/[resultatdel]", () => {
     expect(vi.mocked(generer).mock.calls.at(-1)?.[3]?.signal).toBe(request.signal);
   });
 
-  it("AD-5: brev gir 400 ugyldig_inndata", async () => {
+  it("AD-5: brev med gap for demoeksempelet gir 200 og brevet", async () => {
+    const svar = await post(
+      "brev",
+      JSON.stringify({
+        cvTekst: DEMO_CV,
+        annonse: DEMO_ANNONSE,
+        demo: true,
+        gap: { krav: [], nokkelord: [] },
+      }),
+    );
+
+    expect(svar.status).toBe(200);
+    expect(soknadsbrev.safeParse(await svar.json()).success).toBe(true);
+  });
+
+  it("AD-5: brev uten gap gir 400 ugyldig_inndata", async () => {
     const svar = await post(
       "brev",
       JSON.stringify({ cvTekst: DEMO_CV, annonse: DEMO_ANNONSE }),

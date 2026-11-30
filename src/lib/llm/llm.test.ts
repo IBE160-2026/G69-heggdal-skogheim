@@ -2,9 +2,13 @@ import { readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
+import { kontrollerBelegg } from "@/lib/kjerne/belegg";
 import { normaliser } from "@/lib/kjerne/demo";
+import { brevSvar } from "@/lib/kontrakt/brev";
 import { gapSvar } from "@/lib/kontrakt/gap";
+import { BREV_ORD_MAKS, BREV_ORD_MIN, ordAntall, plassholdere } from "@/lib/okt/brev";
 
+import brevJson from "./demo-svar/brev.json";
 import gapJson from "./demo-svar/gap.json";
 import { mockKlient } from "./mock";
 
@@ -93,6 +97,68 @@ describe("demosvaret for gap", () => {
   });
 });
 
+describe("demosvaret for brev", () => {
+  const brev = brevSvar.parse(brevJson);
+
+  it("AD-3: brev.json passer skjemaet for det rå svaret", () => {
+    expect(brevSvar.safeParse(brevJson).success).toBe(true);
+  });
+
+  it("FR-15: hvert belegg i Bygger på står ordrett i CV-en i par 1", () => {
+    expect(brev.byggerPaa.length).toBeGreaterThanOrEqual(2);
+    expect(kontrollerBelegg(brev.byggerPaa, CV)).toEqual({
+      belegg: brev.byggerPaa,
+      fjernetBelegg: 0,
+    });
+  });
+
+  it("FR-14: brevet har 250–400 ord uten plassholderne", () => {
+    const antall = ordAntall(brev.tekst);
+
+    expect(antall).toBeGreaterThanOrEqual(BREV_ORD_MIN);
+    expect(antall).toBeLessThanOrEqual(BREV_ORD_MAKS);
+  });
+
+  it("FR-14: navn og kontaktinformasjon står som plassholdere, ikke fra CV-en", () => {
+    expect(plassholdere(brev.tekst)).toEqual(["[Ditt navn]", "[E-post]", "[Telefon]"]);
+    for (const tekst of ["Ida", "Testesen", "ida.testesen@example.no", "400 00 001"]) {
+      expect(brev.tekst).not.toContain(tekst);
+    }
+  });
+
+  it("FR-14: brevet nevner stillingen og arbeidsgiveren og har ingen punktlister", () => {
+    expect(brev.tekst.toLowerCase()).toContain("sommervikar – kundebehandler");
+    expect(brev.tekst).toContain("Sparebanken Testvik");
+    expect(brev.tekst).not.toMatch(/^\s*[-•*–]\s/mu);
+  });
+
+  it("FR-27: brevet har ingen tall som ikke står i CV-en", () => {
+    // Hele tall, så «2» ikke godtas fordi «2023» står i CV-en.
+    const cvTall = new Set(CV.match(/\d+/g) ?? []);
+    const tall = brev.tekst.match(/\d+/g) ?? [];
+
+    expect(tall.filter((t) => !cvTall.has(t))).toEqual([]);
+  });
+
+  it("FR-14: brevet har ingen tomme fraser og ingen av de forbudte påstandene", () => {
+    const tekst = brev.tekst.toLowerCase();
+
+    expect(FASIT).toContain("## Forbudte påstander");
+    for (const frase of [
+      "dynamisk",
+      "resultatorientert",
+      "brenner for",
+      "har afr",
+      "jobbet i bank",
+      "erfaring med nettbank",
+      "fullført",
+      "avansert",
+    ]) {
+      expect(tekst, frase).not.toContain(frase);
+    }
+  });
+});
+
 describe("klientene", () => {
   it("AD-3: mock-klienten gir en kopi av demosvaret", async () => {
     const inndata = { cvTekst: CV, annonse: "", signal: new AbortController().signal };
@@ -100,6 +166,21 @@ describe("klientene", () => {
     const andre = await mockKlient.analyseGap(inndata);
 
     expect(forste.svar).toEqual(gapJson);
+    expect(forste.svar).not.toBe(andre.svar);
+    expect(forste).toMatchObject({ inputTokens: 0, outputTokens: 0 });
+  });
+
+  it("AD-3: mock-klienten gir en kopi av demobrevet", async () => {
+    const inndata = {
+      cvTekst: CV,
+      annonse: "",
+      gap: { krav: [], nokkelord: [] },
+      signal: new AbortController().signal,
+    };
+    const forste = await mockKlient.skrivSoknadsbrev(inndata);
+    const andre = await mockKlient.skrivSoknadsbrev(inndata);
+
+    expect(forste.svar).toEqual(brevJson);
     expect(forste.svar).not.toBe(andre.svar);
     expect(forste).toMatchObject({ inputTokens: 0, outputTokens: 0 });
   });

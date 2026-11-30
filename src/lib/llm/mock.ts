@@ -1,12 +1,16 @@
 import "server-only";
 
+import brevSvar from "./demo-svar/brev.json";
 import gapSvar from "./demo-svar/gap.json";
 import type { LlmKlient } from "./klient";
 
-// AD-3: mock-adapteren gir demosvaret i det rå svarformatet. Pipelinen bruker den
+// AD-3: mock-adapteren gir demosvarene i det rå svarformatet. Pipelinen bruker den
 // bare når `erDemoeksempel` er sann.
 export const mockKlient: LlmKlient = {
   async analyseGap() {
     return { svar: structuredClone(gapSvar), inputTokens: 0, outputTokens: 0 };
+  },
+  async skrivSoknadsbrev() {
+    return { svar: structuredClone(brevSvar), inputTokens: 0, outputTokens: 0 };
   },
 };

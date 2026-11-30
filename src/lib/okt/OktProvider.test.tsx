@@ -6,8 +6,11 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { Demomodus } from "@/components/Demomodus";
 import { Personvernbekreftelse } from "@/components/Personvernbekreftelse";
 import { Personvernboks } from "@/components/Personvernboks";
+import type { Soknadsbrev } from "@/lib/kontrakt/brev";
 import type { GapAnalyse } from "@/lib/kontrakt/gap";
-import { apiMock, demoSvar, gapKall } from "@/testhjelp/gap";
+import { apiMock, brevKall, demoBrev, demoSvar, gapKall } from "@/testhjelp/gap";
+
+import { lagGapGrunnlag } from "./brev";
 
 import { OktProvider, useOkt } from "./OktProvider";
 
@@ -276,5 +279,172 @@ describe("startGenerering", () => {
       feilkode: null,
       generert: svar,
     });
+  });
+});
+
+describe("startGenerering for brevet", () => {
+  let svar: GapAnalyse;
+  let brev: Soknadsbrev;
+  let okt: ReturnType<typeof useOkt>;
+
+  beforeAll(async () => {
+    svar = await demoSvar();
+    brev = await demoBrev();
+  });
+
+  function Lytter() {
+    okt = useOkt();
+    return null;
+  }
+
+  async function vent() {
+    await act(async () => {
+      await new Promise((ferdig) => setTimeout(ferdig));
+    });
+  }
+
+  function monterMed(mock: ReturnType<typeof apiMock>, streng = false) {
+    vi.stubGlobal("fetch", mock);
+    const tre = (
+      <OktProvider>
+        <Lytter />
+      </OktProvider>
+    );
+    render(streng ? <StrictMode>{tre}</StrictMode> : tre);
+  }
+
+  function sendtGrunnlag(mock: ReturnType<typeof apiMock>) {
+    const [, init] = brevKall(mock)[0];
+    return JSON.parse(String(init?.body)).gap;
+  }
+
+  it("FR-18: grunnlaget bygges fra generert for gap, ikke fra redigert, og brevet sendes én gang i StrictMode", async () => {
+    const mock = apiMock(
+      async () => Response.json(svar),
+      "demo",
+      async () => Response.json(brev),
+    );
+    monterMed(mock, true);
+    act(() => okt.dispatch({ type: "eksempelValgt" }));
+    await vent();
+    act(() =>
+      okt.dispatch({ type: "kravRedigert", indeks: 0, felt: "tekst", verdi: "Redigert krav" }),
+    );
+
+    act(() => okt.dispatch({ type: "brevBestilt" }));
+    await vent();
+
+    expect(brevKall(mock)).toHaveLength(1);
+    const [, init] = brevKall(mock)[0];
+    expect(JSON.parse(String(init?.body))).toMatchObject({
+      cvTekst: okt.tilstand.innhold.kjoring?.cvTekst,
+      demo: true,
+    });
+    expect(sendtGrunnlag(mock)).toEqual(lagGapGrunnlag(svar));
+    expect(sendtGrunnlag(mock).krav[0].tekst).not.toBe("Redigert krav");
+    expect(okt.tilstand.innhold.resultatdeler.brev).toMatchObject({
+      status: "ferdig",
+      generert: brev,
+      gapVersjon: 1,
+    });
+    expect(okt.tilstand.kunngjoring?.tekst).toBe("Søknadsbrevet er klart.");
+  });
+
+  it("UX-DR19: et brev bestilt mens gap genereres, starter av seg selv når gap er ferdig", async () => {
+    let gapNa: (svar: Response) => void = () => {};
+    const mock = apiMock(
+      () => new Promise<Response>((ferdig) => (gapNa = ferdig)),
+      "demo",
+      async () => Response.json(brev),
+    );
+    monterMed(mock);
+    act(() => okt.dispatch({ type: "eksempelValgt" }));
+    await vent();
+
+    act(() => okt.dispatch({ type: "brevBestilt" }));
+    await vent();
+    expect(brevKall(mock)).toHaveLength(0);
+    expect(okt.tilstand.innhold.resultatdeler.brev?.status).toBe("venter");
+
+    await act(async () => gapNa(Response.json(svar)));
+    await vent();
+
+    expect(brevKall(mock)).toHaveLength(1);
+    expect(okt.tilstand.innhold.resultatdeler.brev?.status).toBe("ferdig");
+  });
+
+  it("UX-DR19: har gap feilet, sendes ikke brevet, og det starter når gap lykkes på nytt", async () => {
+    let gapSvar = () => Response.json({ feil: { kode: "llm_feil" } }, { status: 502 });
+    const mock = apiMock(
+      async () => gapSvar(),
+      "demo",
+      async () => Response.json(brev),
+    );
+    monterMed(mock);
+    act(() => okt.dispatch({ type: "eksempelValgt" }));
+    await vent();
+    act(() => okt.dispatch({ type: "brevBestilt" }));
+    act(() => okt.startGenerering("brev"));
+    await vent();
+
+    expect(okt.tilstand.innhold.resultatdeler.gap?.status).toBe("feil");
+    expect(brevKall(mock)).toHaveLength(0);
+
+    gapSvar = () => Response.json(svar);
+    act(() => okt.startGenerering("gap"));
+    await vent();
+
+    expect(brevKall(mock)).toHaveLength(1);
+    expect(okt.tilstand.innhold.resultatdeler.brev?.status).toBe("ferdig");
+  });
+
+  it("AD-6: et brev for en gammel kjøring avbrytes ved en ny kjøring og forkastes", async () => {
+    const brevSignaler: AbortSignal[] = [];
+    const mock = apiMock(
+      async () => Response.json(svar),
+      "demo",
+      (init) => {
+        brevSignaler.push(init!.signal!);
+        return new Promise<Response>(() => {});
+      },
+    );
+    monterMed(mock);
+    act(() => okt.dispatch({ type: "eksempelValgt" }));
+    await vent();
+    act(() => okt.dispatch({ type: "brevBestilt" }));
+    await vent();
+    expect(okt.tilstand.innhold.resultatdeler.brev?.status).toBe("genererer");
+
+    act(() => okt.dispatch({ type: "eksempelValgt" }));
+    await vent();
+
+    expect(brevSignaler[0].aborted).toBe(true);
+    expect(okt.tilstand.innhold.resultatdeler.brev).toBeNull();
+  });
+
+  it("FR-22: feil fra API-et gir brevet feil med feilkoden, og Prøv igjen sender på nytt", async () => {
+    let brevSvar = () => Response.json({ feil: { kode: "ugyldig_svar" } }, { status: 502 });
+    const mock = apiMock(
+      async () => Response.json(svar),
+      "demo",
+      async () => brevSvar(),
+    );
+    monterMed(mock);
+    act(() => okt.dispatch({ type: "eksempelValgt" }));
+    await vent();
+    act(() => okt.dispatch({ type: "brevBestilt" }));
+    await vent();
+
+    expect(okt.tilstand.innhold.resultatdeler.brev).toMatchObject({
+      status: "feil",
+      feilkode: "ugyldig_svar",
+    });
+
+    brevSvar = () => Response.json(brev);
+    act(() => okt.startGenerering("brev"));
+    await vent();
+
+    expect(brevKall(mock)).toHaveLength(2);
+    expect(okt.tilstand.innhold.resultatdeler.brev?.status).toBe("ferdig");
   });
 });

@@ -505,7 +505,7 @@ describe("AnalyserKnapp etter Endre CV-tekst", () => {
     expect(document.activeElement).toBe(
       screen.getByRole("heading", { level: 1, name: "Resultat" }),
     );
-    expect(screen.getByRole("tab").textContent).toBe(
+    expect(screen.getAllByRole("tab")[0].textContent).toBe(
       "Gap-analyse og nøkkelord, genereres",
     );
 
@@ -513,7 +513,7 @@ describe("AnalyserKnapp etter Endre CV-tekst", () => {
     expect(
       (document.getElementById("krav-0-tekst") as HTMLTextAreaElement).value,
     ).toBe(svar.krav[0].tekst);
-    expect(screen.getByRole("tab").textContent).toBe("Gap-analyse og nøkkelord");
+    expect(screen.getAllByRole("tab")[0].textContent).toBe("Gap-analyse og nøkkelord");
   });
 
   it("FR-3: Analyser uten redigering starter en ny kjøring uten dialog", async () => {

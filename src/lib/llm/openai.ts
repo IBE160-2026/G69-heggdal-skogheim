@@ -2,7 +2,7 @@ import "server-only";
 
 import { createOpenAI } from "@ai-sdk/openai";
 
-import { analyseGapMed } from "./felles";
+import { analyseGapMed, skrivSoknadsbrevIkkeBygget } from "./felles";
 import type { LlmKlient } from "./klient";
 
 // AD-3: OpenAI med strikt JSON-skjema (standard i adapteren, satt her for å være
@@ -18,5 +18,6 @@ export function lagOpenAiKlient(apiKey: string, modell: string): LlmKlient {
 
   return {
     analyseGap: (inndata) => analyseGapMed(openai(modell), OPENAI_VALG, inndata),
+    skrivSoknadsbrev: skrivSoknadsbrevIkkeBygget,
   };
 }

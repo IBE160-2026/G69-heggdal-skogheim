@@ -64,6 +64,7 @@ function vis(gap: Partial<ResultatdelTilstand<GapAnalyse>>) {
           ...startTilstand.innhold,
           kjoring: { id: 1, cvTekst: "cv", annonse: "annonse", erEksempel: true },
           resultatdeler: {
+            brev: null,
             gap: {
               status: "ferdig",
               feilkode: null,

@@ -95,6 +95,11 @@ function panel() {
   return screen.getByRole("tabpanel");
 }
 
+// Gap-fanen står først. For eksempelet står *Søknadsbrev* etter den.
+function gapFane() {
+  return screen.getAllByRole("tab")[0];
+}
+
 describe("Resultat", () => {
   it("UX-DR24: «Resultat» er h1 med tabindex -1 og får fokus", async () => {
     await apneEksempelet();
@@ -106,13 +111,15 @@ describe("Resultat", () => {
     expect(document.querySelectorAll("h1")).toHaveLength(1);
   });
 
-  it("UX-DR10: én fane, Gap-analyse og nøkkelord, i en tabliste", async () => {
+  it("UX-DR10: for eksempelet to faner, Gap-analyse og nøkkelord valgt og Søknadsbrev, i en tabliste", async () => {
     await apneEksempelet();
 
     const faner = screen.getAllByRole("tab");
-    expect(faner).toHaveLength(1);
+    expect(faner).toHaveLength(2);
     expect(faner[0].textContent).toContain("Gap-analyse og nøkkelord");
     expect(faner[0].getAttribute("aria-selected")).toBe("true");
+    expect(faner[1].textContent).toBe("Søknadsbrev");
+    expect(faner[1].getAttribute("aria-selected")).toBe("false");
     expect(screen.getByRole("tablist")).toBeTruthy();
   });
 
@@ -120,7 +127,7 @@ describe("Resultat", () => {
     await apneEksempelet();
 
     expect(panel().getAttribute("aria-busy")).toBe("true");
-    expect(screen.getByRole("tab").textContent).toBe(
+    expect(gapFane().textContent).toBe(
       "Gap-analyse og nøkkelord, genereres",
     );
     expect(live()).toBe("Analyserer. Dette tar inntil 30 sekunder.");
@@ -142,7 +149,7 @@ describe("Resultat", () => {
     );
     expect(screen.getByText("Sparebanken Testvik")).toBeTruthy();
     expect(panel().hasAttribute("aria-busy")).toBe(false);
-    expect(screen.getByRole("tab").textContent).toBe(
+    expect(gapFane().textContent).toBe(
       "Gap-analyse og nøkkelord",
     );
     expect(live()).toBe("Gap-analysen er klar. 3 av 6 krav er oppfylt.");
@@ -170,7 +177,7 @@ describe("Resultat", () => {
     await svarFeil(Response.json({ feil: { kode: "llm_feil" } }, { status: 502 }));
     expect(panel().getAttribute("tabindex")).toBe("-1");
     // Fanen peker fortsatt på panelet.
-    expect(screen.getByRole("tab").getAttribute("aria-controls")).toBe(panel().id);
+    expect(gapFane().getAttribute("aria-controls")).toBe(panel().id);
 
     fireEvent.click(screen.getByRole("button", { name: "Prøv igjen" }));
 
@@ -331,7 +338,7 @@ describe("Resultat", () => {
         name: "Gap-analyse og nøkkelord · redigert",
       }),
     ).toBeTruthy();
-    expect(screen.getByRole("tab").textContent).toBe(
+    expect(gapFane().textContent).toBe(
       "Gap-analyse og nøkkelord · redigert",
     );
   });
@@ -365,7 +372,7 @@ describe("Resultat", () => {
     expect(panel().querySelector("[data-slot=skeleton]")).not.toBeNull();
     expect(document.getElementById("krav-0-tekst")).toBeNull();
     expect(screen.queryByRole("heading", { level: 2 })).toBeNull();
-    expect(screen.getByRole("tab").textContent).toBe(
+    expect(gapFane().textContent).toBe(
       "Gap-analyse og nøkkelord, genereres",
     );
 
@@ -386,7 +393,7 @@ describe("Resultat", () => {
     expect(screen.getByRole("heading", { level: 2 }).textContent).toBe(
       svar.stilling,
     );
-    expect(screen.getByRole("tab").textContent).toBe(
+    expect(gapFane().textContent).toBe(
       "Gap-analyse og nøkkelord · redigert",
     );
     expect(panel().getAttribute("aria-busy")).toBeNull();
@@ -407,7 +414,7 @@ describe("Resultat", () => {
     expect(
       (document.getElementById("krav-0-tekst") as HTMLTextAreaElement).value,
     ).toBe(svar.krav[0].tekst);
-    expect(screen.getByRole("tab").textContent).toBe("Gap-analyse og nøkkelord");
+    expect(gapFane().textContent).toBe("Gap-analyse og nøkkelord");
   });
 
   it("FR-24: i demomodus gir Generer på nytt demosvaret igjen, og fetch går bare til egne ruter", async () => {
@@ -436,7 +443,7 @@ describe("Resultat", () => {
     expect(
       (document.getElementById("krav-0-tekst") as HTMLTextAreaElement).value,
     ).toBe(svar.krav[0].tekst);
-    expect(screen.getByRole("tab").textContent).toBe("Gap-analyse og nøkkelord");
+    expect(gapFane().textContent).toBe("Gap-analyse og nøkkelord");
     expect(live()).toBe("Gap-analysen er klar. 3 av 6 krav er oppfylt.");
     for (const [url] of mock.mock.calls) {
       expect(["/api/status", "/api/generer/gap"]).toContain(String(url));
@@ -479,7 +486,7 @@ describe("Resultat", () => {
     expect(
       (document.getElementById("krav-0-tekst") as HTMLTextAreaElement).value,
     ).toBe("Endret krav");
-    expect(screen.getByRole("tab").textContent).toBe(
+    expect(gapFane().textContent).toBe(
       "Gap-analyse og nøkkelord · redigert",
     );
   });
@@ -492,7 +499,7 @@ describe("Resultat", () => {
       screen.getByRole("button", { name: "Tilbake til resultatet" }),
     );
 
-    expect(screen.getByRole("tab").textContent).toBe(
+    expect(gapFane().textContent).toBe(
       "Gap-analyse og nøkkelord, genereres",
     );
     await svar200();
@@ -672,7 +679,7 @@ describe("Resultat", () => {
     expect(
       (document.getElementById("krav-0-tekst") as HTMLTextAreaElement).value,
     ).toBe("Endret krav");
-    expect(screen.getByRole("tab").textContent).toBe(
+    expect(gapFane().textContent).toBe(
       "Gap-analyse og nøkkelord · redigert",
     );
   });

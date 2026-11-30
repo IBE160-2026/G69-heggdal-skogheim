@@ -1,14 +1,15 @@
+import { soknadsbrev } from "@/lib/kontrakt/brev";
 import { feilSvar, type Feilkode } from "@/lib/kontrakt/feil";
-import { gapAnalyse, type GapAnalyse } from "@/lib/kontrakt/gap";
+import { gapAnalyse } from "@/lib/kontrakt/gap";
 import type { GenererBody } from "@/lib/kontrakt/generer";
 
-import type { GenerertResultatdel } from "./tilstand";
+import type { GenerertResultatdel, ResultatdelData } from "./tilstand";
 
-export type GenereringSvar =
-  | { ok: true; data: GapAnalyse }
+export type GenereringSvar<R extends GenerertResultatdel = GenerertResultatdel> =
+  | { ok: true; data: ResultatdelData[R] }
   | { ok: false; feilkode: Feilkode };
 
-const SKJEMA = { gap: gapAnalyse } as const;
+const SKJEMA = { gap: gapAnalyse, brev: soknadsbrev } as const;
 
 function erAvbrudd(feil: unknown, signal: AbortSignal): boolean {
   return (
@@ -21,11 +22,11 @@ function erAvbrudd(feil: unknown, signal: AbortSignal): boolean {
 // 504 gir `llm_tidsavbrudd`, og nettverksfeil og svar som ikke er JSON gir `llm_feil`.
 // Et svar som ikke passer skjemaet, gir `ugyldig_svar`. Et avbrudd gir `null`, så
 // svaret forkastes.
-export async function hentGenerering(
-  resultatdel: GenerertResultatdel,
+export async function hentGenerering<R extends GenerertResultatdel>(
+  resultatdel: R,
   body: GenererBody,
   signal: AbortSignal,
-): Promise<GenereringSvar | null> {
+): Promise<GenereringSvar<R> | null> {
   let svar: Response;
   let json: unknown;
   try {
@@ -56,6 +57,6 @@ export async function hentGenerering(
 
   const data = SKJEMA[resultatdel].safeParse(json);
   return data.success
-    ? { ok: true, data: data.data }
+    ? { ok: true, data: data.data as ResultatdelData[R] }
     : { ok: false, feilkode: "ugyldig_svar" };
 }

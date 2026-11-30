@@ -26,6 +26,7 @@ import { useOkt } from "@/lib/okt/OktProvider";
 import {
   genererer,
   synligResultat,
+  type GenerertResultatdel,
   type RedigerbartFelt,
 } from "@/lib/okt/tilstand";
 
@@ -98,12 +99,15 @@ function ManglerForklaring() {
 // FR-22, AD-8: feilen fra tabellen i en Alert med role="alert", aldri som toast.
 // Live-regionen gjentar den ikke. Står en forrige analyse under varselet, har det ikke
 // *Prøv igjen*: *Generer på nytt* i verktøylinjen gjør det samme med dialogen.
-function Feil({
+// Brukes også av fanen *Søknadsbrev*, med `resultatdel="brev"`.
+export function Feil({
   feilkode,
   medForrige = false,
+  resultatdel = "gap",
 }: {
   feilkode: Feilkode;
   medForrige?: boolean;
+  resultatdel?: GenerertResultatdel;
 }) {
   const { startGenerering } = useOkt();
   const varsel = useRef<HTMLDivElement>(null);
@@ -115,7 +119,7 @@ function Feil({
     // Fanepanelet (`tabIndex={-1}`) får fokus, siden knappen forsvinner med feilen
     // (UX-DR24). Samme kjøring sendes på nytt, og teksten i feltene berøres ikke.
     const panel = varsel.current?.closest<HTMLElement>("[role=tabpanel]");
-    startGenerering("gap");
+    startGenerering(resultatdel);
     panel?.focus();
   }
 
@@ -235,9 +239,16 @@ function Oppsummering({ krav }: { krav: Krav[] }) {
   );
 }
 
-function Belegg({ belegg }: { belegg: string[] }) {
+// Belegg-sitater fra CV-en, låst. Brukes også av *Bygger på* i søknadsbrevet.
+export function Belegg({
+  belegg,
+  className = "mt-3",
+}: {
+  belegg: string[];
+  className?: string;
+}) {
   return (
-    <figure className="mt-3">
+    <figure className={className}>
       <figcaption className="mb-1 text-label text-muted-foreground">
         Fra CV-en
       </figcaption>

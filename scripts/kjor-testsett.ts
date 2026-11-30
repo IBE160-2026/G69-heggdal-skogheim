@@ -81,6 +81,8 @@ function medTokens(klient: LlmKlient) {
         };
         return svar;
       },
+      // Brevet måles ikke ennå. Det kommer med i testsettet i story 3.2.
+      skrivSoknadsbrev: (inndata) => klient.skrivSoknadsbrev(inndata),
     } satisfies LlmKlient,
     taSiste(): Tokens | null {
       const tokens = siste;

@@ -112,3 +112,10 @@ export async function analyseGapMed(
     throw feil;
   }
 }
+
+// AD-3: prompten og kallet for søknadsbrevet kommer i story 3.2. Til da kaster den ekte
+// adapteren, og pipelinen svarer `llm_feil`. Pipelinen sender bare demoeksempelet videre
+// for brevet, og det går til mock-adapteren, så denne nås ikke fra appen.
+export async function skrivSoknadsbrevIkkeBygget(): Promise<LlmSvar> {
+  throw new Error("Søknadsbrevet med språkmodellen kommer i story 3.2.");
+}

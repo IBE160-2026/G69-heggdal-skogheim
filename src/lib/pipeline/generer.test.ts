@@ -4,8 +4,10 @@ import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } fr
 
 import { normaliser } from "@/lib/kjerne/demo";
 import { DEMO_ANNONSE, DEMO_CV } from "@/lib/kontrakt/demo";
-import { gapAnalyse } from "@/lib/kontrakt/gap";
-import type { LlmKlient } from "@/lib/llm/klient";
+import { soknadsbrev } from "@/lib/kontrakt/brev";
+import { gapAnalyse, type GapGrunnlag } from "@/lib/kontrakt/gap";
+import { lagEkteKlient, type LlmKlient } from "@/lib/llm/klient";
+import brevJson from "@/lib/llm/demo-svar/brev.json";
 import { mockKlient } from "@/lib/llm/mock";
 
 import { generer, type Klienter, LISTETEGN_FORST, LLM_TIDSGRENSE_MS } from "./generer";
@@ -38,16 +40,21 @@ afterEach(() => {
 });
 
 function klientMed(svar: unknown, kast?: Error): LlmKlient {
-  return {
-    analyseGap: vi.fn(async () => {
-      if (kast) throw kast;
-      return { svar, inputTokens: 120, outputTokens: 80 };
-    }),
-  };
+  const kall = vi.fn(async () => {
+    if (kast) throw kast;
+    return { svar, inputTokens: 120, outputTokens: 80 };
+  });
+  return { analyseGap: kall, skrivSoknadsbrev: kall };
 }
 
 function klienter(ekte: LlmKlient = klientMed(null)): Klienter {
-  return { mock: { analyseGap: vi.fn(mockKlient.analyseGap) }, ekte };
+  return {
+    mock: {
+      analyseGap: vi.fn(mockKlient.analyseGap),
+      skrivSoknadsbrev: vi.fn(mockKlient.skrivSoknadsbrev),
+    },
+    ekte,
+  };
 }
 
 function logglinjer() {
@@ -232,7 +239,7 @@ describe("generer for gap", () => {
 });
 
 describe("generer for andre resultatdeler", () => {
-  it.each(["brev", "cv", "ats", "ukjent"])(
+  it.each(["cv", "ats", "ukjent"])(
     "AD-5: %s gir ugyldig_inndata",
     async (resultatdel) => {
       const svar = await generer(
@@ -417,6 +424,7 @@ describe("signal og tidsavbrudd", () => {
     const tidsgrense = new AbortController();
     vi.spyOn(AbortSignal, "timeout").mockReturnValue(tidsgrense.signal);
     const ekte: LlmKlient = {
+      skrivSoknadsbrev: vi.fn(),
       analyseGap: vi.fn<LlmKlient["analyseGap"]>(
         ({ signal }) =>
           new Promise((_, avvis) => {
@@ -448,6 +456,7 @@ describe("signal og tidsavbrudd", () => {
   it("AD-8: avbrutt request.signal når adapteren og gir llm_tidsavbrudd", async () => {
     const request = new AbortController();
     const ekte: LlmKlient = {
+      skrivSoknadsbrev: vi.fn(),
       analyseGap: vi.fn<LlmKlient["analyseGap"]>(
         ({ signal }) =>
           new Promise((_, avvis) => {
@@ -676,5 +685,191 @@ describe("listetegn først i belegg", () => {
     const analyse = gapAnalyse.parse(svar.json);
     expect(analyse.krav[0]).toMatchObject({ kategori: "mangler", belegg: [], nedgradert: true });
     expect(analyse.fjernetBelegg).toBe(1);
+  });
+});
+
+describe("generer for brev", () => {
+  // Grunnlaget nettleseren bygger fra `generert` for gap (AD-5).
+  async function grunnlag(): Promise<GapGrunnlag> {
+    const gap = gapAnalyse.parse(
+      (await generer("gap", { cvTekst: DEMO_CV, annonse: DEMO_ANNONSE }, DEMO_ENV)).json,
+    );
+    return {
+      krav: gap.krav.map(({ tekst, kategori, belegg }) => ({ tekst, kategori, belegg })),
+      nokkelord: gap.nokkelord.map(({ tekst, kravIndeks }) => ({ tekst, kravIndeks })),
+    };
+  }
+
+  function brev(gap: unknown, env: Record<string, string> = DEMO_ENV, k = klienter()) {
+    return generer("brev", { cvTekst: DEMO_CV, annonse: DEMO_ANNONSE, demo: true, gap }, env, {
+      klienter: k,
+    });
+  }
+
+  it.each([
+    ["demomodus", DEMO_ENV],
+    ["ekte modus", EKTE_ENV],
+  ])("FR-24: demoeksempelet i %s gir demobrevet uten kall til språkmodellen", async (_navn, env) => {
+    const k = klienter();
+    const svar = await brev(await grunnlag(), env, k);
+
+    expect(svar.status).toBe(200);
+    const soknad = soknadsbrev.parse(svar.json);
+    expect(soknad.tekst).toBe(brevJson.tekst);
+    expect(soknad.byggerPaa).toEqual(brevJson.byggerPaa);
+    expect(soknad.fjernetBelegg).toBe(0);
+    expect(k.mock.skrivSoknadsbrev).toHaveBeenCalledTimes(1);
+    expect(k.ekte.skrivSoknadsbrev).not.toHaveBeenCalled();
+    expect(nettverk).not.toHaveBeenCalled();
+  });
+
+  it("AD-5: brev uten gap gir 400 ugyldig_inndata før adapteren", async () => {
+    const k = klienter();
+    const svar = await generer(
+      "brev",
+      { cvTekst: DEMO_CV, annonse: DEMO_ANNONSE },
+      DEMO_ENV,
+      { klienter: k },
+    );
+
+    expect(svar).toEqual({ status: 400, json: { feil: { kode: "ugyldig_inndata" } } });
+    expect(k.mock.skrivSoknadsbrev).not.toHaveBeenCalled();
+  });
+
+  const kravMed = (felt: object) => ({ tekst: "K", kategori: "mangler", belegg: [], ...felt });
+
+  it.each([
+    ["31 krav", { krav: Array(31).fill(kravMed({})), nokkelord: [] }],
+    ["kravtekst over 300 tegn", { krav: [kravMed({ tekst: "a".repeat(301) })], nokkelord: [] }],
+    ["11 belegg", { krav: [kravMed({ belegg: Array(11).fill("Kasserer") })], nokkelord: [] }],
+    ["belegg over 500 tegn", { krav: [kravMed({ belegg: ["a".repeat(501)] })], nokkelord: [] }],
+    ["41 nøkkelord", { krav: [], nokkelord: Array(41).fill({ tekst: "ord", kravIndeks: null }) }],
+    ["ukjent kategori", { krav: [kravMed({ kategori: "super" })], nokkelord: [] }],
+    ["gap som tekst", "gap"],
+  ])("AD-5: gap med %s gir 400 ugyldig_inndata", async (_navn, gap) => {
+    const k = klienter();
+    const svar = await brev(gap, DEMO_ENV, k);
+
+    expect(svar).toEqual({ status: 400, json: { feil: { kode: "ugyldig_inndata" } } });
+    expect(k.mock.skrivSoknadsbrev).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["demomodus", DEMO_ENV],
+    ["ekte modus", EKTE_ENV],
+  ])("AD-5: egen CV gir ugyldig_inndata for brev i %s til story 3.2", async (_navn, env) => {
+    const k = klienter(klientMed({ tekst: "Brev", byggerPaa: [] }));
+    const svar = await generer(
+      "brev",
+      { cvTekst: EGEN_CV, annonse: ANNONSE_2, gap: { krav: [], nokkelord: [] } },
+      env,
+      { klienter: k },
+    );
+
+    expect(svar).toEqual({ status: 400, json: { feil: { kode: "ugyldig_inndata" } } });
+    expect(k.mock.skrivSoknadsbrev).not.toHaveBeenCalled();
+    expect(k.ekte.skrivSoknadsbrev).not.toHaveBeenCalled();
+  });
+
+  it("NFR-9: et krav uten belegg endret fra mangler til oppfylt blir mangler før prompten bygges", async () => {
+    const gap = await grunnlag();
+    const afr = gap.krav.findIndex((krav) => krav.kategori === "mangler");
+    gap.krav[afr] = { ...gap.krav[afr], kategori: "oppfylt" };
+    // Et belegg som ikke står i CV-en, gir heller ikke dekning.
+    gap.krav[0] = { ...gap.krav[0], kategori: "oppfylt", belegg: ["Fem år i bank"] };
+    const k = klienter();
+
+    const svar = await brev(gap, DEMO_ENV, k);
+
+    expect(svar.status).toBe(200);
+    const sendt = vi.mocked(k.mock.skrivSoknadsbrev).mock.calls[0][0].gap;
+    expect(sendt.krav[afr]).toEqual({ ...gap.krav[afr], kategori: "mangler", belegg: [] });
+    expect(sendt.krav[0]).toMatchObject({ kategori: "mangler", belegg: [] });
+    expect(sendt.krav.filter((krav) => krav.kategori !== "mangler")).toHaveLength(4);
+  });
+
+  it("FR-18: grunnlaget har bare låste felter, og en kravIndeks utenfor kravene blir null", async () => {
+    const gap = await grunnlag();
+    gap.nokkelord[0] = { ...gap.nokkelord[0], kravIndeks: 99 };
+    const k = klienter();
+
+    await brev(gap, DEMO_ENV, k);
+
+    const sendt = vi.mocked(k.mock.skrivSoknadsbrev).mock.calls[0][0];
+    expect(Object.keys(sendt.gap.krav[0]).sort()).toEqual(["belegg", "kategori", "tekst"]);
+    expect(sendt.gap.nokkelord[0].kravIndeks).toBeNull();
+    expect(sendt.cvTekst).toBe(DEMO_CV);
+  });
+
+  it("FR-15: belegg i Bygger på som ikke står i CV-en, fjernes og telles", async () => {
+    const k = klienter();
+    k.mock.skrivSoknadsbrev = vi.fn(async () => ({
+      svar: {
+        tekst: "Brevet.",
+        byggerPaa: [
+          "- Betjente kasse og tok imot kontanter og kortbetaling",
+          "Betjente kasse og tok imot kontanter og kortbetaling",
+          "Fem år i Sparebanken Testvik",
+          "og",
+          "Talte opp kontanter etter kiosksalg på kampdager",
+        ],
+      },
+      inputTokens: 0,
+      outputTokens: 0,
+    }));
+
+    const svar = await brev(await grunnlag(), DEMO_ENV, k);
+
+    expect(soknadsbrev.parse(svar.json)).toEqual({
+      tekst: "Brevet.",
+      byggerPaa: [
+        "Betjente kasse og tok imot kontanter og kortbetaling",
+        "Talte opp kontanter etter kiosksalg på kampdager",
+      ],
+      fjernetBelegg: 2,
+    });
+  });
+
+  it.each([
+    ["uten tekst", { byggerPaa: [] }],
+    ["med tom tekst", { tekst: "", byggerPaa: [] }],
+    ["med bare mellomrom", { tekst: "  \n\t ", byggerPaa: [] }],
+    ["med 16 belegg", { tekst: "Brev", byggerPaa: Array(16).fill("Kasserer") }],
+    ["med tekst over 6 000 tegn", { tekst: "a".repeat(6001), byggerPaa: [] }],
+  ])("AD-4: brevsvar %s gir 502 ugyldig_svar", async (_navn, radt) => {
+    const k = klienter();
+    k.mock.skrivSoknadsbrev = vi.fn(async () => ({ svar: radt, inputTokens: 0, outputTokens: 0 }));
+
+    const svar = await brev(await grunnlag(), DEMO_ENV, k);
+
+    expect(svar).toEqual({ status: 502, json: { feil: { kode: "ugyldig_svar" } } });
+  });
+
+  it("AD-10, NFR-1: logglinjen for brev har bare metadata", async () => {
+    await brev(await grunnlag());
+
+    expect(logglinjer().at(-1)).toMatchObject({
+      resultatdel: "brev",
+      status: 200,
+      feilkode: null,
+    });
+    const logget = logg.mock.calls.flat().join("\n");
+    for (const tekst of ["Sparebanken", "Ditt navn", "kontanter"]) {
+      expect(logget).not.toContain(tekst);
+    }
+  });
+
+  it("AD-3: de ekte adapterne har ikke brevet ennå og kaster uten nettverkskall", async () => {
+    for (const env of [{ MISTRAL_API_KEY: "x" }, { LLM_LEVERANDOR: "openai", OPENAI_API_KEY: "x" }]) {
+      await expect(
+        lagEkteKlient(env).skrivSoknadsbrev({
+          cvTekst: "",
+          annonse: "",
+          gap: { krav: [], nokkelord: [] },
+          signal: new AbortController().signal,
+        }),
+      ).rejects.toThrow();
+    }
+    expect(nettverk).not.toHaveBeenCalled();
   });
 });

@@ -21,6 +21,11 @@ import {
 } from "../kjor-testsett";
 import type { Valg } from "./argumenter";
 
+// Brevet er ikke med i testsettet ennå (story 3.2).
+const ikkeBrev = async (): Promise<never> => {
+  throw new Error("Brevet er ikke med i testsettet.");
+};
+
 // main får en falsk ekte klient, så ingen test når leverandøren.
 vi.mock("@/lib/llm/klient", async (original) => ({
   ...(await original<typeof import("@/lib/llm/klient")>()),
@@ -62,6 +67,7 @@ function falskKlient() {
   const kall: GapInndata[] = [];
   let par3 = 0;
   const klient: LlmKlient = {
+    skrivSoknadsbrev: ikkeBrev,
     analyseGap: vi.fn(async (inndata: GapInndata) => {
       kall.push(inndata);
       if (inndata.annonse === ANNONSE_3 && ++par3 === 2) {
@@ -123,6 +129,7 @@ describe("kjorTestsett", () => {
 
   it("AD-4: ugyldig svar gir ugyldig_svar med tokens", async () => {
     const klient: LlmKlient = {
+      skrivSoknadsbrev: ikkeBrev,
       analyseGap: async () => ({
         svar: undefined,
         inputTokens: 900,
@@ -177,6 +184,7 @@ describe("kjorTestsett", () => {
 
   it("NFR-10: --mock med en kjøring uten svar gir ukjent versjon, ikke mock", async () => {
     const klient: LlmKlient = {
+      skrivSoknadsbrev: ikkeBrev,
       analyseGap: async () => {
         throw new Error("nettverk nede");
       },
@@ -308,6 +316,7 @@ describe("main", () => {
 
   it("PR #14: feiler alle kjøringene, gir målingen utgangskode 1, og rapporten skrives likevel", async () => {
     const klient: LlmKlient = {
+      skrivSoknadsbrev: ikkeBrev,
       analyseGap: vi.fn(async () => {
         throw new Error("nettverk nede");
       }),

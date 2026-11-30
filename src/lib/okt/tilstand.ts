@@ -7,6 +7,7 @@ import {
   maskerMedAntall,
 } from "@/lib/kjerne/masker";
 import { DEMO_ANNONSE, DEMO_CV } from "@/lib/kontrakt/demo";
+import type { Soknadsbrev } from "@/lib/kontrakt/brev";
 import type { Feilkode } from "@/lib/kontrakt/feil";
 import type { GapAnalyse } from "@/lib/kontrakt/gap";
 import { CV_KORT } from "@/lib/kontrakt/grenser";
@@ -66,13 +67,20 @@ export function visesRedigert<T>(del: ResultatdelTilstand<T> | null): boolean {
   return synligResultat(del) !== null && del?.redigert != null;
 }
 
-// Bare gap-analysen er bygget. Brev, CV og ATS kommer i epic 3 og 4.
-export type Resultatdeler = { gap: ResultatdelTilstand<GapAnalyse> | null };
-export type GenerertResultatdel = keyof Resultatdeler;
+// Dataene for hver resultatdel som er bygget. CV og ATS kommer i epic 4.
+export type ResultatdelData = { gap: GapAnalyse; brev: Soknadsbrev };
+export type GenerertResultatdel = keyof ResultatdelData;
+
+// En resultatdel er `null` før den er bestilt. Gap bestilles av kjøringen, brevet når
+// fanen åpnes første gang.
+export type Resultatdeler = {
+  [R in GenerertResultatdel]: ResultatdelTilstand<ResultatdelData[R]> | null;
+};
 
 // Fanenavnene, også brukt i dialogen ved *Analyser* (UX-DR18).
 export const FANENAVN: Record<GenerertResultatdel, string> = {
   gap: "Gap-analyse og nøkkelord",
+  brev: "Søknadsbrev",
 };
 
 // FR-3: hvilken side som vises. Den er ikke data, så den står utenfor `innhold`.
@@ -119,13 +127,9 @@ export type OktHandling =
       kjoringId: number;
       gapVersjon: number;
     }
-  | {
-      type: "genereringFerdig";
-      resultatdel: GenerertResultatdel;
-      kjoringId: number;
-      gapVersjon: number;
-      data: GapAnalyse;
-    }
+  | GenereringFerdig
+  // UX-DR19: fanen *Søknadsbrev* er åpnet første gang. Brevet venter til gap er ferdig.
+  | { type: "brevBestilt" }
   | {
       type: "genereringFeilet";
       resultatdel: GenerertResultatdel;
@@ -141,6 +145,17 @@ export type OktHandling =
     }
   | { type: "kopiert" };
 
+// Et svar for én resultatdel, med dataene for akkurat den.
+export type GenereringFerdig = {
+  [R in GenerertResultatdel]: {
+    type: "genereringFerdig";
+    resultatdel: R;
+    kjoringId: number;
+    gapVersjon: number;
+    data: ResultatdelData[R];
+  };
+}[GenerertResultatdel];
+
 // FR-18: bare disse tekstene i et krav kan redigeres. Kategori, belegg og `nedgradert`
 // er låst, og det samme er treffprosent og nøkkelord.
 export type RedigerbartFelt = "tekst" | "forklaring" | "raad";
@@ -154,7 +169,7 @@ export const startTilstand: OktTilstand = {
     cvFil: null,
     demoVarsel: null,
     kjoring: null,
-    resultatdeler: { gap: null },
+    resultatdeler: { gap: null, brev: null },
     gapVersjon: 0,
   },
   visning: "forberedelse",
@@ -162,6 +177,7 @@ export const startTilstand: OktTilstand = {
 };
 
 export const ANALYSERER = "Analyserer. Dette tar inntil 30 sekunder.";
+export const BREV_KLART = "Søknadsbrevet er klart.";
 
 export function gapKlarTekst(gap: GapAnalyse): string {
   const oppfylt = gap.krav.filter((krav) => krav.kategori === "oppfylt").length;
@@ -230,8 +246,9 @@ function utenDemoVarsel(tilstand: OktTilstand): OktTilstand {
 }
 
 // AD-6: ny kjøring fra (maskert) tekst. Alle resultatdeler nullstilles, og gap venter
-// på at `startGenerering` sender den. `gapVersjon` øker for hver kjøring som sendes og
-// nullstilles aldri, så id-en er ny for hver kjøring som har sendt noe.
+// på at `startGenerering` sender den. Brevet bestilles først når fanen åpnes.
+// `gapVersjon` øker for hver kjøring som sendes og nullstilles aldri, så id-en er ny
+// for hver kjøring som har sendt noe.
 function medKjoring(
   tilstand: OktTilstand,
   cvTekst: string,
@@ -258,6 +275,7 @@ function medKjoring(
           redigert: null,
           gapVersjon: tilstand.innhold.gapVersjon,
         },
+        brev: null,
       },
     },
   };
@@ -307,17 +325,44 @@ function analyser(tilstand: OktTilstand): OktTilstand {
   };
 }
 
-// AD-6: svar for en kjøring eller gap-versjon som ikke lenger gjelder, forkastes.
+// AD-6: svar for en kjøring eller gap-versjon som ikke lenger gjelder, forkastes. Det
+// gjelder hver resultatdel for seg. For brevet er `gapVersjon` versjonen av gap-analysen
+// grunnlaget ble bygd fra.
 function gjelder(
   tilstand: OktTilstand,
-  handling: { kjoringId: number; gapVersjon: number },
+  handling: {
+    resultatdel: GenerertResultatdel;
+    kjoringId: number;
+    gapVersjon: number;
+  },
 ): boolean {
   const { kjoring, resultatdeler } = tilstand.innhold;
+  const del = resultatdeler[handling.resultatdel];
   return (
     kjoring?.id === handling.kjoringId &&
-    resultatdeler.gap?.status === "genererer" &&
-    resultatdeler.gap.gapVersjon === handling.gapVersjon
+    del?.status === "genererer" &&
+    del.gapVersjon === handling.gapVersjon
   );
+}
+
+// Brevet endrer aldri `innhold.gapVersjon`. Den teller bare gap-genereringer.
+function medBrev(
+  tilstand: OktTilstand,
+  brev: ResultatdelTilstand<Soknadsbrev>,
+  tekst: string | null,
+): OktTilstand {
+  return {
+    ...tilstand,
+    innhold: {
+      ...tilstand.innhold,
+      resultatdeler: { ...tilstand.innhold.resultatdeler, brev },
+    },
+    kunngjoring: kunngjor(tilstand.kunngjoring, [tekst]),
+  };
+}
+
+function nyDel<T>(gapVersjon: number): ResultatdelTilstand<T> {
+  return { status: "venter", feilkode: null, generert: null, redigert: null, gapVersjon };
 }
 
 function medGap(
@@ -480,11 +525,27 @@ export function reducer(
         visning: "forberedelse",
         kunngjoring: null,
       };
+    case "brevBestilt": {
+      const { kjoring, resultatdeler } = tilstand.innhold;
+      if (!kjoring || resultatdeler.brev) return tilstand;
+      return medBrev(tilstand, nyDel(resultatdeler.gap?.gapVersjon ?? 0), null);
+    }
     case "genereringStartet": {
       const { kjoring, resultatdeler } = tilstand.innhold;
-      if (kjoring?.id !== handling.kjoringId || !resultatdeler.gap) {
-        return tilstand;
+      if (kjoring?.id !== handling.kjoringId) return tilstand;
+      if (handling.resultatdel === "brev") {
+        return medBrev(
+          tilstand,
+          {
+            ...(resultatdeler.brev ?? nyDel(handling.gapVersjon)),
+            status: "genererer",
+            feilkode: null,
+            gapVersjon: handling.gapVersjon,
+          },
+          null,
+        );
       }
+      if (!resultatdeler.gap) return tilstand;
       // FR-19: den forrige analysen og redigeringene beholdes til et nytt svar kommer,
       // så en feil ikke tar dem med seg. Under genereringen vises de ikke.
       return medGap(
@@ -500,6 +561,20 @@ export function reducer(
     }
     case "genereringFerdig":
       if (!gjelder(tilstand, handling)) return tilstand;
+      // UX-DR23: meldingen kommer også når en annen fane er åpen.
+      if (handling.resultatdel === "brev") {
+        return medBrev(
+          tilstand,
+          {
+            status: "ferdig",
+            feilkode: null,
+            generert: handling.data,
+            redigert: null,
+            gapVersjon: handling.gapVersjon,
+          },
+          BREV_KLART,
+        );
+      }
       return medGap(
         tilstand,
         {
@@ -512,6 +587,21 @@ export function reducer(
         gapKlarTekst(handling.data),
       );
     case "genereringFeilet": {
+      if (handling.resultatdel === "brev") {
+        const brev = tilstand.innhold.resultatdeler.brev;
+        if (!brev || !gjelder(tilstand, handling)) return tilstand;
+        // Feilen vises med role="alert" i fanen.
+        return medBrev(
+          tilstand,
+          {
+            ...brev,
+            status: "feil",
+            feilkode: handling.feilkode,
+            gapVersjon: handling.gapVersjon,
+          },
+          null,
+        );
+      }
       const gap = tilstand.innhold.resultatdeler.gap;
       if (!gap || !gjelder(tilstand, handling)) return tilstand;
       // Feilen vises med role="alert" i fanen, ikke i live-regionen, og meldingen om

@@ -53,6 +53,18 @@ function erGyldig(belegg: string, cv: IndeksertCv): boolean {
   return false;
 }
 
+// FR-15, AD-14: en liste belegg, som *Bygger på* i søknadsbrevet, kontrolleres med
+// samme regel som beleggene i gap-analysen. Belegg uten treff fjernes og telles.
+export function kontrollerBelegg(
+  belegg: readonly string[],
+  cvTekst: string,
+): { belegg: string[]; fjernetBelegg: number } {
+  const cv = indekser(cvTekst);
+  const gyldige = belegg.filter((b) => erGyldig(b, cv));
+
+  return { belegg: gyldige, fjernetBelegg: belegg.length - gyldige.length };
+}
+
 // FR-9, AD-14: belegg uten treff fjernes og telles. Et krav som ikke er `mangler` og
 // står uten gyldig belegg, blir `mangler` med `nedgradert`.
 export function kontrollerKrav(
