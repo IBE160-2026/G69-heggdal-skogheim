@@ -2,7 +2,7 @@
 
 **Til:** Kevin og Sondre, til den felles gjennomgangen av resultatene.
 **Utarbeidet:** 2026-11-30, ut fra [resultatfilen](brukertest-2-8-resultater.md) og den vedtatte [spec-en](spec-2-8-brukertest-med-medstudenter.md). Ingen nye opplysninger er lagt til.
-**Status:** 2-8 er `in-progress`, og SM-10 er bare foreløpig vurdert. Det som avgjøres her, føres i resultatfilen og i begge sesjonsloggene.
+**Status:** gjennomgått av Kevin og Sondre 2026-11-30. Beslutningene står i punkt 6 og i punkt 7 i resultatfilen. Kevin har godkjent dem, og Sondre signerer i PR-en for avslutningen.
 
 ## 1. Fakta
 
@@ -77,5 +77,31 @@ Det skal avgjøres om de føres inn i epic 3 (søknadsbrevet), i epic 5 eller i 
 
 | | Beslutning S1 | S2 | S4 | Dato |
 |---|---|---|---|---|
-| Kevin | | | | |
+| Kevin | A godkjent | godkjent | godkjent, som i punkt 6 | 2026-11-30 |
 | Sondre | | | | |
+
+Sondre fyller ut sin rad selv i PR-en for avslutningen.
+
+## 6. Beslutninger (Kevin og Sondre, 2026-11-30)
+
+- **S1:** alternativ A.
+  - T4 føres som ja, med forbeholdet A3 dokumentert.
+  - Regelen i den låste delen av spec-en er ikke endret.
+  - SM-10 er oppfylt med 2 av 3 ja.
+- **S2:** avviket med 7 analyser er godkjent av begge.
+  - Det påvirker ikke om testene er gyldige.
+  - Sondre anslår ekstrakostnaden til rundt 1 øre.
+  - Lærdom: ved senere tester sendes invitasjonene én om gangen.
+- **S3:** begge er enige i vurderingen i punkt 3. Resultatet ligger akkurat på grensen, utvalget er tre personer, og svarene er selvrapporterte. Dette tas med i refleksjonsrapporten.
+- **S4:**
+  - **«Mangler» (T1):**
+    - Sondre gjør en liten endring på en egen gren før epic 3 flettes. Teksten skal gjøre det tydelig at «Mangler» betyr at CV-en ikke nevner kravet, ikke at personen mangler erfaringen.
+    - T2–T4 verken bekrefter eller avkrefter funnet fra T1.
+    - Endringen er ikke en del av story 2.8.
+  - **Skillet mellom krav og fordeler (T2):** føres i `deferred-work.md` og håndteres i epic 5. Det er den kjente svakheten fra story 2.4.
+  - **Mer konkrete forslag til forbedring (T2):** dekkes av epic 4. Det gjøres ingen egen endring.
+  - **At appen ikke navngir typen erfaring (T4):** føres i `deferred-work.md` med lav prioritet.
+  - **At vanlig ChatGPT dekker det samme behovet (T3):** tas med i refleksjonsrapporten.
+    - I gjennomgangen ble det vist til avsnittet «Hvorfor ikke bare bruke en generell chatbot?».
+    - Avsnittet står i § 1 i PRD-en, ikke i README-en (kontrollert 2026-11-30).
+  - **Ikke avgjort:** studiefag og oppfølgingsspørsmål (T2). De står bare som tilbakemeldinger i resultatfilen.

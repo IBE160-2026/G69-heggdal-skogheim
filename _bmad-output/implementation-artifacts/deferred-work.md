@@ -134,3 +134,12 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-7-endre-cv-tekst-gaa-tilbake-og-starte-paa-nytt.md`
   summary: EXPERIENCE.md says *Tilbake til resultatet* shows "bare når det finnes resultater", but Kevin chose (2026-11-24, alternative A) to show it whenever a run exists and the text is unchanged, also while generating and after a failure; agree with Sondre whether EXPERIENCE.md (the component table and the state "Tilbake fra *Endre CV-tekst*") should be updated.
   evidence: Without it, a user who presses *Endre CV-tekst* during a generation or after a failure has no way back to the result except a new run (a new paid call in real mode). Kevin decided to record the deviation here and not edit EXPERIENCE.md now.
+
+## Deferred from: user test in story 2.8 (2026-11-30)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-8-brukertest-med-medstudenter.md`
+  summary: Make the difference between requirements and advantages («(en fordel)») clearer in the gap analysis. Handle in epic 5.
+  evidence: Feedback from T2 in `brukertest-2-8-resultater.md` (section 6). This is the known weakness from story 2.4 (requirement texts with «(en fordel)», `kjente-svakheter-2-4.md`). Decision: Kevin and Sondre, 2026-11-30, S4 in `beslutningsgrunnlag-2-8-sm-10.md`.
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-8-brukertest-med-medstudenter.md`
+  summary: The gap analysis does not name the type of experience it uses as evidence (for example a volunteer role). Low priority.
+  evidence: Feedback from T4 in `brukertest-2-8-resultater.md` (section 6). T4 did not disagree with the category (Oppfylt). Decision: Kevin and Sondre, 2026-11-30, S4 in `beslutningsgrunnlag-2-8-sm-10.md`, low priority.

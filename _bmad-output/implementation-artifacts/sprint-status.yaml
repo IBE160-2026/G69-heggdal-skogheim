@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-03-2026 14:28
-last_updated: 2026-11-24
+last_updated: 2026-11-30
 project: G69-heggdal-skogheim
 project_key: NOKEY
 tracking_system: file-system
@@ -44,7 +44,7 @@ development_status:
   1-6-analyser-med-egen-cv-i-demomodus: done
   epic-1-retrospective: optional
 
-  epic-2: in-progress
+  epic-2: done
   2-1-kontrollert-gap-analyse-for-demoeksempelet-gjennom-api-et: done
   2-2-prov-med-eksempel-viser-gap-analysen: done
   2-3-ekte-gap-analyse-med-spraakmodellen: done
@@ -52,7 +52,7 @@ development_status:
   2-5-forstaaelige-feil-uten-tap-av-data: done
   2-6-redigere-kopiere-og-generere-gap-analysen-paa-nytt: done
   2-7-endre-cv-tekst-gaa-tilbake-og-starte-paa-nytt: done
-  2-8-brukertest-med-medstudenter: in-progress
+  2-8-brukertest-med-medstudenter: done
   epic-2-retrospective: optional
 
   epic-3: backlog
