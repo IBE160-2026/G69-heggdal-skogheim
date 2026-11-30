@@ -1,13 +1,15 @@
 import "server-only";
 
-import { kontrollerKrav } from "@/lib/kjerne/belegg";
+import { kontrollerBelegg, kontrollerKrav } from "@/lib/kjerne/belegg";
 import { erDemoeksempel } from "@/lib/kjerne/demo";
 import { annonseStatus, cvStatus } from "@/lib/kjerne/grenser";
 import { masker } from "@/lib/kjerne/masker";
 import { finnNokkelord, ord, treffprosent } from "@/lib/kjerne/treffprosent";
+import { brevSvar, type Soknadsbrev } from "@/lib/kontrakt/brev";
 import { FEIL_STATUS, type Feilkode, type FeilSvar } from "@/lib/kontrakt/feil";
 import {
   type GapAnalyse,
+  type GapGrunnlag,
   type GapSvar,
   gapSvar,
   GRUNNLAG_GRENSER,
@@ -32,7 +34,10 @@ export type GenererValg = {
   klienter?: Klienter;
 };
 
-export type GenererSvar = { status: number; json: GapAnalyse | FeilSvar };
+export type GenererSvar = {
+  status: number;
+  json: GapAnalyse | Soknadsbrev | FeilSvar;
+};
 
 type Env = Record<string, string | undefined>;
 
@@ -170,19 +175,13 @@ function innenforGrensene({ krav, nokkelord }: GapSvar): boolean {
   );
 }
 
-async function kjor(
-  resultatdel: Resultatdel,
-  body: unknown,
-  modus: "demo" | "ekte",
-  { env, klienter, signal, tokens }: Kontekst,
-): Promise<GapAnalyse> {
-  // Brev, CV og ATS bygges i epic 3 og 4.
-  if (resultatdel !== "gap") throw new GenereringsFeil("ugyldig_inndata");
+type Inndata = { cvTekst: string; annonse: string; kanonisk: string; demo?: boolean };
 
-  // 1. Inndata og lengder (FR-4).
+// 1–2. Inndata og lengder (FR-4), og den kanoniske CV-teksten (AD-13).
+function lesInndata(body: unknown): Inndata & { gap?: GapGrunnlag } {
   const inndata = genererBody.safeParse(body);
   if (!inndata.success) throw new GenereringsFeil("ugyldig_inndata");
-  const { cvTekst, annonse, demo } = inndata.data;
+  const { cvTekst, annonse } = inndata.data;
   const cv = cvStatus(cvTekst);
   const ann = annonseStatus(annonse);
   if (cv === "for_lang" || ann === "for_lang") {
@@ -192,41 +191,75 @@ async function kjor(
     throw new GenereringsFeil("for_kort_tekst");
   }
 
-  // 2. Den kanoniske CV-teksten (AD-13).
-  const kanonisk = masker(cvTekst);
+  return { ...inndata.data, kanonisk: masker(cvTekst) };
+}
 
-  // 3. Mock bare for demoeksempelet, i begge modi (AD-5).
-  let klient: LlmKlient;
-  if (erDemoeksempel(kanonisk, annonse)) {
-    klient = klienter.mock;
-  } else if (modus === "demo") {
-    throw new GenereringsFeil("demo_krever_nokkel");
-  } else if (demo) {
-    throw new GenereringsFeil("ugyldig_inndata");
-  } else {
-    // D. Rate-limit (AD-9): hver ekte generering telles før adapteren, uansett
-    // utfall. Demo telles ikke, og en avvist generering telles ikke.
-    // En request som allerede er avbrutt, tar ingen plass.
-    if (signal?.aborted) throw new GenereringsFeil("llm_tidsavbrudd");
-    if (!taPlass(env)) throw new GenereringsFeil("grense_naadd");
-    klient = klienter.ekte;
-  }
+// 3. Mock bare for demoeksempelet, i begge modi (AD-5). D. Rate-limit (AD-9).
+function velgKlient(
+  { kanonisk, annonse, demo }: Inndata,
+  modus: "demo" | "ekte",
+  { env, klienter, signal }: Kontekst,
+): LlmKlient {
+  if (erDemoeksempel(kanonisk, annonse)) return klienter.mock;
+  if (modus === "demo") throw new GenereringsFeil("demo_krever_nokkel");
+  if (demo) throw new GenereringsFeil("ugyldig_inndata");
 
-  // 4. Adapteren, med request.signal og tidsgrensen (AD-8).
+  // Hver ekte generering telles før adapteren, uansett utfall. Demo telles ikke, og en
+  // avvist generering telles ikke. En request som allerede er avbrutt, tar ingen plass.
+  if (signal?.aborted) throw new GenereringsFeil("llm_tidsavbrudd");
+  if (!taPlass(env)) throw new GenereringsFeil("grense_naadd");
+  return klienter.ekte;
+}
+
+// 4. Adapteren, med request.signal og tidsgrensen (AD-8).
+async function kallAdapter(
+  kall: (signal: AbortSignal) => Promise<LlmSvar>,
+  { signal, tokens }: Kontekst,
+): Promise<unknown> {
   const tidsgrense = AbortSignal.timeout(LLM_TIDSGRENSE_MS);
   const llmSignal = signal ? AbortSignal.any([signal, tidsgrense]) : tidsgrense;
   let radt: LlmSvar;
   try {
-    radt = await klient.analyseGap({ cvTekst: kanonisk, annonse, signal: llmSignal });
+    radt = await kall(llmSignal);
   } catch (feil) {
     tokens.avbrutt = llmSignal.aborted;
     throw feil;
   }
   tokens.inputTokens = radt.inputTokens;
   tokens.outputTokens = radt.outputTokens;
+  return radt.svar;
+}
+
+function kjor(
+  resultatdel: Resultatdel,
+  body: unknown,
+  modus: "demo" | "ekte",
+  kontekst: Kontekst,
+): Promise<GapAnalyse | Soknadsbrev> {
+  if (resultatdel === "gap") return kjorGap(body, modus, kontekst);
+  if (resultatdel === "brev") return kjorBrev(body, modus, kontekst);
+  // CV og ATS bygges i epic 4.
+  throw new GenereringsFeil("ugyldig_inndata");
+}
+
+async function kjorGap(
+  body: unknown,
+  modus: "demo" | "ekte",
+  kontekst: Kontekst,
+): Promise<GapAnalyse> {
+  // 1–3 og D.
+  const inndata = lesInndata(body);
+  const { kanonisk, annonse } = inndata;
+  const klient = velgKlient(inndata, modus, kontekst);
+
+  // 4. Adapteren.
+  const svar = await kallAdapter(
+    (signal) => klient.analyseGap({ cvTekst: kanonisk, annonse, signal }),
+    kontekst,
+  );
 
   // 5. Svarskjemaet, nøkkelord uten duplikater og grensene (FR-12).
-  const parsed = gapSvar.safeParse(radt.svar);
+  const parsed = gapSvar.safeParse(svar);
   if (!parsed.success) throw new GenereringsFeil("ugyldig_svar");
   const gap = { ...parsed.data, nokkelord: utenDuplikater(parsed.data.nokkelord) };
   if (!innenforGrensene(gap)) throw new GenereringsFeil("ugyldig_svar");
@@ -241,13 +274,7 @@ async function kjor(
   const nokkelord = finnNokkelord(
     gap.nokkelord.map(({ tekst, kravIndeks }) => ({
       tekst,
-      kravIndeks:
-        kravIndeks !== null &&
-        Number.isInteger(kravIndeks) &&
-        kravIndeks >= 0 &&
-        kravIndeks < krav.length
-          ? kravIndeks
-          : null,
+      kravIndeks: gyldigIndeks(kravIndeks, krav.length),
     })),
     kanonisk,
   );
@@ -259,5 +286,75 @@ async function kjor(
     nokkelord,
     treffprosent: treffprosent(nokkelord),
     fjernetBelegg,
+  };
+}
+
+function gyldigIndeks(kravIndeks: number | null, antall: number): number | null {
+  return kravIndeks !== null &&
+    Number.isInteger(kravIndeks) &&
+    kravIndeks >= 0 &&
+    kravIndeks < antall
+    ? kravIndeks
+    : null;
+}
+
+// FR-18, NFR-9: grunnlaget kommer fra nettleseren og er upålitelig. Beleggene
+// kontrolleres på nytt mot den kanoniske CV-teksten, så et krav uten gyldig belegg som er
+// satt til `oppfylt` eller `delvis`, blir `mangler` før prompten bygges.
+function kontrollertGrunnlag(grunnlag: GapGrunnlag, kanonisk: string): GapGrunnlag {
+  const { krav } = kontrollerKrav(utenListetegn(grunnlag.krav), kanonisk);
+
+  return {
+    krav: utenLikeBelegg(krav).map(({ tekst, kategori, belegg }) => ({
+      tekst,
+      kategori,
+      belegg,
+    })),
+    nokkelord: grunnlag.nokkelord.map(({ tekst, kravIndeks }) => ({
+      tekst,
+      kravIndeks: gyldigIndeks(kravIndeks, krav.length),
+    })),
+  };
+}
+
+async function kjorBrev(
+  body: unknown,
+  modus: "demo" | "ekte",
+  kontekst: Kontekst,
+): Promise<Soknadsbrev> {
+  // 1. Inndata. Grunnlaget er påkrevd, og grensene står i `gapGrunnlag` (AD-5).
+  // 2. Den kanoniske CV-teksten.
+  const inndata = lesInndata(body);
+  const { kanonisk, annonse, gap } = inndata;
+  if (!gap) throw new GenereringsFeil("ugyldig_inndata");
+
+  // 3. Til story 3.2 finnes bare demobrevet, så egen CV avvises i begge modi.
+  if (!erDemoeksempel(kanonisk, annonse)) throw new GenereringsFeil("ugyldig_inndata");
+  const klient = velgKlient(inndata, modus, kontekst);
+
+  // `kontrollerKrav` på grunnlaget før adapteren (NFR-9).
+  const grunnlag = kontrollertGrunnlag(gap, kanonisk);
+
+  // 4. Adapteren.
+  const svar = await kallAdapter(
+    (signal) =>
+      klient.skrivSoknadsbrev({ cvTekst: kanonisk, annonse, gap: grunnlag, signal }),
+    kontekst,
+  );
+
+  // 5. Svarskjemaet med grensene.
+  const parsed = brevSvar.safeParse(svar);
+  if (!parsed.success) throw new GenereringsFeil("ugyldig_svar");
+
+  // 6. Beleggkontroll av *Bygger på* med samme regel som i gap-analysen (FR-15).
+  const byggerPaa = parsed.data.byggerPaa.map((b) =>
+    b.replace(LISTETEGN_FORST, "").trimEnd(),
+  );
+  const kontrollert = kontrollerBelegg(byggerPaa, kanonisk);
+
+  return {
+    tekst: parsed.data.tekst,
+    byggerPaa: [...new Set(kontrollert.belegg)],
+    fjernetBelegg: kontrollert.fjernetBelegg,
   };
 }

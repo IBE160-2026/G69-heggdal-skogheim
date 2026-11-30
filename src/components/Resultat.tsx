@@ -4,6 +4,7 @@ import { ChevronDown, Loader2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
+import { BrevFane, brevLages } from "@/components/BrevFane";
 import { CV_FELT_ID, VELG_CV_ID } from "@/components/CvPanel";
 import { INNHOLD } from "@/components/Forberedelse";
 import { GapAnalyseFane } from "@/components/GapAnalyseFane";
@@ -33,15 +34,34 @@ import {
   TabsTrigger,
 } from "@/components/ui/tabs";
 import { useOkt } from "@/lib/okt/OktProvider";
-import { genererer, synligResultat, visesRedigert } from "@/lib/okt/tilstand";
+import {
+  FANENAVN,
+  genererer,
+  synligResultat,
+  visesRedigert,
+  type GenerertResultatdel,
+} from "@/lib/okt/tilstand";
 
 export const RESULTAT_ID = "resultat-overskrift";
 
 const KNAPP = "h-11 px-4 lg:h-9";
 const MENYVALG = "min-h-11 px-3 text-base";
 
-// Resultatsiden (UX-DR9, UX-DR10). Bare gap-fanen er bygget. Toppfeltet har *Endre
-// CV-tekst* og *Ny analyse* (FR-3, FR-21), under 640 px i menyen «Valg».
+function Spinner() {
+  return (
+    <>
+      <Loader2
+        aria-hidden="true"
+        className="animate-spin motion-reduce:animate-none"
+      />
+      <span className="sr-only">, genereres</span>
+    </>
+  );
+}
+
+// Resultatsiden (UX-DR9, UX-DR10). Fanene er gap-analysen og, for demoeksempelet,
+// søknadsbrevet (story 3.1). Toppfeltet har *Endre CV-tekst* og *Ny analyse* (FR-3,
+// FR-21), under 640 px i menyen «Valg».
 export function Resultat() {
   const { tilstand, dispatch } = useOkt();
   const overskrift = useRef<HTMLHeadingElement>(null);
@@ -57,6 +77,12 @@ export function Resultat() {
   // FR-19: under en ny generering ligger den forrige analysen bare i tilstanden.
   const analyse = synligResultat(gap);
   const redigert = visesRedigert(gap);
+  // Før story 3.2 finnes bare demobrevet, så fanen vises bare for eksempelet.
+  const visBrev = tilstand.innhold.kjoring?.erEksempel === true;
+  const brevLager = brevLages(tilstand);
+  const [valgtFane, setValgtFane] = useState<GenerertResultatdel>("gap");
+  const fane = visBrev ? valgtFane : "gap";
+  const gapFane = useRef<HTMLButtonElement>(null);
 
   // Fokus til «Resultat» når siden åpnes (UX-DR24).
   useEffect(() => {
@@ -74,6 +100,12 @@ export function Resultat() {
     apner.current = fra;
     tomt.current = false;
     setTomApen(true);
+  }
+
+  // UX-DR19: knappen i brevfanen når gap-analysen har feilet.
+  function tilGap() {
+    flushSync(() => setValgtFane("gap"));
+    gapFane.current?.focus();
   }
 
   // FR-21: alt tømmes, og fokus går til *Velg CV-fil* (UX-DR24).
@@ -200,22 +232,28 @@ export function Resultat() {
         </AlertDialogContent>
       </AlertDialog>
       <main className={`${INNHOLD} flex flex-1 flex-col pt-5 pb-8`}>
-        <Tabs defaultValue="gap" activationMode="manual">
+        <Tabs
+          value={fane}
+          onValueChange={(verdi) => setValgtFane(verdi as GenerertResultatdel)}
+          activationMode="manual"
+        >
           <TabsList variant="line" className="h-auto w-full justify-start border-b">
-            <TabsTrigger value="gap" className="h-11 flex-none px-3 lg:h-9">
+            <TabsTrigger
+              ref={gapFane}
+              value="gap"
+              className="h-11 flex-none px-3 lg:h-9"
+            >
               {FANENAVN_GAP}
               {/* UX-DR10: synlig og lest opp som en del av fanenavnet. */}
               {redigert ? " · redigert" : null}
-              {lager ? (
-                <>
-                  <Loader2
-                    aria-hidden="true"
-                    className="animate-spin motion-reduce:animate-none"
-                  />
-                  <span className="sr-only">, genereres</span>
-                </>
-              ) : null}
+              {lager ? <Spinner /> : null}
             </TabsTrigger>
+            {visBrev ? (
+              <TabsTrigger value="brev" className="h-11 flex-none px-3 lg:h-9">
+                {FANENAVN.brev}
+                {brevLager ? <Spinner /> : null}
+              </TabsTrigger>
+            ) : null}
           </TabsList>
           <TabsContent
             value="gap"
@@ -231,6 +269,16 @@ export function Resultat() {
             {gap?.status === "feil" && !analyse ? null : <GapVerktoylinje />}
             <GapAnalyseFane />
           </TabsContent>
+          {visBrev ? (
+            <TabsContent
+              value="brev"
+              tabIndex={-1}
+              aria-busy={brevLager ? true : undefined}
+              className="pt-4 text-base"
+            >
+              <BrevFane tilGap={tilGap} />
+            </TabsContent>
+          ) : null}
         </Tabs>
       </main>
     </>

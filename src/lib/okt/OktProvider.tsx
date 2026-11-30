@@ -12,12 +12,14 @@ import {
   type ReactNode,
 } from "react";
 
+import { lagGapGrunnlag } from "./brev";
 import { hentGenerering } from "./generer";
 import { hentStatus } from "./status";
 import {
   reducer,
   startTilstand as standardTilstand,
   type GenerertResultatdel,
+  type GenereringFerdig,
   type Kjoring,
   type OktHandling,
   type OktTilstand,
@@ -65,10 +67,18 @@ export function OktProvider({
 
   // AD-6: bare denne funksjonen sender requester. En generering som allerede går for
   // samme kjøring, startes ikke på nytt (også i StrictMode). En generering for en
-  // gammel kjøring avbrytes.
+  // gammel kjøring avbrytes. Brevet starter bare når gap-analysen er ferdig, og
+  // grunnlaget bygges fra `generert` for gap, aldri fra `redigert` (FR-18).
   const startGenerering = useCallback((resultatdel: GenerertResultatdel) => {
-    const { kjoring, gapVersjon: forrige } = sist.current.innhold;
+    const { kjoring, gapVersjon: forrige, resultatdeler } = sist.current.innhold;
     if (!kjoring) return;
+
+    const gap = resultatdeler.gap;
+    let grunnlag;
+    if (resultatdel === "brev") {
+      if (gap?.status !== "ferdig" || !gap.generert) return;
+      grunnlag = lagGapGrunnlag(gap.generert);
+    }
 
     const pagaende = aktive.current[resultatdel];
     if (pagaende?.kjoring === kjoring) return;
@@ -78,7 +88,8 @@ export function OktProvider({
     const denne: Aktiv = { kjoring, kontroller };
     aktive.current[resultatdel] = denne;
 
-    const gapVersjon = forrige + 1;
+    // For gap en ny versjon. For brevet versjonen av gap-analysen grunnlaget kommer fra.
+    const gapVersjon = resultatdel === "brev" ? gap!.gapVersjon : forrige + 1;
     const merke = { resultatdel, kjoringId: kjoring.id, gapVersjon };
     dispatch({ type: "genereringStartet", ...merke });
 
@@ -88,16 +99,17 @@ export function OktProvider({
         cvTekst: kjoring.cvTekst,
         annonse: kjoring.annonse,
         demo: kjoring.erEksempel,
+        ...(grunnlag && { gap: grunnlag }),
       },
       kontroller.signal,
     ).then((svar) => {
-      if (aktive.current[resultatdel] === denne) {
-        delete aktive.current[resultatdel];
-      }
+      // Bare svaret på den siste forespørselen for resultatdelen gjelder.
+      if (aktive.current[resultatdel] !== denne) return;
+      delete aktive.current[resultatdel];
       if (!svar) return;
       dispatch(
         svar.ok
-          ? { type: "genereringFerdig", ...merke, data: svar.data }
+          ? ({ type: "genereringFerdig", ...merke, data: svar.data } as GenereringFerdig)
           : { type: "genereringFeilet", ...merke, feilkode: svar.feilkode },
       );
     });
@@ -105,6 +117,7 @@ export function OktProvider({
 
   const { kjoring } = tilstand.innhold;
   const gapStatus = tilstand.innhold.resultatdeler.gap?.status;
+  const brevStatus = tilstand.innhold.resultatdeler.brev?.status;
 
   // En ny kjøring starter gap-analysen. Uten kjøring avbrytes det som går. Effekten har
   // ingen opprydding, for StrictMode ville da avbrutt og sendt requesten to ganger.
@@ -116,8 +129,20 @@ export function OktProvider({
       aktive.current = {};
       return;
     }
+    // Genereringer for en gammel kjøring avbrytes, så svaret ikke kommer for sent.
+    for (const [del, pagaende] of Object.entries(aktive.current)) {
+      if (pagaende.kjoring !== kjoring) {
+        pagaende.kontroller.abort();
+        delete aktive.current[del as GenerertResultatdel];
+      }
+    }
     if (gapStatus === "venter") startGenerering("gap");
   }, [kjoring, gapStatus, startGenerering]);
+
+  // UX-DR19: et brev som er bestilt, starter av seg selv når gap-analysen er ferdig.
+  useEffect(() => {
+    if (brevStatus === "venter" && gapStatus === "ferdig") startGenerering("brev");
+  }, [brevStatus, gapStatus, startGenerering]);
 
   const verdi = useMemo(
     () => ({ tilstand, dispatch, startGenerering }),

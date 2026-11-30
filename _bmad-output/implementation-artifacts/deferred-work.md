@@ -143,3 +143,15 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-8-brukertest-med-medstudenter.md`
   summary: The gap analysis does not name the type of experience it uses as evidence (for example a volunteer role). Low priority.
   evidence: Feedback from T4 in `brukertest-2-8-resultater.md` (section 6). T4 did not disagree with the category (Oppfylt). Decision: Kevin and Sondre, 2026-11-30, S4 in `beslutningsgrunnlag-2-8-sm-10.md`, low priority.
+
+## Deferred from: story 3.1 (2026-11-30)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-1-soknadsbrevet-for-demoeksempelet.md`
+  summary: Story 3.3 must announce a letter failure in the background with `role="alert"` («Søknadsbrevet kunne ikke lages. Åpne fanen for å prøve igjen.», EXPERIENCE.md l.183).
+  evidence: In 3.1 a letter error is only shown inside the letter tab.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-1-soknadsbrevet-for-demoeksempelet.md`
+  summary: Story 3.3 must make *Prøv igjen* in the letter tab work (or show the waiting state) when the gap analysis is being regenerated after a letter error.
+  evidence: `startGenerering("brev")` does nothing while gap is not `ferdig`, so the button gives no feedback in that state.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-1-soknadsbrevet-for-demoeksempelet.md`
+  summary: Story 3.2 must test that letter requests rejected before the adapter do not use the rate limit, and test `kontrollertGrunnlag` with list markers and duplicate evidence.
+  evidence: Verification-gap review of 3.1; today the own-CV rejection happens before `velgKlient`.

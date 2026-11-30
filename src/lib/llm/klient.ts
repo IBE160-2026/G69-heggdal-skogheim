@@ -1,5 +1,7 @@
 import "server-only";
 
+import type { GapGrunnlag } from "@/lib/kontrakt/gap";
+
 import { modell, nokkel, velgLeverandor } from "./leverandor";
 import { lagMistralKlient } from "./mistral";
 import { lagOpenAiKlient } from "./openai";
@@ -23,8 +25,12 @@ export type GapInndata = {
   signal: AbortSignal;
 };
 
+// AD-5, FR-18: grunnlaget er gap-analysen etter `kontrollerKrav` i pipelinen.
+export type BrevInndata = GapInndata & { gap: GapGrunnlag };
+
 export interface LlmKlient {
   analyseGap(inndata: GapInndata): Promise<LlmSvar>;
+  skrivSoknadsbrev(inndata: BrevInndata): Promise<LlmSvar>;
 }
 
 type Env = Record<string, string | undefined>;

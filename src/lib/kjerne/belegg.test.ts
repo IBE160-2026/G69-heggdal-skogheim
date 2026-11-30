@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import type { KravSvar } from "@/lib/kontrakt/gap";
 
-import { kontrollerKrav } from "./belegg";
+import { kontrollerBelegg, kontrollerKrav } from "./belegg";
 
 const PAR_1 = readFileSync("testdata/par-1-butikk-bank/cv.txt", "utf8");
 const PAR_4 = readFileSync("testdata/par-4-tokolonne-hotell/cv.txt", "utf8");
@@ -18,6 +18,24 @@ function godtatt(belegg: string, cvTekst: string) {
 
   return krav[0].belegg.length === 1;
 }
+
+describe("kontrollerBelegg", () => {
+  it("FR-15: en liste belegg kontrolleres med samme regel som gap-beleggene", () => {
+    const belegg = [BELEGG, "Hjalp kunder", "Fem år i bank", "og", "asse og tok"];
+
+    expect(kontrollerBelegg(belegg, PAR_1)).toEqual({
+      belegg: [BELEGG, "Hjalp kunder"],
+      fjernetBelegg: 3,
+    });
+    for (const b of belegg) {
+      expect(kontrollerBelegg([b], PAR_1).belegg.length === 1, b).toBe(godtatt(b, PAR_1));
+    }
+  });
+
+  it("FR-15: en tom liste gir ingen belegg og ingen fjernet", () => {
+    expect(kontrollerBelegg([], PAR_1)).toEqual({ belegg: [], fjernetBelegg: 0 });
+  });
+});
 
 describe("kontrollerKrav", () => {
   it("FR-9: ordrett belegg godtas", () => {
