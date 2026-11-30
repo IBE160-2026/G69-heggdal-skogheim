@@ -129,7 +129,7 @@ Oppdiktet belegg eller feil kategori. Svaret føres som gitt, feilen her, og et 
 - Ingen av ja-svarene kom fra «Mangler» (T2: Delvis oppfylt, T4: Oppfylt).
 - Det betyr **ikke** at det er bekreftet at T2–T4 forsto kategorien riktig. Ingen ble spurt direkte om hvordan de forsto «Mangler», og testene ble gjort hjemmefra uten observasjon. Funnet fra T1 er derfor verken bekreftet eller avkreftet av T2–T4.
 
-**Tilbakemeldinger som vurderes etter testene** (ingen endring under frysen):
+**Tilbakemeldinger som vurderes etter testene** (ingen endring under frysen). Hva som er avgjort for hver av dem, står i S4 i punkt 7:
 - T2: hvordan relevante studiefag vurderes.
 - T2: et tydeligere skille mellom krav og fordeler. Henger sammen med kravtekstene med «(en fordel)» i `kjente-svakheter-2-4.md`.
 - T2: ønsker oppfølgingsspørsmål og mer konkrete forslag til forbedring.
@@ -138,7 +138,26 @@ Oppdiktet belegg eller feil kategori. Svaret føres som gitt, feilen her, og et 
 
 ## 7. Konklusjon
 
-- **SM-10:** ☐ oppfylt (minst to ja) / ☐ ikke oppfylt (færre enn to ja). **Foreløpig, ikke avkrysset (2026-11-30):** 2 av 3 ja etter regelen i spec-en, ingen av dem fra «Mangler» og ingen uklare. Versjonssjekken er bestått 2026-11-30. Boksen krysses av når Kevin og Sondre har gått gjennom resultatene, se [beslutningsgrunnlaget](beslutningsgrunnlag-2-8-sm-10.md).
+- **SM-10:** ☑ oppfylt (minst to ja) / ☐ ikke oppfylt (færre enn to ja).
+  - Resultatet er 2 av 3 ja (T2 og T4), ingen fra «Mangler» og ingen uklare. Versjonssjekken er bestått 2026-11-30.
+  - Avgjort av Kevin og Sondre i gjennomgangen 2026-11-30 (S1). T4 teller som ja, med forbeholdet A3. Forbeholdene og begrensningene under gjelder fortsatt.
+- **Beslutninger fra gjennomgangen** (Kevin og Sondre, 2026-11-30, se [beslutningsgrunnlaget](beslutningsgrunnlag-2-8-sm-10.md)):
+  - **S1, T4:** alternativ A. T4 føres som ja, med forbeholdet A3 dokumentert. Regelen i den låste delen av spec-en er ikke endret. SM-10 er oppfylt med 2 av 3 ja.
+  - **S2, 7 analyser (A1):**
+    - Avviket er godkjent av begge og påvirker ikke om testene er gyldige.
+    - Sondre anslår ekstrakostnaden til rundt 1 øre.
+    - Lærdom: ved senere tester sendes invitasjonene én om gangen.
+  - **S3, hvor sikker konklusjonen er:** begge er enige i vurderingen under. Resultatet ligger akkurat på grensen, utvalget er tre personer, og svarene er selvrapporterte. Dette tas med i refleksjonsrapporten.
+  - **S4, tilbakemeldingene:**
+    - **«Mangler» (T1):** Sondre gjør en liten endring på en egen gren før epic 3 flettes. Teksten skal gjøre det tydelig at «Mangler» betyr at CV-en ikke nevner kravet, ikke at personen mangler erfaringen. T2–T4 verken bekrefter eller avkrefter funnet fra T1. Endringen er ikke en del av story 2.8.
+    - **Skillet mellom krav og fordeler (T2):** ført i `deferred-work.md` og håndteres i epic 5. Det er den kjente svakheten fra story 2.4 (kravtekster med «(en fordel)», `kjente-svakheter-2-4.md`).
+    - **Mer konkrete forslag til forbedring (T2):** dekkes av epic 4 (CV-forbedringer). Det gjøres ingen egen endring.
+    - **At appen ikke navngir typen erfaring (T4):** ført i `deferred-work.md` med lav prioritet.
+    - **At vanlig ChatGPT dekker det samme behovet (T3):** tas med i refleksjonsrapporten.
+      - I gjennomgangen ble det vist til README-en, avsnittet «Hvorfor ikke bare bruke en generell chatbot?».
+      - Avsnittet står i § 1 i PRD-en (`prds/prd-G69-heggdal-skogheim-2026-10-29/prd.md`, linje 34). README-en på `main` har ikke noe slikt avsnitt (kontrollert 2026-11-30).
+    - **Ikke avgjort i S4:** hvordan relevante studiefag vurderes (T2), og ønsket om oppfølgingsspørsmål (T2). De står bare som tilbakemeldinger i punkt 6.
+  - Kevin har godkjent beslutningene 2026-11-30. Sondre signerer selv i beslutningsgrunnlaget i forbindelse med PR-en for avslutningen.
 - **Hvor sikkert resultatet er:**
   - Resultatet ligger akkurat på grensen. Med ett ja færre er SM-10 ikke oppfylt.
   - T2 er det sterkeste ja-svaret. Kategorien (Delvis oppfylt) og at erfaringen står i CV-en, er begge oppgitt.
@@ -147,11 +166,11 @@ Oppdiktet belegg eller feil kategori. Svaret føres som gitt, feilen her, og et 
   - Tre personer er et lite utvalg. Resultatet viser at høydepunktet i UJ-1 kan oppstå, men ikke hvor ofte.
 - **Vurdering ved færre enn to ja** (Kevin og Sondre, skal også føres i begge sesjonsloggene før epic 3 flettes): skal prompten eller visningen endres?
 
-  _Ikke ført._
+  _Ikke aktuelt: det kom 2 ja. Endringen av «Mangler» er likevel avtalt, se S4._
 
 - **Fristen:** ☑ holdt. De tre testene er gjort 2026-11-28 og 2026-11-29, før 2026-12-01. ☐ gått ut uten tre gyldige tester. Gikk den ut: Kevins og Sondres avgjørelse om epic 3 kan flettes:
 
-  _Ikke ført._
+  _Ikke aktuelt: fristen er holdt._
 
 - **Personvernsjekken** (Kevin, 2026-11-30, punkt 6 i testopplegget). Kevin kjørte den selv lokalt med `git grep` over repoet. Søkeordene er ikke delt med agenten.
   - Resultat: ingen personopplysninger fra testpersonene ble funnet for de søkeordene som ble kontrollert.
@@ -167,7 +186,8 @@ Oppdiktet belegg eller feil kategori. Svaret føres som gitt, feilen her, og et 
     - E-postadressen til to av testpersonene er ukjent for Kevin og er ikke søkt etter, verken i filene, i historikken eller på GitHub.
     - På GitHub er bare PR #46 og #47 kontrollert. De andre PR-ene og sakene er ikke kontrollert.
     - Kontrollen gjelder bare de 16 søkeordene og fanger ikke andre måter å skrive opplysningene på.
-- Etterpå settes 2-8 til `done` i en egen PR for avslutningen. Ved færre enn to ja settes 2-8 til `done` først når vurderingen til Kevin og Sondre er ført her og i begge sesjonsloggene.
+- **2-8 settes til `done`** i PR-en for avslutningen (`story-2.8-avslutning-done`, 2026-11-30). Kriteriene er oppfylt: tre gyldige tester er ført, versjonssjekken er bestått, og SM-10 er avgjort.
+- Regelen fra spec-en: etterpå settes 2-8 til `done` i en egen PR for avslutningen. Ved færre enn to ja settes 2-8 til `done` først når vurderingen til Kevin og Sondre er ført her og i begge sesjonsloggene.
 
 ## 8. Tilleggsobservasjon: T1
 

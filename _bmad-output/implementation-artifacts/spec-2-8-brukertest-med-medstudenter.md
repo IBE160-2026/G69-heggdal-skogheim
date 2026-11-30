@@ -2,7 +2,7 @@
 title: 'Story 2.8: Brukertest med medstudenter'
 type: 'chore'
 created: '2026-11-24'
-status: 'in-progress'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '31e207b614418235b500cd7b73f64fbc94c93e66'
@@ -150,7 +150,7 @@ context:
 - [x] Sondre tester produksjonen med eksempelet. Kevin gir Sondre beskjed om at perioden starter. Kevin eller Sondre fører versjonen før T2 i resultatfilen.
 - [x] For hver test: den som leder, sender invitasjonen etter punkt 7, fører raden og skriver i sin egen sesjonslogg.
 - [x] Etter den siste gyldige testen føres versjonen etter testene og opptellingen. Kom det færre enn to ja, føres også vurderingen fra Kevin og Sondre.
-- [ ] Egen PR for avslutningen: resultatfilen, spec-en og 2-8 settes til `done`, og sesjonsloggen oppdateres.
+- [x] Egen PR for avslutningen: resultatfilen, spec-en og 2-8 settes til `done`, og sesjonsloggen oppdateres.
 
 **Acceptance Criteria:**
 - Gitt det rettede opplegget, når en testperson følger punkt 7 eller punkt 3–4, så stilles hovedspørsmålet ordrett og de fem spørsmålene er uendret. Bare de tillatte oppfølgingene kommer i tillegg.
@@ -164,6 +164,19 @@ context:
 - **Steg 3 (2026-11-24):** en underagent uten tidligere kontekst gjorde fase 1 ut fra spec-en. Diffen er lest og kontrollert mot Tasks og matrisen, uavhengig av rapporten fra underagenten. Alle de 14 radene i matrisen står i tabellen i punkt 7 i testopplegget, og regelen for en gyldig test står i punkt 6. Hovedspørsmålet og de fem spørsmålene i punkt 7 er ordrett uendret, bare de tillatte oppfølgingene er lagt til. Det finnes ingen kodetester, siden fase 1 bare er dokumentasjon. `GET /api/status` (gratis) svarte `ekte`/OpenAI.
 - **Stien til maskeringen** er `src/lib/kjerne/masker.ts`, ikke `lib/cv/masker.ts`. Code Map er rettet, og testopplegget bruker den riktige stien.
 - **Radene «har sett appen før» og «enhet»** står i resultatfilen, men ingen spør om dem, fordi spec-en bare tillater bestemte oppfølginger. Den som leder testen, fyller dem ut hvis det er kjent, og skriver ellers «ukjent».
+- **Avslutning (2026-11-30):** PR #48 med resultatene og beslutningsgrunnlaget er flettet som `e3aea8c`. Kevin og Sondre gikk gjennom resultatene samme dag og avgjorde S1–S4 i `beslutningsgrunnlag-2-8-sm-10.md`. Status er satt til `done`.
+  - **Kontroll mot akseptansekriteriene:**
+    - **AK 1:** gjort i fase 1, se steg 3.
+    - **AK 2:** lederens sesjonslogg (Kevin, logg 990, 2026-11-30) har svaret og typen for T2–T4, uten personopplysninger, og en lenke til punkt 4 i resultatfilen.
+    - **AK 3:** Kevin kjørte `git grep` selv over arbeidstreet og historikken (334 commits), og sjekket PR #46 og #47 manuelt. Det eneste treffet var et tilfeldig sammenfall med et fornavn i testkoden til BMAD, som er vurdert og ikke endret. Begrensning: e-postadressene til to av testpersonene er ukjente og ble ikke søkt etter.
+    - **AK 4:** tre gyldige tester og bestått versjonssjekk (2026-11-30 kl. 14:31 CET, Sondre). Det kom 2 av 3 ja, så SM-10 er oppfylt.
+    - **AK 5:** gjelder ikke.
+  - **Avvik:** A1–A3, ført og godkjent i resultatfilen (S1 og S2).
+  - **Utenfor Definition of Done for 2.8:**
+    - Sondres endring av «Mangler» før epic 3 flettes (S4).
+    - To punkter i `deferred-work.md`.
+    - Refleksjonsrapporten (S3 og T3).
+    - Sondres signatur i beslutningsgrunnlaget, som han setter i PR-en for avslutningen.
 
 ## Spec Change Log
 
