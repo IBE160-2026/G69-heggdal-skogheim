@@ -15,11 +15,16 @@ Versjonen består av (a) commit-SHA-en til den aktive produksjonsutrullingen i V
 | Versjon | Når | Dato | Ført av | (a) Utrulling i Vercel | (b) `LLM_*` (bare verdier) | (c) Siste commit på `main` for stiene | `GET /api/status` |
 |---|---|---|---|---|---|---|---|
 | V1 (før T2) | Før den første gyldige testen | 2026-11-26 | Kevin, med verdiene fra Sondres kontroll i Vercel samme dag | `2a375ab` (PR #46), *Ready* og *Current* da Sondre kontrollerte. Koden er lik `31e207b` (PR #45, story 2.7). Sondres logg ble flettet etterpå som `fc51cd1` (kl. 12:09), og Vercel rullet ut på nytt med status vellykket. `2a375ab..fc51cd1` endrer bare loggen hans, så appen er den samme | `LLM_LEVERANDOR` = `openai`, `LLM_MODELL` = `gpt-4.1-mini`. Begge gjelder bare Production, ble lagt til 2026-11-20 og er ikke endret siden. `GRENSE_PER_MINUTT` og `GRENSE_PER_DOGN` er ikke satt, så standardverdiene 10 per minutt og 200 per døgn gjelder | `8685c52` (2026-11-24, 2.7). `git log 8685c52..origin/main` for stiene er tom (`origin/main` = `fc51cd1`) | 2026-11-26: HTTP 200, `ekte`, OpenAI, USA, tredjeland |
-| Slutt (etter siste gyldige test) | Etter den siste gyldige testen | | | | | | |
+| Slutt (etter siste gyldige test) | Etter den siste gyldige testen (T4, 2026-11-29) | 2026-11-30 kl. 14:31 CET | Sondre i Vercel-dashbordet, med skjermbilder og GitHub (Sondres logg 972, 2026-11-30). Ført av Kevin, sammen med agentens gratis kontroller | `d92f496` (PR #47), *Ready*, fra `main`, rullet ut 2026-11-26. Vercel-status og CI-jobben `kontroll` er *success* (Sondre). `2a375ab..d92f496` endrer bare dokumenter og logger, så appen er den samme som i V1 | `LLM_LEVERANDOR` = `openai`, `LLM_MODELL` = `gpt-4.1-mini`, bare i Production, lagt til 2026-11-20 og ikke endret siden (Sondre). Ingen innstillinger er endret | `8685c52` (uendret). `git log 8685c52..origin/main` for stiene er tom (agenten, 2026-11-30 kl. 14:39, `origin/main` = `4116935`) | 2026-11-30 kl. 14:39: HTTP 200, `ekte`, OpenAI, USA, tredjeland (likt V1) |
 
-Legg til en rad (V2, V3 …) mellom V1 og Slutt etter hver retting av en kritisk feil.
+Legg til en rad (V2, V3 …) mellom V1 og Slutt etter hver retting av en kritisk feil. Det har ikke vært noen kritiske feil (punkt 3), så det finnes ingen V2.
 
-**Versjonssjekken:** ☐ bestått / ☐ ikke bestått. Sjekken er bestått når alt er likt før og etter, eller når hver endring er en dokumentert retting av en kritisk feil med en ført vurdering (se punkt 3).
+**Etter Sondres kontroll:** Sondre pushet loggen fra kontrollen til `main` som `4116935` kl. 14:32 CET, og Vercel rullet den ut kl. 14:37 CET (status *success* i GitHub). `d92f496..4116935` endrer bare `.logs/sondre-skogheim/`. Etter frysen er det tillatt å flette logger, og appen er den samme.
+
+**Versjonssjekken:** ☑ bestått / ☐ ikke bestått. **Bestått 2026-11-30 kl. 14:31 CET (Sondre).**
+- (b) og (c) er like før og etter. `/api/status` svarer det samme.
+- (a) har endret seg fra `2a375ab` (V1) til `d92f496`, og senere til `4116935`. Begge endringene er nye utrullinger av commits som bare endrer dokumenter og logger, og stiene i (c) er uendret.
+- Spec-en sier at en PR med bare dokumentasjon ruller ut produksjonen på nytt, men gir samme app (Design Notes). Den samme vurderingen ble brukt for `fc51cd1` i V1. Sjekken er bestått når alt er likt før og etter, eller når hver endring er en dokumentert retting av en kritisk feil med en ført vurdering (se punkt 3).
 
 Kontroll:
 - `git fetch origin`, deretter `git log <c fra siste førte Vn>..origin/main -- src package.json package-lock.json next.config.ts vercel.json tsconfig.json`. Sammenlign med (c) i den siste førte Vn-raden før Slutt. Commits fra kritiske rettinger som er ført i punkt 3, er tillatt. Alt annet skal mangle, og listen skal være tom etter den siste gyldige testen.
@@ -38,7 +43,7 @@ Kontroll:
 | Beskjed | Dato | Kanal | Merknad |
 |---|---|---|---|
 | Testperioden starter | 2026-11-26 | Discord | Sondre har gitt klarsignal. Ingen innstillinger i Vercel eller OpenAI er endret (Sondre, 2026-11-26). V1 er ført i punkt 1 |
-| Testperioden slutter | | | |
+| Testperioden slutter | 2026-11-30 | Ikke oppgitt | Alle brukertestene er avsluttet (Kevin). Sondre bekreftet kl. 14:31 CET at versjonssjekken er bestått, at ingen innstillinger er endret, og at frysen kan oppheves. Etter spec-en gjelder frysen fram til versjonssjekken er bestått, så den er opphevet 2026-11-30 |
 
 Frysen gjelder koden og innstillingene i Vercel og OpenAI til versjonssjekken etter den siste testen er bestått. Ingen PR som endrer stiene i (c), flettes til `main`. Ingen tilbakerulling eller *Promote* i Vercel. Miljøvariablene i Vercel og innstillingene i OpenAI-prosjektet endres ikke. Logger og dokumentasjon kan flettes så lenge de ikke påvirker hvordan appen virker.
 
@@ -50,7 +55,7 @@ En kritisk feil er en feil som hindrer en testperson i å bruke appen. Den kan r
 
 | Dato | Feil (uten personopplysninger) | Retting (PR/commit) | Ny versjon | Må tidligere tester tas på nytt? Vurdering (Kevin og Sondre) |
 |---|---|---|---|---|
-| | | | | |
+| — | Ingen kritiske feil er rapportert i T2–T4 (ført 2026-11-30) | — | — | — |
 
 ## 4. Testene
 
@@ -58,29 +63,41 @@ T2, T3 og T4 er de gyldige testene. Erstatninger får T5 og videre. Den som lede
 
 | | T2 | T3 | T4 |
 |---|---|---|---|
-| Dato | | | |
+| Dato | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | Leder | Kevin | Kevin | Kevin |
 | Invitasjon sendt (dato) | 2026-11-26 | 2026-11-26 | 2026-11-26 |
 | Form (hjemmefra/Teams/fysisk) | hjemmefra | hjemmefra | hjemmefra |
-| Versjon (V1, V2 …) | | | |
-| Medstudent utenfor gruppen bekreftet før testen | | | |
-| Egen CV (ikke *Prøv med eksempel*) | | | |
-| Ekte resultat | | | |
-| Gyldig test | | | |
-| Hovedspørsmål (ja/nei/uklart) | | | |
-| Type erfaring (hvis ja) | | | |
-| Kategori i appen (hvis ja: Oppfylt, Delvis oppfylt, Mangler) | | | |
-| Står i CV-en (hvis ja: ja/nei) | | | |
-| Uenig i | | | |
-| Forsto ikke | | | |
-| Står fast / nøler | | | |
-| Feil eller oppdiktet i resultatet | | | |
-| Tid for analysen | | | |
-| Antall analyser (betalte kall: *Analyser*, *Prøv igjen*, *Generer på nytt*) | | | |
-| Løpende sum av analyser | | | |
-| Har sett appen før | | | |
-| Enhet | | | |
-| Annet | | | |
+| Versjon (V1, V2 …) | V1 | V1 | V1 |
+| Medstudent utenfor gruppen bekreftet før testen | ja (Kevin) | ja (Kevin) | ja (Kevin) |
+| Egen CV (ikke *Prøv med eksempel*) | ja | ja | ja |
+| Ekte resultat | ja (bekreftet av Kevin) | ja (bekreftet av Kevin) | ja (bekreftet av Kevin) |
+| Gyldig test | ja | ja | ja |
+| Hovedspørsmål (ja/nei/uklart) | ja | nei | ja (selvrapportert) |
+| Type erfaring (hvis ja) | kassebetjening | — | frivillig verv |
+| Kategori i appen (hvis ja: Oppfylt, Delvis oppfylt, Mangler) | Delvis oppfylt | — | Oppfylt, med forbehold. Personen oppga at kravet om gode digitale ferdigheter ble vurdert som Oppfylt, og at appen trakk fram kompetanse fra erfaringen. At ja-svaret gjelder akkurat dette kravet, er ikke entydig bekreftet |
+| Står i CV-en (hvis ja: ja/nei) | ja | — | ja. Erfaringen er beskrevet, men ikke kalt frivillig verv i CV-en |
+| Uenig i | Ingen konkrete feil. Forbedringspunkter: hvordan relevante studiefag vurderes, og et tydeligere skille mellom krav og fordeler | nei | At appen ikke kalte erfaringen et frivillig verv |
+| Forsto ikke | nei (ingen problemer med brukervennligheten) | nei (ingen problemer med brukervennligheten) | nei (ingen problemer med brukervennligheten) |
+| Står fast / nøler | nei | nei | nei |
+| Feil eller oppdiktet i resultatet | ingen påpekt | ingen påpekt | ingen oppdiktet belegg eller feil kategori påpekt (se punkt 6) |
+| Tid for analysen | ca. 15 s (selvrapportert) | ca. 5 s (selvrapportert) | ca. 5 s (selvrapportert) |
+| Antall analyser (betalte kall: *Analyser*, *Prøv igjen*, *Generer på nytt*) | 3 | 1 | 3 |
+| Løpende sum av analyser | 3 | 4 | 7 (over 6, se avvik A1 under) |
+| Har sett appen før | ukjent | ukjent | ukjent |
+| Enhet | ukjent | ukjent | ukjent |
+| Annet | Hjemmefra. Brukte den utsendte annonsen uendret. Analyse 1 med CV på engelsk (funn for FR-4, se under), analyse 2 med en oppdatert norsk CV, analyse 3 med den samme norske CV-en for å se om resultatet ble likt. Personen har ikke rapportert hva sammenligningen viste. Tilbakemeldingen bygger hovedsakelig på den siste analysen. Ville brukt appen: ja, fordi den er nyttig for å forbedre CV-en og begrunne at kravene er oppfylt. Annet: ryddig design og god brukervennlighet, men ønsker oppfølgingsspørsmål og mer konkrete forslag til forbedring | Hjemmefra. Brukte den utsendte annonsen. Ville brukt appen: nei, fordi vanlig ChatGPT oppleves å dekke det samme behovet | Hjemmefra. Brukte den utsendte annonsen. Ville brukt appen: ja, fordi den gir bedre oversikt over egen CV. Hvilken av de tre analysene svarene bygger på, er ikke oppgitt |
+
+**Versjonen per test:** alle tre testene er gjort på V1 (fra 2026-11-26). Ingen commit har endret stiene i (c), det har ikke vært noen kritiske feil, og versjonssjekken er bestått (punkt 1).
+
+**Funn for FR-4 (CV på engelsk):** T2 brukte en CV på engelsk i den første analysen. Testen teller etter matrisen. Personen har ikke rapportert noe eget om den engelske analysen.
+
+### Avvik
+
+| # | Avvik | Vurdering |
+|---|---|---|
+| A1 | **Budsjettet for analyser:** 7 analyser (3 + 1 + 3) mot de godkjente 3–6, altså én for mye. Årsaken er at T2 og T4 analyserte tre ganger hver, selv om meldingen sa «Det holder å analysere én gang». Alle tre invitasjonene ble sendt samtidig 2026-11-26, så regelen om at Kevin godkjenner før hver ny invitasjon, kunne ikke fange det opp | **Godkjent i ettertid av Kevin (2026-11-30).** Alle sju ble brukt i de faktiske testene. Budsjettet er ikke et kriterium for om en test er gyldig, så avviket påvirker ikke gyldigheten |
+| A2 | **Gjentatte analyser (T2 og T4):** spec-en tillater flere analyser, men opplegget ba om én | Ikke et kriterium for gyldighet. For T2 er grunnlaget for svaret kjent (hovedsakelig den siste analysen, med norsk CV). For T4 er grunnlaget ikke oppgitt. Alle analysene er gjort på V1 |
+| A3 | **T4, kobling mellom ja-svaret og kravet:** hovedsvaret er et tydelig ja, men oppfølgingen («Hva sa appen om den?») kobler ikke erfaringen entydig til ett krav | Svaret er et tydelig ja etter hovedspørsmålet og er ikke «uklart» etter definisjonen i spec-en. Det føres derfor som ja, med forbeholdet i kategoriraden. Se punkt 7 for hva det betyr for SM-10 |
 
 **Erstatninger:** legg til kolonner T5, T6 … med de samme radene. En test som ikke teller (ikke medstudent, *Prøv med eksempel*, ikke noe ekte resultat, «Ikke fullført», «Ikke svart»), står med årsaken i «Annet».
 
@@ -88,12 +105,14 @@ T2, T3 og T4 er de gyldige testene. Erstatninger får T5 og videre. Den som lede
 
 | | Antall |
 |---|---|
-| Gyldige tester | |
-| Ja | |
-| – av dem ja fra «Mangler» (telles for seg) | |
-| Nei | |
-| Uklart (teller ikke som ja) | |
-| Analyser i produksjonen til sammen (betalte kall, godkjent 3–6, *Prøv med eksempel* telles ikke) | |
+| Gyldige tester | 3 (T2, T3, T4) |
+| Ja | 2 (T2, T4) |
+| – av dem ja fra «Mangler» (telles for seg) | 0. T2 gjaldt Delvis oppfylt, T4 Oppfylt (med forbehold, A3) |
+| Nei | 1 (T3) |
+| Uklart (teller ikke som ja) | 0 |
+| Analyser i produksjonen til sammen (betalte kall, godkjent 3–6, *Prøv med eksempel* telles ikke) | 7 (avvik A1, godkjent i ettertid av Kevin 2026-11-30) |
+| Ville brukt appen ved jobbsøking (oppfølging, ikke en del av SM-10) | 2 av 3 (T2, T4) |
+| Problemer med brukervennligheten (oppfølging, ikke en del av SM-10) | 0 av 3 |
 
 ## 6. Funn for SM-1
 
@@ -101,19 +120,53 @@ Oppdiktet belegg eller feil kategori. Svaret føres som gitt, feilen her, og et 
 
 | Test | Funn (bare typen, ingen sitater) | Åpent punkt |
 |---|---|---|
-| | | |
+| T2–T4 | Ingen funn. Ingen av testpersonene påpekte oppdiktet belegg eller en feil kategori | — |
+
+**T4s merknad** («appen kalte ikke erfaringen et frivillig verv») er ikke ført som et funn for SM-1. Personen er ikke uenig i kategorien Oppfylt og påpeker ikke et oppdiktet belegg. Merknaden gjelder at appen ikke navngir typen erfaring, og den står under tilbakemeldingene under.
+
+**Tolkningen av «Mangler»** (funnet fra T1: «Mangler» ble lest som «du mangler erfaringen», ikke som «CV-en nevner det ikke»):
+- Ingen av T2–T4 rapporterte uttrykkelig at de forsto «Mangler» slik.
+- Ingen av ja-svarene kom fra «Mangler» (T2: Delvis oppfylt, T4: Oppfylt).
+- Det betyr **ikke** at det er bekreftet at T2–T4 forsto kategorien riktig. Ingen ble spurt direkte om hvordan de forsto «Mangler», og testene ble gjort hjemmefra uten observasjon. Funnet fra T1 er derfor verken bekreftet eller avkreftet av T2–T4.
+
+**Tilbakemeldinger som vurderes etter testene** (ingen endring under frysen):
+- T2: hvordan relevante studiefag vurderes.
+- T2: et tydeligere skille mellom krav og fordeler. Henger sammen med kravtekstene med «(en fordel)» i `kjente-svakheter-2-4.md`.
+- T2: ønsker oppfølgingsspørsmål og mer konkrete forslag til forbedring.
+- T3: opplever at vanlig ChatGPT dekker det samme behovet.
+- T4: forventet at appen skulle kalle erfaringen et frivillig verv.
 
 ## 7. Konklusjon
 
-- **SM-10:** ☐ oppfylt (minst to ja) / ☐ ikke oppfylt (færre enn to ja)
+- **SM-10:** ☐ oppfylt (minst to ja) / ☐ ikke oppfylt (færre enn to ja). **Foreløpig, ikke avkrysset (2026-11-30):** 2 av 3 ja etter regelen i spec-en, ingen av dem fra «Mangler» og ingen uklare. Versjonssjekken er bestått 2026-11-30. Boksen krysses av når Kevin og Sondre har gått gjennom resultatene, se [beslutningsgrunnlaget](beslutningsgrunnlag-2-8-sm-10.md).
+- **Hvor sikkert resultatet er:**
+  - Resultatet ligger akkurat på grensen. Med ett ja færre er SM-10 ikke oppfylt.
+  - T2 er det sterkeste ja-svaret. Kategorien (Delvis oppfylt) og at erfaringen står i CV-en, er begge oppgitt.
+  - T4 er et tydelig ja etter hovedspørsmålet, men koblingen til et bestemt krav er ikke entydig (A3). Etter definisjonen i spec-en teller det som ja. Regelen er ikke endret i ettertid for å nå målet.
+  - Alle svarene er selvrapporterte, og testene er gjort hjemmefra uten observasjon. T2 og T4 analyserte tre ganger hver (A2).
+  - Tre personer er et lite utvalg. Resultatet viser at høydepunktet i UJ-1 kan oppstå, men ikke hvor ofte.
 - **Vurdering ved færre enn to ja** (Kevin og Sondre, skal også føres i begge sesjonsloggene før epic 3 flettes): skal prompten eller visningen endres?
 
   _Ikke ført._
 
-- **Fristen:** ☐ holdt / ☐ gått ut uten tre gyldige tester. Gikk den ut: Kevins og Sondres avgjørelse om epic 3 kan flettes:
+- **Fristen:** ☑ holdt. De tre testene er gjort 2026-11-28 og 2026-11-29, før 2026-12-01. ☐ gått ut uten tre gyldige tester. Gikk den ut: Kevins og Sondres avgjørelse om epic 3 kan flettes:
 
   _Ikke ført._
 
+- **Personvernsjekken** (Kevin, 2026-11-30, punkt 6 i testopplegget). Kevin kjørte den selv lokalt med `git grep` over repoet. Søkeordene er ikke delt med agenten.
+  - Resultat: ingen personopplysninger fra testpersonene ble funnet for de søkeordene som ble kontrollert.
+  - Eneste treff: `.claude/skills/bmad-forge-idea/scripts/tests/test_resolve_personas.py`, linje 81, 88 og 101. Kevin har sett på treffene og bekreftet at det er et tilfeldig sammenfall med et fornavn i testkoden til BMAD, ikke en opplysning fra brukertestene. Filen er ikke endret.
+  - **Git-historikken** (Kevin, lokalt i Git Bash, 2026-11-30):
+    - Kevin kjørte `git fetch --all --prune` først, og `git rev-list --all --count` viste 334. Alle 334 commits ble kontrollert med `git rev-list --all`, altså alle som kan nås fra de lokale og eksterne grenene. Søket brukte 16 søkeord og 32 søkeargumenter.
+    - Søkevariablene er fjernet, og Git Bash er lukket.
+    - Filinnholdet: eneste treff var den samme BMAD-testfilen. Kevin har kontrollert innholdet i treffene i historikken: alle tre unike trefflinjene gjelder den fiktive BMAD-agenten.
+    - Commit-meldinger, forfatter og committer, med navn og e-post: ingen treff.
+    - Ingen personopplysninger fra testpersonene ble funnet for de søkeordene som ble kontrollert.
+  - **GitHub** (Kevin, manuelt, 2026-11-30): PR #46 og #47 er kontrollert med de samme 16 søkeordene. Ingen personopplysninger fra testpersonene ble funnet.
+  - **Begrensninger:**
+    - E-postadressen til to av testpersonene er ukjent for Kevin og er ikke søkt etter, verken i filene, i historikken eller på GitHub.
+    - På GitHub er bare PR #46 og #47 kontrollert. De andre PR-ene og sakene er ikke kontrollert.
+    - Kontrollen gjelder bare de 16 søkeordene og fanger ikke andre måter å skrive opplysningene på.
 - Etterpå settes 2-8 til `done` i en egen PR for avslutningen. Ved færre enn to ja settes 2-8 til `done` først når vurderingen til Kevin og Sondre er ført her og i begge sesjonsloggene.
 
 ## 8. Tilleggsobservasjon: T1
