@@ -11,6 +11,7 @@
 - [ ] 2026-11-19 [personvernboks-misbrukslogger](970-2026-11-24-12-32-42-personvernboks-misbrukslogger.md) — Kildesjekk at Mistral beholder API-trafikk i 30 dager for misbruk (deferred-work.md)
 - [ ] 2026-11-30 [brukertest-2-8](972-2026-11-20-20-38-53-brukertest-2-8.md) — Gå gjennom resultatene og SM-10 (2 av 3 ja, forbehold om T4, 7 analyser mot maks 6) før story 2.8 avsluttes
 - [ ] 2026-11-19 [brukertest-2-8](972-2026-11-20-20-38-53-brukertest-2-8.md) — Refleksjonsrapporten: SM-10 2 av 3 akkurat på grensen, og T3s innvending om ChatGPT
+- [ ] 2026-11-19 [story-3-1-soknadsbrev-demo](964-2026-11-30-16-00-52-story-3-1-soknadsbrev-demo.md) — Sjekk Søknadsbrev med Prøv med eksempel i forhåndsvisningen (lys/mørk, mobil) før PR-en for 3.1 flettes, og sett 3-1 til done etterpå
 
 ## Løst
 
