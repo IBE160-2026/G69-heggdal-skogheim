@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-03-2026 14:28
-last_updated: 11-30-2026 15:13
+last_updated: 11-30-2026 15:35
 project: G69-heggdal-skogheim
 project_key: NOKEY
 tracking_system: file-system
@@ -78,14 +78,14 @@ action_items:
       i Resultat, GapAnalyseFane, GapVerktoylinje og redigerteFaner (A1), før eller
       i 3.1"
     owner: "Sondre"
-    status: open
+    status: done
     ref: "_bmad-output/implementation-artifacts/epic-2-retro-2026-11-30.md"
   - id: "epic-2-retro-item-2-test-som-klikker-kopier-og-generer-på-ny"
     epic: 2
     action: "Test som klikker Kopier og Generer på nytt mens en redigert analyse genereres
       på nytt (R1)"
     owner: "Sondre"
-    status: open
+    status: done
     ref: "_bmad-output/implementation-artifacts/epic-2-retro-2026-11-30.md"
   - id: "epic-2-retro-item-3-5-1-mål-sm-1-sm-3-over-flere-kjøringer-v"
     epic: 2
