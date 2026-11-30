@@ -6,6 +6,12 @@ export const KATEGORINAVN: Record<Kategori, string> = {
   mangler: "Mangler",
 };
 
+// FR-8: forklaringen under overskriften Mangler. «Mangler» betyr at CV-teksten ikke
+// nevner kravet, ikke at brukeren mangler erfaringen. Komponenten setter *Endre CV-tekst*
+// i kursiv. Forklaringen er ikke med i kopien.
+export const MANGLER_FORKLARING =
+  "Står ikke i CV-en. Har du erfaringen, trykk Endre CV-tekst og legg den inn.";
+
 // FR-10: det faste rådet for et nedgradert krav, som ren tekst.
 export const FAST_RAAD =
   "Fant ikke belegg for dette i CV-teksten. Har du denne erfaringen, trykk Endre CV-tekst og legg den inn.";

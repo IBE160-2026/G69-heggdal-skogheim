@@ -12,7 +12,7 @@ import {
 import { apiMock, demoSvar } from "@/testhjelp/gap";
 
 import { GapAnalyseFane } from "./GapAnalyseFane";
-import { FAST_RAAD } from "./gapTekst";
+import { FAST_RAAD, gapSomTekst, MANGLER_FORKLARING } from "./gapTekst";
 
 let svar: GapAnalyse;
 
@@ -109,6 +109,55 @@ describe("GapAnalyseFane, ferdig", () => {
     expect(document.activeElement?.id).toBe("gruppe-mangler");
     expect(screen.getByRole("link", { name: "Oppfylt 3" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "Delvis oppfylt 2" })).toBeTruthy();
+  });
+
+  it("FR-8: forklaringen står rett under overskriften Mangler, med Endre CV-tekst i kursiv", () => {
+    visSvar();
+
+    const overskrift = screen.getByRole("heading", { name: "Mangler" });
+    const forklaring = overskrift.nextElementSibling;
+    expect(forklaring?.tagName).toBe("P");
+    expect(forklaring?.textContent).toBe(MANGLER_FORKLARING);
+    expect(forklaring?.querySelector("em")?.textContent).toBe("Endre CV-tekst");
+    expect(forklaring?.nextElementSibling?.tagName).toBe("UL");
+    // Overskriften er uendret, så lenken fra oppsummeringen gir den fokus.
+    expect(overskrift.id).toBe("gruppe-mangler");
+    expect(overskrift.getAttribute("tabindex")).toBe("-1");
+    // Skjermleseren leser forklaringen som beskrivelse av gruppen.
+    expect(forklaring?.id).toBeTruthy();
+    expect(overskrift.closest("section")?.getAttribute("aria-describedby")).toBe(
+      forklaring?.id,
+    );
+    for (const navn of ["Oppfylt", "Delvis oppfylt"]) {
+      const annen = screen.getByRole("heading", { name: navn }).closest("section");
+      expect(annen?.hasAttribute("aria-describedby")).toBe(false);
+    }
+  });
+
+  it("FR-8: forklaringen er ikke med i den kopierte teksten", () => {
+    expect(svar.krav.some((k) => k.kategori === "mangler")).toBe(true);
+    expect(gapSomTekst(svar)).not.toContain(MANGLER_FORKLARING);
+  });
+
+  it("FR-8: Oppfylt og Delvis oppfylt har ingen forklaring", () => {
+    visSvar();
+
+    for (const navn of ["Oppfylt", "Delvis oppfylt"]) {
+      const overskrift = screen.getByRole("heading", { name: navn });
+      expect(overskrift.nextElementSibling?.tagName).toBe("UL");
+    }
+    expect(
+      document.body.textContent?.split(MANGLER_FORKLARING).length,
+    ).toBe(2);
+  });
+
+  it("FR-8: uten krav i Mangler vises ingen forklaring", () => {
+    visSvar({
+      ...svar,
+      krav: svar.krav.filter((k) => k.kategori !== "mangler"),
+    });
+
+    expect(document.body.textContent).not.toContain(MANGLER_FORKLARING);
   });
 
   it("UX-DR12: en tom gruppe skjules, og merket viser 0 uten lenke", () => {

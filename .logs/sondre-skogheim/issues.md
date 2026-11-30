@@ -10,11 +10,12 @@
 - [ ] 2026-11-19 [beslutningsark-2-4](971-2026-11-23-16-41-55-beslutningsark-2-4.md) — Tomme signaturlinjer i rundevurderingene 1–5 og vurdering-2-4-leverandorvalg.md: avklar med Kevin om de skal signeres
 - [ ] 2026-11-19 [personvernboks-misbrukslogger](970-2026-11-24-12-32-42-personvernboks-misbrukslogger.md) — Kildesjekk at Mistral beholder API-trafikk i 30 dager for misbruk (deferred-work.md)
 - [ ] 2026-11-30 [brukertest-2-8](972-2026-11-20-20-38-53-brukertest-2-8.md) — Gå gjennom resultatene og SM-10 (2 av 3 ja, forbehold om T4, 7 analyser mot maks 6) før story 2.8 avsluttes
-- [ ] 2026-11-19 [brukertest-2-8](972-2026-11-20-20-38-53-brukertest-2-8.md) — Rett visningen så «Mangler» ikke leses som «du mangler erfaringen» (T1, beslutning S4), før epic 3 flettes
 - [ ] 2026-11-19 [brukertest-2-8](972-2026-11-20-20-38-53-brukertest-2-8.md) — Refleksjonsrapporten: SM-10 2 av 3 akkurat på grensen, og T3s innvending om ChatGPT
+- [ ] 2026-11-19 [mangler-forklaring](967-2026-11-30-14-58-33-mangler-forklaring.md) — Sjekk forklaringen under Mangler i Vercel-forhåndsvisningen (lys/mørk, mobil) før PR-en flettes
 
 ## Løst
 
+- [x] 2026-11-19 [brukertest-2-8](972-2026-11-20-20-38-53-brukertest-2-8.md) — Rett visningen så «Mangler» ikke leses som «du mangler erfaringen» (T1, beslutning S4), før epic 3 flettes (løst 2026-11-30: spec-mangler-forklaring)
 - [x] 2026-11-19 [brukertest-2-8](972-2026-11-20-20-38-53-brukertest-2-8.md) — Funn fra T1 i brukertesten: «Mangler» leses som «du mangler erfaringen». Vurder om visningen eller rådet skal si at CV-en ikke nevner det (løst 2026-11-30: erstattet av punktet om å rette visningen før epic 3)
 - [x] 2026-11-19 [brukertest-2-8](972-2026-11-20-20-38-53-brukertest-2-8.md) — Brukertest 2.8: én medstudent til utenfor gruppen (T1 var en kjenning og teller ikke i SM-10) (løst 2026-11-30: T2–T4 gjennomført og dokumentert)
 - [x] 2026-11-18 [prd-tilbakemelding-faglaerer](986-2026-11-18-14-30-49-prd-tilbakemelding-faglaerer.md) — Brukertesten i SM-10 (tre medstudenter utenfor gruppen) gjøres i story 2.8, før epic 3 (løst 2026-11-30: T2–T4 gjennomført; konklusjonen for SM-10 er eget punkt)

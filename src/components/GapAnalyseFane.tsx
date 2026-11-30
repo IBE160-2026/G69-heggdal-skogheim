@@ -13,7 +13,7 @@ import { useRef, type MouseEvent, type ReactNode } from "react";
 
 import { FEILMELDINGER } from "@/components/feilmeldinger";
 import { ProvEksempelKnapp } from "@/components/ProvEksempelKnapp";
-import { KATEGORINAVN } from "@/components/gapTekst";
+import { KATEGORINAVN, MANGLER_FORKLARING } from "@/components/gapTekst";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -72,6 +72,22 @@ function FastRaad() {
       Fant ikke belegg for dette i CV-teksten. Har du denne erfaringen, trykk{" "}
       <em>Endre CV-tekst</em> og legg den inn.
     </>
+  );
+}
+
+// FR-8: forklaringen under overskriften Mangler, med *Endre CV-tekst* i kursiv.
+// Teksten deles opp fra `MANGLER_FORKLARING`, så skjermen og konstanten er like.
+const ENDRE_CV_TEKST = "Endre CV-tekst";
+const MANGLER_FORKLARING_ID = "mangler-forklaring";
+
+function ManglerForklaring() {
+  const [foran, etter] = MANGLER_FORKLARING.split(ENDRE_CV_TEKST);
+  return (
+    <p id={MANGLER_FORKLARING_ID} className="mb-2.5 text-sm text-muted-foreground">
+      {foran}
+      <em>{ENDRE_CV_TEKST}</em>
+      {etter}
+    </p>
   );
 }
 
@@ -360,7 +376,13 @@ function Kravgrupper({ krav }: { krav: Krav[] }) {
         if (gruppe.length === 0) return null;
 
         return (
-          <section key={kategori} aria-labelledby={GRUPPE_ID[kategori]}>
+          <section
+            key={kategori}
+            aria-labelledby={GRUPPE_ID[kategori]}
+            aria-describedby={
+              kategori === "mangler" ? MANGLER_FORKLARING_ID : undefined
+            }
+          >
             <h3
               id={GRUPPE_ID[kategori]}
               tabIndex={-1}
@@ -368,6 +390,7 @@ function Kravgrupper({ krav }: { krav: Krav[] }) {
             >
               <Kategorimerke kategori={kategori} className="text-section-title" />
             </h3>
+            {kategori === "mangler" ? <ManglerForklaring /> : null}
             <ul className="flex flex-col gap-2.5">
               {gruppe.map(({ k, indeks }) => (
                 <Kravkort key={indeks} krav={k} indeks={indeks} kant={kant} />
