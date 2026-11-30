@@ -7,9 +7,14 @@ import {
   KOPIERT,
   redigerteFaner,
   reducer,
+  genererer,
   startTilstand,
+  synligResultat,
+  visesRedigert,
+  type GenereringStatus,
   type OktHandling,
   type OktTilstand,
+  type ResultatdelTilstand,
 } from "./tilstand";
 
 let svar: GapAnalyse;
@@ -137,6 +142,18 @@ describe("kravRedigert", () => {
     expect(gap.generert).toBe(forrige.generert);
     expect(gap.redigert).toBe(forrige.redigert);
     expect(startet.innhold.gapVersjon).toBe(2);
+  });
+
+  it("FR-19: under en ny generering avvises redigering av den skjulte analysen", () => {
+    const redigert = rediger(ferdig(), 0, "tekst", "Endret");
+    const startet = reducer(redigert, {
+      type: "genereringStartet",
+      resultatdel: "gap",
+      kjoringId: redigert.innhold.kjoring!.id,
+      gapVersjon: 2,
+    });
+
+    expect(rediger(startet, 0, "tekst", "Enda en endring")).toBe(startet);
   });
 
   it("FR-19: en mislykket ny generering beholder forrige analyse og redigeringer", () => {
@@ -351,5 +368,52 @@ describe("redigerteFaner", () => {
     expect(feilet.innhold.resultatdeler.gap!.status).toBe("feil");
 
     expect(redigerteFaner(feilet)).toEqual(["Gap-analyse og nøkkelord"]);
+  });
+});
+
+describe("synligResultat og visesRedigert", () => {
+  function del(
+    status: GenereringStatus,
+    redigert: GapAnalyse | null,
+  ): ResultatdelTilstand<GapAnalyse> {
+    return { status, feilkode: null, generert: svar, redigert, gapVersjon: 1 };
+  }
+
+  function endret(): GapAnalyse {
+    return {
+      ...svar,
+      krav: svar.krav.map((k, i) => (i === 0 ? { ...k, tekst: "Endret" } : k)),
+    };
+  }
+
+  it("AD-6, FR-19: intet synlig resultat uten resultatdel, mens den venter, under generering eller når første generering feilet", () => {
+    expect(synligResultat(null)).toBeNull();
+    expect(synligResultat(del("venter", null))).toBeNull();
+    expect(synligResultat(del("genererer", endret()))).toBeNull();
+    expect(visesRedigert(del("genererer", endret()))).toBe(false);
+    const forsteFeilet: ResultatdelTilstand<GapAnalyse> = {
+      ...del("feil", null),
+      generert: null,
+    };
+    expect(synligResultat(forsteFeilet)).toBeNull();
+    expect(visesRedigert(forsteFeilet)).toBe(false);
+  });
+
+  it("AD-6, FR-19: ferdig og feil viser redigert før generert", () => {
+    const redigert = endret();
+    for (const status of ["ferdig", "feil"] as const) {
+      expect(synligResultat(del(status, null))).toBe(svar);
+      expect(synligResultat(del(status, redigert))).toBe(redigert);
+      expect(visesRedigert(del(status, null))).toBe(false);
+      expect(visesRedigert(del(status, redigert))).toBe(true);
+    }
+  });
+
+  it("AD-6, FR-19: genererer er sann uten resultatdel, mens den venter og under generering", () => {
+    expect(genererer(null)).toBe(true);
+    expect(genererer(del("venter", null))).toBe(true);
+    expect(genererer(del("genererer", null))).toBe(true);
+    expect(genererer(del("ferdig", null))).toBe(false);
+    expect(genererer(del("feil", null))).toBe(false);
   });
 });

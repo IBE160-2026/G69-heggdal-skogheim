@@ -45,6 +45,27 @@ export type ResultatdelTilstand<T> = {
   gapVersjon: number;
 };
 
+// AD-6, FR-19: om resultatdelen venter eller genereres. Da vises skjelett og spinner, og
+// et forrige resultat ligger bare i tilstanden.
+export function genererer<T>(del: ResultatdelTilstand<T> | null): boolean {
+  return !del || del.status === "venter" || del.status === "genererer";
+}
+
+// AD-6, FR-19: resultatet som vises, med redigeringene. Det vises bare når genereringen
+// er ferdig eller har feilet. Komponentene og `medRedigering` bruker denne og `genererer`,
+// så regelen står ett sted.
+export function synligResultat<T>(del: ResultatdelTilstand<T> | null): T | null {
+  if (del?.status !== "ferdig" && del?.status !== "feil") return null;
+  return del.redigert ?? del.generert;
+}
+
+// UX-DR10, FR-20: om resultatet som vises, er redigert (merket «· redigert» og dialogen
+// før *Generer på nytt*). Under en ny generering er det ikke det. `redigerteFaner` teller
+// derimot også skjulte redigeringer (se der).
+export function visesRedigert<T>(del: ResultatdelTilstand<T> | null): boolean {
+  return synligResultat(del) !== null && del?.redigert != null;
+}
+
 // Bare gap-analysen er bygget. Brev, CV og ATS kommer i epic 3 og 4.
 export type Resultatdeler = { gap: ResultatdelTilstand<GapAnalyse> | null };
 export type GenerertResultatdel = keyof Resultatdeler;
@@ -322,11 +343,9 @@ function medRedigering(
   handling: { indeks: number; felt: RedigerbartFelt; verdi: string },
 ): OktTilstand {
   const gap = tilstand.innhold.resultatdeler.gap;
-  // Etter en feil står den forrige analysen igjen og kan fortsatt redigeres.
-  const analyse =
-    gap?.status === "ferdig" || gap?.status === "feil"
-      ? (gap.redigert ?? gap.generert)
-      : null;
+  // Etter en feil står den forrige analysen igjen og kan fortsatt redigeres. Under en
+  // ny generering vises den ikke, og da avvises redigeringen.
+  const analyse = synligResultat(gap);
   const krav = analyse?.krav[handling.indeks];
   if (!gap || !analyse || !krav) return tilstand;
   if (handling.felt === "raad" && krav.nedgradert) return tilstand;
@@ -533,7 +552,8 @@ export function erUendret(tilstand: OktTilstand): boolean {
 }
 
 // UX-DR18: fanene med redigeringer. En fane er redigert når `redigert !== null`, også
-// etter en feil og under en ny generering, når redigeringen ikke vises.
+// etter en feil og under en ny generering, når redigeringen ikke vises. Det er med vilje
+// annerledes enn `visesRedigert`: *Analyser* ville forkastet også en skjult redigering.
 export function redigerteFaner(tilstand: OktTilstand): string[] {
   const { resultatdeler } = tilstand.innhold;
   return (Object.keys(resultatdeler) as GenerertResultatdel[])
