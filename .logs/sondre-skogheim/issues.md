@@ -11,6 +11,8 @@
 - [ ] 2026-11-19 [personvernboks-misbrukslogger](970-2026-11-24-12-32-42-personvernboks-misbrukslogger.md) — Kildesjekk at Mistral beholder API-trafikk i 30 dager for misbruk (deferred-work.md)
 - [ ] 2026-11-30 [brukertest-2-8](972-2026-11-20-20-38-53-brukertest-2-8.md) — Gå gjennom resultatene og SM-10 (2 av 3 ja, forbehold om T4, 7 analyser mot maks 6) før story 2.8 avsluttes
 - [ ] 2026-11-19 [brukertest-2-8](972-2026-11-20-20-38-53-brukertest-2-8.md) — Refleksjonsrapporten: SM-10 2 av 3 akkurat på grensen, og T3s innvending om ChatGPT
+- [ ] 2026-11-19 [retro-epic-2](966-2026-11-30-15-15-06-retro-epic-2.md) — Retro epic 2, tiltak 1: én hjelpefunksjon for synlig analyse og redigert (A1), før eller i 3.1
+- [ ] 2026-11-19 [retro-epic-2](966-2026-11-30-15-15-06-retro-epic-2.md) — Retro epic 2, tiltak 2: test som klikker Kopier og Generer på nytt under ny generering av redigert analyse (R1)
 
 ## Løst
 

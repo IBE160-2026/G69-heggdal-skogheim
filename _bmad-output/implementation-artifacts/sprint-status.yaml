@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-03-2026 14:28
-last_updated: 2026-11-30
+last_updated: 11-30-2026 15:13
 project: G69-heggdal-skogheim
 project_key: NOKEY
 tracking_system: file-system
@@ -53,7 +53,7 @@ development_status:
   2-6-redigere-kopiere-og-generere-gap-analysen-paa-nytt: done
   2-7-endre-cv-tekst-gaa-tilbake-og-starte-paa-nytt: done
   2-8-brukertest-med-medstudenter: done
-  epic-2-retrospective: optional
+  epic-2-retrospective: done
 
   epic-3: backlog
   3-1-soknadsbrevet-for-demoeksempelet: backlog
@@ -71,3 +71,54 @@ development_status:
   5-2-personvern-hemmeligheter-robusthet-og-tilgjengelighet-er-kon: backlog
   5-3-medstudenttest-og-verifiseringstabellen: backlog
   epic-5-retrospective: optional
+action_items:
+  - id: "epic-2-retro-item-1-én-hjelpefunksjon-i-tilstand-ts-for-synl"
+    epic: 2
+    action: "Én hjelpefunksjon i tilstand.ts for synlig analyse og redigert, brukt
+      i Resultat, GapAnalyseFane, GapVerktoylinje og redigerteFaner (A1), før eller
+      i 3.1"
+    owner: "Sondre"
+    status: open
+    ref: "_bmad-output/implementation-artifacts/epic-2-retro-2026-11-30.md"
+  - id: "epic-2-retro-item-2-test-som-klikker-kopier-og-generer-på-ny"
+    epic: 2
+    action: "Test som klikker Kopier og Generer på nytt mens en redigert analyse genereres
+      på nytt (R1)"
+    owner: "Sondre"
+    status: open
+    ref: "_bmad-output/implementation-artifacts/epic-2-retro-2026-11-30.md"
+  - id: "epic-2-retro-item-3-5-1-mål-sm-1-sm-3-over-flere-kjøringer-v"
+    epic: 2
+    action: "5.1: mål SM-1–SM-3 over flere kjøringer, vurder SM-4 med prefiksmatchingen
+      (R4) og grensene i prompten (R2)"
+    owner: "Kevin"
+    status: open
+    ref: "_bmad-output/implementation-artifacts/epic-2-retro-2026-11-30.md"
+  - id: "epic-2-retro-item-4-5-2-fokus-etter-prøv-med-eksempel-i-feil"
+    epic: 2
+    action: "5.2: fokus etter Prøv med eksempel i feilvarsel (R3) og Tilbake til resultatet
+      etter Bytt fil (R6)"
+    owner: "Sondre"
+    status: open
+    ref: "_bmad-output/implementation-artifacts/epic-2-retro-2026-11-30.md"
+  - id: "epic-2-retro-item-5-kjørebok-for-betalte-tester-kontroller-i"
+    epic: 2
+    action: "Kjørebok for betalte tester: kontroller inndata før kallet, og én promptendring
+      per måling (P1, P2)"
+    owner: "Kevin"
+    status: open
+    ref: "_bmad-output/implementation-artifacts/epic-2-retro-2026-11-30.md"
+  - id: "epic-2-retro-item-6-epic-3-egen-kjøringsteller-adskilt-fra-g"
+    epic: 2
+    action: "Epic 3: egen kjøringsteller adskilt fra gapVersjon når søknadsbrevet
+      får egen generering (R7)"
+    owner: "Den som bygger 3.2"
+    status: open
+    ref: "_bmad-output/implementation-artifacts/epic-2-retro-2026-11-30.md"
+  - id: "epic-2-retro-item-7-refleksjonsrapporten-sm-1-sm-3-ikke-best"
+    epic: 2
+    action: "Refleksjonsrapporten: SM-1–SM-3 ikke bestått (godtatt), SM-10 2 av 3
+      på grensen, prosesslærdom P1–P7"
+    owner: "Kevin og Sondre"
+    status: open
+    ref: "_bmad-output/implementation-artifacts/epic-2-retro-2026-11-30.md"
