@@ -48,3 +48,19 @@ Avslutte 3.1 etter flettingen og svare Kevin før 3.2.
 ### Åpne punkter
 - R7 (egen teller for kjøringen) tas i 3.3 (Sondre).
 - Slett `kevin-maaling-3-2` hos OpenAI når målingen i 3.2 er ferdig.
+
+## 2026-11-30 kl. 22:54 — Sondre Skogheim
+
+### Oppgave
+Lage målenøkkelen for 3.2 og sjekke kreditten.
+
+### Plan
+- Nøkkelen lages hos OpenAI og sendes til Kevin i en direktemelding.
+
+### Resultat
+- Nøkkelen `kevin-maaling-3-2` er laget på nytt, etter at den første ikke ble kopiert og ble slettet. Den er sendt til Kevin i en direktemelding på Discord.
+- Kreditten er sjekket, og svarene på Kevins seks punkter er sendt.
+
+### Åpne punkter
+- Slett direktemeldingen med nøkkelen når Kevin har bekreftet at den virker.
+- Neste økt: story 3.3 (Sondre).
