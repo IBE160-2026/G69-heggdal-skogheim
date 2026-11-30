@@ -1,12 +1,20 @@
 import { generateText, NoObjectGeneratedError, NoOutputGeneratedError } from "ai";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { brevSvar } from "@/lib/kontrakt/brev";
 import { gapSvar } from "@/lib/kontrakt/gap";
 
-import { gapModellSkjema, MAKS_UTDATA_TOKENS, TEMPERATUR } from "./felles";
+import {
+  brevModellSkjema,
+  gapModellSkjema,
+  MAKS_UTDATA_TOKENS,
+  MAKS_UTDATA_TOKENS_BREV,
+  TEMPERATUR,
+} from "./felles";
 import { lagEkteKlient } from "./klient";
 import { STANDARD_MODELL } from "./leverandor";
 import { RESONNERING_MODELLER, resonnering } from "./mistral";
+import { BREV_INSTRUKS } from "./prompter/brev";
 import { GAP_INSTRUKS } from "./prompter/gap";
 
 // Ingen test kaller et ekte API: `generateText` er mocket.
@@ -241,5 +249,124 @@ describe("adapterne", () => {
     generer.mockRejectedValue(feil);
 
     await expect(kall({ MISTRAL_API_KEY: "x" })).rejects.toBe(feil);
+  });
+});
+
+const GRUNNLAG = {
+  krav: [{ tekst: "Kundeservice", kategori: "delvis" as const, belegg: ["Kassearbeid"] }],
+  nokkelord: [{ tekst: "kundeservice", kravIndeks: 0 }],
+};
+
+const BREV = { tekst: "[Ditt navn]\n\nBrevet.", byggerPaa: ["Kassearbeid"] };
+
+async function skriv(env: Record<string, string>, signal = new AbortController().signal) {
+  return lagEkteKlient(env).skrivSoknadsbrev({
+    cvTekst: "CV med Kassearbeid",
+    annonse: "Annonse",
+    gap: GRUNNLAG,
+    signal,
+  });
+}
+
+describe("adapterne for søknadsbrevet", () => {
+  it("AD-3: OpenAI skriver brevet med brevprompten, store: false, strikt skjema, temperatur, tak og maxRetries 0", async () => {
+    svarMed(BREV, "gpt-4.1-mini-2025-04-14");
+    const signal = new AbortController().signal;
+    const svar = await skriv({ LLM_LEVERANDOR: "openai", OPENAI_API_KEY: "x" }, signal);
+
+    expect(generer).toHaveBeenCalledTimes(1);
+    const valg = generer.mock.calls[0][0];
+    expect(valg.model).toMatchObject({
+      provider: expect.stringContaining("openai"),
+      modelId: "gpt-4.1-mini",
+    });
+    expect(valg.instructions).toBe(BREV_INSTRUKS);
+    expect(valg.prompt).toContain("CV med Kassearbeid");
+    expect(valg.prompt).toContain("Annonse");
+    expect(valg.prompt).toContain('"kategori":"delvis"');
+    expect(valg.output).toBeDefined();
+    expect(valg.providerOptions).toEqual({ openai: { strictJsonSchema: true, store: false } });
+    expect(valg.temperature).toBe(TEMPERATUR);
+    expect(valg.maxOutputTokens).toBe(MAKS_UTDATA_TOKENS_BREV);
+    expect(valg.maxRetries).toBe(0);
+    expect(valg.abortSignal).toBe(signal);
+    expect(svar).toEqual({
+      svar: BREV,
+      inputTokens: 1200,
+      outputTokens: 300,
+      modellversjon: "gpt-4.1-mini-2025-04-14",
+    });
+    expect(brevSvar.parse(svar.svar)).toEqual(BREV);
+  });
+
+  it("AD-3: Mistral skriver brevet med strikt skjema og samme resonnering som gap", async () => {
+    svarMed(BREV);
+    await skriv({ MISTRAL_API_KEY: "x", LLM_MODELL: "mistral-large-4-0" });
+
+    const valg = generer.mock.calls[0][0];
+    expect(valg.model).toMatchObject({
+      provider: expect.stringContaining("mistral"),
+      modelId: "mistral-large-4-0",
+    });
+    expect(valg.instructions).toBe(BREV_INSTRUKS);
+    expect(valg.providerOptions).toEqual({
+      mistral: { strictJsonSchema: true, reasoningEffort: "low" },
+    });
+    expect(valg.temperature).toBe(TEMPERATUR);
+    expect(valg.maxOutputTokens).toBe(MAKS_UTDATA_TOKENS_BREV);
+    expect(valg.maxRetries).toBe(0);
+  });
+
+  it("AD-3: B2 og B3 i story 3.2: brevet har temperatur 0 og taket 2000, og gap beholder 8000", () => {
+    expect(TEMPERATUR).toBe(0);
+    expect(MAKS_UTDATA_TOKENS_BREV).toBe(2000);
+    expect(MAKS_UTDATA_TOKENS).toBe(8000);
+  });
+
+  it("AD-3: skjemaet til modellen krever tekst og byggerPaa", () => {
+    expect(brevModellSkjema.safeParse(BREV).success).toBe(true);
+    expect(brevModellSkjema.safeParse({ tekst: "Brev" }).success).toBe(false);
+    expect(brevModellSkjema.safeParse({ byggerPaa: [] }).success).toBe(false);
+  });
+
+  it("AD-4: brevsvar utenfor skjemaet gir svar: undefined med tokenene og modellversjonen", async () => {
+    generer.mockRejectedValue(
+      new NoObjectGeneratedError({
+        message: "ugyldig",
+        text: "{}",
+        response: { id: "1", timestamp: new Date(), modelId: "m" },
+        usage: { inputTokens: 70, outputTokens: 2000 },
+        finishReason: "length",
+      } as unknown as ConstructorParameters<typeof NoObjectGeneratedError>[0]),
+    );
+
+    expect(await skriv({ LLM_LEVERANDOR: "openai", OPENAI_API_KEY: "x" })).toEqual({
+      svar: undefined,
+      inputTokens: 70,
+      outputTokens: 2000,
+      modellversjon: "m",
+    });
+  });
+
+  it("AD-4: ingen utdata for brevet gir svar: undefined uten tokener", async () => {
+    generer.mockRejectedValue(new NoOutputGeneratedError());
+
+    expect(await skriv({ MISTRAL_API_KEY: "x" })).toEqual({
+      svar: undefined,
+      inputTokens: 0,
+      outputTokens: 0,
+    });
+  });
+
+  it("AD-8: andre feil og avbrutte kall for brevet kastes videre", async () => {
+    const feil = new DOMException("tidsavbrudd", "TimeoutError");
+    generer.mockRejectedValue(feil);
+    await expect(skriv({ MISTRAL_API_KEY: "x" })).rejects.toBe(feil);
+
+    const ingenUtdata = new NoOutputGeneratedError();
+    generer.mockRejectedValue(ingenUtdata);
+    const kontroller = new AbortController();
+    kontroller.abort();
+    await expect(skriv({ MISTRAL_API_KEY: "x" }, kontroller.signal)).rejects.toBe(ingenUtdata);
   });
 });

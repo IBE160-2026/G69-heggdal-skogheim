@@ -8,9 +8,13 @@ export const CV_START = "<<<CV_START>>>";
 export const CV_SLUTT = "<<<CV_SLUTT>>>";
 export const ANNONSE_START = "<<<ANNONSE_START>>>";
 export const ANNONSE_SLUTT = "<<<ANNONSE_SLUTT>>>";
+// Grunnlaget fra gap-analysen i prompten for søknadsbrevet (story 3.2, `brev.ts`).
+export const GRUNNLAG_START = "<<<GRUNNLAG_START>>>";
+export const GRUNNLAG_SLUTT = "<<<GRUNNLAG_SLUTT>>>";
 
-// Avgrensere og varianter med andre bokstaver eller mellomrom.
-const AVGRENSER = /<<<\s*(CV|ANNONSE)_(START|SLUTT)\s*>>>/gi;
+// Alle avgrenserne i promptene og varianter med andre bokstaver eller mellomrom. De
+// fjernes fra alle dataene, så ingen data kan lukke eller åpne en blokk.
+const AVGRENSER = /<<<\s*(CV|ANNONSE|GRUNNLAG)_(START|SLUTT)\s*>>>/gi;
 
 export const GAP_INSTRUKS = `Du sammenligner en CV med en stillingsannonse for en jobbsøker i Norge.
 
@@ -68,7 +72,7 @@ Språk:
 
 // Avgrenserne i dataene byttes med et mellomrom, så teksten ikke kan lukke sin egen
 // blokk og ordene rundt ikke limes sammen. Det gjentas til ingen er igjen.
-function utenAvgrensere(tekst: string): string {
+export function utenAvgrensere(tekst: string): string {
   let rest = tekst;
   while (new RegExp(AVGRENSER).test(rest)) {
     rest = rest.replace(AVGRENSER, " ");

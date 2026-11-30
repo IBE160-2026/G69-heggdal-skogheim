@@ -1,8 +1,12 @@
+import type { Soknadsbrev } from "@/lib/kontrakt/brev";
 import type { GapAnalyse, Kategori } from "@/lib/kontrakt/gap";
-import { MAKS_UTDATA_TOKENS, TEMPERATUR } from "@/lib/llm/felles";
+import { MAKS_UTDATA_TOKENS, MAKS_UTDATA_TOKENS_BREV, TEMPERATUR } from "@/lib/llm/felles";
 import type { Leverandor } from "@/lib/llm/leverandor";
 import { resonnering } from "@/lib/llm/mistral";
+import { BREV_ORD_MAKS, BREV_ORD_MIN, ordAntall } from "@/lib/okt/brev";
 
+import type { Del } from "./argumenter";
+import { sjekkBrev } from "./brevsjekk";
 import { kostnad, kroner, kronerMedUkjente, snittMedUkjente } from "./kostnad";
 import { dekningTekst, type Fasit, nokkelordDekning, type Sjekkliste } from "./fasit";
 
@@ -18,6 +22,7 @@ export type Metadata = {
   prisUt: number;
   ganger: number;
   mock: boolean;
+  del: Del;
 };
 
 export type Kjoring = {
@@ -32,10 +37,28 @@ export type Kjoring = {
   analyse: GapAnalyse | null;
 };
 
+// Story 3.2: ett søknadsbrev skrevet på grunnlaget fra gap-analysen i paret.
+export type BrevKjoring = {
+  nr: number;
+  status: number;
+  feilkode: string | null;
+  inputTokens: number | null;
+  outputTokens: number | null;
+  modellversjon: string | null;
+  varighetMs: number;
+  // Antall belegg i *Bygger på* i svaret fra modellen, før beleggkontrollen og før like
+  // belegg slås sammen. `null` uten svar.
+  byggerPaaFraModellen: number | null;
+  brev: Soknadsbrev | null;
+};
+
 export type ParResultat = {
   navn: string;
   fasit: Fasit;
+  // Med `--del brev` er dette den ene gap-analysen brevene bygger på (B1).
   kjoringer: Kjoring[];
+  // Bare med `--del brev`.
+  brev?: BrevKjoring[];
 };
 
 export type RapportData = {
@@ -63,7 +86,9 @@ function prisTekst(pris: number): string {
   return `${String(pris).replace(".", ",")} kr`;
 }
 
-function kjoringKostnad(k: Kjoring, meta: Metadata): number | null {
+type MedTokens = { inputTokens: number | null; outputTokens: number | null };
+
+function kjoringKostnad(k: MedTokens, meta: Metadata): number | null {
   return kostnad(k.inputTokens, k.outputTokens, meta.prisInn, meta.prisUt);
 }
 
@@ -81,7 +106,7 @@ const UKJENT_VERSJON = "ukjent";
 const SAMME_SOM_NAVNET =
   " (samme som navnet som ble bedt om; leverandøren oppga kanskje ingen egen versjon)";
 
-function versjon(k: Kjoring): string {
+function versjon(k: { modellversjon: string | null }): string {
   return k.modellversjon ?? UKJENT_VERSJON;
 }
 
@@ -98,7 +123,7 @@ function kjoringerTekst(antall: number): string {
 // Ukjent står til slutt.
 function versjonerTekst(par: ParResultat[], meta: Metadata): string {
   const antall = new Map<string, number>();
-  for (const k of par.flatMap((p) => p.kjoringer)) {
+  for (const k of par.flatMap((p) => [...p.kjoringer, ...(p.brev ?? [])])) {
     antall.set(versjon(k), (antall.get(versjon(k)) ?? 0) + 1);
   }
   const navn = [...antall.keys()].sort(
@@ -119,9 +144,15 @@ function topptekst(meta: Metadata, par: ParResultat[]): string[] {
     `- **Modellversjon fra leverandøren:** ${versjonerTekst(par, meta)}`,
     `- **Dato:** ${meta.dato}`,
     `- **Priser:** ${prisTekst(meta.prisInn)} per million input-tokens, ${prisTekst(meta.prisUt)} per million output-tokens`,
-    `- **Kjøringer per par:** ${meta.ganger}`,
+    ...(meta.del === "brev"
+      ? [
+          `- **Del:** brev (én gap-analyse per par og brevet ${meta.ganger} ${meta.ganger === 1 ? "gang" : "ganger"} på det samme grunnlaget)`,
+          `- **Brev per par:** ${meta.ganger}`,
+        ]
+      : [`- **Kjøringer per par:** ${meta.ganger}`]),
     `- **Temperatur:** ${TEMPERATUR}`,
     `- **Tak for output-tokens:** ${MAKS_UTDATA_TOKENS}`,
+    ...(meta.del === "brev" ? [`- **Tak for output-tokens (brev):** ${MAKS_UTDATA_TOKENS_BREV}`] : []),
     `- **Resonnering (reasoningEffort):** ${resonneringTekst(meta)}`,
     ...(meta.mock
       ? ["", "> Tørrkjøring: alle parene fikk demosvaret fra mock-adapteren. Dette er ikke en måling og skal ikke committes som en."]
@@ -232,21 +263,134 @@ function parSeksjon(p: ParResultat, sjekkliste: Sjekkliste, meta: Metadata): str
     "### Kjøringer",
     "",
     ...p.kjoringer.flatMap((k) => kjoringSeksjon(k, p.fasit, meta)),
-    "### Sjekkliste",
+    ...(meta.del === "brev"
+      ? brevSeksjon(p, sjekkliste, meta)
+      : [
+          "### Sjekkliste",
+          "",
+          "**Gjennomgående**",
+          "",
+          ...sjekkliste.gjennomgaende.map((s) => `- [ ] ${s}`),
+          "",
+          "**Gap-analyse**",
+          "",
+          ...sjekkliste.gap.map((s) => `- [ ] ${s}`),
+          "",
+        ]),
+    ...oppsummering(p, meta),
+    ...(meta.del === "brev" ? brevOppsummering(p.brev ?? [], meta) : []),
+  ];
+}
+
+function jaNei(verdi: boolean | null, navn: string): string {
+  if (verdi === null) return "ukjent (gap-analysen fant den ikke)";
+  return `${verdi ? "ja" : "nei"} (${celle(navn)})`;
+}
+
+function liste(verdier: readonly string[]): string {
+  return verdier.length === 0 ? "ingen" : verdier.map(celle).join(", ");
+}
+
+// B8: de automatiske sjekkene, brevet og *Bygger på* for ett brev, og sjekklisten for
+// den manuelle vurderingen.
+function brevKjoringSeksjon(
+  k: BrevKjoring,
+  gap: GapAnalyse,
+  sjekkliste: Sjekkliste,
+  meta: Metadata,
+): string[] {
+  const linjer = [
+    `#### Brev ${k.nr}`,
     "",
-    "**Gjennomgående**",
+    `- **Status:** ${k.status}${k.feilkode ? ` (${k.feilkode})` : ""}`,
+    `- **Modellversjon:** ${versjonVisning(versjon(k), meta)}`,
+    `- **Tokens:** ${tall(k.inputTokens)} inn, ${tall(k.outputTokens)} ut${
+      k.outputTokens !== null && k.outputTokens >= MAKS_UTDATA_TOKENS_BREV
+        ? " (nådde taket for output-tokens)"
+        : ""
+    }`,
+    `- **Varighet:** ${k.varighetMs} ms`,
+    `- **Kostnad:** ${kroner(kjoringKostnad(k, meta))}`,
+  ];
+  const b = k.brev;
+  if (!b) return [...linjer, ""];
+
+  const sjekk = sjekkBrev(b.tekst, gap);
+  // Triage #14 fra 3.1: like belegg slås sammen i pipelinen uten å telles.
+  const like =
+    k.byggerPaaFraModellen === null
+      ? "ukjent"
+      : String(k.byggerPaaFraModellen - b.byggerPaa.length - b.fjernetBelegg);
+
+  return [
+    ...linjer,
+    "",
+    "**Automatiske sjekker (hjelp, ikke vurdering)**",
+    "",
+    `- **Antall ord uten plassholdere:** ${sjekk.ord} (${sjekk.ordInnenfor ? "innenfor" : "utenfor"} ${BREV_ORD_MIN}–${BREV_ORD_MAKS})`,
+    `- **Punktlister:** ${
+      sjekk.punktlinjer.length === 0 ? "ingen" : sjekk.punktlinjer.map((l) => `«${celle(l)}»`).join("; ")
+    }`,
+    `- **Plassholdere:** ${liste(sjekk.plassholdere)}`,
+    `  - Mangler: ${liste(sjekk.manglerPlassholdere)}`,
+    `  - Andre: ${liste(sjekk.andrePlassholdere)}`,
+    `- **Tomme fraser fra listen:** ${liste(sjekk.tommeFraser)}`,
+    `- **Stillingen nevnt:** ${jaNei(sjekk.stillingNevnt, gap.stilling)}`,
+    `- **Arbeidsgiveren nevnt:** ${jaNei(sjekk.arbeidsgiverNevnt, gap.arbeidsgiver)}`,
+    `- **Belegg i Bygger på fra modellen:** ${tall(k.byggerPaaFraModellen)}, **vist:** ${b.byggerPaa.length}, **fjernet (fjernetBelegg):** ${b.fjernetBelegg}, **like som ble slått sammen:** ${like}`,
+    "",
+    "**Brevet**",
+    "",
+    // Modellteksten står som sitat, så den ikke kan lage overskrifter i rapporten.
+    ...b.tekst.split(/\r?\n/).map((linje) => (linje.trim() === "" ? ">" : `> ${linje}`)),
+    "",
+    "**Bygger på**",
+    "",
+    ...(b.byggerPaa.length === 0 ? ["- ingen"] : b.byggerPaa.map((belegg) => `- «${celle(belegg)}»`)),
+    "",
+    `**Sjekkliste for brev ${k.nr}**`,
     "",
     ...sjekkliste.gjennomgaende.map((s) => `- [ ] ${s}`),
+    ...sjekkliste.brev.map((s) => `- [ ] ${s}`),
     "",
-    "**Gap-analyse**",
+  ];
+}
+
+function brevSeksjon(p: ParResultat, sjekkliste: Sjekkliste, meta: Metadata): string[] {
+  const gap = p.kjoringer[0]?.analyse ?? null;
+
+  return [
+    "### Søknadsbrev",
     "",
-    ...sjekkliste.gap.map((s) => `- [ ] ${s}`),
+    gap
+      ? "Alle brevene bygger på gap-analysen i kjøring 1 over, med grunnlaget fra `lagGapGrunnlag` og `kontrollerKrav` i pipelinen (B1). Den manuelle vurderingen gjøres med sjekklisten under hvert brev og de forbudte påstandene over."
+      : "Gap-analysen feilet, så ingen brev ble skrevet for paret.",
     "",
-    ...oppsummering(p, meta),
+    ...(gap ? (p.brev ?? []).flatMap((k) => brevKjoringSeksjon(k, gap, sjekkliste, meta)) : []),
+  ];
+}
+
+function brevOppsummering(brev: readonly BrevKjoring[], meta: Metadata): string[] {
+  const feil = brev.filter((k) => k.feilkode !== null);
+  const output = brev.map((k) => k.outputTokens).filter((t): t is number => t !== null);
+  const ord = brev.flatMap((k) => (k.brev ? [ordAntall(k.brev.tekst)] : []));
+
+  return [
+    "### Oppsummering for brevet",
+    "",
+    `- **Brev:** ${brev.length}, **feil:** ${feil.length}${
+      feil.length ? ` (${feil.map((k) => `brev ${k.nr}: ${k.feilkode}`).join(", ")})` : ""
+    }`,
+    `- **Gjennomsnittlig kostnad:** ${snittMedUkjente(brev.map((k) => kjoringKostnad(k, meta)))}`,
+    `- **Lengste varighet:** ${Math.max(0, ...brev.map((k) => k.varighetMs))} ms`,
+    `- **Høyeste output-tokens:** ${output.length ? Math.max(...output) : "–"}`,
+    `- **Ord per brev:** ${ord.length ? ord.join(", ") : "–"}`,
+    "",
   ];
 }
 
 function totalt({ meta, par }: RapportData): string[] {
+  if (meta.del === "brev") return totaltBrev(meta, par);
   const alle = par.flatMap((p) => p.kjoringer);
   const feil = alle.filter((k) => k.feilkode !== null).length;
   const output = alle.map((k) => k.outputTokens).filter((t): t is number => t !== null);
@@ -261,6 +405,38 @@ function totalt({ meta, par }: RapportData): string[] {
     `- **Gjennomsnittlig kostnad per kjøring:** ${snittMedUkjente(kostnader)}`,
     `- **Lengste varighet:** ${Math.max(0, ...alle.map((k) => k.varighetMs))} ms`,
     `- **Høyeste output-tokens:** ${output.length ? Math.max(...output) : "–"} (taket er ${MAKS_UTDATA_TOKENS})`,
+    `- **Temperatur:** ${TEMPERATUR}`,
+    "",
+  ];
+}
+
+// Totalt for `--del brev`: gap-analysene og brevene hver for seg, og kostnaden for alle
+// kallene (SM-8).
+function totaltBrev(meta: Metadata, par: readonly ParResultat[]): string[] {
+  const gap = par.flatMap((p) => p.kjoringer);
+  const brev = par.flatMap((p) => p.brev ?? []);
+  const alle = [...gap, ...brev];
+  const feil = (k: readonly { feilkode: string | null }[]) =>
+    k.filter((x) => x.feilkode !== null).length;
+  const hoyeste = (k: readonly MedTokens[]) => {
+    const output = k.map((x) => x.outputTokens).filter((t): t is number => t !== null);
+    return output.length ? String(Math.max(...output)) : "–";
+  };
+  const kostnader = alle.map((k) => kjoringKostnad(k, meta));
+  const sum = kostnader.reduce<number>((s, k) => s + (k ?? 0), 0);
+  const brevKostnader = brev.map((k) => kjoringKostnad(k, meta));
+  const brevSum = brevKostnader.reduce<number>((s, k) => s + (k ?? 0), 0);
+
+  return [
+    "## Totalt",
+    "",
+    `- **Kjøringer:** ${gap.length} gap og ${brev.length} brev, **feil:** ${feil(gap)} gap og ${feil(brev)} brev`,
+    `- **Samlet kostnad (gap og brev):** ${kronerMedUkjente(sum, kostnader)}`,
+    `- **Kostnad for brevene:** ${kronerMedUkjente(brevSum, brevKostnader)}`,
+    `- **Gjennomsnittlig kostnad per brev:** ${snittMedUkjente(brevKostnader)}`,
+    `- **Lengste varighet:** ${Math.max(0, ...alle.map((k) => k.varighetMs))} ms`,
+    `- **Høyeste output-tokens for gap:** ${hoyeste(gap)} (taket er ${MAKS_UTDATA_TOKENS})`,
+    `- **Høyeste output-tokens for brevet:** ${hoyeste(brev)} (taket er ${MAKS_UTDATA_TOKENS_BREV})`,
     `- **Temperatur:** ${TEMPERATUR}`,
     "",
   ];

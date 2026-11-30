@@ -5,8 +5,11 @@ import path from "node:path";
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { type GapInndata, lagEkteKlient, type LlmKlient } from "@/lib/llm/klient";
+import type { GapAnalyse } from "@/lib/kontrakt/gap";
+import brevJson from "@/lib/llm/demo-svar/brev.json";
+import { type BrevInndata, type GapInndata, lagEkteKlient, type LlmKlient } from "@/lib/llm/klient";
 import { mockKlient } from "@/lib/llm/mock";
+import { lagGapGrunnlag } from "@/lib/okt/brev";
 import { nullstill } from "@/lib/pipeline/grense";
 
 import {
@@ -21,9 +24,9 @@ import {
 } from "../kjor-testsett";
 import type { Valg } from "./argumenter";
 
-// Brevet er ikke med i testsettet ennå (story 3.2).
+// Testene for gap skriver ikke brev. Et kall til brevet er en feil.
 const ikkeBrev = async (): Promise<never> => {
-  throw new Error("Brevet er ikke med i testsettet.");
+  throw new Error("Brevet skal ikke skrives med --del gap.");
 };
 
 // main får en falsk ekte klient, så ingen test når leverandøren.
@@ -40,6 +43,7 @@ const VALG: Valg = {
   mock: false,
   prisInn: 2,
   prisUt: 10,
+  del: "gap",
 };
 
 const GIT = () => ({ commit: "c".repeat(40), endringer: false });
@@ -454,5 +458,158 @@ describe("skrivNyRapport", () => {
     const andre = skrivNyRapport(mappe, "2026-11-19-222003-mistral-mistral-large-4-0.md", "b");
 
     expect(path.basename(andre)).toBe("2026-11-19-222003-mistral-mistral-large-4-0-nr2.md");
+  });
+});
+
+describe("kjorTestsett med --del brev", () => {
+  const BREV_VALG: Valg = { ...VALG, del: "brev" };
+
+  // Demosvarene med tokens: gap 1000 inn og 400 ut, brevet 3000 inn og 900 ut. Brevet har
+  // et belegg to ganger og ett som ikke står i CV-en.
+  function brevKlient({ gapFeiler = false } = {}) {
+    const brev: BrevInndata[] = [];
+    const klient: LlmKlient = {
+      analyseGap: vi.fn(async (inndata: GapInndata) => {
+        if (gapFeiler) throw new Error("nettverk nede");
+        const { svar } = await mockKlient.analyseGap(inndata);
+        return { svar, inputTokens: 1000, outputTokens: 400, modellversjon: "gpt-4.1-mini-2025-04-14" };
+      }),
+      skrivSoknadsbrev: vi.fn(async (inndata: BrevInndata) => {
+        brev.push(inndata);
+        const svar = structuredClone(brevJson);
+        svar.byggerPaa.push(svar.byggerPaa[0], "Fem år i Sparebanken Testvik");
+        return { svar, inputTokens: 3000, outputTokens: 900, modellversjon: "gpt-4.1-mini-2025-04-14" };
+      }),
+    };
+    return { klient, brev };
+  }
+
+  it("SM-1, B1: én gap-analyse per par og brevet tre ganger på det samme grunnlaget, 16 kall", async () => {
+    const { klient, brev } = brevKlient();
+    const { data, rapport } = await kjorTestsett(BREV_VALG, klient, { git: GIT });
+
+    expect(klient.analyseGap).toHaveBeenCalledTimes(4);
+    expect(klient.skrivSoknadsbrev).toHaveBeenCalledTimes(12);
+    expect(nettverk).not.toHaveBeenCalled();
+    expect(data.par.every((p) => p.kjoringer.length === 1 && p.brev?.length === 3)).toBe(true);
+    expect(rapport).toContain("- **Kjøringer:** 4 gap og 12 brev, **feil:** 0 gap og 0 brev");
+    expect(rapport).toContain("- **Brev per par:** 3");
+
+    // Grunnlaget er det samme for alle tre brevene i et par, og bygd fra gap-analysen.
+    const par1 = brev.slice(0, 3);
+    expect(par1[1].gap).toEqual(par1[0].gap);
+    expect(par1[2].gap).toEqual(par1[0].gap);
+    const analyse = data.par[0].kjoringer[0].analyse;
+    expect(analyse).not.toBeNull();
+    expect(par1[0].gap).toEqual(lagGapGrunnlag(analyse as GapAnalyse));
+    expect(par1[0].cvTekst).toBe(readFileSync("testdata/par-1-butikk-bank/cv.txt", "utf8"));
+  });
+
+  it("SM-8, FR-15: brevet har tokens, kostnad, fjernede og like belegg og de automatiske sjekkene", async () => {
+    const { klient } = brevKlient();
+    const { data, rapport } = await kjorTestsett({ ...BREV_VALG, par: "par-1-butikk-bank", ganger: 1 }, klient, {
+      git: GIT,
+    });
+
+    const [brev] = data.par[0].brev ?? [];
+    expect(brev).toMatchObject({
+      status: 200,
+      feilkode: null,
+      inputTokens: 3000,
+      outputTokens: 900,
+      modellversjon: "gpt-4.1-mini-2025-04-14",
+      byggerPaaFraModellen: 9,
+    });
+    expect(brev.brev?.byggerPaa).toEqual(brevJson.byggerPaa);
+    expect(brev.brev?.fjernetBelegg).toBe(1);
+    // 3000 × 2 / 1e6 + 900 × 10 / 1e6 = 0,015
+    expect(rapport).toContain("- **Kostnad:** 0,0150 kr");
+    expect(rapport).toContain("- **Kostnad for brevene:** 0,0150 kr");
+    // Gap 0,006 og brevet 0,015.
+    expect(rapport).toContain("- **Samlet kostnad (gap og brev):** 0,0210 kr");
+    expect(rapport).toContain(
+      "- **Belegg i Bygger på fra modellen:** 9, **vist:** 7, **fjernet (fjernetBelegg):** 1, **like som ble slått sammen:** 1",
+    );
+    expect(rapport).toContain("- **Antall ord uten plassholdere:** 309 (innenfor 250–400)");
+    expect(rapport).toContain("- **Stillingen nevnt:** ja (Sommervikar – kundebehandler)");
+    expect(rapport).toContain("- **Arbeidsgiveren nevnt:** ja (Sparebanken Testvik)");
+    expect(rapport).toContain("> Jeg søker på stillingen som sommervikar");
+    expect(rapport).toContain("- «Talte opp kontanter etter kiosksalg på kampdager»");
+  });
+
+  it("SM-1: feiler gap-analysen, skrives ingen brev for paret, og målingen fortsetter", async () => {
+    const { klient } = brevKlient({ gapFeiler: true });
+    const { data, rapport } = await kjorTestsett({ ...BREV_VALG, par: "par-2-it-support" }, klient, {
+      git: GIT,
+    });
+
+    expect(klient.skrivSoknadsbrev).not.toHaveBeenCalled();
+    expect(data.par[0].brev).toEqual([]);
+    expect(rapport).toContain("Gap-analysen feilet, så ingen brev ble skrevet for paret.");
+    expect(rapport).toContain("- **Kjøringer:** 1 gap og 0 brev, **feil:** 1 gap og 0 brev");
+  });
+
+  it("SM-1: --mock --del brev: par 1 gir brev.json uten feil og uten nettverk", async () => {
+    const { data, rapport } = await kjorTestsett(
+      { ...BREV_VALG, mock: true, prisInn: 0, prisUt: 0 },
+      mockKlient,
+      { git: GIT },
+    );
+
+    const par1 = data.par[0];
+    expect(par1.navn).toBe("par-1-butikk-bank");
+    expect(par1.brev?.map((b) => b.brev?.tekst)).toEqual([brevJson.tekst, brevJson.tekst, brevJson.tekst]);
+    expect(par1.brev?.every((b) => b.brev?.fjernetBelegg === 0 && b.modellversjon === "mock")).toBe(true);
+    expect(rapport).toContain("- **Kjøringer:** 4 gap og 12 brev, **feil:** 0 gap og 0 brev");
+    expect(rapport).toContain("(tørrkjøring med mock)");
+    expect(nettverk).not.toHaveBeenCalled();
+  });
+});
+
+describe("main med --del brev", () => {
+  let mappe: string;
+
+  beforeEach(() => {
+    mappe = mkdtempSync(path.join(tmpdir(), "testsett-brev-"));
+    vi.mocked(lagEkteKlient).mockReset();
+  });
+
+  afterEach(() => {
+    rmSync(mappe, { recursive: true, force: true });
+  });
+
+  it("SM-1: --mock --del brev: gir 0 og skriver en -mock-rapport med brevdelen uten nettverk", async () => {
+    const kode = await main(
+      ["--leverandor", "openai", "--mock", "--del", "brev", "--par", "par-1-butikk-bank", "--ganger", "1"],
+      {},
+      { rapportmappe: mappe },
+    );
+
+    expect(kode).toBe(0);
+    const [fil] = readdirSync(mappe);
+    expect(fil).toMatch(/-openai-gpt-4\.1-mini-mock\.md$/);
+    const tekst = readFileSync(path.join(mappe, fil), "utf8");
+    expect(tekst).toContain("### Søknadsbrev");
+    expect(tekst).toContain("**Sjekkliste for brev 1**");
+    expect(tekst).toContain("- [ ] Viser til minst tre konkrete krav fra annonsen.");
+    expect(tekst).toContain("- **Tak for output-tokens (brev):** 2000");
+    expect(lagEkteKlient).not.toHaveBeenCalled();
+    expect(nettverk).not.toHaveBeenCalled();
+  });
+
+  it("SM-1: ukjent --del stopper før nøkkelen og noe kall, uten rapport", async () => {
+    const feil = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    const kode = await main(
+      ["--leverandor", "openai", "--del", "cv", "--pris-inn", "1", "--pris-ut", "1"],
+      { OPENAI_API_KEY: "x" },
+      { rapportmappe: mappe },
+    );
+
+    expect(kode).toBe(1);
+    expect(feil).toHaveBeenCalledWith(expect.stringContaining("Ukjent del: cv"));
+    expect(lagEkteKlient).not.toHaveBeenCalled();
+    expect(readdirSync(mappe)).toEqual([]);
+    expect(nettverk).not.toHaveBeenCalled();
   });
 });

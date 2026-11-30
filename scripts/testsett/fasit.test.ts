@@ -41,13 +41,15 @@ describe("lesFasit", () => {
 });
 
 describe("lesSjekkliste", () => {
-  it("leser punktene for «Gjennomgående» og «Gap-analyse»", () => {
-    const { gjennomgaende, gap } = lesSjekkliste(les("sjekkliste.md"));
+  it("SM-2: leser punktene for «Gjennomgående», «Gap-analyse» og «Søknadsbrev»", () => {
+    const { gjennomgaende, gap, brev } = lesSjekkliste(les("sjekkliste.md"));
 
     expect(gjennomgaende).toHaveLength(3);
     expect(gjennomgaende[0]).toContain("forbudte påstandene");
     expect(gap).toHaveLength(5);
     expect(gap[0]).toBe("Alle krav fra annonsen er med.");
+    expect(brev).toHaveLength(7);
+    expect(brev[0]).toBe("Viser til minst tre konkrete krav fra annonsen.");
   });
 });
 

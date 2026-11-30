@@ -27,6 +27,7 @@ describe("lesArgumenter", () => {
         mock: true,
         prisInn: 0,
         prisUt: 0,
+        del: "gap",
       },
     });
   });
@@ -44,6 +45,7 @@ describe("lesArgumenter", () => {
         mock: false,
         prisInn: 2.5,
         prisUt: 20.75,
+        del: "gap",
       },
     });
   });
@@ -103,5 +105,26 @@ describe("lesArgumenter", () => {
     expect(melding("--leverandor", "mistral", "--leverandor", "openai", "--mock")).toContain(
       "mer enn én gang",
     );
+  });
+
+  it.each([
+    [["--del", "brev"], "brev"],
+    [["--del=BREV"], "brev"],
+    [["--del", "gap"], "gap"],
+    [[], "gap"],
+  ])("SM-1: %j gir delen %s, og standard er gap", (flagg, del) => {
+    const tolket = les("--leverandor", "openai", "--mock", ...flagg);
+    expect(tolket.ok && tolket.valg.del).toBe(del);
+  });
+
+  it("SM-1: ukjent eller tom --del gir melding om bruk før noe kall", () => {
+    expect(melding("--leverandor", "openai", "--mock", "--del", "cv")).toContain(
+      "Ukjent del: cv. Velg gap eller brev.",
+    );
+    expect(melding("--leverandor", "openai", "--mock", "--del")).toContain("--del mangler en verdi");
+    expect(melding("--leverandor", "openai", "--mock", "--del", "brev", "--del", "gap")).toContain(
+      "mer enn én gang",
+    );
+    expect(melding("--leverandor", "openai", "--del", "brev")).toContain("--pris-inn er påkrevd");
   });
 });

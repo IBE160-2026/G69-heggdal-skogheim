@@ -328,8 +328,8 @@ async function kjorBrev(
   const { kanonisk, annonse, gap } = inndata;
   if (!gap) throw new GenereringsFeil("ugyldig_inndata");
 
-  // 3. Til story 3.2 finnes bare demobrevet, så egen CV avvises i begge modi.
-  if (!erDemoeksempel(kanonisk, annonse)) throw new GenereringsFeil("ugyldig_inndata");
+  // 3. Demoeksempelet går til mock-adapteren. Egen CV går til den ekte adapteren i ekte
+  // modus og gir `demo_krever_nokkel` i demomodus (story 3.2). D. Rate-limit.
   const klient = velgKlient(inndata, modus, kontekst);
 
   // `kontrollerKrav` på grunnlaget før adapteren (NFR-9).

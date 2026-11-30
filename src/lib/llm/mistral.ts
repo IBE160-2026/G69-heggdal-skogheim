@@ -2,7 +2,7 @@ import "server-only";
 
 import { createMistral } from "@ai-sdk/mistral";
 
-import { analyseGapMed, skrivSoknadsbrevIkkeBygget } from "./felles";
+import { analyseGapMed, skrivSoknadsbrevMed } from "./felles";
 import type { LlmKlient } from "./klient";
 
 export type Resonnering = "none" | "low";
@@ -39,19 +39,16 @@ export function resonnering(modell: string): Resonnering | undefined {
 export function lagMistralKlient(apiKey: string, modell: string): LlmKlient {
   const mistral = createMistral({ apiKey });
   const innsats = resonnering(modell);
+  // De samme valgene for gap og søknadsbrevet (story 3.2).
+  const valg = {
+    mistral: {
+      strictJsonSchema: true,
+      ...(innsats !== undefined && { reasoningEffort: innsats }),
+    },
+  };
 
   return {
-    analyseGap: (inndata) =>
-      analyseGapMed(
-        mistral(modell),
-        {
-          mistral: {
-            strictJsonSchema: true,
-            ...(innsats !== undefined && { reasoningEffort: innsats }),
-          },
-        },
-        inndata,
-      ),
-    skrivSoknadsbrev: skrivSoknadsbrevIkkeBygget,
+    analyseGap: (inndata) => analyseGapMed(mistral(modell), valg, inndata),
+    skrivSoknadsbrev: (inndata) => skrivSoknadsbrevMed(mistral(modell), valg, inndata),
   };
 }

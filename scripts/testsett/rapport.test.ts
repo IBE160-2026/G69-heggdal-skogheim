@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { MAKS_UTDATA_TOKENS, TEMPERATUR } from "@/lib/llm/felles";
+import { MAKS_UTDATA_TOKENS, MAKS_UTDATA_TOKENS_BREV, TEMPERATUR } from "@/lib/llm/felles";
 import type { LlmKlient } from "@/lib/llm/klient";
 import { nullstill } from "@/lib/pipeline/grense";
 
@@ -11,9 +11,9 @@ import type { Valg } from "./argumenter";
 import { lesFasit, lesSjekkliste } from "./fasit";
 import { lagRapport, type RapportData } from "./rapport";
 
-// Brevet er ikke med i testsettet ennå (story 3.2).
+// Testene for gap skriver ikke brev. Et kall til brevet er en feil.
 const ikkeBrev = async (): Promise<never> => {
-  throw new Error("Brevet er ikke med i testsettet.");
+  throw new Error("Brevet skal ikke skrives med --del gap.");
 };
 
 const NOKKEL = "sk-falsk-hemmelig-nokkel-123";
@@ -33,6 +33,7 @@ function data(): RapportData {
       prisUt: 20,
       ganger: 2,
       mock: false,
+      del: "gap",
     },
     sjekkliste,
     par: [
@@ -261,6 +262,114 @@ describe("lagRapport", () => {
   });
 });
 
+describe("lagRapport med --del brev", () => {
+  function brevData(): RapportData {
+    const d = data();
+    d.meta.del = "brev";
+    d.meta.ganger = 2;
+    d.par[0].kjoringer.pop();
+    d.par[0].brev = [
+      {
+        nr: 1,
+        status: 200,
+        feilkode: null,
+        inputTokens: 3000,
+        outputTokens: MAKS_UTDATA_TOKENS_BREV,
+        modellversjon: "gpt-5-mini-2025-08-07",
+        varighetMs: 2000,
+        byggerPaaFraModellen: 3,
+        brev: {
+          tekst: "[Ditt navn]\n\nJeg søker som IT-brukerstøtte.\n- Bachelor i IT\n\n# Overskrift",
+          byggerPaa: ["Bachelor i IT"],
+          fjernetBelegg: 1,
+        },
+      },
+      {
+        nr: 2,
+        status: 502,
+        feilkode: "ugyldig_svar",
+        inputTokens: 3000,
+        outputTokens: 50,
+        modellversjon: "gpt-5-mini-2025-08-07",
+        varighetMs: 1500,
+        byggerPaaFraModellen: null,
+        brev: null,
+      },
+    ];
+    return d;
+  }
+
+  const rapport = lagRapport(brevData());
+
+  it("SM-1: toppteksten viser delen, brev per par og taket for brevet", () => {
+    expect(rapport).toContain(
+      "- **Del:** brev (én gap-analyse per par og brevet 2 ganger på det samme grunnlaget)",
+    );
+    expect(rapport).toContain("- **Brev per par:** 2");
+    expect(rapport).not.toContain("- **Kjøringer per par:**");
+    expect(rapport).toContain(`- **Tak for output-tokens (brev):** ${MAKS_UTDATA_TOKENS_BREV}`);
+    expect(rapport).toContain(
+      "- **Modellversjon fra leverandøren:** gpt-5-mini-2025-08-07 (3 kjøringer)\n",
+    );
+  });
+
+  it("SM-8: Oppsummering for brevet og snittet per brev i Totalt", () => {
+    const oppsummering = rapport.slice(rapport.indexOf("### Oppsummering for brevet"));
+    expect(oppsummering).toContain("- **Ord per brev:** 8\n");
+    // (0,0475 + 0,0085) / 2 = 0,028
+    expect(oppsummering).toContain("- **Gjennomsnittlig kostnad:** 0,0280 kr\n");
+    expect(oppsummering).toContain("- **Lengste varighet:** 2000 ms\n");
+    expect(oppsummering).toContain(`- **Høyeste output-tokens:** ${MAKS_UTDATA_TOKENS_BREV}\n`);
+    expect(rapport).toContain("- **Gjennomsnittlig kostnad per brev:** 0,0280 kr\n");
+  });
+
+  it("FR-14, B8: de automatiske sjekkene viser ord, punktlister, plassholdere, stilling, arbeidsgiver og belegg", () => {
+    expect(rapport).toContain(`- **Tokens:** 3000 inn, ${MAKS_UTDATA_TOKENS_BREV} ut (nådde taket for output-tokens)`);
+    expect(rapport).toContain("(utenfor 250–400)");
+    expect(rapport).toContain("- **Punktlister:** «- Bachelor i IT»");
+    expect(rapport).toContain("- **Plassholdere:** [Ditt navn]\n  - Mangler: [E-post], [Telefon]\n  - Andre: ingen");
+    expect(rapport).toContain("- **Tomme fraser fra listen:** ingen");
+    expect(rapport).toContain("- **Stillingen nevnt:** ja (IT-brukerstøtte)");
+    expect(rapport).toContain("- **Arbeidsgiveren nevnt:** nei (Testvik \\| kommune)");
+    expect(rapport).toContain(
+      "- **Belegg i Bygger på fra modellen:** 3, **vist:** 1, **fjernet (fjernetBelegg):** 1, **like som ble slått sammen:** 1",
+    );
+  });
+
+  it("SM-2: brevet står som sitat, så modellteksten ikke lager overskrifter i rapporten", () => {
+    expect(rapport).toContain("> [Ditt navn]\n>\n> Jeg søker som IT-brukerstøtte.");
+    expect(rapport).toContain("> # Overskrift");
+    expect(rapport).not.toContain("\n# Overskrift");
+  });
+
+  it("SM-2: hvert brev har sjekklisten med Gjennomgående og Søknadsbrev, og paret har ikke gap-sjekklisten", () => {
+    const brev1 = rapport.slice(rapport.indexOf("**Sjekkliste for brev 1**"));
+    expect(brev1).toContain("- [ ] Ingen av de **forbudte påstandene** i `fasit.md` forekommer.");
+    expect(brev1).toContain("- [ ] Viser til minst tre konkrete krav fra annonsen.");
+    expect(rapport).not.toContain("**Gap-analyse**");
+    expect(rapport).toContain("### Forbudte påstander (SM-2)");
+  });
+
+  it("SM-8: et brev som feiler, står med feilkode, og Totalt har gap og brev hver for seg", () => {
+    expect(rapport).toContain("#### Brev 2\n\n- **Status:** 502 (ugyldig_svar)");
+    expect(rapport).toContain("- **Brev:** 2, **feil:** 1 (brev 2: ugyldig_svar)");
+    expect(rapport).toContain("- **Kjøringer:** 1 gap og 2 brev, **feil:** 0 gap og 1 brev");
+    // Gap: 2000 × 2,5 / 1e6 + 500 × 20 / 1e6 = 0,015. Brev 1: 0,0075 + 0,04 = 0,0475.
+    // Brev 2: 0,0075 + 0,001 = 0,0085.
+    expect(rapport).toContain("- **Kostnad for brevene:** 0,0560 kr");
+    expect(rapport).toContain("- **Samlet kostnad (gap og brev):** 0,0710 kr");
+    expect(rapport).toContain(`- **Høyeste output-tokens for brevet:** ${MAKS_UTDATA_TOKENS_BREV} (taket er ${MAKS_UTDATA_TOKENS_BREV})`);
+    expect(rapport).toContain(`- **Høyeste output-tokens for gap:** 500 (taket er ${MAKS_UTDATA_TOKENS})`);
+  });
+
+  it("SM-1: uten gap-analyse står det at ingen brev ble skrevet", () => {
+    const d = brevData();
+    Object.assign(d.par[0].kjoringer[0], { status: 504, feilkode: "llm_tidsavbrudd", analyse: null });
+    d.par[0].brev = [];
+    expect(lagRapport(d)).toContain("Gap-analysen feilet, så ingen brev ble skrevet for paret.");
+  });
+});
+
 describe("rapporten og hemmeligheter", () => {
   beforeEach(() => {
     vi.spyOn(console, "log").mockImplementation(() => {});
@@ -294,6 +403,7 @@ describe("rapporten og hemmeligheter", () => {
       mock: false,
       prisInn: 1,
       prisUt: 1,
+      del: "gap",
     };
 
     const { rapport } = await kjorTestsett(valg, klient, {
