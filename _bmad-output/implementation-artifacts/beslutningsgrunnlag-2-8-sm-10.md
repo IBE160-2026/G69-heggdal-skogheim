@@ -78,9 +78,9 @@ Det skal avgjøres om de føres inn i epic 3 (søknadsbrevet), i epic 5 eller i 
 | | Beslutning S1 | S2 | S4 | Dato |
 |---|---|---|---|---|
 | Kevin | A godkjent | godkjent | godkjent, som i punkt 6 | 2026-11-30 |
-| Sondre | | | | |
+| Sondre | A godkjent | godkjent | godkjent, som i punkt 6 | 2026-11-30 |
 
-Sondre fyller ut sin rad selv i PR-en for avslutningen.
+Sondre har fylt ut sin rad i PR-en for avslutningen (#50). **«Mangler»-endringen (S4) er allerede flettet** i PR #49 (2026-11-30): under overskriften Mangler står «Står ikke i CV-en. Har du erfaringen, trykk *Endre CV-tekst* og legg den inn.» (`spec-mangler-forklaring.md`).
 
 ## 6. Beslutninger (Kevin og Sondre, 2026-11-30)
 
