@@ -150,6 +150,8 @@ Oppdiktet belegg eller feil kategori. Svaret føres som gitt, feilen her, og et 
   - **S3, hvor sikker konklusjonen er:** begge er enige i vurderingen under. Resultatet ligger akkurat på grensen, utvalget er tre personer, og svarene er selvrapporterte. Dette tas med i refleksjonsrapporten.
   - **S4, tilbakemeldingene:**
     - **«Mangler» (T1):** Sondre gjør en liten endring på en egen gren før epic 3 flettes. Teksten skal gjøre det tydelig at «Mangler» betyr at CV-en ikke nevner kravet, ikke at personen mangler erfaringen. T2–T4 verken bekrefter eller avkrefter funnet fra T1. Endringen er ikke en del av story 2.8.
+      - **Løst 2026-11-30:** Sondre har rettet det i PR #49, som er flettet som `dc9298a`. Under overskriften Mangler står nå «Står ikke i CV-en. Har du erfaringen, trykk Endre CV-tekst og legg den inn.» (`MANGLER_FORKLARING` i `src/components/gapTekst.ts`).
+      - Rettingen ble gjort etter testperioden. T2–T4 og versjonene i punkt 1 gjelder derfor appen uten denne teksten.
     - **Skillet mellom krav og fordeler (T2):** ført i `deferred-work.md` og håndteres i epic 5. Det er den kjente svakheten fra story 2.4 (kravtekster med «(en fordel)», `kjente-svakheter-2-4.md`).
     - **Mer konkrete forslag til forbedring (T2):** dekkes av epic 4 (CV-forbedringer). Det gjøres ingen egen endring.
     - **At appen ikke navngir typen erfaring (T4):** ført i `deferred-work.md` med lav prioritet.
