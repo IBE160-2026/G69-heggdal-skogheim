@@ -23,7 +23,11 @@ import type { Feilkode } from "@/lib/kontrakt/feil";
 import type { GapAnalyse, Kategori, Krav } from "@/lib/kontrakt/gap";
 import { cn } from "@/lib/utils";
 import { useOkt } from "@/lib/okt/OktProvider";
-import type { RedigerbartFelt } from "@/lib/okt/tilstand";
+import {
+  genererer,
+  synligResultat,
+  type RedigerbartFelt,
+} from "@/lib/okt/tilstand";
 
 // All tekst fra API-et vises som ren tekst (NFR-9): bare som barn i JSX, aldri som HTML.
 
@@ -491,11 +495,11 @@ function Treffmaler({ analyse }: { analyse: GapAnalyse }) {
 export function GapAnalyseFane() {
   const gap = useOkt().tilstand.innhold.resultatdeler.gap;
 
-  if (!gap || gap.status === "venter" || gap.status === "genererer") {
+  if (!gap || genererer(gap)) {
     return <Laster />;
   }
 
-  const analyse = gap.redigert ?? gap.generert;
+  const analyse = synligResultat(gap);
   const feil =
     gap.status === "feil" ? (
       <Feil feilkode={gap.feilkode ?? "llm_feil"} medForrige={analyse !== null} />

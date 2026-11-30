@@ -33,6 +33,7 @@ import {
   TabsTrigger,
 } from "@/components/ui/tabs";
 import { useOkt } from "@/lib/okt/OktProvider";
+import { genererer, synligResultat, visesRedigert } from "@/lib/okt/tilstand";
 
 export const RESULTAT_ID = "resultat-overskrift";
 
@@ -52,10 +53,10 @@ export function Resultat() {
   const valgtIMeny = useRef(false);
   const [tomApen, setTomApen] = useState(false);
   const gap = tilstand.innhold.resultatdeler.gap;
-  const genererer = !gap || gap.status === "venter" || gap.status === "genererer";
+  const lager = genererer(gap);
   // FR-19: under en ny generering ligger den forrige analysen bare i tilstanden.
-  const analyse = genererer ? null : (gap.redigert ?? gap.generert);
-  const redigert = !genererer && gap.redigert !== null;
+  const analyse = synligResultat(gap);
+  const redigert = visesRedigert(gap);
 
   // Fokus til «Resultat» når siden åpnes (UX-DR24).
   useEffect(() => {
@@ -205,7 +206,7 @@ export function Resultat() {
               {FANENAVN_GAP}
               {/* UX-DR10: synlig og lest opp som en del av fanenavnet. */}
               {redigert ? " · redigert" : null}
-              {genererer ? (
+              {lager ? (
                 <>
                   <Loader2
                     aria-hidden="true"
@@ -221,7 +222,7 @@ export function Resultat() {
             // *Prøv igjen* gir fokus til panelet (UX-DR24). Id-en står Radix for, så
             // fanen beholder aria-controls.
             tabIndex={-1}
-            aria-busy={genererer ? true : undefined}
+            aria-busy={lager ? true : undefined}
             className="pt-4 text-base"
           >
             {/* Verktøylinjen står fast over innholdet, så knappen beholder fokus under

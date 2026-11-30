@@ -278,4 +278,21 @@ describe("GapVerktoylinje, Generer på nytt", () => {
       expect(document.activeElement).toBe(generer());
     },
   );
+
+  it("UX-DR11, FR-19: under en ny generering av en redigert analyse gjør knappene ingenting", async () => {
+    const skriv = utklippstavle(async () => {});
+    vis({ status: "genererer", redigert: redigertSvar() });
+
+    for (const knapp of [kopierKnapp(), generer()]) {
+      expect(knapp.getAttribute("aria-disabled")).toBe("true");
+    }
+    fireEvent.click(kopierKnapp());
+    fireEvent.click(generer());
+    await vent();
+
+    expect(skriv).not.toHaveBeenCalled();
+    expect(screen.queryByText("Kopiert")).toBeNull();
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+    expect(gapKall(mock)).toHaveLength(0);
+  });
 });
