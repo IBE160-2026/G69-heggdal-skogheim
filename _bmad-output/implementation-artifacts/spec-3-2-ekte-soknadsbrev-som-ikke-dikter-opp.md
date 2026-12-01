@@ -2,7 +2,7 @@
 title: 'Story 3.2: Ekte søknadsbrev som ikke dikter opp'
 type: 'feature'
 created: '2026-11-30'
-status: 'in-review'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '69a3931e2376ef6f34f60702f59d770eeabebfdb'
@@ -113,8 +113,8 @@ Oppgavene:
 - [x] `pipeline/generer.ts` + tester -- egen CV slippes gjennom i ekte modus, `demo_krever_nokkel` i demomodus og `ugyldig_inndata` ved `demo: true`. I tillegg testene som er utsatt fra 3.1 -- AD-4, AD-5, NFR-9
 - [x] `components/Resultat.tsx` + tester -- *Søknadsbrev* vises for alle kjøringer (B4) -- FR-14
 - [x] `scripts/kjor-testsett.ts`, `scripts/testsett/*` + tester -- `--del brev`, tokens og kostnad for brevet, og rapportdelen for brevet. Tørrkjøring med `--mock` -- SM-1, SM-2, SM-8, NFR-10
-- [ ] Måling etter kjøreboka: røyktest, full måling, vurdering og eventuelle runder. Resultatet føres i `vurdering-3-2-brev.md` og i sesjonsloggen med commit-versjon -- SM-1, SM-2
-- [ ] Manuell kontroll i forhåndsvisningen eller i produksjonen med egen CV: fanen, ordtelleren, plassholderne og *Bygger på*
+- [x] Måling etter kjøreboka: røyktest, full måling, vurdering og eventuelle runder. Resultatet føres i `vurdering-3-2-brev.md` og i sesjonsloggen med commit-versjon -- SM-1, SM-2. *Gjort i måling 1–5. SM-2 er ikke oppfylt, se `vurdering-3-2-brev.md`.*
+- [ ] Manuell kontroll i forhåndsvisningen eller i produksjonen med egen CV: fanen, ordtelleren, plassholderne og *Bygger på*. *Flyttet til story 5.4. Brevet er av for egen CV i v1.*
 
 **Acceptance Criteria:**
 - AK-ene i story 3.2 i `epics.md` er oppfylt.
@@ -201,3 +201,28 @@ Anslaget er en øvre grense i praksis, men ikke målt. Det faktiske forbruket f�
 
 **Manual checks:**
 - Egen CV med nøkkel: *Søknadsbrev* i lys og mørk modus og i mobilbredde. Ordtelleren, «Fyll inn før du sender: …» og *Bygger på*.
+
+## Avslutning (2026-12-01, redusert omfang)
+
+Story 3.2 er `done` med redusert omfang etter correct-course ([sprint-change-proposal-2026-12-01.md](../planning-artifacts/sprint-change-proposal-2026-12-01.md)) og det signerte [beslutningsgrunnlaget](beslutningsgrunnlag-3-2-sm-2.md).
+
+**Levert:**
+- prompten, adapterne og pipelinen for egen CV
+- `--del brev` i testsettet med de automatiske sjekkene (B8)
+- indikatorene, kontaktsjekken og etterkontrollen (`dabfaa8`)
+- målingene 1–5 med vurdering (`vurdering-3-2-brev.md`)
+
+**Ikke levert i v1:**
+- brevet for egen CV. `BREV_FOR_EGEN_CV = false` i `src/lib/okt/brevFlagg.ts`, fra Sondres hotfiks #56, og dette erstatter B4. Fanen vises bare for demoeksempelet.
+- **Prompten** er lik den i måling 2. Runde 1 og 2 er tilbakeført (`d2fc0c0` og `0b86cc6`).
+
+| Akseptansekriterium (`epics.md`) | Status |
+|---|---|
+| AK 1: Prompten avgrenser dataene og har kravene til brevet, og Oppfylt, Delvis oppfylt og Mangler brukes riktig | Oppfylt (oppgave 1–5) |
+| AK 2: `npm run testsett` er utvidet med brevet og kjørt tre ganger per testpar | Oppfylt (måling 2, 4 og 5) |
+| AK 2: Hvert brev består brevdelen og punktet «Gjennomgående» i sjekklisten | **Ikke oppfylt.** 11–12 av 12 brev er under 250 ord. Kontaktopplysninger fra CV-en står i 1–3 av 12 brev |
+| AK 2: Ingen forbudte påstander (SM-2) | **Ikke oppfylt.** Det er funn i klasse A og B i alle tre versjonene av prompten |
+| AK 2: Resultatet noteres i sesjonsloggen med commit-versjon | Oppfylt |
+| Brukerhistorien: et ekte brev for egen CV | **Ikke levert i v1.** Videre arbeid skjer i story 5.4 |
+
+**Samlet forbruk:** 1,02 kr for 60 kall. Det teller med i taket på 4 kr samlet for alle målingene av brevet (story 5.4).

@@ -128,8 +128,8 @@ FR-10: Epic 2 – ærlige råd ved Mangler
 FR-11: Epic 2 – nøkkelord
 FR-12: Epic 2 – treffprosent i kode
 FR-13: Epic 2 – veiledende treffprosent
-FR-14: Epic 3 – søknadsbrev
-FR-15: Epic 3 – brevet bygger bare på belegg
+FR-14: Epic 3 – søknadsbrev (for egen CV i v1: av, videreført i story 5.4)
+FR-15: Epic 3 – brevet bygger bare på belegg (for egen CV i v1: av, videreført i story 5.4)
 FR-16: Epic 4 – CV-forbedringer
 FR-17: Epic 4 – ATS-forslag
 FR-18: Epic 2 (gap), Epic 3 (brev) og Epic 4 (CV og ATS) – redigering
@@ -157,6 +157,7 @@ Brukeren trykker *Analyser* og får gap-analysen: hvert krav med Oppfylt, Delvis
 ### Epic 3: Brukeren får et søknadsbrev som bare bygger på CV-en
 Fanen *Søknadsbrev* genererer et nøkternt brev på 250–400 ord med listen *Bygger på*. Belegg uten treff fjernes, og brevet kan redigeres, kopieres og genereres på nytt, også i demomodus.
 **FR som dekkes:** FR-14, FR-15, FR-18 (brev), FR-19 (brev), FR-20 (brev), FR-24 (brev), FR-27 (brev)
+**Avvik i v1 (correct-course 2026-12-01):** Brevet for egen CV er av (`BREV_FOR_EGEN_CV = false`), fordi SM-2 ikke ble oppfylt i story 3.2. Brevet vises bare for demoeksempelet. FR-14 og FR-15 for egen CV videreføres i story 5.4.
 
 ### Epic 4: Brukeren får konkrete forslag til CV-en
 Fanene *CV-forbedringer* og *ATS-forslag* gir få, konkrete forslag med belegg og én setning om hvorfor, uten å legge til noe nytt. Kan kuttes fra slutten etter PRD §7.2: ATS-forslag først.
@@ -164,7 +165,7 @@ Fanene *CV-forbedringer* og *ATS-forslag* gir få, konkrete forslag med belegg o
 
 ### Epic 5: Sensor kan verifisere at løsningen holder det den lover
 Testsettet kjøres tre ganger per testpar mot den valgte leverandøren. Robusthet og tilgjengelighet testes på tvers av flatene, hvert krav verifiseres som i SM-9, og en medstudent starter appen fra README-en.
-**FR som dekkes:** ingen nye. Verifiserer FR-1 til FR-27 og NFR-1 til NFR-10 (SM-1 til SM-9). SM-10 verifiseres i story 2.8.
+**FR som dekkes:** FR-14, FR-15 og FR-27 for søknadsbrevet med egen CV (story 5.4, avvik fra epic 3). Ellers verifiseres FR-1 til FR-27 og NFR-1 til NFR-10 (SM-1 til SM-9). SM-10 verifiseres i story 2.8.
 
 ## Epic 1: Brukeren kan forberede en analyse trygt
 
@@ -618,6 +619,8 @@ slik at vi vet om høydepunktet i UJ-1 holder før søknadsbrevet bygges.
 
 Fanen *Søknadsbrev* genererer et nøkternt brev på 250–400 ord med listen *Bygger på*. Belegg uten treff fjernes, og brevet kan redigeres, kopieres og genereres på nytt, også i demomodus.
 
+**Avvik i v1 (correct-course 2026-12-01):** Brevet for egen CV er av (`BREV_FOR_EGEN_CV = false`), fordi SM-2 ikke ble oppfylt i story 3.2. Brevet vises bare for demoeksempelet. FR-14 og FR-15 for egen CV videreføres i story 5.4 (`sprint-change-proposal-2026-12-01.md`).
+
 ### Story 3.1: Søknadsbrevet for demoeksempelet
 
 Som sensor eller jobbsøker,
@@ -668,6 +671,17 @@ slik at jeg kan stå inne for alt i et intervju.
 **Når** det kjøres tre ganger per testpar mot den valgte leverandøren
 **Så** består hvert brev brevdelen og punktet «Gjennomgående» i sjekklisten, og ingen forbudte påstander i fasitene forekommer (SM-2)
 **Og** resultatet noteres i sesjonsloggen med commit-versjon
+
+**Status etter correct-course (2026-12-01): `done` med redusert omfang.** Se `sprint-change-proposal-2026-12-01.md` og `beslutningsgrunnlag-3-2-sm-2.md`.
+
+| Akseptansekriterium | Status |
+|---|---|
+| AK 1: Prompten avgrenser dataene og har kravene til brevet, og Oppfylt, Delvis oppfylt og Mangler brukes riktig | Oppfylt. Prompten, adapterne og testene er levert (`spec-3-2-ekte-soknadsbrev-som-ikke-dikter-opp.md`, oppgave 1–5) |
+| AK 2: `npm run testsett` er utvidet med brevet og kjørt tre ganger per testpar | Oppfylt for utvidelsen og kjøringen (`--del brev`, måling 2, 4 og 5) |
+| AK 2: Hvert brev består brevdelen og punktet «Gjennomgående» i sjekklisten | **Ikke oppfylt.** 11–12 av 12 brev er under 250 ord (FR-14). Kontaktopplysninger fra CV-en står i 1–3 av 12 brev (FR-14) |
+| AK 2: Ingen forbudte påstander (SM-2) | **Ikke oppfylt** etter Kevins vurdering. Ingen påstander står ordrett fra listene over forbudte påstander, men det er funn i klasse A (oppdiktet, FR-27) og B (nær en forbudt påstand) i alle tre versjonene av prompten (`vurdering-3-2-brev.md`) |
+| AK 2: Resultatet noteres i sesjonsloggen med commit-versjon | Oppfylt |
+| Brukerhistorien: et ekte brev for egen CV | **Ikke levert i v1.** `BREV_FOR_EGEN_CV` er `false`, og brevet vises bare for demoeksempelet. Videre arbeid skjer i story 5.4 |
 
 ### Story 3.3: Redigere, kopiere og lage søknadsbrevet på nytt
 
@@ -849,3 +863,54 @@ slik at jeg kan vurdere prosjektet uten hjelp fra gruppen.
 **Gitt** sporet fra brief via PRD og stories til kode
 **Når** tre stories trekkes som stikkprøve
 **Så** kan hver følges til FR-ID-ene, testene som har FR-ID i navnet, og commits som viser til storyen (NFR-10)
+
+### Story 5.4: Søknadsbrev for egen CV med sterkere modell eller kontrollkall
+
+Som jobbsøker,
+vil jeg få et søknadsbrev for egen CV som ikke inneholder påstander CV-en ikke dokumenterer,
+slik at brevet kan slås på igjen uten å bryte SM-2.
+
+**Realiserer:** FR-14, FR-15, FR-27 (brev for egen CV), SM-1 (brev), SM-2 (brev), NFR-3, NFR-4, NFR-9, NFR-10, AD-3, AD-11 (og AD-4 og AD-14 ved C-fjerne)
+
+**Bakgrunn:** Story 3.2 oppfylte ikke SM-2 med `gpt-4.1-mini` etter tre versjoner av prompten (`vurdering-3-2-brev.md`). Det signerte beslutningsgrunnlaget (`beslutningsgrunnlag-3-2-sm-2.md`, «Sondres svar» og «Avklaringer») gjelder for denne storyen.
+
+**Rammer (avtalt 2026-12-01):**
+- **Kostnadstak:** 4 kr samlet for alle målingene av brevet. Det omfatter også de 1,02 kr som ble brukt i story 3.2, så det er ca. 2,98 kr igjen til denne storyen. Målingen stoppes og avklares med Kevin når det samlede forbruket når 3,50 kr. Det erstatter taket på 3 kr og stoppen ved 2 kr i 3.2 (B6).
+- **Godkjenning:** hver måling godkjennes separat etter `kjorebok-betalte-tester.md`.
+- **Antall runder:** høyst én målerunde med E og eventuelt én med C-fjerne. Består ingen av dem, beholdes F: brevet for egen CV forblir av i v1, og avviket står.
+- **Rekkefølgen:** først E, deretter C-fjerne bare hvis E ikke er bestått. C-omskrive og C-markere er ikke med. A (en ren kodesjekk) er ikke med nå, men kan vurderes på nytt sammen med E eller C.
+- **Markering teller ikke for SM-2.** Bare det som forhindrer (en bedre modell, eller at påstanden fjernes før brevet vises), kan slå på brevet igjen. SM-2 og FR-15 endres ikke.
+- **Gap-analysen:** gap-prompten og gap-modellen (`gpt-4.1-mini`) endres ikke i denne storyen. Avvik som skyldes gap-analysen (SM-1-svakheten, story 5.1), føres for seg. De teller likevel med i kriteriet for å bestå.
+
+**Kriteriet for å bestå** gjelder både E og C-fjerne. Alle punktene må være oppfylt:
+1. Ingen funn i klasse A (oppdiktet) eller B (nær en forbudt påstand) i de 12 brevene i den fulle målingen og i brevet fra robusthetstesten. Den manuelle vurderingen avgjør, og de automatiske indikatorene er bare en hjelp.
+2. Ingen tilbakegang på sjekklisten for brevet, sammenlignet med måling 2 i story 3.2.
+3. Kostnaden er under 1 kr per kjøring (NFR-3).
+4. Svartiden er innenfor 45 sekunder.
+
+**Akseptansekriterier:**
+
+**Gitt** testsettet
+**Når** det får et eget modellflagg for brevet
+**Så** kan gap-analysen kjøres med `gpt-4.1-mini` og brevet med en annen modell i samme måling, rapporten viser begge modellversjonene, og flagget er dekket av tester (NFR-10)
+
+**Gitt** alternativ E (`gpt-4.1` for brevet, den opprinnelige brevprompten fra måling 2)
+**Når** prisen for modellen er kontrollert med dato og kilde, og målingen er godkjent etter kjøreboka
+**Så** kjøres røyktest, full måling (4 gap og 12 brev) og robusthetstest (`annonse-med-instruks.txt`), og stoppes hvis det samlede forbruket for brevet når 3,50 kr
+**Og** E er bestått bare hvis alle de fire punktene i kriteriet for å bestå er oppfylt
+**Og** resultatet føres i en vurdering med samme klasser som `vurdering-3-2-brev.md`, i kjøreboka og i sesjonsloggen med commit-versjon
+
+**Gitt** at E er bestått
+**Når** brevet tas i bruk for egen CV
+**Så** velges modellen for brevet med en egen variabel (for eksempel `LLM_MODELL_BREV`), AD-3 og AD-11 oppdateres, appen kontrolleres manuelt med en egen CV (fanen, ordtelleren, plassholderne og *Bygger på*), og `BREV_FOR_EGEN_CV` settes til `true`
+
+**Gitt** at E ikke er bestått
+**Når** C-fjerne prøves (én runde)
+**Så** får porten en kontrollmetode som finner setninger om søkeren som ikke støttes av CV-en, og pipelinen fjerner dem før brevet vises (AD-3, AD-4 og AD-14 oppdateres)
+**Og** før kontrollen måles, finnes det en låst fil med de merkede setningene fra brevene i 3.2, godkjent av Kevin og Sondre. Kontrollprompten utformes på måling 2 og 4b og testes uten endringer på måling 5b, røyktestene og robusthetstestene, eller på nye brev
+**Og** effekten på SM-2 måles med testsettet (røyktest, full måling og robusthetstest) etter at setningene er fjernet. C-fjerne er bestått bare hvis alle de fire punktene i kriteriet for å bestå er oppfylt. Lengden og sammenhengen i brevet vurderes med sjekklisten
+**Og** godkjennes C-fjerne, tas det i bruk som for E: kontrollmetoden i porten, steget i pipelinen, manuell kontroll med egen CV, og `BREV_FOR_EGEN_CV` settes til `true`
+
+**Gitt** at verken E eller C-fjerne er bestått, eller at taket er nådd
+**Når** storyen avsluttes
+**Så** forblir `BREV_FOR_EGEN_CV` `false`, avviket i PRD-en og i epic 3 står, og resultatet dokumenteres i vurderingen og i refleksjonsrapporten
