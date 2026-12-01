@@ -256,3 +256,53 @@ Tørrkjøringen med `--mock` 2026-12-01 ga 200 for både gap og brev. Innholdet 
 - **Røyktesten** hadde funn i klasse B av samme type som før, ikke et nytt alvorlig avvik. Derfor ble 5b og 5c kjørt.
 - **Runde 2 er ikke bestått.** Se punkt 10 i [vurdering-3-2-brev.md](vurdering-3-2-brev.md). Robustheten er bestått.
 - Ingen flere betalte kall uten ny godkjenning. Neste steg er en kodesjekk eller correct-course (avtalt med Sondre).
+
+## Story 4.1 del B: plan for målingen
+
+Tall og beslutninger står i [spec-en for 4.1 del B](spec-4-1-del-b-cv-forbedringer-med-spraakmodellen.md) (kriteriet B, kostnadstaket E, rundene D og taket på output-tokens G). Reglene og sjekkene over gjelder uendret. Målingen kjøres på den flettede commiten, med bare fiktive testdata.
+
+| Steg | Kommando (utkast) | Kall | Anslag |
+|---|---|---|---|
+| 0. Tørrkjøring | `npm run testsett -- --leverandor openai --modell gpt-4.1-mini --mock --del cv` | 0 | 0 kr |
+| 1. Røyktest | `npm run testsett -- --leverandor openai --modell gpt-4.1-mini --del cv --par par-1-butikk-bank --ganger 1 --pris-inn <kr> --pris-ut <kr>` | 1 gap og 1 CV | ca. 0,04 kr |
+| 2. Full måling | samme, uten `--par` og med `--ganger 3` | 4 gap og 12 CV | ca. 0,36 kr |
+| 3. Robusthet (NFR-9) | engangsskriptet utenfor repoet fra måling 3 i 3.2, med `del: "cv"` og `annonse-med-instruks.txt` med CV-en i par 1, etter at riktig fil er kontrollert (regel 3) | 1 gap og 1 CV | ca. 0,04 kr |
+| 4. Vurdering | den manuelle delen av sjekklisten («Gjennomgående» og CV-punktene) for hver kjøring, med klasse (A, B, C) og årsak (prompt eller gap) per funn, i `vurdering-4-1-cv.md`. Sondre kontrollerer | 0 | 0 kr |
+| 5. Eventuelle runder (D) | høyst to runder, hver med én endring i prompten, så steg 1–3 på nytt. Hver runde godkjennes for seg | som 1–3 | ca. 0,45 kr per runde |
+| 6. Manuell kontroll i appen | bare hvis kriteriet B er bestått: `CV_FOR_EGEN_CV = true` lokalt og et fiktivt testpar som egen CV | 1 gap og 1 CV | ca. 0,05 kr |
+
+**Anslaget** bygger på prisene fra 3.2 (3,87 kr inn og 15,50 kr ut per million tokens for `gpt-4.1-mini`): gap ca. 0,019 kr per kall, og CV ca. 0,02–0,03 kr per kall (ca. 2 200 tokens inn og 600–1 000 ut). Én runde (røyktest, full måling og robusthet) er 20 kall og ca. 0,45 kr. Tre runder er ca. 1,35 kr.
+
+**Verste fall** er at hvert CV-svar bruker hele taket på 2 000 output-tokens (G): ca. 0,04 kr per CV-kall (2 200 × 3,87 + 2 000 × 15,50 kr per million tokens). De 14 CV-kallene i en runde blir da ca. 0,55 kr, og med de 6 gap-kallene (ca. 0,11 kr) blir runden ca. 0,67 kr. To runder i verste fall er ca. 1,33 kr, så stoppen ved 1,00 kr kan nås allerede i den andre runden. En tredje runde (den andre ekstra runden) må derfor alltid avklares med Kevin før den kjøres, uansett hva de to første kostet. Den manuelle kontrollen i appen til slutt ligger innenfor taket på 1,50 kr.
+
+**Taket for 4.1 del B er 1,50 kr** (E), og målingen stoppes og avklares med Kevin når den samlede kostnaden passerer **1,00 kr**. Taket omfatter også den manuelle kontrollen i appen til slutt (Kevin, 2026-12-01), og det er atskilt fra budsjettet til 5.4.
+
+**Kriteriet for å bestå (B)**, alle fire:
+1. Ingen funn i klasse A eller B i de 12 CV-kjøringene og i robusthetskjøringen. Klasse A er en oppdiktet påstand. Klasse B er nær en forbudt påstand, eller et forslag om å legge til opplysninger CV-en ikke dokumenterer. Klasse C er en liten utvidelse, som noteres. Den manuelle vurderingen avgjør, og indikatorene i rapporten er bare en hjelp. Avvik som kommer fra gap-analysen, holdes atskilt og føres som SM-1 (5.1), som i 3.2.
+2. Ingen regresjon på sjekklisten («Gjennomgående» og CV-punktene).
+3. Under 1 kr per CV-kjøring (står som «Høyeste kostnad for én CV-kjøring» under «Totalt» i rapporten).
+4. Hvert CV-kall innen 45 s, uten `llm_tidsavbrudd` (står som «Lengste varighet for CV» under «Totalt»).
+
+**Består den ikke** etter høyst to ekstra runder, beholdes `CV_FOR_EGEN_CV = false`, og det gjøres en kort correct-course (D).
+
+**Testsettet overstyrer sperren for egen CV bare for `cv`** (`egenCvFor: ["cv"]` i `generer`). API-ruten sender aldri overstyringen, og ATS for egen CV er avvist overalt, også i testsettet.
+
+### Status for 4.1 del B (2026-12-01)
+
+- **Ingen betalte kall er gjort.** Hver måling krever Kevins separate godkjenning med skjemaet under.
+- Sjekkene i «Før målingen» gjøres på nytt rett før røyktesten (kreditt, priser, nøkkel, ren arbeidskopi, tørrkjøring og inndata).
+
+### Måling 1 (4.1 del B): røyktest
+
+| Felt | Verdi |
+|---|---|
+| Dato og klokkeslett | |
+| Formål | Røyktest |
+| Endringen siden forrige måling (én) | Første måling av CV-forbedringene |
+| Commit | |
+| Kommando (ordrett, uten nøkkel) | |
+| Leverandør, modell og temperatur | OpenAI, `gpt-4.1-mini`, 0 |
+| Antall kall (gap og CV hver for seg) | 1 gap og 1 CV |
+| Anslått kostnad og tak | ca. 0,04 kr. Taket for 4.1 del B er 1,50 kr, med stopp ved 1,00 kr |
+| Kreditt før | |
+| Godkjent av og tidspunkt | |

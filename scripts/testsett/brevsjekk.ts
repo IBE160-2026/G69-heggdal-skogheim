@@ -59,7 +59,9 @@ export function navnFraCv(cvTekst: string): string | null {
   return deler.every((d) => /^[\p{L}][\p{L}'’-]*$/u.test(d)) ? forste : null;
 }
 
-function kontaktIBrev(tekst: string, cvTekst: string): Kontakt[] {
+// Kontaktopplysninger fra CV-en som står i teksten. Brukes også for CV-forbedringene
+// (`cvsjekk.ts`).
+export function kontaktITekst(tekst: string, cvTekst: string): Kontakt[] {
   const funnet: Kontakt[] = [];
   const navn = navnFraCv(cvTekst);
   if (navn && nevnt(navn, tekst)) funnet.push("navn");
@@ -119,7 +121,7 @@ function nevnt(navn: string, tekst: string): boolean | null {
 
 // Frasen står i teksten fra starten av et ord, så «aerodynamisk» ikke gir treff, men
 // bøyde former som «dynamiske» gjør det.
-function harFrase(frase: string, tekst: string): boolean {
+export function harFrase(frase: string, tekst: string): boolean {
   return ` ${ord(tekst).join(" ")}`.includes(` ${ord(frase).join(" ")}`);
 }
 
@@ -146,6 +148,6 @@ export function sjekkBrev(
     stillingNevnt: nevnt(stilling, tekst),
     arbeidsgiverNevnt: nevnt(arbeidsgiver, tekst),
     indikatorer: indikatorer(tekst),
-    kontaktFraCv: cvTekst === undefined ? null : kontaktIBrev(tekst, cvTekst),
+    kontaktFraCv: cvTekst === undefined ? null : kontaktITekst(tekst, cvTekst),
   };
 }

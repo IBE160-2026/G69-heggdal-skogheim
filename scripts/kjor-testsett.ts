@@ -7,6 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import type { Soknadsbrev } from "@/lib/kontrakt/brev";
+import type { CvForbedringer } from "@/lib/kontrakt/cv";
 import type { GapAnalyse } from "@/lib/kontrakt/gap";
 import { lagEkteKlient, type LlmKlient, type LlmSvar } from "@/lib/llm/klient";
 import { NOKKEL_VARIABEL, nokkel } from "@/lib/llm/leverandor";
@@ -18,6 +19,7 @@ import { lesArgumenter, manglerNokkel, type Valg } from "./testsett/argumenter";
 import { lesFasit, lesSjekkliste } from "./testsett/fasit";
 import {
   type BrevKjoring,
+  type CvKjoring,
   type Kjoring,
   lagRapport,
   type ParResultat,
@@ -77,15 +79,20 @@ type Tokens = {
   modellversjon: string | null;
   // Antall belegg i *Bygger på* i det rå brevsvaret, før kontrollen i pipelinen.
   byggerPaa: number | null;
+  // Antall forslag i det rå svaret for CV-forbedringene, før kontrollen i pipelinen.
+  forslag: number | null;
 };
 
-function antallBelegg(svar: unknown): number | null {
-  if (typeof svar !== "object" || svar === null || !("byggerPaa" in svar)) return null;
-  return Array.isArray(svar.byggerPaa) ? svar.byggerPaa.length : null;
+// Lengden på en liste i det rå svaret, eller `null` når feltet ikke er en liste.
+function antallI(svar: unknown, felt: "byggerPaa" | "forslag"): number | null {
+  if (typeof svar !== "object" || svar === null || !(felt in svar)) return null;
+  const verdi = (svar as Record<string, unknown>)[felt];
+  return Array.isArray(verdi) ? verdi.length : null;
 }
 
 // Lagrer tokens og modellversjonen for siste kall, siden svaret fra `generer`
-// ikke har dem (NFR-10). Gjelder både gap og søknadsbrevet (story 3.2).
+// ikke har dem (NFR-10). Gjelder gap, søknadsbrevet (story 3.2) og CV-forbedringene
+// (story 4.1).
 function medTokens(klient: LlmKlient) {
   let siste: Tokens | null = null;
   const husk = (svar: LlmSvar): LlmSvar => {
@@ -93,7 +100,8 @@ function medTokens(klient: LlmKlient) {
       inputTokens: svar.inputTokens,
       outputTokens: svar.outputTokens,
       modellversjon: svar.modellversjon ?? null,
-      byggerPaa: antallBelegg(svar.svar),
+      byggerPaa: antallI(svar.svar, "byggerPaa"),
+      forslag: antallI(svar.svar, "forslag"),
     };
     return svar;
   };
@@ -102,6 +110,8 @@ function medTokens(klient: LlmKlient) {
     klient: {
       analyseGap: async (inndata) => husk(await klient.analyseGap(inndata)),
       skrivSoknadsbrev: async (inndata) => husk(await klient.skrivSoknadsbrev(inndata)),
+      foreslaCvForbedringer: async (inndata) =>
+        husk(await klient.foreslaCvForbedringer(inndata)),
     } satisfies LlmKlient,
     taSiste(): Tokens | null {
       const tokens = siste;
@@ -147,7 +157,9 @@ const MAKS_LOPENUMMER = 1000;
 // brukes som både mock og ekte, så også par 1 (demoeksempelet) går til modellen.
 // En kjøring som feiler, står i rapporten og stopper ikke resten. Med `--del brev`
 // kjøres gap-analysen én gang per par, og brevet `valg.ganger` ganger på grunnlaget
-// fra den (B1 i story 3.2). Feiler gap-analysen, skrives ingen brev for paret.
+// fra den (B1 i story 3.2). Feiler gap-analysen, skrives ingen brev for paret. `--del cv`
+// gjør det samme for CV-forbedringene (del B av story 4.1), og bare de får overstyre
+// sperren for egen CV (`egenCvFor: ["cv"]`), så par 2–4 når adapteren før flagget er på.
 export async function kjorTestsett(
   valg: Valg,
   klient: LlmKlient,
@@ -174,10 +186,13 @@ export async function kjorTestsett(
   }
 
   // Én generering gjennom pipelinen med tokens, versjon og varighet.
-  async function kjorEn(resultatdel: "gap" | "brev", body: object) {
+  async function kjorEn(resultatdel: "gap" | "brev" | "cv", body: object) {
     maaler.taSiste();
     const start = performance.now();
-    const svar = await generer(resultatdel, body, env, { klienter });
+    const svar = await generer(resultatdel, body, env, {
+      klienter,
+      ...(resultatdel === "cv" && { egenCvFor: ["cv"] as const }),
+    });
     const varighetMs = Math.round(performance.now() - start);
     const tokens = maaler.taSiste();
     const feilkode = "feil" in svar.json ? svar.json.feil.kode : null;
@@ -194,12 +209,15 @@ export async function kjorTestsett(
         varighetMs,
       },
       byggerPaa: tokens?.byggerPaa ?? null,
+      forslag: tokens?.forslag ?? null,
     };
   }
 
   const status = (s: { status: number; feilkode: string | null }) =>
     `${s.status}${s.feilkode ? ` ${s.feilkode}` : ""}`;
-  const gapGanger = valg.del === "brev" ? 1 : valg.ganger;
+  // Med `--del brev` og `--del cv` kjøres gap-analysen én gang per par.
+  const avhengig = valg.del !== "gap";
+  const gapGanger = avhengig ? 1 : valg.ganger;
 
   const par: ParResultat[] = [];
   for (const { navn, body, fasit } of inndata) {
@@ -212,16 +230,40 @@ export async function kjorTestsett(
         ...felles,
         analyse: felles.feilkode === null ? (json as GapAnalyse) : null,
       });
-      console.log(`${navn} ${valg.del === "brev" ? "gap" : "kjøring"} ${nr}/${gapGanger}: ${status(felles)}`);
+      console.log(`${navn} ${avhengig ? "gap" : "kjøring"} ${nr}/${gapGanger}: ${status(felles)}`);
     }
 
-    if (valg.del !== "brev") {
+    if (!avhengig) {
       par.push({ navn, fasit, kjoringer });
       continue;
     }
 
-    const brev: BrevKjoring[] = [];
     const analyse = kjoringer[0]?.analyse;
+
+    if (valg.del === "cv") {
+      const cv: CvKjoring[] = [];
+      if (analyse) {
+        // Grunnlaget bygges som i appen, fra den uredigerte gap-analysen.
+        const cvBody = { ...body, gap: lagGapGrunnlag(analyse) };
+        for (let nr = 1; nr <= valg.ganger; nr++) {
+          const { json, felles, forslag } = await kjorEn("cv", cvBody);
+          const ok = felles.feilkode === null;
+          cv.push({
+            nr,
+            ...felles,
+            forslagFraModellen: ok ? forslag : null,
+            forbedringer: ok ? (json as CvForbedringer) : null,
+          });
+          console.log(`${navn} cv ${nr}/${valg.ganger}: ${status(felles)}`);
+        }
+      } else {
+        console.log(`${navn}: gap-analysen feilet, så ingen CV-forbedringer ble laget.`);
+      }
+      par.push({ navn, fasit, kjoringer, cv, cvTekst: body.cvTekst, annonse: body.annonse });
+      continue;
+    }
+
+    const brev: BrevKjoring[] = [];
     if (analyse) {
       // B1: grunnlaget bygges som i appen, fra den uredigerte gap-analysen.
       const brevBody = { ...body, gap: lagGapGrunnlag(analyse) };
@@ -302,7 +344,7 @@ export async function main(
   mkdirSync(rapportmappe, { recursive: true });
   const fil = skrivNyRapport(rapportmappe, rapportNavn(valg, dato), rapport);
 
-  const alle = data.par.flatMap((p) => [...p.kjoringer, ...(p.brev ?? [])]);
+  const alle = data.par.flatMap((p) => [...p.kjoringer, ...(p.brev ?? []), ...(p.cv ?? [])]);
   const feil = alle.filter((k) => k.feilkode !== null).length;
   console.log(`Rapporten er skrevet til ${fil} (${alle.length} kjøringer, ${feil} feil).`);
 

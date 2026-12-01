@@ -13,6 +13,7 @@ import { kategori, nokkelordSvar } from "@/lib/kontrakt/gap";
 
 import type { BrevInndata, GapInndata, LlmSvar } from "./klient";
 import { BREV_INSTRUKS, brevBrukermelding } from "./prompter/brev";
+import { CV_INSTRUKS, cvBrukermelding } from "./prompter/cv";
 import { GAP_INSTRUKS, gapBrukermelding } from "./prompter/gap";
 
 // AD-3: lav temperatur, så svaret blir stabilt. Grensen er 0–0,3. Valgt 0 sammen med
@@ -37,6 +38,11 @@ export const MAKS_UTDATA_TOKENS = 8000;
 // og *Bygger på* kommer i tillegg. Et svar som bruker hele taket, koster ca. 0,03 kr for
 // utdata med gpt-4.1-mini (15,50 kr per million tokens). Gap beholder taket over.
 export const MAKS_UTDATA_TOKENS_BREV = 2000;
+
+// G i del B av story 4.1: eget tak for CV-forbedringene. Høyst 6 forslag med tre korte
+// felt er anslått til 600–1 000 tokens. Et svar som bruker hele taket, koster ca. 0,03 kr
+// for utdata med gpt-4.1-mini (15,50 kr per million tokens).
+export const MAKS_UTDATA_TOKENS_CV = 2000;
 
 // Skjemaet modellen får. Strikt JSON-skjema krever at alle felt finnes, så
 // `forklaring` og `raad` er `nullable` her og blir gjort om til `undefined` før
@@ -167,12 +173,46 @@ export function skrivSoknadsbrevMed(
   });
 }
 
-// AD-3: prompten og kallet for CV-forbedringene kommer i del B av story 4.1. Til da kaster
-// den ekte adapteren, og pipelinen svarer `llm_feil`. Pipelinen sender bare
-// demoeksempelet videre for CV-forbedringene, og det går til mock-adapteren, så denne
-// nås ikke fra appen.
-export async function foreslaCvForbedringerIkkeBygget(): Promise<LlmSvar> {
-  throw new Error("CV-forbedringer med språkmodellen kommer i del B av story 4.1.");
+// Skjemaet modellen får for CV-forbedringene. Grensene i `cvSvar` sjekkes i pipelinen
+// (AD-4), og «gjelder» kontrolleres der mot CV-teksten (AD-14).
+export const cvModellSkjema = z.object({
+  forslag: z.array(
+    z.object({
+      gjelder: z.string(),
+      forslag: z.string(),
+      hvorfor: z.string(),
+    }),
+  ),
+});
+
+// AD-3, del B av story 4.1: CV-forbedringene for begge adapterne, med samme kallmønster,
+// temperatur og feilhåndtering som brevet, og eget tak på utdata (G). Grunnlaget er
+// gap-analysen etter `kontrollerKrav` i pipelinen.
+export function foreslaCvForbedringerMed(
+  model: LanguageModel,
+  providerOptions: ProviderOptions,
+  { cvTekst, annonse, gap, signal }: BrevInndata,
+): Promise<LlmSvar> {
+  return medSvarfeil(signal, async () => {
+    const resultat = await generateText({
+      model,
+      instructions: CV_INSTRUKS,
+      prompt: cvBrukermelding({ cvTekst, annonse, gap }),
+      output: Output.object({ schema: cvModellSkjema, name: "cv_forbedringer" }),
+      temperature: TEMPERATUR,
+      maxOutputTokens: MAKS_UTDATA_TOKENS_CV,
+      maxRetries: 0,
+      abortSignal: signal,
+      providerOptions,
+    });
+
+    return {
+      svar: resultat.output,
+      inputTokens: resultat.usage.inputTokens ?? 0,
+      outputTokens: resultat.usage.outputTokens ?? 0,
+      ...medVersjon(resultat.response?.modelId),
+    };
+  });
 }
 
 // AD-3: prompten og kallet for ATS-forslagene kommer i del B av story 4.2. Til da kaster

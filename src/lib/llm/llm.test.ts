@@ -346,8 +346,8 @@ describe("klientene", () => {
       gap: { krav: [], nokkelord: [] },
       signal: new AbortController().signal,
     };
-    const forste = await mockKlient.foreslaCvForbedringer!(inndata);
-    const andre = await mockKlient.foreslaCvForbedringer!(inndata);
+    const forste = await mockKlient.foreslaCvForbedringer(inndata);
+    const andre = await mockKlient.foreslaCvForbedringer(inndata);
 
     expect(forste.svar).toEqual(cvJson);
     expect(forste.svar).not.toBe(andre.svar);
