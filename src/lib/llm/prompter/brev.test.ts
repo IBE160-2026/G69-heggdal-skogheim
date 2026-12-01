@@ -155,6 +155,12 @@ describe("prompten for søknadsbrevet", () => {
     ["FR-27: annonsen sier hva stillingen krever, ikke hva søkeren har", /Annonsen og grunnlaget forteller hva stillingen krever, ikke hva søkeren har/],
     ["FR-27: CV-tekstens egne ord", /Beskriv det søkeren har, med CV-tekstens egne ord/],
     ["FR-27: utdanning som pågår, er ikke fullført", /Gjør aldri en utdanning som pågår, til en fullført utdanning/],
+    // Runde 1 i 3.2 (vurdering-3-2-brev.md, klasse A, B og C).
+    ["SM-2: delvis – den delen som mangler, er aldri noe søkeren har", /Den delen som ikke dekkes, nevnes bare som noe søkeren vil lære, aldri som noe søkeren har, kan, har kjennskap til eller grunnleggende kunnskap om/],
+    ["SM-2: ikke hva en erfaring har gitt søkeren eller at den dekker et krav", /Skriv ikke hva en erfaring har gitt søkeren.*og skriv ikke at en erfaring dekker eller delvis dekker et krav, hvis CV-teksten ikke sier det selv/],
+    ["SM-2: ingen tillagt hyppighet, sted, form eller egenskaper", /Legg ikke til hyppighet.*sted eller bruk.*form.*eller egenskaper.*som CV-teksten ikke nevner/],
+    ["SM-2: hver faktapåstand om søkeren støttes av et sitat i byggerPaa", /hver faktapåstand om søkeren .* skal kunne støttes av et sitat i byggerPaa\. Finnes det ikke noe slikt sitat, fjern eller omskriv setningen/],
+    ["SM-2: motivasjon er ikke en faktapåstand, men uten kvalifikasjoner", /Motivasjon, interesse og hva søkeren vil lære er ikke faktapåstander og trenger ikke sitat, men skal ikke inneholde kvalifikasjoner søkeren ikke har/],
     ["FR-15: Bygger på er ordrette sitater fra CV-teksten", /Hvert utdrag er et ordrett sitat fra CV-teksten, tegn for tegn/],
     ["FR-15: ingen listetegn først i sitatet", /Ta ikke med listetegn.*eller innrykk først i sitatet/],
     ["FR-15: hvert sitat én gang", /Ta med hvert sitat bare én gang/],
@@ -180,6 +186,11 @@ describe("prompten for søknadsbrevet", () => {
     "ITIL",
     "regnskap",
     "hotell",
+    // Funnene fra målingen i 3.2 skal ikke stå i prompten som eksempler (overtilpasning).
+    "Microsoft 365",
+    "Windows",
+    "bokføring",
+    "Opera",
   ])("SM-1: systeminstruksen har ikke eksempelet %j fra testdataene", (tekst) => {
     expect(BREV_INSTRUKS.toLowerCase()).not.toContain(tekst.toLowerCase());
   });
