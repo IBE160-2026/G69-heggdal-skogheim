@@ -33,6 +33,7 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/components/ui/tabs";
+import { BREV_FOR_EGEN_CV } from "@/lib/okt/brevFlagg";
 import { useOkt } from "@/lib/okt/OktProvider";
 import {
   FANENAVN,
@@ -77,8 +78,10 @@ export function Resultat() {
   // FR-19: under en ny generering ligger den forrige analysen bare i tilstanden.
   const analyse = synligResultat(gap);
   const redigert = visesRedigert(gap);
-  // Story 3.2 (B4): søknadsbrevet finnes for alle kjøringer, også med egen CV.
-  const visBrev = true;
+  // Søknadsbrevet vises alltid for eksempelet. For egen CV styres det av
+  // `BREV_FOR_EGEN_CV`, som er skrudd av til målingen i story 3.2 er bestått.
+  const visBrev =
+    BREV_FOR_EGEN_CV || tilstand.innhold.kjoring?.erEksempel === true;
   const brevLager = brevLages(tilstand);
   const [valgtFane, setValgtFane] = useState<GenerertResultatdel>("gap");
   const fane = visBrev ? valgtFane : "gap";

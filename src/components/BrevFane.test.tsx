@@ -10,6 +10,11 @@ import { reducer, startTilstand } from "@/lib/okt/tilstand";
 import { apiMock, brevKall, demoBrev, demoSvar } from "@/testhjelp/gap";
 
 import { GAP_FEILET, SKRIVER, VENTER_PAA_GAP } from "./BrevFane";
+
+// Brevet for egen CV er skrudd av i `brevFlagg.ts` til målingen i story 3.2 er bestått.
+// Testene her slår det på, så flyten for egen CV er testet når det skrus på igjen.
+const flagg = vi.hoisted(() => ({ BREV_FOR_EGEN_CV: true }));
+vi.mock("@/lib/okt/brevFlagg", () => flagg);
 import { Kunngjoring } from "./Kunngjoring";
 
 let gap: GapAnalyse;
@@ -260,6 +265,38 @@ describe("fanen Søknadsbrev", () => {
     expect(brevKall(mock)).toHaveLength(2);
     await brevFerdig();
     expect(screen.getByRole("textbox", { name: "Søknadsbrev" })).toBeTruthy();
+  });
+
+  it("SM-2: med egen CV vises bare gap-fanen mens brevet er skrudd av", async () => {
+    flagg.BREV_FOR_EGEN_CV = false;
+    try {
+      vi.stubGlobal("fetch", apiMock(() => new Promise<Response>(() => {}), "ekte"));
+      const egen = reducer(
+        {
+          ...startTilstand,
+          okt: { ...startTilstand.okt, bekreftetPersonvern: true, modus: "ekte" },
+          innhold: {
+            ...startTilstand.innhold,
+            utkast: { cvTekst: "CV ".repeat(200), annonse: "Annonse ".repeat(40) },
+          },
+        },
+        { type: "analyserTrykket" },
+      );
+
+      await act(async () => {
+        render(
+          <OktProvider startTilstand={egen}>
+            <Home />
+          </OktProvider>,
+        );
+      });
+
+      expect(screen.getAllByRole("tab").map((fane) => fane.textContent)).toEqual([
+        "Gap-analyse og nøkkelord, genereres",
+      ]);
+    } finally {
+      flagg.BREV_FOR_EGEN_CV = true;
+    }
   });
 
   it("FR-14: med egen CV vises Søknadsbrev, og brevet genereres med grunnlaget fra gap uten demo", async () => {
