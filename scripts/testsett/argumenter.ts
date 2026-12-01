@@ -6,6 +6,12 @@ export function manglerNokkel(leverandor: Leverandor): string {
 
 // Flaggene til `npm run testsett` (story 2.4). Prisene er kroner per million
 // tokens. De er påkrevd ved ekte kjøring og står aldri i koden.
+// Delen som måles (story 3.2). `brev` kjører én gap-analyse per par og så brevet
+// `ganger` ganger på det samme grunnlaget (B1).
+export type Del = "gap" | "brev";
+
+export const DELER: readonly Del[] = ["gap", "brev"];
+
 export type Valg = {
   leverandor: Leverandor;
   modell: string;
@@ -15,6 +21,7 @@ export type Valg = {
   mock: boolean;
   prisInn: number;
   prisUt: number;
+  del: Del;
 };
 
 export type Tolket = { ok: true; valg: Valg } | { ok: false; melding: string };
@@ -25,13 +32,15 @@ export const BRUK = `Bruk: npm run testsett -- --leverandor mistral|openai [valg
 
   --leverandor mistral|openai  påkrevd
   --modell <navn>              standard mistral-medium-latest eller gpt-4.1-mini
+  --del gap|brev               delen som måles (standard gap). brev kjører én gap-analyse
+                               per par og brevet --ganger ganger på det samme grunnlaget
   --ganger <antall>            kjøringer per par, heltall fra 1 (standard ${STANDARD_GANGER})
   --par <mappe>                bare ett par, for eksempel par-2-it-support
   --pris-inn <kr>              kroner per million input-tokens (påkrevd uten --mock)
   --pris-ut <kr>               kroner per million output-tokens (påkrevd uten --mock)
   --mock                       tørrkjøring med demosvaret, uten nøkkel og nettverk`;
 
-const MED_VERDI = new Set(["leverandor", "modell", "ganger", "par", "pris-inn", "pris-ut"]);
+const MED_VERDI = new Set(["leverandor", "modell", "ganger", "par", "pris-inn", "pris-ut", "del"]);
 
 function feil(melding: string): Tolket {
   return { ok: false, melding: `${melding}\n\n${BRUK}` };
@@ -89,6 +98,10 @@ export function lesArgumenter(
     ganger = Number(gangerTekst);
   }
 
+  const delTekst = verdier.get("del")?.toLowerCase() ?? "gap";
+  const del = DELER.find((d) => d === delTekst);
+  if (del === undefined) return feil(`Ukjent del: ${delTekst}. Velg gap eller brev.`);
+
   const par = verdier.get("par") ?? null;
   if (par !== null && !kjentePar.includes(par)) {
     return feil(`Ukjent par: ${par}. Kjente par: ${kjentePar.join(", ")}.`);
@@ -120,6 +133,7 @@ export function lesArgumenter(
       mock,
       prisInn: priser["pris-inn"],
       prisUt: priser["pris-ut"],
+      del,
     },
   };
 }

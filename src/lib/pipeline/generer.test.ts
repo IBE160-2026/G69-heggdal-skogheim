@@ -6,7 +6,7 @@ import { normaliser } from "@/lib/kjerne/demo";
 import { DEMO_ANNONSE, DEMO_CV } from "@/lib/kontrakt/demo";
 import { soknadsbrev } from "@/lib/kontrakt/brev";
 import { gapAnalyse, type GapGrunnlag } from "@/lib/kontrakt/gap";
-import { lagEkteKlient, type LlmKlient } from "@/lib/llm/klient";
+import type { LlmKlient } from "@/lib/llm/klient";
 import brevJson from "@/lib/llm/demo-svar/brev.json";
 import { mockKlient } from "@/lib/llm/mock";
 
@@ -754,21 +754,117 @@ describe("generer for brev", () => {
     expect(k.mock.skrivSoknadsbrev).not.toHaveBeenCalled();
   });
 
-  it.each([
-    ["demomodus", DEMO_ENV],
-    ["ekte modus", EKTE_ENV],
-  ])("AD-5: egen CV gir ugyldig_inndata for brev i %s til story 3.2", async (_navn, env) => {
+  it("FR-14, AD-4: egen CV i ekte modus går til den ekte adapteren med maskert CV-tekst og gir 200", async () => {
+    const ekte = klientMed({
+      tekst: "[Ditt navn]\n\nBrevet til Testvik kommune.",
+      byggerPaa: ["Windows og Linux", "Finnes ikke i CV-en"],
+    });
+    const k = klienter(ekte);
+    const svar = await generer(
+      "brev",
+      {
+        cvTekst: `${EGEN_CV}\n01019012345`,
+        annonse: ANNONSE_2,
+        gap: { krav: [{ tekst: "Windows", kategori: "oppfylt", belegg: ["Windows og Linux"] }], nokkelord: [] },
+      },
+      EKTE_ENV,
+      { klienter: k },
+    );
+
+    expect(svar.status).toBe(200);
+    expect(soknadsbrev.parse(svar.json)).toEqual({
+      tekst: "[Ditt navn]\n\nBrevet til Testvik kommune.",
+      byggerPaa: ["Windows og Linux"],
+      fjernetBelegg: 1,
+    });
+    const sendt = vi.mocked(ekte.skrivSoknadsbrev).mock.calls[0][0];
+    expect(sendt.cvTekst).toBe(`${EGEN_CV}\n[fødselsnummer fjernet]`);
+    expect(sendt.annonse).toBe(ANNONSE_2);
+    expect(sendt.gap.krav[0]).toEqual({ tekst: "Windows", kategori: "oppfylt", belegg: ["Windows og Linux"] });
+    expect(k.mock.skrivSoknadsbrev).not.toHaveBeenCalled();
+    expect(logglinjer().at(-1)).toMatchObject({
+      resultatdel: "brev",
+      status: 200,
+      inputTokens: 120,
+      outputTokens: 80,
+      feilkode: null,
+    });
+  });
+
+  it("FR-24: egen CV i demomodus gir demo_krever_nokkel for brev uten kall til adapterne", async () => {
     const k = klienter(klientMed({ tekst: "Brev", byggerPaa: [] }));
     const svar = await generer(
       "brev",
       { cvTekst: EGEN_CV, annonse: ANNONSE_2, gap: { krav: [], nokkelord: [] } },
-      env,
+      DEMO_ENV,
+      { klienter: k },
+    );
+
+    expect(svar).toEqual({ status: 403, json: { feil: { kode: "demo_krever_nokkel" } } });
+    expect(k.mock.skrivSoknadsbrev).not.toHaveBeenCalled();
+    expect(k.ekte.skrivSoknadsbrev).not.toHaveBeenCalled();
+  });
+
+  it("AD-5: demo: true med egen CV i ekte modus gir ugyldig_inndata for brev", async () => {
+    const k = klienter(klientMed({ tekst: "Brev", byggerPaa: [] }));
+    const svar = await generer(
+      "brev",
+      { cvTekst: EGEN_CV, annonse: ANNONSE_2, demo: true, gap: { krav: [], nokkelord: [] } },
+      EKTE_ENV,
       { klienter: k },
     );
 
     expect(svar).toEqual({ status: 400, json: { feil: { kode: "ugyldig_inndata" } } });
     expect(k.mock.skrivSoknadsbrev).not.toHaveBeenCalled();
     expect(k.ekte.skrivSoknadsbrev).not.toHaveBeenCalled();
+  });
+
+  it("AD-9: brev som avvises før adapteren, bruker ikke rate-limiten, men et ekte brev gjør det", async () => {
+    const env = { ...EKTE_ENV, GRENSE_PER_MINUTT: "1" };
+    const ekte = klientMed({ tekst: "Brev", byggerPaa: [] });
+    const k = klienter(ekte);
+    const tomt = { krav: [], nokkelord: [] };
+    const egenBrev = (body: object, e: Record<string, string> = env) =>
+      generer("brev", { cvTekst: EGEN_CV, annonse: ANNONSE_2, ...body }, e, { klienter: k });
+
+    // Uten gap, med ugyldig gap, med demo: true og i demomodus.
+    expect((await egenBrev({})).status).toBe(400);
+    expect((await egenBrev({ gap: "gap" })).status).toBe(400);
+    expect((await egenBrev({ gap: tomt, demo: true })).status).toBe(400);
+    expect((await egenBrev({ gap: tomt }, { GRENSE_PER_MINUTT: "1" })).status).toBe(403);
+    // Demobrevet telles heller ikke.
+    expect((await brev(await grunnlag(), env, k)).status).toBe(200);
+    expect(ekte.skrivSoknadsbrev).not.toHaveBeenCalled();
+
+    expect((await egenBrev({ gap: tomt })).status).toBe(200);
+    expect(await egenBrev({ gap: tomt })).toEqual({
+      status: 429,
+      json: { feil: { kode: "grense_naadd" } },
+    });
+    expect(ekte.skrivSoknadsbrev).toHaveBeenCalledTimes(1);
+  });
+
+  it("NFR-9: kontrollertGrunnlag fjerner listetegn, beholder like belegg én gang og nedgraderer ikke", async () => {
+    const gap = await grunnlag();
+    const belegg = "Betjente kasse og tok imot kontanter og kortbetaling";
+    gap.krav[2] = {
+      ...gap.krav[2],
+      kategori: "oppfylt",
+      belegg: [`- ${belegg}`, belegg, `• ${belegg}  `, `  * ${belegg}`, "Talte opp kontanter etter kiosksalg på kampdager"],
+    };
+    // Et krav der alle beleggene er listetegn eller ikke står i CV-en, blir mangler.
+    gap.krav[0] = { ...gap.krav[0], kategori: "oppfylt", belegg: ["- ", "• Fem år i bank"] };
+    const k = klienter();
+
+    expect((await brev(gap, DEMO_ENV, k)).status).toBe(200);
+
+    const sendt = vi.mocked(k.mock.skrivSoknadsbrev).mock.calls[0][0].gap;
+    expect(sendt.krav[2]).toEqual({
+      tekst: gap.krav[2].tekst,
+      kategori: "oppfylt",
+      belegg: [belegg, "Talte opp kontanter etter kiosksalg på kampdager"],
+    });
+    expect(sendt.krav[0]).toMatchObject({ kategori: "mangler", belegg: [] });
   });
 
   it("NFR-9: et krav uten belegg endret fra mangler til oppfylt blir mangler før prompten bygges", async () => {
@@ -859,17 +955,17 @@ describe("generer for brev", () => {
     }
   });
 
-  it("AD-3: de ekte adapterne har ikke brevet ennå og kaster uten nettverkskall", async () => {
-    for (const env of [{ MISTRAL_API_KEY: "x" }, { LLM_LEVERANDOR: "openai", OPENAI_API_KEY: "x" }]) {
-      await expect(
-        lagEkteKlient(env).skrivSoknadsbrev({
-          cvTekst: "",
-          annonse: "",
-          gap: { krav: [], nokkelord: [] },
-          signal: new AbortController().signal,
-        }),
-      ).rejects.toThrow();
-    }
-    expect(nettverk).not.toHaveBeenCalled();
+  it("AD-3: uten injiserte klienter går brevet for egen CV i ekte modus til den ekte adapteren", async () => {
+    const svar = await generer(
+      "brev",
+      { cvTekst: EGEN_CV, annonse: ANNONSE_2, gap: { krav: [], nokkelord: [] } },
+      EKTE_ENV,
+    );
+
+    // Adapteren når den stubbede fetch, som avviser kallet, så adapteren gir llm_feil og
+    // ingen ekte nettverkskall gjøres.
+    expect(nettverk).toHaveBeenCalledTimes(1);
+    expect(String(nettverk.mock.calls[0]?.[0] ?? "")).toContain("mistral");
+    expect(svar).toEqual({ status: 502, json: { feil: { kode: "llm_feil" } } });
   });
 });

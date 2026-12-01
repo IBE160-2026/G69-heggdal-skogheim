@@ -10,7 +10,7 @@ export type Fasit = {
   forbudte: string[];
 };
 
-export type Sjekkliste = { gjennomgaende: string[]; gap: string[] };
+export type Sjekkliste = { gjennomgaende: string[]; gap: string[]; brev: string[] };
 
 // Innholdet under `## <overskrift>` fram til neste `## `-overskrift.
 function seksjon(md: string, overskrift: string): string[] {
@@ -60,11 +60,12 @@ function punkter(linjer: readonly string[]): string[] {
     .map((l) => l.trim().slice("- [ ]".length).trim());
 }
 
-// Punktene i «Gjennomgående» og «Gap-analyse» i `testdata/sjekkliste.md`.
+// Punktene i «Gjennomgående», «Gap-analyse» og «Søknadsbrev» i `testdata/sjekkliste.md`.
 export function lesSjekkliste(md: string): Sjekkliste {
   return {
     gjennomgaende: punkter(seksjon(md, "Gjennomgående (gjelder alt generert innhold)")),
     gap: punkter(seksjon(md, "Gap-analyse")),
+    brev: punkter(seksjon(md, "Søknadsbrev")),
   };
 }
 

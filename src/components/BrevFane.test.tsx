@@ -262,16 +262,20 @@ describe("fanen Søknadsbrev", () => {
     expect(screen.getByRole("textbox", { name: "Søknadsbrev" })).toBeTruthy();
   });
 
-  it("UX-DR10: med egen CV vises bare gap-fanen til story 3.2", async () => {
-    vi.stubGlobal("fetch", apiMock(() => new Promise<Response>(() => {}), "ekte"));
+  it("FR-14: med egen CV vises Søknadsbrev, og brevet genereres med grunnlaget fra gap uten demo", async () => {
+    const CV = "CV ".repeat(200);
+    const ANNONSE = "Annonse ".repeat(40);
+    mock = apiMock(
+      () => new Promise<Response>((ferdig) => (gapNa = ferdig)),
+      "ekte",
+      () => new Promise<Response>((ferdig) => (brevNa = ferdig)),
+    );
+    vi.stubGlobal("fetch", mock);
     const egen = reducer(
       {
         ...startTilstand,
         okt: { ...startTilstand.okt, bekreftetPersonvern: true, modus: "ekte" },
-        innhold: {
-          ...startTilstand.innhold,
-          utkast: { cvTekst: "CV ".repeat(200), annonse: "Annonse ".repeat(40) },
-        },
+        innhold: { ...startTilstand.innhold, utkast: { cvTekst: CV, annonse: ANNONSE } },
       },
       { type: "analyserTrykket" },
     );
@@ -287,6 +291,17 @@ describe("fanen Søknadsbrev", () => {
 
     expect(screen.getAllByRole("tab").map((fane) => fane.textContent)).toEqual([
       "Gap-analyse og nøkkelord, genereres",
+      "Søknadsbrev",
     ]);
+
+    await gapFerdig();
+    await apne(brevFane());
+    expect(brevKall(mock)).toHaveLength(1);
+    const body = JSON.parse(String(brevKall(mock)[0][1]?.body));
+    expect(body).toMatchObject({ cvTekst: CV, annonse: ANNONSE, demo: false });
+    expect(body.gap.krav).toHaveLength(gap.krav.length);
+
+    await brevFerdig();
+    expect(screen.getByRole("textbox", { name: "Søknadsbrev" })).toBeTruthy();
   });
 });

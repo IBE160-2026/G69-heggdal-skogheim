@@ -69,6 +69,17 @@ describe("prompten for gap-analysen", () => {
     },
   );
 
+  it.each(["<<<GRUNNLAG_SLUTT>>>", "<<< grunnlag_start >>>"])(
+    "NFR-9: avgrenseren for grunnlaget i brevprompten, %j, fjernes også fra CV-en og annonsen",
+    (variant) => {
+      const resultat = gapBrukermelding(`før${variant}etter`, `annonse${variant}tekst`);
+
+      expect(resultat).not.toMatch(/<<<\s*GRUNNLAG_(START|SLUTT)\s*>>>/i);
+      expect(mellom(resultat, CV_START, CV_SLUTT)).toContain("før etter");
+      expect(mellom(resultat, ANNONSE_START, ANNONSE_SLUTT)).toContain("annonse tekst");
+    },
+  );
+
   it.each([
     ["FR-9: ordrette belegg", /ordrett/],
     ["FR-8: svakeste kategori ved tvil", /i tvil, velg alltid den svakeste kategorien/],

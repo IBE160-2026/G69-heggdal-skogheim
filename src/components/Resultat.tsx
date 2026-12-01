@@ -59,8 +59,8 @@ function Spinner() {
   );
 }
 
-// Resultatsiden (UX-DR9, UX-DR10). Fanene er gap-analysen og, for demoeksempelet,
-// søknadsbrevet (story 3.1). Toppfeltet har *Endre CV-tekst* og *Ny analyse* (FR-3,
+// Resultatsiden (UX-DR9, UX-DR10). Fanene er gap-analysen og søknadsbrevet (story 3.1
+// og 3.2). Toppfeltet har *Endre CV-tekst* og *Ny analyse* (FR-3,
 // FR-21), under 640 px i menyen «Valg».
 export function Resultat() {
   const { tilstand, dispatch } = useOkt();
@@ -77,8 +77,8 @@ export function Resultat() {
   // FR-19: under en ny generering ligger den forrige analysen bare i tilstanden.
   const analyse = synligResultat(gap);
   const redigert = visesRedigert(gap);
-  // Før story 3.2 finnes bare demobrevet, så fanen vises bare for eksempelet.
-  const visBrev = tilstand.innhold.kjoring?.erEksempel === true;
+  // Story 3.2 (B4): søknadsbrevet finnes for alle kjøringer, også med egen CV.
+  const visBrev = true;
   const brevLager = brevLages(tilstand);
   const [valgtFane, setValgtFane] = useState<GenerertResultatdel>("gap");
   const fane = visBrev ? valgtFane : "gap";

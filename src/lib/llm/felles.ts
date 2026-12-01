@@ -11,7 +11,8 @@ import { z } from "zod";
 
 import { kategori, nokkelordSvar } from "@/lib/kontrakt/gap";
 
-import type { GapInndata, LlmSvar } from "./klient";
+import type { BrevInndata, GapInndata, LlmSvar } from "./klient";
+import { BREV_INSTRUKS, brevBrukermelding } from "./prompter/brev";
 import { GAP_INSTRUKS, gapBrukermelding } from "./prompter/gap";
 
 // AD-3: lav temperatur, så svaret blir stabilt. Grensen er 0–0,3. Valgt 0 sammen med
@@ -31,6 +32,11 @@ export const TEMPERATUR = 0;
 // mange krav. Et svar som bruker hele taket, koster ca. 0,12 kr for utdata (15,50 kr per
 // million tokens). Vurderes på nytt i epic 3, når brev, CV og ATS kommer.
 export const MAKS_UTDATA_TOKENS = 8000;
+
+// B3 i story 3.2: eget tak for søknadsbrevet. Et brev på 400 ord er ca. 600–900 tokens,
+// og *Bygger på* kommer i tillegg. Et svar som bruker hele taket, koster ca. 0,03 kr for
+// utdata med gpt-4.1-mini (15,50 kr per million tokens). Gap beholder taket over.
+export const MAKS_UTDATA_TOKENS_BREV = 2000;
 
 // Skjemaet modellen får. Strikt JSON-skjema krever at alle felt finnes, så
 // `forklaring` og `raad` er `nullable` her og blir gjort om til `undefined` før
@@ -70,14 +76,39 @@ function medVersjon(modelId: string | undefined): Pick<LlmSvar, "modellversjon">
 
 type ProviderOptions = Parameters<typeof generateText>[0]["providerOptions"];
 
-// Felles kall for begge adapterne. Et svar utenfor skjemaet gir `svar: undefined`,
-// så pipelinen svarer `ugyldig_svar` og logger tokenene. Andre feil kastes videre.
-export async function analyseGapMed(
+// Felles feilhåndtering for kallene i begge adapterne. Et svar utenfor skjemaet gir
+// `svar: undefined`, så pipelinen svarer `ugyldig_svar` og logger tokenene. Andre feil
+// kastes videre.
+async function medSvarfeil(
+  signal: AbortSignal | undefined,
+  kall: () => Promise<LlmSvar>,
+): Promise<LlmSvar> {
+  try {
+    return await kall();
+  } catch (feil) {
+    if (NoObjectGeneratedError.isInstance(feil)) {
+      return {
+        svar: undefined,
+        inputTokens: feil.usage?.inputTokens ?? 0,
+        outputTokens: feil.usage?.outputTokens ?? 0,
+        ...medVersjon(feil.response?.modelId),
+      };
+    }
+    // Uten utdata fordi kallet ble avbrutt, er det et tidsavbrudd, ikke et ugyldig svar.
+    if (NoOutputGeneratedError.isInstance(feil) && !signal?.aborted) {
+      return { svar: undefined, inputTokens: 0, outputTokens: 0 };
+    }
+    throw feil;
+  }
+}
+
+// Gap-analysen for begge adapterne.
+export function analyseGapMed(
   model: LanguageModel,
   providerOptions: ProviderOptions,
   { cvTekst, annonse, signal }: GapInndata,
 ): Promise<LlmSvar> {
-  try {
+  return medSvarfeil(signal, async () => {
     const resultat = await generateText({
       model,
       instructions: GAP_INSTRUKS,
@@ -96,26 +127,42 @@ export async function analyseGapMed(
       outputTokens: resultat.usage.outputTokens ?? 0,
       ...medVersjon(resultat.response?.modelId),
     };
-  } catch (feil) {
-    if (NoObjectGeneratedError.isInstance(feil)) {
-      return {
-        svar: undefined,
-        inputTokens: feil.usage?.inputTokens ?? 0,
-        outputTokens: feil.usage?.outputTokens ?? 0,
-        ...medVersjon(feil.response?.modelId),
-      };
-    }
-    // Uten utdata fordi kallet ble avbrutt, er det et tidsavbrudd, ikke et ugyldig svar.
-    if (NoOutputGeneratedError.isInstance(feil) && !signal?.aborted) {
-      return { svar: undefined, inputTokens: 0, outputTokens: 0 };
-    }
-    throw feil;
-  }
+  });
 }
 
-// AD-3: prompten og kallet for søknadsbrevet kommer i story 3.2. Til da kaster den ekte
-// adapteren, og pipelinen svarer `llm_feil`. Pipelinen sender bare demoeksempelet videre
-// for brevet, og det går til mock-adapteren, så denne nås ikke fra appen.
-export async function skrivSoknadsbrevIkkeBygget(): Promise<LlmSvar> {
-  throw new Error("Søknadsbrevet med språkmodellen kommer i story 3.2.");
+// Skjemaet modellen får for søknadsbrevet. Grensene i `brevSvar` sjekkes i pipelinen
+// (AD-4), og *Bygger på* kontrolleres der mot CV-teksten (FR-15).
+export const brevModellSkjema = z.object({
+  tekst: z.string(),
+  byggerPaa: z.array(z.string()),
+});
+
+// AD-3, story 3.2: søknadsbrevet for begge adapterne, med samme kallmønster, temperatur
+// (B2) og feilhåndtering som gap, og eget tak på utdata (B3). Grunnlaget er gap-analysen
+// etter `kontrollerKrav` i pipelinen.
+export function skrivSoknadsbrevMed(
+  model: LanguageModel,
+  providerOptions: ProviderOptions,
+  { cvTekst, annonse, gap, signal }: BrevInndata,
+): Promise<LlmSvar> {
+  return medSvarfeil(signal, async () => {
+    const resultat = await generateText({
+      model,
+      instructions: BREV_INSTRUKS,
+      prompt: brevBrukermelding({ cvTekst, annonse, gap }),
+      output: Output.object({ schema: brevModellSkjema, name: "soknadsbrev" }),
+      temperature: TEMPERATUR,
+      maxOutputTokens: MAKS_UTDATA_TOKENS_BREV,
+      maxRetries: 0,
+      abortSignal: signal,
+      providerOptions,
+    });
+
+    return {
+      svar: resultat.output,
+      inputTokens: resultat.usage.inputTokens ?? 0,
+      outputTokens: resultat.usage.outputTokens ?? 0,
+      ...medVersjon(resultat.response?.modelId),
+    };
+  });
 }
