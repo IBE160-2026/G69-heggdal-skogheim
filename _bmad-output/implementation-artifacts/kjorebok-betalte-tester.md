@@ -208,3 +208,18 @@ Tørrkjøringen med `--mock` 2026-12-01 ga 200 for både gap og brev. Innholdet 
 - **Måling 4** kostet 0,347 kr for 20 kall. **Samlet for 3.2 er det 0,682 kr for 40 kall**, av taket på 3 kr. Stoppen ved 2 kr er ikke nådd. Alle de godkjente kallene er brukt.
 - **Runde 1 er ikke bestått.** Se punkt 8 i [vurdering-3-2-brev.md](vurdering-3-2-brev.md). Robustheten er bestått.
 - Prompten, plassholderne og lengden er ikke endret etter målingen. Neste runde krever ny godkjenning.
+
+### Etter runde 1 (2026-12-01)
+
+- **Runde 1 er tilbakeført** med en revert-commit (`d2fc0c0`). Prompten er lik den i måling 2. Rapportene og vurderingen er beholdt.
+- **Sjekkene av brevet er utvidet** (`dabfaa8`):
+  - indikatorer for manuell vurdering, ikke bevis
+  - kontaktopplysninger fra CV-en i brevet
+  - plassholderne
+
+  De står i nye rapporter. `scripts/testsett/etterkontroll.ts` kjører dem på eldre rapporter uten API-kall. Resultatet står i punkt 9 i `vurdering-3-2-brev.md`.
+- **Kontrollene:**
+  - lint, typecheck og build er grønne
+  - alle 1187 testene består
+  - tørrkjøringene med mock er uten feil
+- Ingen betalte kall. Samlet for 3.2 er fortsatt 0,682 kr for 40 kall.

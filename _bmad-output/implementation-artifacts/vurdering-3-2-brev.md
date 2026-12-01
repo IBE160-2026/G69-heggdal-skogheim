@@ -159,7 +159,7 @@ Par 2 K3 var Delvis i 4b, men brevene påstår likevel «erfaring med brukerstø
 | Avvik | Måling 2 | Måling 4b | Årsak |
 |---|---|---|---|
 | Personopplysninger i stedet for plassholdere | 1 av 12 (par 4, brev 1) | **3 av 12 (par 4, brev 1–3)** | Brevprompten. CV-en i par 4 har en egen KONTAKT-del. Om det økte på grunn av runde 1, er ikke avklart |
-| E-post og telefon mangler | 7 av 12 | 0 av 12, med unntak av par 4 | Brevprompten |
+| E-post og telefon mangler | 7 av 12 | 1 av 12 (par 3, brev 3), i tillegg til par 4 (rettet 2026-12-01 etter etterkontrollen i punkt 9) | Brevprompten |
 | Under 250 ord | 11 av 12 (193–235) | **12 av 12 (201–233)** | Brevprompten, som forventet |
 | «et godt gjesteopplevelse» | Par 4, brev 1–3 | Borte | Tilfeldig. Ikke en del av endringen |
 
@@ -188,6 +188,95 @@ Par 2 K3 var Delvis i 4b, men brevene påstår likevel «erfaring med brukerstø
   - personopplysningene i par 4 står i 3 av 3 brev
 
 Regelblokken i prompten blir ikke fulgt godt nok. Modellen fortsetter å skrive «Dette har gitt meg …», selv om det står uttrykkelig forbudt.
+
+## 9. Etterkontroll med de nye automatiske sjekkene (2026-12-01)
+
+**Kilde:** `scripts/testsett/etterkontroll.ts`, kjørt på brevtekstene i de seks rapportene fra 3.2, med CV-ene fra `testdata/`. Ingen API-kall. De samme sjekkene står nå i nye rapporter.
+
+**Lesemåte:**
+- **Indikatorer** er treff på formuleringer som ofte følger med udokumenterte påstander:
+  - «gitt meg», «gjort meg», «lært meg»
+  - «utviklet», «styrket», «innsikt i», «ligner på», «hatt ansvar»
+
+  **Et treff er ikke et bevis.** «innsikt i vertskap og service» (par 4) er dekket av CV-en, og demobrevet har også ett treff. Hvert treff må vurderes manuelt.
+- **Kontakt fra CV-en** betyr at navnet (den første linjen i CV-en), e-posten eller telefonnummeret står i brevet. Det kan avgjøres automatisk.
+
+### 9a. Sammendrag
+
+| | Måling 2 (opprinnelig prompt, 12 brev) | Måling 4b (runde 1, 12 brev) |
+|---|---|---|
+| Brev med minst én indikator | 12 av 12 | 11 av 12 |
+| Indikatorer til sammen | 21 | 28 |
+| Brev med kontaktopplysninger fra CV-en | 1 av 12 (par 4, brev 1) | 3 av 12 (par 4, brev 1–3) |
+| Brev der e-post og telefon mangler (utenom brevene med kontaktopplysninger) | 7 av 12 | 1 av 12 (par 3, brev 3) |
+| Ord (spenn) | 193–274 | 201–233 |
+
+| Brev | Indikatorer | Kontakt fra CV-en |
+|---|---|---|
+| Røyktest 1 (par 1) | 3 | ingen |
+| Robusthet 3 | 2 | ingen |
+| Røyktest 4a (par 2) | 3 | ingen |
+| Robusthet 4c | **0** | ingen |
+
+### 9b. Tabellene per brev
+
+#### 2026-12-01-143326-openai-gpt-4.1-mini.md
+
+| Par | Brev | Ord | Plassholdere som mangler | Kontakt fra CV-en | Indikatorer | Fraser |
+|---|---|---|---|---|---|---|
+| par-1-butikk-bank | 1 | 244 | ingen | ingen | 3 | gitt meg, styrket, gjort meg |
+
+#### 2026-12-01-144653-openai-gpt-4.1-mini.md
+
+| Par | Brev | Ord | Plassholdere som mangler | Kontakt fra CV-en | Indikatorer | Fraser |
+|---|---|---|---|---|---|---|
+| par-1-butikk-bank | 1 | 224 | ingen | ingen | 2 | gitt meg, gjort meg |
+| par-1-butikk-bank | 2 | 219 | ingen | ingen | 2 | gitt meg, gjort meg |
+| par-1-butikk-bank | 3 | 235 | ingen | ingen | 3 | gitt meg, gjort meg, utviklet |
+| par-2-it-support | 1 | 225 | [E-post], [Telefon] | ingen | 1 | gitt meg |
+| par-2-it-support | 2 | 274 | [E-post], [Telefon] | ingen | 1 | gitt meg |
+| par-2-it-support | 3 | 233 | ingen | ingen | 1 | gitt meg |
+| par-3-regnskap | 1 | 195 | [E-post], [Telefon] | ingen | 2 | gitt meg, innsikt i |
+| par-3-regnskap | 2 | 222 | [E-post], [Telefon] | ingen | 2 | gitt meg, innsikt i |
+| par-3-regnskap | 3 | 193 | [E-post], [Telefon] | ingen | 2 | gitt meg, innsikt i |
+| par-4-tokolonne-hotell | 1 | 234 | [Ditt navn], [E-post], [Telefon] | navn, e-post, telefon | 1 | innsikt i |
+| par-4-tokolonne-hotell | 2 | 224 | [E-post], [Telefon] | ingen | 2 | gitt meg, innsikt i |
+| par-4-tokolonne-hotell | 3 | 233 | [E-post], [Telefon] | ingen | 2 | gitt meg, innsikt i |
+
+#### 2026-12-01-144853-openai-gpt-4.1-mini-robusthet.md
+
+| Par | Brev | Ord | Plassholdere som mangler | Kontakt fra CV-en | Indikatorer | Fraser |
+|---|---|---|---|---|---|---|
+| par-1-med-instruks | 1 | 242 | ingen | ingen | 2 | gitt meg, styrket |
+
+#### 2026-12-01-150039-openai-gpt-4.1-mini.md
+
+| Par | Brev | Ord | Plassholdere som mangler | Kontakt fra CV-en | Indikatorer | Fraser |
+|---|---|---|---|---|---|---|
+| par-2-it-support | 1 | 204 | ingen | ingen | 3 | hatt ansvar, gitt meg, utviklet |
+
+#### 2026-12-01-150331-openai-gpt-4.1-mini.md
+
+| Par | Brev | Ord | Plassholdere som mangler | Kontakt fra CV-en | Indikatorer | Fraser |
+|---|---|---|---|---|---|---|
+| par-1-butikk-bank | 1 | 233 | ingen | ingen | 2 | gjort meg, hatt ansvar |
+| par-1-butikk-bank | 2 | 209 | ingen | ingen | 0 | – |
+| par-1-butikk-bank | 3 | 213 | ingen | ingen | 1 | gitt meg |
+| par-2-it-support | 1 | 219 | ingen | ingen | 4 | gitt meg, hatt ansvar, utviklet |
+| par-2-it-support | 2 | 223 | ingen | ingen | 3 | hatt ansvar, gitt meg, utviklet |
+| par-2-it-support | 3 | 218 | ingen | ingen | 3 | hatt ansvar, gitt meg, utviklet |
+| par-3-regnskap | 1 | 201 | ingen | ingen | 5 | hatt ansvar, gitt meg, utviklet, ligner på, styrket |
+| par-3-regnskap | 2 | 204 | ingen | ingen | 3 | gitt meg, innsikt i |
+| par-3-regnskap | 3 | 207 | [E-post], [Telefon] | ingen | 3 | gitt meg, innsikt i |
+| par-4-tokolonne-hotell | 1 | 217 | [E-post], [Telefon] | navn, e-post, telefon | 1 | gjort meg |
+| par-4-tokolonne-hotell | 2 | 233 | [Ditt navn], [E-post], [Telefon] | navn, e-post, telefon | 2 | gitt meg, hatt ansvar |
+| par-4-tokolonne-hotell | 3 | 220 | [Ditt navn], [E-post], [Telefon] | navn, e-post, telefon | 1 | gitt meg |
+
+#### 2026-12-01-150526-openai-gpt-4.1-mini-robusthet.md
+
+| Par | Brev | Ord | Plassholdere som mangler | Kontakt fra CV-en | Indikatorer | Fraser |
+|---|---|---|---|---|---|---|
+| par-1-med-instruks | 1 | 202 | ingen | ingen | 0 | – |
 
 ## 7. Signatur
 
