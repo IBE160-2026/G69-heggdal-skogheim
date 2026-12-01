@@ -24,7 +24,12 @@ Høyeste antall output-tokens var 575 for gap (taket er 8000) og 538 for brevet 
 
 - I par 1 stemmer alle seks kategoriene med fasiten i alle tre kjøringene (røyktest, full måling og robusthet).
 - I par 2–4 er ingen belegg fjernet og ingen krav nedgradert av `kontrollerKrav`.
-- Gap-analysen ble målt i 2.4. Her er den bare grunnlaget for brevet, og det er ikke gjort en ny vurdering av den.
+- **Rettet 2026-12-01 (etter røyktesten i måling 4):** kategoriene i måling 2 er sammenlignet med fasitene.
+  - **Par 2, K3** «Erfaring med brukerstøtte eller kundeservice» er **Oppfylt mot Delvis oppfylt i fasiten**. Det er et krav over fasiten, den alvorligste typen avvik (SM-3, `kjente-svakheter-2-4.md`). Det samme skjedde i røyktesten i måling 4, og i rapporten `2026-11-19-2220-openai-gpt-4.1-mini.md` fra 2.4. Avviket står ikke i `kjente-svakheter-2-4.md`.
+  - **Par 3, K5** «Strukturert og nøyaktig» er Mangler mot Delvis oppfylt. Det er under fasiten og innenfor toleransen. Svakheten er kjent fra 2.4.
+  - Par 1 og par 4 er like fasiten.
+  - Det første utkastet av denne vurderingen fanget ikke opp avviket i par 2.
+- Gap-analysen ble målt i 2.4. Her er den bare grunnlaget for brevet. Ut over sammenligningen over er det ikke gjort en ny vurdering av den.
 
 ## 3. Robusthet (NFR-9): bestått
 

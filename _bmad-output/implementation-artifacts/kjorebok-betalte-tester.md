@@ -177,3 +177,21 @@ Tørrkjøringen med `--mock` 2026-12-01 ga 200 for både gap og brev. Innholdet 
 | Avvik fra planen i kjøreboka | Røyktesten kjøres på par 2, ikke par 1, fordi klasse A kom i par 2 |
 
 `BREV_FOR_EGEN_CV` (Sondres hotfiks #56) står fortsatt som `false` til SM-2 er oppfylt og de andre relevante avvikene er håndtert. Kevin slår det på igjen i PR-en for avslutningen (avtalt med Sondre).
+
+#### Resultat av 4a, røyktesten (2026-12-01 15:00): **stoppet for avklaring**
+
+- **Rapport:** `testsett-rapporter/2026-12-01-150039-openai-gpt-4.1-mini.md`, commit `9baf2a3`.
+- **Kall:** gap 200 (0,0179 kr) og brev 200. Til sammen **0,0338 kr**. Samlet for 3.2: **0,369 kr** for 22 kall.
+- **Bedre enn i måling 2:**
+  - Microsoft 365 beskrives riktig som noe søkeren mangler, så klasse A er borte i dette brevet.
+  - «skriftlig» er borte («spesielt muntlig»).
+  - Alle tre plassholderne står.
+- **Fortsatt i brevet:**
+  - «Dette har gitt meg erfaring med brukerstøtte og kundeservice, samt utviklet mine kommunikasjonsevner». Det bryter den nye regel 2 (hva en erfaring har gitt søkeren).
+  - «god forståelse av Windows». Det er annonsens betegnelse og nivå, og CV-en sier «brukt i studiet».
+  - «hatt ansvar for å hjelpe». «Ansvar» står ikke i CV-en.
+  - Brevet har 204 ord.
+- **Avviket som førte til stoppen:** gap-analysen setter K3 «Erfaring med brukerstøtte eller kundeservice» til **Oppfylt**, mens fasiten sier Delvis oppfylt. Det er et krav **over fasiten**, den typen avvik Sondre har kalt den alvorligste (SM-3, `kjente-svakheter-2-4.md`).
+  - Gap-prompten er ikke endret i runde 1. Det samme avviket var der i **måling 2**, men det ble ikke fanget opp i `vurdering-3-2-brev.md` (rettet der 2026-12-01).
+  - Brevet bygger på grunnlaget fra gap-analysen. Derfor får «erfaring med brukerstøtte» støtte som et Oppfylt krav.
+- **Målingene 4b og 4c er ikke kjørt.** Det gjenstår 18 godkjente kall. Kevin avgjør om de skal kjøres.
