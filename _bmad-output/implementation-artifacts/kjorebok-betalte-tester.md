@@ -223,3 +223,23 @@ Tørrkjøringen med `--mock` 2026-12-01 ga 200 for både gap og brev. Innholdet 
   - alle 1187 testene består
   - tørrkjøringene med mock er uten feil
 - Ingen betalte kall. Samlet for 3.2 er fortsatt 0,682 kr for 40 kall.
+
+### Måling 5: runde 2 i prompten (godkjent 2026-12-01)
+
+| Felt | Verdi |
+|---|---|
+| Formål | Ny runde etter én endring i prompten (regel 2) |
+| Endringen siden måling 2 (én) | `bc5ecad`: én regel i «Bare det CV-teksten dokumenterer». Erfaringer beskrives som det søkeren gjorde. Aldri hva de har gitt, lært, utviklet eller styrket, og aldri at de ligner på, gir innsikt i eller dekker et krav. Koblingen til stillingen skrives som motivasjon. Runde 1 er tilbakeført (`d2fc0c0`). Testsettet har nye sjekker (`dabfaa8`), men prompten er ellers den samme som i måling 2 |
+| Commit | Commiten med dette skjemaet (står i rapportene) |
+| Kommandoer | **5a røyktest:** `npm run testsett -- --leverandor openai --modell gpt-4.1-mini --del brev --par par-3-regnskap --ganger 1 --pris-inn 3.87 --pris-ut 15.50`. **5b full måling:** samme, uten `--par` og med `--ganger 3`. **5c robusthet:** engangsskriptet fra måling 3 |
+| Leverandør, modell og temperatur | OpenAI, `gpt-4.1-mini`, 0 |
+| Antall kall | Høyst 20: 5a 1 gap og 1 brev, 5b 4 gap og 12 brev, 5c 1 gap og 1 brev |
+| Anslått kostnad og tak | Ca. 0,35 kr. Samlet for 3.2 blir det ca. 1,03 kr. Taket er 3 kr, og målingen stoppes ved 2 kr |
+| Kreditt før | 4,81 USD minus 0,682 kr (målingene 1–4). Ikke lest av på nytt |
+| Godkjent av og tidspunkt | Kevin, 2026-12-01. Stopp ved nye alvorlige avvik i røyktesten |
+| Kriteriet for å bestå | **Den manuelle vurderingen avgjør SM-2:** ingen funn i klasse A eller B i de 12 brevene og i robusthetsbrevet, og ingen tilbakegang på sjekklisten. Indikatorene, kontaktopplysningene, plassholderne og lengden føres, men avgjør ikke resultatet |
+| Avvik fra planen | Røyktesten kjøres på par 3, der funn i klasse B kom i begge målingene |
+
+**Avklart med Sondre 2026-12-01:**
+- Avviket i gap-analysen i par 2 hører til SM-1-svakheten som ble godtatt i retroen, og tas i story 5.1. Brevfeil som kommer fra gap-analysen, skilles fortsatt fra feil som kommer fra brevprompten.
+- **Hvis runde 2 ikke blir bestått:** en ren kodesjekk vurderes først, for eksempel tall, årstall og egennavn som ikke står i CV-en eller annonsen. Et ekstra modellkall som kontrolltrinn må gå gjennom correct-course.
