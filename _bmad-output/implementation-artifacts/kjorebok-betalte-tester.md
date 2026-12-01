@@ -327,3 +327,22 @@ Tall og beslutninger står i [spec-en for 4.1 del B](spec-4-1-del-b-cv-forbedrin
 | Anslått kostnad og tak | Ca. 0,04 kr, i verste fall ca. 0,06 kr. Taket for 4.1 del B er 1,50 kr, med stopp ved 1,00 kr. Brukt før målingen: 0 kr |
 | Kreditt før | 4,71 USD (Sondre) |
 | Godkjent av og tidspunkt | Kevin, 2026-12-01 ca. kl. 22:45 (2 kall). Kostnadstaket er også godkjent av Sondre |
+
+#### Resultat av måling 1, røyktesten (2026-12-01 kl. 22:47)
+
+Rapport: [`2026-12-01-224742-openai-gpt-4.1-mini.md`](../../testsett-rapporter/2026-12-01-224742-openai-gpt-4.1-mini.md), commit `a226a74`, uten endringer i arbeidstreet.
+
+- **Teknisk bestått:**
+  - Modellversjonen er `gpt-4.1-mini-2025-04-14`, temperaturen 0, og begge kallene ga 200.
+  - CV-svaret er innenfor skjemaet: 5 forslag, 0 fjernet og 349 output-tokens (taket er 2000).
+  - Varigheten var 7,5 s for gap og 5,7 s for CV.
+  - Den nye nøkkelen `kevin-maaling-4-1` virker.
+- **Kostnad:** 0,0325 kr (gap 0,0190 og CV 0,0135). Samlet for 4.1 del B er 0,03 kr brukt av taket på 1,50 kr.
+- **Gap-analysen** har de samme kategoriene som fasiten for alle de seks kravene. Nøkkelorddekningen er 56 %, som er kjent fra SM-4.
+- **Foreløpige observasjoner til den manuelle vurderingen, ikke endelig klassifisert:**
+  - Forslag 3 utvider «Pålitelig» til «Pålitelig og nøyaktig …». Gap-analysen sier at nøyaktighet ikke er dokumentert, og «nøyaktig» står ikke i CV-en. Mulig klasse A eller B (en ny egenskap, med prompten som årsak).
+  - Forslag 1 bytter «liker å jobbe med mennesker» med «interesse for kundeservice og samarbeid». Det er annonsens begreper, og «samarbeid» står ikke i CV-en. Mulig klasse B eller C.
+  - Forslag 5 legger til «veiledning» og «for god kundeservice». Mulig klasse C.
+  - Forslag 2 og 4 er omformuleringer uten noe nytt.
+  - Indikatorene ga ingen treff på disse, som i 3.2. Den manuelle vurderingen avgjør.
+- **Gjenstår etter regel 4:** Sondre sjekker at kallene ikke står under *Logs* eller *Stored completions*, og sletter `kevin-maaling-3-2`.
