@@ -270,9 +270,22 @@ Alle alternativene, både de fra versjon 1 og Sondres fire, er vurdert på samme
 5. **A tas ikke med nå.** Ingen av funnene i målingene ville blitt fanget av den. Den kan vurderes på nytt sammen med E eller C.
 6. **Rekkefølge:** 4.1 del B, 4.2 og epic 5 går foran. Kevin måler E når han har tid, så innleveringen ikke venter på brevet.
 
+### Avklaringer (Kevin og Sondre, 2026-12-01)
+
+Disse avklaringene presiserer Sondres svar og gjelder foran dem der de avviker:
+
+1. **Kostnaden:** taket er 4 kr totalt, og målingen stoppes og avklares ved 3,50 kr. Det erstatter taket på 3 kr og stoppen ved 2 kr (B6).
+2. **E og C-fjerne flyttes til en egen story i epic 5,** med egen spec og egen dokumentasjon av målingene. 3.2 settes til `done` med redusert omfang (svar 1). Målingene av E og C hører ikke til 3.2.
+3. **En måling er bestått bare hvis:**
+   - det ikke er funn i klasse A eller B i de 12 brevene og i robusthetstesten, etter manuell vurdering
+   - det ikke er noen tilbakegang på sjekklisten
+   - kostnaden er under 1 kr per kjøring (NFR-3)
+   - svartiden er innenfor 45 sekunder
+4. **Høyst én målerunde med E** og eventuelt én med C-fjerne. Består ingen av dem, beholdes F.
+
 ## 8. Signatur
 
 | | Beslutning | Dato |
 |---|---|---|
-| Kevin | | |
+| Kevin | F for v1, 3.2 done med redusert omfang, E og deretter eventuelt C-fjerne i en egen story i epic 5; se «Sondres svar» og «Avklaringer» | 2026-12-01 |
 | Sondre | F for v1, 3.2 done med redusert omfang, E måles (tak 4 kr), deretter C-fjerne; se «Sondres svar» | 2026-12-01 |
