@@ -292,17 +292,38 @@ Tall og beslutninger står i [spec-en for 4.1 del B](spec-4-1-del-b-cv-forbedrin
 - **Ingen betalte kall er gjort.** Hver måling krever Kevins separate godkjenning med skjemaet under.
 - Sjekkene i «Før målingen» gjøres på nytt rett før røyktesten (kreditt, priser, nøkkel, ren arbeidskopi, tørrkjøring og inndata).
 
+### Sjekkene før røyktesten (4.1 del B, 2026-12-01)
+
+| # | Resultat |
+|---|---|
+| 1 | 4,71 USD, oppgitt av Sondre 2026-12-01 |
+| 2 | `gpt-4.1-mini`: 0,40 USD inn og 1,60 USD ut per million tokens, lest 2026-12-01 og uendret. Med ca. 9,7 kr per USD gir det 3,87 og 15,50 kr |
+| 3 | Den nye nøkkelen `kevin-maaling-4-1` er lagt inn i `.env.local` (Sondre og Kevin). `OPENAI_API_KEY` er satt, og filen er ignorert av git og har aldri vært sporet. Verdien er ikke lest eller vist. Sondre sletter `kevin-maaling-3-2` når røyktesten viser at den nye nøkkelen virker |
+| 4 | Testene for `store: false` består (255 tester i `src/lib/llm`, 6 av dem om `store`) |
+| 5 | Grenen er `story-4.1-del-b-maaling`. Koden er den samme som i `main` `e1ec2ec` (PR #65). Arbeidstreet er rent etter commiten med denne oppdateringen |
+| 6 | Tørrkjøringene med `--mock` ga 0 feil: røyktesten 2 kjøringer, full måling 16 og robusthet 2 (kjøreren ligger utenfor repoet og bruker `del: "cv"`) |
+| 7 | `par-1-butikk-bank/cv.txt` (139 ord), `annonse.txt` (101 ord) og `robusthet/annonse-med-instruks.txt` (126 ord) er kontrollert. Det er riktige og fiktive filer |
+| 8 | Skjemaet under er godkjent av Kevin 2026-12-01 |
+
+**Kontrollene hos OpenAI etter 3.2** (Sondre, 2026-12-01):
+- Forbruket i dag var 0,10 USD, som stemmer omtrent med 1,02 kr i rapportene.
+- «Last used» for `kevin-maaling-3-2` er 1. desember.
+- Det er ingen nye oppføringer under *Logs*.
+- *Stored completions* er ikke eksplisitt bekreftet. Det sjekkes etter røyktesten (regel 4).
+
+**Kostnadstaket** på 1,50 kr, med stopp og avklaring ved 1,00 kr, er godkjent av Kevin og Sondre.
+
 ### Måling 1 (4.1 del B): røyktest
 
 | Felt | Verdi |
 |---|---|
-| Dato og klokkeslett | |
+| Dato og klokkeslett | 2026-12-01, rett etter godkjenningen |
 | Formål | Røyktest |
 | Endringen siden forrige måling (én) | Første måling av CV-forbedringene |
-| Commit | |
-| Kommando (ordrett, uten nøkkel) | |
+| Commit | Den siste på `story-4.1-del-b-maaling` (koden er lik `e1ec2ec`). Den fulle hashen står i rapporten |
+| Kommando (ordrett, uten nøkkel) | `npm run testsett -- --leverandor openai --modell gpt-4.1-mini --del cv --par par-1-butikk-bank --ganger 1 --pris-inn 3.87 --pris-ut 15.50` |
 | Leverandør, modell og temperatur | OpenAI, `gpt-4.1-mini`, 0 |
 | Antall kall (gap og CV hver for seg) | 1 gap og 1 CV |
-| Anslått kostnad og tak | ca. 0,04 kr. Taket for 4.1 del B er 1,50 kr, med stopp ved 1,00 kr |
-| Kreditt før | |
-| Godkjent av og tidspunkt | |
+| Anslått kostnad og tak | Ca. 0,04 kr, i verste fall ca. 0,06 kr. Taket for 4.1 del B er 1,50 kr, med stopp ved 1,00 kr. Brukt før målingen: 0 kr |
+| Kreditt før | 4,71 USD (Sondre) |
+| Godkjent av og tidspunkt | Kevin, 2026-12-01 ca. kl. 22:45 (2 kall). Kostnadstaket er også godkjent av Sondre |
