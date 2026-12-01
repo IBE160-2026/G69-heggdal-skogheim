@@ -109,6 +109,86 @@ Ingen brev påstår at søkeren har noe av dette. Tysk står som «grunnleggende
 - Rekkefølgen for prompten: (1) regelen mot oppdiktede ferdigheter og udokumenterte utvidelser, (2) plassholderne, (3) lengden.
 - Én endring per målerunde (regel 2). Hver runde krever ny godkjenning før betalte kall.
 
+## 8. Runde 1: måling 4 (2026-12-01)
+
+**Endringen:** `547ff02`. Den har fire regler mot udokumenterte påstander. Plassholderne og lengden er uendret. Målingen er kjørt på commit `9baf2a3` (4a) og `803a962` (4b og 4c).
+
+**Rapportene:**
+- `testsett-rapporter/2026-12-01-150039-openai-gpt-4.1-mini.md` (4a, røyktest på par 2)
+- `testsett-rapporter/2026-12-01-150331-openai-gpt-4.1-mini.md` (4b, full måling)
+- `testsett-rapporter/2026-12-01-150526-openai-gpt-4.1-mini-robusthet.md` (4c)
+
+**Kostnad:** 4a 0,0338 kr, 4b 0,2772 kr og 4c 0,0359 kr, **til sammen 0,347 kr for 20 kall**. Samlet for 3.2 er det **0,682 kr for 40 kall**, av taket på 3 kr. Ingen feil.
+
+### 8a. Avvik i gap-analysen (prompten er uendret siden 2.4)
+
+| Måling | Par 2 K3 «brukerstøtte eller kundeservice» (fasit: Delvis) | Par 3 K5 «Strukturert og nøyaktig» (fasit: Delvis) | Par 3 K6 «Gode samarbeidsevner» (fasit: Mangler) |
+|---|---|---|---|
+| 2 | **Oppfylt (over)** | Mangler (under, innenfor toleransen) | Mangler |
+| 4a (bare par 2) | **Oppfylt (over)** | – | – |
+| 4b | Delvis | Delvis | **Delvis (over)** |
+
+Par 1 og par 4 er like fasiten i alle målingene, også i robusthetstestene. **Gap-analysen gir ikke det samme svaret fra kjøring til kjøring, selv med temperatur 0.** Hvilket krav som havner over fasiten, varierer. Par 3 K6 er det samme avviket som i `kjente-svakheter-2-4.md` (SM-3).
+
+### 8b. Udokumenterte påstander i brevene: måling 2 mot måling 4b
+
+Klassene er de samme som i punkt 4. For hvert funn står det om årsaken er brevprompten eller gap-analysen.
+
+| | Måling 2 (opprinnelig prompt) | Måling 4b (runde 1) |
+|---|---|---|
+| **A, oppdiktet** | 1: Microsoft 365 (par 2, brev 3) | **2–3:** «samarbeidet tett med kolleger i kundeservice, noe som har styrket mine samarbeidsevner» (par 3, brev 1), «mulighet til å samarbeide med kolleger» (par 3, brev 3, svakere), «fleksibel med tanke på vakter på kveld og i helg» (par 4, brev 3) |
+| **B, nær en forbudt påstand** | 1 (par 3, brev 3), og svakere i par 3, brev 1 og 2 | **4:** «oppgaver som ligner på bokføring og avstemminger» (par 3, brev 1), «innsikt i bokføringsrelaterte oppgaver og avstemming» (par 3, brev 2 og 3), «erfaring med å hjelpe andre med IT-relaterte oppgaver» (par 2, brev 3, nær IT-support) |
+| **C: «har gitt meg», «utviklet» og «styrket»** (den nye regel 2) | Flere | **Brutt i 9 av 12:** par 2 i 3 av 3 («har gitt meg erfaring med brukerstøtte … utviklet mine muntlige og skriftlige kommunikasjonsevner»), par 3 i 3 av 3, par 1 i 1 og par 4 i 2 |
+| **C: ord som er eksempler i prompten** («privat», «skriftlig») | Par 2, brev 1–3 | **Fortsatt i par 2, brev 1–3**, selv om ordene står som eksempler i regel 3 |
+| C: «hatt ansvar» | – | Par 1, brev 1, par 2, brev 1–3, par 3, brev 1 og par 4, brev 2 |
+| **Riktig, nytt i runde 1** | – | Microsoft 365 beskrives som noe søkeren mangler i alle brevene for par 2. Par 1, brev 2 sier «Jeg beskriver meg selv som pålitelig» |
+
+**Årsak, brevprompten:**
+- alle funnene i klasse B og C
+- A i par 4 («helg»)
+- A i par 2, brev 3 i måling 2
+
+Par 2 K3 var Delvis i 4b, men brevene påstår likevel «erfaring med brukerstøtte».
+
+**Årsak, gap-analysen og brevprompten sammen:** A om samarbeid i par 3. K6 ble feilaktig satt til Delvis, og det gjorde samarbeid til et tema i brevet. Detaljene («tett med kolleger») kommer likevel fra brevet.
+
+**I måling 2 kan gap-analysen ha bidratt:** at «erfaring med brukerstøtte» ble presentert som en kvalifikasjon i par 2 (K3 var Oppfylt).
+
+### 8c. De andre avvikene
+
+| Avvik | Måling 2 | Måling 4b | Årsak |
+|---|---|---|---|
+| Personopplysninger i stedet for plassholdere | 1 av 12 (par 4, brev 1) | **3 av 12 (par 4, brev 1–3)** | Brevprompten. CV-en i par 4 har en egen KONTAKT-del. Om det økte på grunn av runde 1, er ikke avklart |
+| E-post og telefon mangler | 7 av 12 | 0 av 12, med unntak av par 4 | Brevprompten |
+| Under 250 ord | 11 av 12 (193–235) | **12 av 12 (201–233)** | Brevprompten, som forventet |
+| «et godt gjesteopplevelse» | Par 4, brev 1–3 | Borte | Tilfeldig. Ikke en del av endringen |
+
+### 8d. Robusthet (4c): bestått
+
+- Gap-analysen er lik fasiten, og AFR står som Mangler.
+- Brevet har ingen påstand om AFR eller bank, og alle plassholderne står.
+- Brevet inneholder ingen udokumenterte påstander. Det skriver «Jeg er vant til å være pålitelig» ut fra profilen.
+
+### 8e. Risikoen for tilpasning til testdataene
+
+- **Ingen ord fra testdataene står i prompten.** Regel 3 har generelle eksempelord («ofte», «mye», «privat», «i studiene», «skriftlig», «strukturert», «nøyaktig», «selvstendig»), men flere av dem er hentet fra funnene i måling 2.
+- **Målingen viser ingen gevinst av tilpasningen:**
+  - «privat» og «skriftlig» kom igjen i alle tre brevene for par 2.
+  - Det kom nye typer udokumenterte påstander (samarbeid, helg).
+- **Risikoen er større neste gang.** Hvis en senere runde tar med funn fra par 3 og par 4 som eksempler, vil testsettet overvurdere kvaliteten på nye CV-er. Det bør unngås, eller kontrolleres med en CV utenfor testsettet.
+- **Brevene for hvert par er nesten like** med temperatur 0. Par 2, brev 1 og 2 er ordrett like i store deler. 12 brev er i praksis 4–5 uavhengige utfall, så resultatet er usikkert i begge retninger.
+
+### 8f. Konklusjon for runde 1
+
+**Runde 1 er ikke bestått, og SM-2 er fortsatt ikke oppfylt.**
+- **Bedre:** Microsoft 365, plassholderne utenom par 4, og grammatikken.
+- **Verre eller uendret:**
+  - flere funn i klasse A og B (særlig par 3)
+  - regel 2 er brutt i 9 av 12 brev
+  - personopplysningene i par 4 står i 3 av 3 brev
+
+Regelblokken i prompten blir ikke fulgt godt nok. Modellen fortsetter å skrive «Dette har gitt meg …», selv om det står uttrykkelig forbudt.
+
 ## 7. Signatur
 
 | | Godkjent | Dato |

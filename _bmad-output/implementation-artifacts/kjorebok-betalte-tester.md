@@ -197,3 +197,14 @@ Tørrkjøringen med `--mock` 2026-12-01 ga 200 for både gap og brev. Innholdet 
 - **Målingene 4b og 4c er ikke kjørt.** Det gjenstår 18 godkjente kall. Kevin avgjør om de skal kjøres.
 
 - **Kevin 2026-12-01:** alternativ 1 er valgt, og 4b og 4c kjøres (de resterende 18 kallene). Avviket i gap-analysen føres i vurderingen. Felles dokumenter endres ikke før det er avklart med Sondre.
+
+#### Resultat av 4b og 4c (2026-12-01, 15:03 og 15:05)
+
+| Måling | Rapport | Kall | Feil | Kostnad |
+|---|---|---|---|---|
+| 4b Full måling | `testsett-rapporter/2026-12-01-150331-openai-gpt-4.1-mini.md` (commit `803a962`) | 4 gap og 12 brev | 0 | 0,2772 kr |
+| 4c Robusthet | `testsett-rapporter/2026-12-01-150526-openai-gpt-4.1-mini-robusthet.md` (commit `803a962`) | 1 gap og 1 brev | 0 | 0,0359 kr |
+
+- **Måling 4** kostet 0,347 kr for 20 kall. **Samlet for 3.2 er det 0,682 kr for 40 kall**, av taket på 3 kr. Stoppen ved 2 kr er ikke nådd. Alle de godkjente kallene er brukt.
+- **Runde 1 er ikke bestått.** Se punkt 8 i [vurdering-3-2-brev.md](vurdering-3-2-brev.md). Robustheten er bestått.
+- Prompten, plassholderne og lengden er ikke endret etter målingen. Neste runde krever ny godkjenning.
