@@ -25,7 +25,7 @@ describe("reducer", () => {
         cvFil: null,
         demoVarsel: null,
         kjoring: null,
-        resultatdeler: { gap: null, brev: null, cv: null },
+        resultatdeler: { gap: null, brev: null, cv: null, ats: null },
         gapVersjon: 0,
         kjoringTeller: 0,
       },

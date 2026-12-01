@@ -1,3 +1,4 @@
+import { atsForslagListe } from "@/lib/kontrakt/ats";
 import { soknadsbrev } from "@/lib/kontrakt/brev";
 import { cvForbedringer } from "@/lib/kontrakt/cv";
 import { feilSvar, type Feilkode } from "@/lib/kontrakt/feil";
@@ -10,7 +11,12 @@ export type GenereringSvar<R extends GenerertResultatdel = GenerertResultatdel> 
   | { ok: true; data: ResultatdelData[R] }
   | { ok: false; feilkode: Feilkode };
 
-const SKJEMA = { gap: gapAnalyse, brev: soknadsbrev, cv: cvForbedringer } as const;
+const SKJEMA = {
+  gap: gapAnalyse,
+  brev: soknadsbrev,
+  cv: cvForbedringer,
+  ats: atsForslagListe,
+} as const;
 
 function erAvbrudd(feil: unknown, signal: AbortSignal): boolean {
   return (

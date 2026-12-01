@@ -1,0 +1,39 @@
+{
+  "forslag": [
+    {
+      "type": "overskrift",
+      "gjelder": "VERV OG FRIVILLIG ARBEID",
+      "nokkelord": null,
+      "forslag": "Endre overskriften «VERV OG FRIVILLIG ARBEID» til «Frivillig arbeid», og la kassererrollen stå som stilling under den.",
+      "hvorfor": "Et ATS kjenner lettere igjen vanlige seksjonsnavn, og da blir kassererrollen lest som erfaring og ikke som løs tekst."
+    },
+    {
+      "type": "linje",
+      "gjelder": "Butikkmedarbeider (deltid, ca. 12 timer i uken), Fjordkroken Dagligvare, Molde",
+      "nokkelord": null,
+      "forslag": "Sett stillingstittel, arbeidsgiver og periode på hver sin linje: «Butikkmedarbeider», «Fjordkroken Dagligvare, Molde» og «2023–nå, deltid, ca. 12 timer i uken».",
+      "hvorfor": "Et ATS leser stilling, arbeidsgiver og periode som egne felt og blander dem lettere når alt står på én linje."
+    },
+    {
+      "type": "linje",
+      "gjelder": "Betjente kasse og tok imot kontanter og kortbetaling",
+      "nokkelord": "kontanthåndtering",
+      "forslag": "Bruk ordet fra annonsen i punktet: «Kontanthåndtering i kassen: tok imot kontanter og kortbetaling».",
+      "hvorfor": "Erfaring med kontanthåndtering er et krav i annonsen, og et ATS som søker etter akkurat det ordet, finner det ikke i CV-en nå."
+    },
+    {
+      "type": "nokkelord",
+      "gjelder": "kundeorientert",
+      "nokkelord": "kundeorientert",
+      "forslag": "Bruk ordet i profilen, der du skriver at du liker å jobbe med mennesker: «Kundeorientert økonomistudent i 2. år som liker å jobbe med mennesker».",
+      "hvorfor": "CV-en viser at du er kundeorientert gjennom jobben i butikken, men et ATS finner ikke ordet fordi det ikke står der."
+    },
+    {
+      "type": "linje",
+      "gjelder": "Språk: norsk (morsmål), engelsk (godt)",
+      "nokkelord": null,
+      "forslag": "Gi språkene en egen overskrift, «Språk», med ett språk per linje: «Norsk – morsmål» og «Engelsk – godt».",
+      "hvorfor": "Et ATS leser språk fra en egen seksjon, og under «Ferdigheter» kan de bli lest som én ferdighet."
+    }
+  ]
+}

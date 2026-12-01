@@ -4,6 +4,7 @@ import { createMistral } from "@ai-sdk/mistral";
 
 import {
   analyseGapMed,
+  foreslaAtsIkkeBygget,
   foreslaCvForbedringerIkkeBygget,
   skrivSoknadsbrevMed,
 } from "./felles";
@@ -55,5 +56,6 @@ export function lagMistralKlient(apiKey: string, modell: string): LlmKlient {
     analyseGap: (inndata) => analyseGapMed(mistral(modell), valg, inndata),
     skrivSoknadsbrev: (inndata) => skrivSoknadsbrevMed(mistral(modell), valg, inndata),
     foreslaCvForbedringer: foreslaCvForbedringerIkkeBygget,
+    foreslaAts: foreslaAtsIkkeBygget,
   };
 }

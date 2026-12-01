@@ -390,3 +390,23 @@ describe("adapterne for CV-forbedringer", () => {
     expect(generer).not.toHaveBeenCalled();
   });
 });
+
+describe("adapterne for ATS-forslag", () => {
+  it.each([
+    ["Mistral", { MISTRAL_API_KEY: "x" }],
+    ["OpenAI", { LLM_LEVERANDOR: "openai", OPENAI_API_KEY: "x" }],
+  ])("AD-3: %s kaster til del B av story 4.2 og kaller ikke språkmodellen", async (_navn, env) => {
+    const klient = lagEkteKlient(env);
+
+    expect(klient.foreslaAts).toBeTypeOf("function");
+    await expect(
+      klient.foreslaAts!({
+        cvTekst: "CV",
+        annonse: "Annonse",
+        gap: { krav: [], nokkelord: [] },
+        signal: new AbortController().signal,
+      }),
+    ).rejects.toThrow("del B av story 4.2");
+    expect(generer).not.toHaveBeenCalled();
+  });
+});

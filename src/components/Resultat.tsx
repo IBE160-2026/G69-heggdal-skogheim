@@ -4,6 +4,7 @@ import { ChevronDown, CircleAlert, Loader2 } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
+import { AtsFane } from "@/components/AtsFane";
 import { BrevFane } from "@/components/BrevFane";
 import { CvFane } from "@/components/CvFane";
 import { CV_FELT_ID, VELG_CV_ID } from "@/components/CvPanel";
@@ -43,7 +44,7 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/components/ui/tabs";
-import { BREV_FOR_EGEN_CV, CV_FOR_EGEN_CV } from "@/lib/okt/brevFlagg";
+import { ATS_FOR_EGEN_CV, BREV_FOR_EGEN_CV, CV_FOR_EGEN_CV } from "@/lib/okt/brevFlagg";
 import { useOkt } from "@/lib/okt/OktProvider";
 import {
   FANENAVN,
@@ -80,11 +81,12 @@ const GAP_FANER: {
 }[] = [
   { del: "brev", Fane: BrevFane, forEgenCv: () => BREV_FOR_EGEN_CV },
   { del: "cv", Fane: CvFane, forEgenCv: () => CV_FOR_EGEN_CV },
+  { del: "ats", Fane: AtsFane, forEgenCv: () => ATS_FOR_EGEN_CV },
 ];
 
 // Resultatsiden (UX-DR9, UX-DR10). Fanene er gap-analysen, søknadsbrevet (story 3.1 og
-// 3.2) og CV-forbedringene (story 4.1). Toppfeltet har *Endre CV-tekst* og *Ny analyse*
-// (FR-3, FR-21), under 640 px i menyen «Valg».
+// 3.2), CV-forbedringene (story 4.1) og ATS-forslagene (story 4.2). Toppfeltet har
+// *Endre CV-tekst* og *Ny analyse* (FR-3, FR-21), under 640 px i menyen «Valg».
 export function Resultat() {
   const { tilstand, dispatch } = useOkt();
   const overskrift = useRef<HTMLHeadingElement>(null);
@@ -100,7 +102,7 @@ export function Resultat() {
   // FR-19: under en ny generering ligger den forrige analysen bare i tilstanden.
   const analyse = synligResultat(gap);
   const redigert = visesRedigert(gap);
-  // Søknadsbrevet og CV-forbedringene vises alltid for eksempelet. For egen CV styres de
+  // Delene som bygger på gap, vises alltid for eksempelet. For egen CV styres de
   // av flagget til hver fane (`forEgenCv`), som er skrudd av til målingene er bestått.
   const erEksempel = tilstand.innhold.kjoring?.erEksempel === true;
   const synlige = GAP_FANER.filter(({ forEgenCv }) => erEksempel || forEgenCv());

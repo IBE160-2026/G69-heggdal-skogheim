@@ -18,8 +18,8 @@ import {
 } from "@/lib/okt/tilstand";
 
 // Det som er felles for fanene som bygger på gap-analysen (*Søknadsbrev*,
-// *CV-forbedringer*): bestilling ved første visning, venting på gap, feil i gap,
-// utdatert-banneret og varselet om feil i bakgrunnen (UX-DR19, UX-DR21, UX-DR23).
+// *CV-forbedringer*, *ATS-forslag*): bestilling ved første visning, venting på gap, feil
+// i gap, utdatert-banneret og varselet om feil i bakgrunnen (UX-DR19, UX-DR21, UX-DR23).
 // All tekst fra API-et vises som ren tekst (NFR-9): bare som barn i JSX, aldri som HTML.
 
 export const VENTER_PAA_GAP = "Venter på gap-analysen …";
@@ -31,18 +31,21 @@ export const BASERT_PAA_FORRIGE = "Basert på forrige analyse.";
 export const LAGER: Record<GapAvhengigDel, string> = {
   brev: "Skriver søknadsbrevet …",
   cv: "Lager CV-forbedringer …",
+  ats: "Lager ATS-forslag …",
 };
 
 // UX-DR23: varselet over fanene når delen feiler mens en annen fane er åpen.
 export const FEILET_I_BAKGRUNNEN: Record<GapAvhengigDel, string> = {
   brev: "Søknadsbrevet kunne ikke lages. Åpne fanen for å prøve igjen.",
   cv: "CV-forbedringer kunne ikke lages. Åpne fanen for å prøve igjen.",
+  ats: "ATS-forslag kunne ikke lages. Åpne fanen for å prøve igjen.",
 };
 
 // Id-en til utdatert-banneret, som beskriver knappen i det.
 const UTDATERT_ID: Record<GapAvhengigDel, string> = {
   brev: "soknadsbrev-utdatert",
   cv: "cv-forbedringer-utdatert",
+  ats: "ats-forslag-utdatert",
 };
 
 // Hva fanen viser før delen er ferdig. En del som er bestilt, venter på gap-analysen.

@@ -4,6 +4,7 @@ import { createOpenAI } from "@ai-sdk/openai";
 
 import {
   analyseGapMed,
+  foreslaAtsIkkeBygget,
   foreslaCvForbedringerIkkeBygget,
   skrivSoknadsbrevMed,
 } from "./felles";
@@ -25,5 +26,6 @@ export function lagOpenAiKlient(apiKey: string, modell: string): LlmKlient {
     analyseGap: (inndata) => analyseGapMed(openai(modell), OPENAI_VALG, inndata),
     skrivSoknadsbrev: (inndata) => skrivSoknadsbrevMed(openai(modell), OPENAI_VALG, inndata),
     foreslaCvForbedringer: foreslaCvForbedringerIkkeBygget,
+    foreslaAts: foreslaAtsIkkeBygget,
   };
 }

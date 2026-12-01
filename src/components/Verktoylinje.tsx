@@ -4,6 +4,7 @@ import { Copy, RefreshCw } from "lucide-react";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 
+import { atsSomTekst } from "@/components/atsTekst";
 import { cvSomTekst } from "@/components/cvTekst";
 import { gapSomTekst } from "@/components/gapTekst";
 import {
@@ -55,6 +56,14 @@ const DELER: {
     tekst: (tilstand) => {
       const forbedringer = synligResultat(tilstand.innhold.resultatdeler.cv);
       return forbedringer ? cvSomTekst(forbedringer) : null;
+    },
+  },
+  // FR-17, FR-18: ATS-forslagene slik de står etter redigering.
+  ats: {
+    tittel: "Lage nye ATS-forslag?",
+    tekst: (tilstand) => {
+      const forslag = synligResultat(tilstand.innhold.resultatdeler.ats);
+      return forslag ? atsSomTekst(forslag) : null;
     },
   },
 };
