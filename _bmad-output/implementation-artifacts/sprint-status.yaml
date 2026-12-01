@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-03-2026 14:28
-last_updated: 12-01-2026 15:20
+last_updated: 12-01-2026 15:45
 project: G69-heggdal-skogheim
 project_key: NOKEY
 tracking_system: file-system
@@ -58,7 +58,7 @@ development_status:
   epic-3: in-progress
   3-1-soknadsbrevet-for-demoeksempelet: done
   3-2-ekte-soknadsbrev-som-ikke-dikter-opp: in-progress
-  3-3-redigere-kopiere-og-lage-soknadsbrevet-paa-nytt: review
+  3-3-redigere-kopiere-og-lage-soknadsbrevet-paa-nytt: done
   epic-3-retrospective: optional
 
   epic-4: backlog
