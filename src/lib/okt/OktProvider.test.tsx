@@ -331,7 +331,7 @@ describe("startGenerering for brevet", () => {
       okt.dispatch({ type: "kravRedigert", indeks: 0, felt: "tekst", verdi: "Redigert krav" }),
     );
 
-    act(() => okt.dispatch({ type: "brevBestilt" }));
+    act(() => okt.dispatch({ type: "delBestilt", resultatdel: "brev" }));
     await vent();
 
     expect(brevKall(mock)).toHaveLength(1);
@@ -361,7 +361,7 @@ describe("startGenerering for brevet", () => {
     act(() => okt.dispatch({ type: "eksempelValgt" }));
     await vent();
 
-    act(() => okt.dispatch({ type: "brevBestilt" }));
+    act(() => okt.dispatch({ type: "delBestilt", resultatdel: "brev" }));
     await vent();
     expect(brevKall(mock)).toHaveLength(0);
     expect(okt.tilstand.innhold.resultatdeler.brev?.status).toBe("venter");
@@ -383,7 +383,7 @@ describe("startGenerering for brevet", () => {
     monterMed(mock);
     act(() => okt.dispatch({ type: "eksempelValgt" }));
     await vent();
-    act(() => okt.dispatch({ type: "brevBestilt" }));
+    act(() => okt.dispatch({ type: "delBestilt", resultatdel: "brev" }));
     act(() => okt.startGenerering("brev"));
     await vent();
 
@@ -411,7 +411,7 @@ describe("startGenerering for brevet", () => {
     monterMed(mock);
     act(() => okt.dispatch({ type: "eksempelValgt" }));
     await vent();
-    act(() => okt.dispatch({ type: "brevBestilt" }));
+    act(() => okt.dispatch({ type: "delBestilt", resultatdel: "brev" }));
     await vent();
     expect(okt.tilstand.innhold.resultatdeler.brev?.status).toBe("genererer");
 
@@ -432,7 +432,7 @@ describe("startGenerering for brevet", () => {
     monterMed(mock);
     act(() => okt.dispatch({ type: "eksempelValgt" }));
     await vent();
-    act(() => okt.dispatch({ type: "brevBestilt" }));
+    act(() => okt.dispatch({ type: "delBestilt", resultatdel: "brev" }));
     await vent();
 
     expect(okt.tilstand.innhold.resultatdeler.brev).toMatchObject({
@@ -465,7 +465,7 @@ describe("startGenerering for brevet", () => {
     monterMed(mock);
     act(() => okt.dispatch({ type: "eksempelValgt" }));
     await vent();
-    act(() => okt.dispatch({ type: "brevBestilt" }));
+    act(() => okt.dispatch({ type: "delBestilt", resultatdel: "brev" }));
     await vent();
     expect(okt.tilstand.innhold.resultatdeler.brev?.status).toBe("ferdig");
 
@@ -509,7 +509,7 @@ describe("startGenerering for brevet", () => {
     monterMed(mock);
     act(() => okt.dispatch({ type: "eksempelValgt" }));
     await vent();
-    act(() => okt.dispatch({ type: "brevBestilt" }));
+    act(() => okt.dispatch({ type: "delBestilt", resultatdel: "brev" }));
     await vent();
     act(() => okt.startGenerering("gap"));
     await vent();
@@ -531,7 +531,7 @@ describe("startGenerering for brevet", () => {
     monterMed(mock);
     act(() => okt.dispatch({ type: "eksempelValgt" }));
     await vent();
-    act(() => okt.dispatch({ type: "brevBestilt" }));
+    act(() => okt.dispatch({ type: "delBestilt", resultatdel: "brev" }));
     await vent();
     act(() => okt.startGenerering("gap"));
     await vent();
@@ -561,7 +561,7 @@ describe("startGenerering for brevet", () => {
     monterMed(mock);
     act(() => okt.dispatch({ type: "eksempelValgt" }));
     await vent();
-    act(() => okt.dispatch({ type: "brevBestilt" }));
+    act(() => okt.dispatch({ type: "delBestilt", resultatdel: "brev" }));
     await vent();
     act(() => okt.startGenerering("brev"));
     await vent();
@@ -582,7 +582,7 @@ describe("startGenerering for brevet", () => {
     monterMed(mock);
     act(() => okt.dispatch({ type: "eksempelValgt" }));
     await vent();
-    act(() => okt.dispatch({ type: "brevBestilt" }));
+    act(() => okt.dispatch({ type: "delBestilt", resultatdel: "brev" }));
     await vent();
     act(() => okt.startGenerering("brev"));
     await vent();

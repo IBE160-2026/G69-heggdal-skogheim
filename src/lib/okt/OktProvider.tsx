@@ -16,6 +16,8 @@ import { lagGapGrunnlag } from "./brev";
 import { hentGenerering } from "./generer";
 import { hentStatus } from "./status";
 import {
+  erGapAvhengig,
+  GAP_AVHENGIGE,
   genererer,
   reducer,
   startTilstand as standardTilstand,
@@ -70,19 +72,20 @@ export function OktProvider({
 
   // AD-6: bare denne funksjonen sender requester. En generering som allerede går for
   // samme kjøring, startes ikke på nytt (også i StrictMode). En generering for en
-  // gammel kjøring avbrytes. Brevet starter når gap-analysen er ferdig, eller fra den
-  // forrige analysen når en ny har feilet. Venter eller genereres gap-analysen, venter
-  // brevet og starter av seg selv etterpå (deferred 3.1). Grunnlaget bygges fra
-  // `generert` for gap, aldri fra `redigert` (FR-18).
+  // gammel kjøring avbrytes. En del som bygger på gap (brevet, CV-forbedringene), starter
+  // når gap-analysen er ferdig, eller fra den forrige analysen når en ny har feilet.
+  // Venter eller genereres gap-analysen, venter delen og starter av seg selv etterpå
+  // (deferred 3.1). Grunnlaget bygges fra `generert` for gap, aldri fra `redigert`
+  // (FR-18).
   const startGenerering = useCallback((resultatdel: GenerertResultatdel) => {
     const { kjoring, gapVersjon: forrige, resultatdeler } = sist.current.innhold;
     if (!kjoring) return;
 
     const gap = resultatdeler.gap;
     let grunnlag;
-    if (resultatdel === "brev") {
+    if (erGapAvhengig(resultatdel)) {
       if (genererer(gap)) {
-        dispatch({ type: "brevVenterPaaGap" });
+        dispatch({ type: "venterPaaGap", resultatdel });
         return;
       }
       if (!gap?.generert) return;
@@ -97,12 +100,12 @@ export function OktProvider({
     const denne: Aktiv = { kjoring, kontroller };
     aktive.current[resultatdel] = denne;
 
-    // For gap en ny versjon. For brevet `gapVersjon` til gap-delen nå: versjonen
-    // grunnlaget kommer fra, bortsett fra når en ny gap-analyse har feilet. Da bygges
-    // grunnlaget fra den forrige analysen, men brevet får versjonen som feilet. Det er
-    // ufarlig: banneret sammenligner bare med en senere gap-analyse som lyktes, og den
+    // For gap en ny versjon. For en del som bygger på gap, `gapVersjon` til gap-delen nå:
+    // versjonen grunnlaget kommer fra, bortsett fra når en ny gap-analyse har feilet. Da
+    // bygges grunnlaget fra den forrige analysen, men delen får versjonen som feilet. Det
+    // er ufarlig: banneret sammenligner bare med en senere gap-analyse som lyktes, og den
     // har alltid en høyere versjon.
-    const gapVersjon = resultatdel === "brev" ? gap!.gapVersjon : forrige + 1;
+    const gapVersjon = erGapAvhengig(resultatdel) ? gap!.gapVersjon : forrige + 1;
     // R7: hver request får sitt eget nummer, så `gjelder` alene forkaster gamle svar.
     foresporsler.current += 1;
     const merke = {
@@ -137,7 +140,11 @@ export function OktProvider({
 
   const { kjoring } = tilstand.innhold;
   const gapStatus = tilstand.innhold.resultatdeler.gap?.status;
-  const brevStatus = tilstand.innhold.resultatdeler.brev?.status;
+  // Delene som bygger på gap og venter, som én streng, så effekten bare kjører når de
+  // endres.
+  const venterPaaGap = GAP_AVHENGIGE.filter(
+    (del) => tilstand.innhold.resultatdeler[del]?.status === "venter",
+  ).join(" ");
   const gapHarAnalyse = tilstand.innhold.resultatdeler.gap?.generert != null;
 
   // En ny kjøring starter gap-analysen. Uten kjøring avbrytes det som går. Effekten har
@@ -160,15 +167,17 @@ export function OktProvider({
     if (gapStatus === "venter") startGenerering("gap");
   }, [kjoring, gapStatus, startGenerering]);
 
-  // UX-DR19: et brev som venter, starter av seg selv når gap-analysen er ferdig. Har en
-  // ny gap-analyse feilet, starter det fra den forrige analysen (FR-19), så det ikke
-  // blir stående fast.
+  // UX-DR19: en del som bygger på gap og venter, starter av seg selv når gap-analysen er
+  // ferdig. Har en ny gap-analyse feilet, starter den fra den forrige analysen (FR-19),
+  // så den ikke blir stående fast.
   useEffect(() => {
-    if (brevStatus !== "venter") return;
+    if (!venterPaaGap) return;
     if (gapStatus === "ferdig" || (gapStatus === "feil" && gapHarAnalyse)) {
-      startGenerering("brev");
+      for (const del of GAP_AVHENGIGE) {
+        if (venterPaaGap.split(" ").includes(del)) startGenerering(del);
+      }
     }
-  }, [brevStatus, gapStatus, gapHarAnalyse, startGenerering]);
+  }, [venterPaaGap, gapStatus, gapHarAnalyse, startGenerering]);
 
   const verdi = useMemo(
     () => ({ tilstand, dispatch, startGenerering }),

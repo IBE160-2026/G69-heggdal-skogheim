@@ -5,9 +5,11 @@ import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } fr
 import { normaliser } from "@/lib/kjerne/demo";
 import { DEMO_ANNONSE, DEMO_CV } from "@/lib/kontrakt/demo";
 import { soknadsbrev } from "@/lib/kontrakt/brev";
+import { cvForbedringer } from "@/lib/kontrakt/cv";
 import { gapAnalyse, type GapGrunnlag } from "@/lib/kontrakt/gap";
 import type { LlmKlient } from "@/lib/llm/klient";
 import brevJson from "@/lib/llm/demo-svar/brev.json";
+import cvJson from "@/lib/llm/demo-svar/cv.json";
 import { mockKlient } from "@/lib/llm/mock";
 
 import { generer, type Klienter, LISTETEGN_FORST, LLM_TIDSGRENSE_MS } from "./generer";
@@ -44,7 +46,7 @@ function klientMed(svar: unknown, kast?: Error): LlmKlient {
     if (kast) throw kast;
     return { svar, inputTokens: 120, outputTokens: 80 };
   });
-  return { analyseGap: kall, skrivSoknadsbrev: kall };
+  return { analyseGap: kall, skrivSoknadsbrev: kall, foreslaCvForbedringer: kall };
 }
 
 function klienter(ekte: LlmKlient = klientMed(null)): Klienter {
@@ -52,6 +54,7 @@ function klienter(ekte: LlmKlient = klientMed(null)): Klienter {
     mock: {
       analyseGap: vi.fn(mockKlient.analyseGap),
       skrivSoknadsbrev: vi.fn(mockKlient.skrivSoknadsbrev),
+      foreslaCvForbedringer: vi.fn(mockKlient.foreslaCvForbedringer!),
     },
     ekte,
   };
@@ -239,7 +242,7 @@ describe("generer for gap", () => {
 });
 
 describe("generer for andre resultatdeler", () => {
-  it.each(["cv", "ats", "ukjent"])(
+  it.each(["ats", "ukjent"])(
     "AD-5: %s gir ugyldig_inndata",
     async (resultatdel) => {
       const svar = await generer(
@@ -967,5 +970,168 @@ describe("generer for brev", () => {
     expect(nettverk).toHaveBeenCalledTimes(1);
     expect(String(nettverk.mock.calls[0]?.[0] ?? "")).toContain("mistral");
     expect(svar).toEqual({ status: 502, json: { feil: { kode: "llm_feil" } } });
+  });
+});
+
+describe("generer for cv", () => {
+  async function grunnlag(): Promise<GapGrunnlag> {
+    const gap = gapAnalyse.parse(
+      (await generer("gap", { cvTekst: DEMO_CV, annonse: DEMO_ANNONSE }, DEMO_ENV)).json,
+    );
+    return {
+      krav: gap.krav.map(({ tekst, kategori, belegg }) => ({ tekst, kategori, belegg })),
+      nokkelord: gap.nokkelord.map(({ tekst, kravIndeks }) => ({ tekst, kravIndeks })),
+    };
+  }
+
+  function cv(gap: unknown, env: Record<string, string> = DEMO_ENV, k = klienter()) {
+    return generer("cv", { cvTekst: DEMO_CV, annonse: DEMO_ANNONSE, demo: true, gap }, env, {
+      klienter: k,
+    });
+  }
+
+  it.each([
+    ["demomodus", DEMO_ENV],
+    ["ekte modus", EKTE_ENV],
+  ])("FR-16: demoeksempelet i %s gir de lagrede CV-forbedringene uten språkmodellen", async (_navn, env) => {
+    const k = klienter();
+    const svar = await cv(await grunnlag(), env, k);
+
+    expect(svar.status).toBe(200);
+    expect(cvForbedringer.parse(svar.json)).toEqual({
+      forslag: cvJson.forslag,
+      fjernetForslag: 0,
+    });
+    expect(k.mock.foreslaCvForbedringer).toHaveBeenCalledTimes(1);
+    expect(k.ekte.foreslaCvForbedringer).not.toHaveBeenCalled();
+    expect(nettverk).not.toHaveBeenCalled();
+  });
+
+  it("AD-5: cv uten gap gir 400 ugyldig_inndata før adapteren", async () => {
+    const k = klienter();
+    const svar = await generer("cv", { cvTekst: DEMO_CV, annonse: DEMO_ANNONSE }, DEMO_ENV, {
+      klienter: k,
+    });
+
+    expect(svar).toEqual({ status: 400, json: { feil: { kode: "ugyldig_inndata" } } });
+    expect(k.mock.foreslaCvForbedringer).not.toHaveBeenCalled();
+  });
+
+  it("FR-16, AD-9: egen CV gir 400 ugyldig_inndata i begge modi uten å bruke rate-limiten", async () => {
+    const env = { ...EKTE_ENV, GRENSE_PER_MINUTT: "1" };
+    const ekte = klientMed({ forslag: [] });
+    const k = klienter(ekte);
+    const tomt = { krav: [], nokkelord: [] };
+
+    for (const e of [env, env, { GRENSE_PER_MINUTT: "1" }]) {
+      const svar = await generer("cv", { cvTekst: EGEN_CV, annonse: ANNONSE_2, gap: tomt }, e, {
+        klienter: k,
+      });
+      expect(svar).toEqual({ status: 400, json: { feil: { kode: "ugyldig_inndata" } } });
+    }
+    expect(ekte.foreslaCvForbedringer).not.toHaveBeenCalled();
+    expect(k.mock.foreslaCvForbedringer).not.toHaveBeenCalled();
+
+    // Plassen i rate-limiten er urørt, så en ekte gap-analyse går gjennom.
+    const gap = await generer("gap", { cvTekst: EGEN_CV, annonse: ANNONSE_2 }, env, {
+      klienter: k,
+    });
+    expect(gap.status).not.toBe(429);
+    expect(ekte.analyseGap).toHaveBeenCalledTimes(1);
+  });
+
+  it("NFR-9: grunnlaget kontrolleres med kontrollerKrav før adapteren", async () => {
+    const gap = await grunnlag();
+    gap.krav[0] = { ...gap.krav[0], kategori: "oppfylt", belegg: ["Fem år i bank"] };
+    const k = klienter();
+
+    expect((await cv(gap, DEMO_ENV, k)).status).toBe(200);
+
+    const sendt = vi.mocked(k.mock.foreslaCvForbedringer!).mock.calls[0][0];
+    expect(sendt.gap.krav[0]).toMatchObject({ kategori: "mangler", belegg: [] });
+    expect(sendt.cvTekst).toBe(DEMO_CV);
+  });
+
+  it("FR-16, AD-14: forslag der Gjelder ikke står i CV-en, fjernes og telles og returneres aldri", async () => {
+    const k = klienter();
+    const forslag = (gjelder: string) => ({ gjelder, forslag: "Forslag", hvorfor: "Hvorfor" });
+    k.mock.foreslaCvForbedringer = vi.fn(async () => ({
+      svar: {
+        forslag: [
+          forslag("- Betjente kasse og tok imot kontanter og kortbetaling"),
+          forslag("Fem år i Sparebanken Testvik"),
+          forslag("og"),
+          forslag("Talte opp kontanter etter kiosksalg på kampdager"),
+        ],
+      },
+      inputTokens: 0,
+      outputTokens: 0,
+    }));
+
+    const svar = await cv(await grunnlag(), DEMO_ENV, k);
+
+    expect(cvForbedringer.parse(svar.json)).toEqual({
+      forslag: [
+        forslag("Betjente kasse og tok imot kontanter og kortbetaling"),
+        forslag("Talte opp kontanter etter kiosksalg på kampdager"),
+      ],
+      fjernetForslag: 2,
+    });
+    expect(JSON.stringify(svar.json)).not.toContain("Fem år");
+  });
+
+  it("FR-16: helt like forslag står én gang og telles ikke i fjernetForslag", async () => {
+    const k = klienter();
+    const forslag = {
+      gjelder: "Betjente kasse og tok imot kontanter og kortbetaling",
+      forslag: "Forslag",
+      hvorfor: "Hvorfor",
+    };
+    const annet = { ...forslag, hvorfor: "Annen begrunnelse" };
+    k.mock.foreslaCvForbedringer = vi.fn(async () => ({
+      svar: { forslag: [forslag, forslag, annet, { ...forslag, gjelder: "Fem år i bank" }] },
+      inputTokens: 0,
+      outputTokens: 0,
+    }));
+
+    const svar = await cv(await grunnlag(), DEMO_ENV, k);
+
+    expect(cvForbedringer.parse(svar.json)).toEqual({
+      forslag: [forslag, annet],
+      fjernetForslag: 1,
+    });
+  });
+
+  const gyldig = {
+    gjelder: "Betjente kasse og tok imot kontanter og kortbetaling",
+    forslag: "Forslag",
+    hvorfor: "Hvorfor",
+  };
+
+  it.each([
+    ["uten forslag-listen", {}],
+    ["med 11 forslag", { forslag: Array(11).fill(gyldig) }],
+    ["med tomt forslag", { forslag: [{ ...gyldig, forslag: "  " }] }],
+    ["uten hvorfor", { forslag: [{ gjelder: gyldig.gjelder, forslag: "Forslag" }] }],
+    ["med Gjelder over 500 tegn", { forslag: [{ ...gyldig, gjelder: "a".repeat(501) }] }],
+    ["med forslag over 1 000 tegn", { forslag: [{ ...gyldig, forslag: "a".repeat(1001) }] }],
+    ["med hvorfor over 500 tegn", { forslag: [{ ...gyldig, hvorfor: "a".repeat(501) }] }],
+  ])("AD-4: cv-svar %s gir 502 ugyldig_svar", async (_navn, radt) => {
+    const k = klienter();
+    k.mock.foreslaCvForbedringer = vi.fn(async () => ({ svar: radt, inputTokens: 0, outputTokens: 0 }));
+
+    const svar = await cv(await grunnlag(), DEMO_ENV, k);
+
+    expect(svar).toEqual({ status: 502, json: { feil: { kode: "ugyldig_svar" } } });
+  });
+
+  it("AD-10, NFR-1: logglinjen for cv har bare metadata", async () => {
+    await cv(await grunnlag());
+
+    expect(logglinjer().at(-1)).toMatchObject({ resultatdel: "cv", status: 200, feilkode: null });
+    const logget = logg.mock.calls.flat().join("\n");
+    for (const tekst of ["kontanter", "Forslag", "Molde"]) {
+      expect(logget).not.toContain(tekst);
+    }
   });
 });

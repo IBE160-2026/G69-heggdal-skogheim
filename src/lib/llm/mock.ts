@@ -1,6 +1,7 @@
 import "server-only";
 
 import brevSvar from "./demo-svar/brev.json";
+import cvSvar from "./demo-svar/cv.json";
 import gapSvar from "./demo-svar/gap.json";
 import type { LlmKlient } from "./klient";
 
@@ -12,5 +13,8 @@ export const mockKlient: LlmKlient = {
   },
   async skrivSoknadsbrev() {
     return { svar: structuredClone(brevSvar), inputTokens: 0, outputTokens: 0 };
+  },
+  async foreslaCvForbedringer() {
+    return { svar: structuredClone(cvSvar), inputTokens: 0, outputTokens: 0 };
   },
 };

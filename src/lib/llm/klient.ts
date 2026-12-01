@@ -31,6 +31,10 @@ export type BrevInndata = GapInndata & { gap: GapGrunnlag };
 export interface LlmKlient {
   analyseGap(inndata: GapInndata): Promise<LlmSvar>;
   skrivSoknadsbrev(inndata: BrevInndata): Promise<LlmSvar>;
+  // FR-16: CV-forbedringene bygger på samme grunnlag som brevet. Valgfri til del B av
+  // story 4.1, så klientene i testsettskriptet (som ikke lager CV-forbedringer ennå)
+  // ikke må endres. Mock-, Mistral- og OpenAI-adapteren har den alle.
+  foreslaCvForbedringer?(inndata: BrevInndata): Promise<LlmSvar>;
 }
 
 type Env = Record<string, string | undefined>;

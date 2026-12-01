@@ -166,3 +166,11 @@ export function skrivSoknadsbrevMed(
     };
   });
 }
+
+// AD-3: prompten og kallet for CV-forbedringene kommer i del B av story 4.1. Til da kaster
+// den ekte adapteren, og pipelinen svarer `llm_feil`. Pipelinen sender bare
+// demoeksempelet videre for CV-forbedringene, og det går til mock-adapteren, så denne
+// nås ikke fra appen.
+export async function foreslaCvForbedringerIkkeBygget(): Promise<LlmSvar> {
+  throw new Error("CV-forbedringer med språkmodellen kommer i del B av story 4.1.");
+}

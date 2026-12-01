@@ -268,8 +268,8 @@ export function Belegg({
 
 // FR-18, UX-DR13: et redigerbart tekstfelt med synlig etikett. Feltet vokser med
 // innholdet, og endringen lagres i økten mens brukeren skriver. Det står ikke i et
-// skjema, så Enter sender ingenting.
-function Tekstfelt({
+// skjema, så Enter sender ingenting. Brukes også av forslagskortene i CV-forbedringer.
+export function Tekstfelt({
   id,
   etikett,
   skjult,

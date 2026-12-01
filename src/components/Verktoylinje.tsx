@@ -4,6 +4,7 @@ import { Copy, RefreshCw } from "lucide-react";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 
+import { cvSomTekst } from "@/components/cvTekst";
 import { gapSomTekst } from "@/components/gapTekst";
 import {
   AlertDialog,
@@ -47,6 +48,14 @@ const DELER: {
   brev: {
     tittel: "Lage nytt søknadsbrev?",
     tekst: (tilstand) => synligResultat(tilstand.innhold.resultatdeler.brev)?.tekst ?? null,
+  },
+  // FR-16, FR-18: forslagene slik de står etter redigering.
+  cv: {
+    tittel: "Lage nye CV-forbedringer?",
+    tekst: (tilstand) => {
+      const forbedringer = synligResultat(tilstand.innhold.resultatdeler.cv);
+      return forbedringer ? cvSomTekst(forbedringer) : null;
+    },
   },
 };
 
