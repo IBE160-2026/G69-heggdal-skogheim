@@ -71,3 +71,32 @@ Tall og beslutninger står i spec-en (B1, B5, B6 og kostnadsanslaget).
 - **Kreditten** var 4,81 USD 2026-11-30, oppgitt av Sondre. Steg 1 i «Før målingen» gjøres likevel på nytt rett før røyktesten.
 - **Taket** er 3 kr, og målingen stoppes og avklares ved 2 kr (Kevin og Sondre).
 - **Ingen betalte kall er gjort.** Hver måling krever Kevins separate godkjenning.
+
+### Sjekkene før røyktesten (2026-12-01)
+
+| # | Resultat |
+|---|---|
+| 1 | 4,81 USD, oppgitt av Sondre 2026-12-01 |
+| 2 | `gpt-4.1-mini`: 0,40 USD inn, 1,60 USD ut og 0,10 USD for bufret input per million tokens ([developers.openai.com/api/docs/pricing](https://developers.openai.com/api/docs/pricing), lest 2026-12-01). Uendret fra 2026-11-19. Med ca. 9,7 kr per USD blir det 3,87 og 15,50 kr. Bufret input regnes til full pris, så kostnaden i rapporten blir litt for høy, ikke for lav |
+| 3 | `OPENAI_API_KEY` står i `.env.local` i rotmappen (lagt inn av Kevin). Filen er ignorert av `.gitignore`, har aldri vært committet, og verdien er ikke vist noe sted |
+| 4 | Testene for `store: false` i `adaptere.test.ts` og `openai.test.ts` består (188 tester i `src/lib/llm`) |
+| 5 | Grenen er `story-3.2-maaling`, og arbeidstreet er rent. Koden er den samme som i `main` `ea6d553`, der PR #55 er flettet |
+| 6 | Tørrkjøringen med røyktestens flagg og `--mock` ga 2 kjøringer og 0 feil |
+| 7 | `testdata/par-1-butikk-bank/cv.txt` (139 ord) og `annonse.txt` (101 ord) er kontrollert. Det er riktige og fiktive filer |
+| 8 | Skjemaet under er godkjent |
+
+### Måling 1: røyktest
+
+| Felt | Verdi |
+|---|---|
+| Dato og klokkeslett | 2026-12-01, ca. 14:35 |
+| Formål | Røyktest |
+| Endringen siden forrige måling | Første måling av brevet |
+| Commit | Commiten med dette skjemaet (står i rapporten) |
+| Kommando | `npm run testsett -- --leverandor openai --modell gpt-4.1-mini --del brev --par par-1-butikk-bank --ganger 1 --pris-inn 3.87 --pris-ut 15.50` |
+| Leverandør, modell og temperatur | OpenAI, `gpt-4.1-mini`, 0 |
+| Antall kall | 1 gap og 1 brev |
+| Anslått kostnad og tak | ca. 0,05 kr. Under 0,2 kr selv om begge svarene bruker hele taket. Taket for 3.2 er 3 kr |
+| Kreditt før | 4,81 USD |
+| Godkjent av og tidspunkt | Kevin, og Sondre, 2026-12-01 |
+| **Resultat** | *(føres etter kjøringen)* |
