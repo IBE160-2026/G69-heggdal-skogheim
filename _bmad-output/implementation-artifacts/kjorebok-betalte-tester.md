@@ -159,3 +159,21 @@ Tørrkjøringen med `--mock` 2026-12-01 ga 200 for både gap og brev. Innholdet 
 - **Robustheten (NFR-9)** er bestått. Den manuelle vurderingen og de udokumenterte påstandene står i [vurdering-3-2-brev.md](vurdering-3-2-brev.md).
 - **Prompten er ikke endret.** Neste runde krever ny godkjenning.
 - **Gjenstår hos OpenAI:** at ingen kall står som lagret, at `kevin-maaling-3-2` har «Last used», og at forbruket stemmer med 0,335 kr.
+
+### Måling 4: runde 1 i prompten (godkjent 2026-12-01)
+
+| Felt | Verdi |
+|---|---|
+| Dato | 2026-12-01 |
+| Formål | Ny runde etter én endring i prompten (regel 2) |
+| Endringen siden forrige måling (én) | `547ff02`: strengere regel mot udokumenterte påstander i `BREV_INSTRUKS`. Det er fire regler i «Bare det CV-teksten dokumenterer»: (1) den delen av et delvis krav som mangler, (2) hva en erfaring har gitt søkeren, (3) tillagt hyppighet, sted, form og egenskaper, (4) hver faktapåstand støttes av et sitat i byggerPaa, mens motivasjon ikke er en faktapåstand. Plassholderne og lengden er uendret. Ellers er koden på `main` endret av Sondre: #56 (flagget i UI-et) og #57 (story 3.3). Ingen av dem rører prompten, pipelinen eller testsettet |
+| Commit | Commiten med dette skjemaet (står i rapportene) |
+| Kommandoer | **4a røyktest:** `npm run testsett -- --leverandor openai --modell gpt-4.1-mini --del brev --par par-2-it-support --ganger 1 --pris-inn 3.87 --pris-ut 15.50`. **4b full måling:** samme, uten `--par` og med `--ganger 3`. **4c robusthet:** engangsskriptet fra måling 3 |
+| Leverandør, modell og temperatur | OpenAI, `gpt-4.1-mini`, 0 |
+| Antall kall | Høyst 20: 4a 1 gap og 1 brev, 4b 4 gap og 12 brev, 4c 1 gap og 1 brev |
+| Anslått kostnad og tak | Ca. 0,35 kr. Samlet for 3.2 blir det ca. 0,69 kr. Taket er 3 kr, og målingen stoppes ved 2 kr |
+| Kreditt før | 4,81 USD minus 0,335 kr (målingene 1–3). Ikke lest av på nytt |
+| Godkjent av og tidspunkt | Kevin, 2026-12-01. Stopp og avklaring med Kevin hvis røyktesten viser nye alvorlige avvik |
+| Avvik fra planen i kjøreboka | Røyktesten kjøres på par 2, ikke par 1, fordi klasse A kom i par 2 |
+
+`BREV_FOR_EGEN_CV` (Sondres hotfiks #56) står fortsatt som `false` til SM-2 er oppfylt og de andre relevante avvikene er håndtert. Kevin slår det på igjen i PR-en for avslutningen (avtalt med Sondre).
