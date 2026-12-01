@@ -1,12 +1,15 @@
 # Beslutningsgrunnlag: SM-2 for søknadsbrevet (correct-course i story 3.2)
 
 **Til:** Kevin og Sondre, til correct-course-samtalen.
-**Utarbeidet:** 2026-12-01 av Claude for Kevin. Grunnlaget er [vurdering-3-2-brev.md](vurdering-3-2-brev.md) (punkt 4, 8, 9 og 10), [kjøreboka](kjorebok-betalte-tester.md), PRD-en (FR-14, FR-15, FR-27, NFR-3, NFR-4 og SM-2) og arkitekturen (AD-3, AD-4 og AD-14). Ingen nye målinger.
-**Status:** utkast. Ingenting er implementert eller besluttet. 3-2 står fortsatt som `in-progress`, og `BREV_FOR_EGEN_CV` står som `false`.
+**Utarbeidet:** 2026-12-01 av Claude for Kevin. Grunnlaget er [vurdering-3-2-brev.md](vurdering-3-2-brev.md) (punkt 4, 8, 9 og 10), [kjøreboka](kjorebok-betalte-tester.md), PRD-en (FR-14, FR-15, FR-27, NFR-3, NFR-4 og SM-2) og arkitekturen (AD-3, AD-4, AD-11 og AD-14). Ingen nye målinger.
+**Status:** utkast, versjon 2.
+- Versjon 2 har med Sondres fire forslag (2026-12-01) og skiller mellom å *oppdage*, *markere* og *forhindre*.
+- Ingenting er implementert eller besluttet.
+- 3-2 står som `in-progress`, og `BREV_FOR_EGEN_CV` står som `false`.
 
 ## 1. Bakgrunn
 
-**Målt:** tre målinger av brevprompten med samme modell, OpenAI `gpt-4.1-mini` med temperatur 0. Hver måling har 12 brev (4 testpar × 3), og i tillegg kommer røyktester og robusthetstester.
+**Målt:** tre målinger av brevprompten med samme modell, OpenAI `gpt-4.1-mini` med temperatur 0. Hver måling har 12 brev (4 testpar × 3), og i tillegg kommer røyktester og robusthetstester. Til sammen er det 42 brev.
 
 | | Måling 2 (opprinnelig prompt) | Måling 4b (runde 1, fire generelle regler) | Måling 5b (runde 2, én konkret regel) |
 |---|---|---|---|
@@ -14,7 +17,7 @@
 | B, nær en forbudt påstand | 1 (og 2 svakere) | 4 | 2 |
 | Ordrett fra listene over forbudte påstander | 0 | 0 | 0 |
 | Krav over fasiten i gap-analysen | 1 | 1 | 2 |
-| Belegg i *Bygger på* som ikke står i CV-en | 0 | 0 | 0 |
+| Sitater i *Bygger på* som ble fjernet av belegglogikken | 0 | 0 | 0 |
 | Robusthet (NFR-9) | bestått | bestått | bestått |
 
 **Typiske funn (alle med fiktive testdata):**
@@ -24,117 +27,241 @@
 - **Microsoft 365:** «grunnleggende kunnskap om Microsoft 365», som ikke står i CV-en (par 2, måling 2).
 
 **Årsakene:**
-- **Brevprompten:** de fleste funnene. Modellen skriver hva en erfaring «har gitt» søkeren, og legger til egenskaper og bruk, selv når det er uttrykkelig forbudt (runde 1 og 2).
+- **Brevprompten:** de fleste funnene. Rettingene i prompten (runde 1 og 2) ble ikke fulgt, og funnene ble ikke færre.
 - **Gap-analysen og brevprompten sammen:** samarbeidsfunnene i par 3 kom når gap-analysen satte «Gode samarbeidsevner» over fasiten. Avviket i gap-analysen hører til SM-1-svakheten (Sondre, story 5.1).
-- **Tre målinger av prompten har ikke redusert funnene.** Rettingene i prompten blir ikke fulgt, og i par 3 er ordlyden den samme i alle målingene.
 
 **Hvordan SM-2 leses:**
 - **PRD-en:** «Ingen forbudte påstander i noen resultatdel» (SM-2) og «Selve brevteksten kontrolleres ikke automatisk. Den kontrolleres mot forbudte påstander i SM-2» (FR-15). SM-2 skal validere FR-27, som sier at ingen resultatdel har kvalifikasjoner eller ferdigheter som ikke står i CV-teksten.
-- **Kevin har vurdert (2026-12-01) at SM-2 ikke er oppfylt.** Funn i klasse A bryter FR-27, og funn i klasse B ligger nær listene over forbudte påstander. Ingen brev har en påstand ordrett fra listene.
+- **Kevin har vurdert (2026-12-01) at SM-2 ikke er oppfylt** på grunn av funnene i klasse A og B.
 
-## 2. Alternativene
+## 2. Oppdage, markere og forhindre
+
+| Nivå | Betydning | Står påstanden i brevet brukeren får? | Kan oppfylle SM-2? |
+|---|---|---|---|
+| **Oppdage** | Systemet finner en udokumentert påstand (i kode eller med en modell) | Ja, hvis ingenting mer gjøres | Nei |
+| **Markere** | Det som er oppdaget, vises for brukeren, for eksempel som en understreket setning med en forklaring | **Ja.** Brukeren må selv rette den | **Nei.** Det reduserer risikoen for brukeren, men brevet inneholder fortsatt påstanden. Skal markering telle, må SM-2 eller FR-15 endres gjennom correct-course |
+| **Forhindre** | Påstanden kommer aldri til brukeren. Den skrives ikke (bedre modell eller strengere struktur), eller den fjernes eller skrives om før brevet vises | Nei | **Ja,** hvis det måles på nytt med testsettet og den manuelle vurderingen (SM-2) |
+
+**Det å oppdage er en forutsetning for å forhindre noe i ettertid.** Å fjerne eller skrive om det som er oppdaget, forhindrer bare det som faktisk blir oppdaget. Det som ikke blir oppdaget, står fortsatt i brevet. Derfor må både hvor mye som oppdages, og effekten på SM-2 etter fjerningen, måles.
+
+## 3. Alternativene
+
+Alle alternativene, både de fra versjon 1 og Sondres fire, er vurdert på samme måte. Bokstavene er de samme som i versjon 1, og Sondres forslag har fått nye bokstaver.
 
 ### A. Ren kodesjekk (tall, årstall og egennavn)
 
-**Hva:** en ny funksjon i `lib/kjerne` som pipelinen kaller etter brevet. Den finner tall, årstall og egennavn (ord med stor forbokstav midt i en setning) i brevteksten som ikke står i CV-teksten eller annonsen. Treff markeres for brukeren eller fører til at brevet avvises.
+**Hva:** en ny funksjon i `lib/kjerne` som pipelinen kaller etter brevet. Den finner tall, årstall og egennavn i brevteksten som ikke står i CV-teksten eller annonsen.
 
-| | |
-|---|---|
-| **Fordeler** | Deterministisk og gratis per kjøring. Rask. Kan testes fullt ut med enhetstester. Ingen ny leverandøravhengighet. Kan også fange kontaktopplysninger fra CV-en (sjekken finnes allerede i testsettet) |
-| **Ulemper** | Fanger bare det som kan kjennes igjen på formen |
-| **Begrensninger** | **Ville fanget 0 av de 10–12 funnene i klasse A og B i målingene.** Ingen av dem hadde oppdiktede tall, årstall eller egennavn. Egennavnene i brevene (som «Testfjord Camping») står i CV-en, og funnene er vanlige ord som «samarbeid» og «bokføring». Gir falske treff på egennavn fra annonsen i en annen form, på bøyde former og på stor forbokstav etter kolon |
-| **Kostnad** | 0 kr per kjøring. Liten innsats: én funksjon, tester og et steg i pipelinen |
-| **Arkitektur** | Et nytt steg i AD-4 etter brevet. Linjen «Selve brevteksten kontrolleres ikke automatisk» i FR-15 må endres. Ingen endring i AD-3 eller AD-14 |
-| **SM-2** | **Ingen målbar effekt** på de observerte funnene. En sikring mot en annen type feil (tall og navn) og mot kontaktopplysninger |
+- **Nivå:** oppdager. Kan markere, eller forhindre ved å fjerne setningen.
+- **Fordeler:**
+  - deterministisk og gratis per kjøring
+  - kan testes fullt ut med enhetstester
+  - kan også fange kontaktopplysninger fra CV-en (sjekken finnes allerede i testsettet)
+- **Ulemper og begrensninger:**
+  - **Ville oppdaget 0 av de 10–12 funnene i klasse A og B.** Ingen av dem hadde oppdiktede tall, årstall eller egennavn.
+  - Gir falske treff på bøyde former og på stor forbokstav etter kolon.
+- **Kostnad:** 0 kr per kjøring og lite arbeid.
+- **Arkitektur:** et nytt steg i AD-4, og en endring i FR-15 («kontrolleres ikke automatisk»).
+- **SM-2:** ingen målbar effekt på det som er observert. Det er en sikring mot andre typer feil.
 
-### B. Strukturert svar med kildebelegg per faktapåstand
+### B1. Strukturert svar med kildebelegg per faktasetning (versjon 1)
 
-**Hva:** brevskjemaet endres fra `{ tekst, byggerPaa }` til for eksempel `{ avsnitt: [{ setninger: [{ tekst, type: "fakta" | "motivasjon", belegg: string[] }] }] }`. Hver faktasetning må vise til minst ett ordrett sitat fra CV-en. Koden kontrollerer sitatene med den eksisterende belegglogikken (`kontrollerBelegg`, AD-14). Faktasetninger uten gyldig belegg fjernes eller markeres, og brevteksten settes sammen i koden.
+**Hva:** brevskjemaet blir en liste med setninger, der hver har en `type` (`fakta` eller `motivasjon`) og `belegg`. Koden kontrollerer beleggene med `kontrollerBelegg` (AD-14), og faktasetninger uten gyldig belegg fjernes eller markeres.
 
-| | |
-|---|---|
-| **Fordeler** | Ingen ekstra kall. Bygger på noe modellen gjør godt: **Ingen av sitatene i *Bygger på* i de 42 brevene ble fjernet av belegglogikken.** Kontrollen er deterministisk. Gjør det synlig for brukeren hva hver påstand bygger på (FR-15) |
-| **Ulemper** | **Koden kan bare kontrollere at sitatet finnes, ikke at setningen faktisk følger av det.** «samarbeidet tett med kolleger» med belegget «Kundeservicemedarbeider (deltid)» ville passert. Modellen avgjør selv hva som er «fakta» og hva som er «motivasjon», og kan merke en påstand som motivasjon. Brevet kan bli stivere fordi det skrives setning for setning |
-| **Begrensninger** | Ville trolig fanget noen av funnene i klasse A der modellen ikke finner et sitat, men ikke de der et løst beslektet sitat finnes. Det er ikke målt |
-| **Kostnad** | Ca. 10–30 % flere output-tokens enn i dag (ca. 0,016 kr per brev). Stor innsats: skjemaet i `kontrakt/brev.ts`, prompten, adapterne, pipelinen, mock-svaret `brev.json`, testsettet og visningen i fanen |
-| **Arkitektur** | Endrer de delte formene i AD-14 og brevkontrakten fra 3.1. Det berører fanen *Søknadsbrev* og redigeringen og kopieringen fra **story 3.3 (Sondres område)**, så det må avtales med Sondre. FR-15 og AD-14 må oppdateres |
-| **SM-2** | Delvis. Funn uten noe sitat i nærheten blir borte, men funn med et løst beslektet sitat blir stående. Usikkert til det er målt |
+- **Nivå:** oppdager, og forhindrer ved å fjerne setningen. Kan også markere.
+- **Fordeler:**
+  - ingen ekstra kall
+  - bygger på noe modellen gjør godt: ingen av sitatene i *Bygger på* i de 42 brevene ble fjernet
+- **Ulemper og begrensninger:**
+  - **Koden kan bare kontrollere at sitatet finnes, ikke at setningen følger av det.** «samarbeidet tett med kolleger» med belegget «Kundeservicemedarbeider (deltid)» ville passert.
+  - Modellen avgjør selv hva som er fakta og hva som er motivasjon.
+  - Brevet kan bli stivere.
+- **Kostnad:** ca. 10–30 % flere output-tokens. Mye arbeid: kontrakten, prompten, adapterne, pipelinen, mock-svaret, testsettet og fanen.
+- **Arkitektur:** endrer AD-14 og brevkontrakten fra 3.1, og berører fanen og redigeringen i 3.3 (Sondre).
+- **SM-2:** delvis. Ikke målt.
 
-### C. Ekstra modellkall som kontrolltrinn
+### B2. Brevet som avsnitt med kildebelegg per avsnitt (Sondres forslag 1)
 
-**Hva:** en ny metode i `LlmKlient`, for eksempel `kontrollerBrev({ cvTekst, annonse, brevtekst })`. Den returnerer de setningene i brevet som påstår noe om søkeren som ikke støttes av CV-en, med en begrunnelse. Pipelinen kaller den etter brevet. Funnene vises som markerte setninger i fanen, slik at brukeren selv retter dem med redigeringen fra 3.3. Alternativt skrives brevet automatisk på nytt én gang.
+**Hva:** brevskjemaet blir `{ avsnitt: [{ tekst, belegg: string[] }] }`. Hvert avsnitt har sin egen «Bygger på», som kontrolleres i koden på samme måte som i dag. Belegg uten treff fjernes og telles. Avsnitt som påstår noe om søkeren uten et gyldig belegg, fjernes eller markeres. Brevteksten settes sammen av avsnittene.
 
-| | |
-|---|---|
-| **Fordeler** | **Det eneste alternativet som vurderer innholdet i påstanden** og kan fange samarbeid, bokføring og tysk. Å kontrollere en ferdig tekst er en enklere oppgave enn å skrive en tekst uten feil. **Det finnes allerede et merket evalueringssett:** 42 brev fra måling 1–5 med klassifiserte funn i klasse A, B og C. Kontrolltrinnet kan derfor måles før det tas i bruk. Markeringene gir brukeren kontroll og er åpne om svakheten |
-| **Ulemper** | Kontrolltrinnet bruker en språkmodell og kan selv bomme, både med falske treff og med funn det overser. Det må måles mot evalueringssettet. Mer kode og flere feilsituasjoner (tidsavbrudd og ugyldig svar). Brukeren må vente lenger |
-| **Begrensninger** | Ingen garanti. Ved automatisk omskriving kan nye feil komme inn, så markering anbefales foran omskriving |
-| **Kostnad** | Ca. 2 500 tokens inn og 300 ut per brev, **ca. 0,014 kr**. Brevet går fra ca. 0,016 til ca. 0,030 kr, og en full kjøring øker med ca. 0,014 kr. Det er godt under målet på 1 kr per kjøring (NFR-3). Svartiden øker med ca. 5–8 s, mens brevet i dag tar 7–11 s. Å måle kontrolltrinnet mot de 42 brevene koster ca. 0,6 kr per runde |
-| **Arkitektur** | En ny metode i porten (AD-3), alle adapterne og mock-adapteren. Et nytt steg i pipelinen (AD-4). En ny form for funn i kontrakten (AD-14). Visning av markeringer i fanen (3.3, Sondres område). Hver resultatdel teller fortsatt som én generering (NFR-3), men med to kall. Krever **correct-course** (Sondre, 2026-12-01) og oppdatering av FR-15, AD-3 og AD-4 |
-| **SM-2** | **Størst mulig effekt**, men den er ikke målt. Kan avgjøres med én måling mot evalueringssettet, uten å endre produksjonen |
+- **Nivå:** oppdager **avsnitt uten noe gyldig belegg**. Kan markere eller fjerne dem.
+- **Fordeler:**
+  - mindre endring enn B1, med naturlig tekst innenfor hvert avsnitt
+  - ligger nær dagens «Bygger på» og belegglogikk
+  - brukeren kan se hvilke sitater hvert avsnitt bygger på, som er tydeligere enn én liste for hele brevet (FR-15)
+  - ingen ekstra kall
+- **Ulemper og begrensninger:**
+  - **Grovere enn B1. Et avsnitt med gyldige sitater kan likevel inneholde en oppdiktet setning.**
+  - **I alle funnene vi har sett på, sto den udokumenterte påstanden i et avsnitt som også hadde gyldige opplysninger fra CV-en.** For eksempel: «I min deltidsjobb … besvart kundehenvendelser knyttet til fakturaer … I denne rollen har jeg samarbeidet tett med kolleger» (par 3, 5b), og tysk sammen med «Svarte turister på spørsmål» (par 4, 5b). B2 ville derfor trolig **oppdaget svært få av de observerte funnene.**
+  - Som B1 kontrollerer den bare at sitatet finnes, ikke at påstanden følger av det.
+- **Kostnad:** litt flere output-tokens (ca. +5–15 %). Middels arbeid: kontrakten, prompten, adapterne, pipelinen, mock-svaret, testsettet og visningen av «Bygger på» per avsnitt.
+- **Arkitektur:** endrer brevskjemaet (AD-14) og FR-15 (beleggliste per avsnitt), og berører visningen og redigeringen i 3.3 (Sondre). Redigeringen i 3.3 arbeider på hele teksten, og sammenhengen mellom avsnitt og belegg går tapt når brukeren redigerer.
+- **SM-2:** liten forventet effekt på det som er observert. Den kan ikke måles på de 42 brevene, fordi de ikke har avsnittsbelegg, så det krever nye brevkall (ca. 0,3 kr per måling).
+- **Kombinasjon:** B2 kan kombineres med C ved at kontrollkallet får avsnittene med sine belegg. Da blir kontrollen mer presis.
 
-### D. Godta den kjente svakheten
+### C. Ekstra kontrollkall (Sondres forslag 2, versjon 1)
 
-**Hva:** ingen ny kontroll. Svakheten dokumenteres som et avvik fra SM-2, slik SM-3-svakhetene i 2.4 ble dokumentert. Fanen viser en tydelig advarsel om at brevet kan inneholde påstander som ikke står i CV-en, og at brukeren må sjekke hver setning mot *Bygger på* før brevet sendes. `BREV_FOR_EGEN_CV` slås på igjen med advarselen, eller holdes av.
+**Hva:** en ny metode i `LlmKlient`, for eksempel `kontrollerBrev({ cvTekst, annonse, brevtekst })`. Den returnerer de setningene i brevet som påstår noe om søkeren som ikke støttes av CV-en, med en begrunnelse. Pipelinen kaller den etter brevet. Funnene kan brukes på tre måter:
 
-| | |
-|---|---|
-| **Fordeler** | Ingen ny kode utenom advarselen. Ingen kostnad. Åpent om begrensningen. Brukeren kan allerede redigere brevet (3.3), og ser «Bygger på». Prompten kan fortsatt forbedres i epic 5 |
-| **Ulemper** | Brukere kan sende brev med oppdiktede kvalifikasjoner. Funnene er troverdige og vanskelige å se, fordi de ligger tett på det som faktisk står i CV-en. Det strider mot kjerneløftet i produktet («dikter ikke opp») |
-| **Begrensninger** | SM-2 oppfylles ikke, men avviket blir et dokumentert valg. Advarsler blir ofte oversett |
-| **Kostnad** | 0 kr. Liten innsats: en tekst i fanen og dokumentasjonen |
-| **Arkitektur** | Ingen. SM-2 eller FR-15 må endres, eller det må føres et avvik i PRD-en, gjennom correct-course |
-| **SM-2** | **Ikke oppfylt.** Avviket dokumenteres og godtas |
+| Variant | Nivå | SM-2 |
+|---|---|---|
+| **C-markere:** setningene markeres i fanen | Oppdager og markerer | **Ikke oppfylt** uten en endring i SM-2. Påstanden står fortsatt i brevet |
+| **C-fjerne:** setningene fjernes i koden før brevet vises | Oppdager og forhindrer det som oppdages | Kan oppfylles hvis kontrollen finner alle funnene i klasse A og B. Brevet kan bli hakkete eller for kort (det er allerede under 250 ord) |
+| **C-omskrive:** brevet skrives på nytt én gang med funnene som tilbakemelding, og kontrolleres igjen | Oppdager og forhindrer | Kan oppfylles, men omskrivingen kan få inn nye feil. Krever en ny kontroll (2–3 kall ekstra) |
+
+- **Fordeler:**
+  - det eneste alternativet som vurderer hva påstanden betyr, og kan oppdage samarbeid, bokføring og tysk
+  - å kontrollere en ferdig tekst er en enklere oppgave enn å skrive en tekst uten feil
+  - kan måles uten å endre produksjonen (se punkt 4)
+- **Ulemper og begrensninger:**
+  - kontrollen bruker selv en språkmodell og kan bomme
+  - mer kode og flere feilsituasjoner
+  - lengre svartid
+  - bruker kontrollen samme modell som brevet, kan begge ha de samme blinde flekkene
+- **Kostnad:** ca. 2 500 tokens inn og 300 ut per kontroll, **ca. 0,014 kr**.
+  - Med C-markere og C-fjerne går brevet fra ca. 0,016 til ca. 0,030 kr.
+  - Med C-omskrive blir det ca. 0,06 kr.
+  - Alle variantene er godt under målet på 1 kr per kjøring (NFR-3).
+  - Svartiden øker med ca. 5–8 s (C-omskrive: 15–20 s), mens brevet i dag tar 7–11 s.
+- **Arkitektur:**
+  - en ny metode i porten (AD-3) og i alle adapterne
+  - et nytt steg i pipelinen (AD-4), og en ny form for funn (AD-14)
+  - for C-markere: en visning i fanen (3.3)
+  - krever correct-course (Sondre, 2026-12-01) og en oppdatering av FR-15
+
+### E. En sterkere språkmodell med samme prompt (Sondres forslag 3)
+
+**Hva:** brevet skrives med en sterkere modell enn `gpt-4.1-mini`, for eksempel `gpt-4.1` eller en annen modell som velges etter AD-11, med den opprinnelige brevprompten. Gap-analysen beholder modellen sin.
+
+- **Nivå:** forhindrer ved kilden. Påstanden skrives ikke, hvis modellen følger reglene bedre.
+- **Fordeler:**
+  - minst kodeendring: konfigurasjon og eventuelt én miljøvariabel
+  - ingen endring i skjemaet, fanen eller 3.3
+  - forhindrer i stedet for å markere
+  - kan måles med testsettet som det er
+- **Ulemper og begrensninger:**
+  - **Ingen garanti.** Problemet er at reglene i prompten ikke følges, og en sterkere modell følger instrukser bedre, men det er ikke målt her.
+  - Høyere kostnad per brev og trolig lengre svartid.
+  - En ny modell kan gi andre svakheter (språk, lengde og plassholdere), så hele sjekklisten må vurderes på nytt.
+- **Kostnad:**
+  - **Prisen er ikke kontrollert i dag.** Etter OpenAIs tidligere prisliste er `gpt-4.1` ca. 5 ganger dyrere enn `gpt-4.1-mini`, altså ca. 0,08 kr per brev mot ca. 0,016. Det er fortsatt under målet på 1 kr per kjøring.
+  - **Måling:** 12 brev med den sterkere modellen og 4 gap-analyser med `mini` koster ca. 1,0 kr. Med 1,02 kr brukt fra før **passerer det stoppen ved 2 kr**, så det krever en ny godkjenning av budsjettet.
+- **Arkitektur:**
+  - Kan brevet ha en annen modell enn gap-analysen? I dag velger `LLM_MODELL` én modell for alle resultatdelene (AD-3). En egen modell for brevet krever en ny variabel, for eksempel `LLM_MODELL_BREV`, og en endring i AD-3 og AD-11.
+  - `--modell` i testsettet gjelder i dag både gap-analysen og brevet. For å måle brevet alene trengs et nytt flagg (en liten endring i måleverktøyet). Uten det blir gap-analysen også byttet ut, og resultatene kan ikke sammenlignes.
+- **SM-2:** kan oppfylles, men det er ukjent. Det er det billigste av alternativene som forhindrer, både å bygge og å måle.
+
+### F. Søknadsbrevet bare for demoeksempelet i v1 (Sondres forslag 4)
+
+**Hva:** `BREV_FOR_EGEN_CV` blir stående som `false` i v1, slik det er i dag. Brevet vises bare for demoeksempelet (mock-svaret). SM-2 for brevet dokumenteres som ikke oppfylt, med målingene som grunnlag. Arbeidet med et brev for egen CV flyttes til epic 5 eller en senere versjon.
+
+- **Nivå:** forhindrer ved at ingen brukere med egen CV får et brev.
+- **Fordeler:**
+  - ingen risiko for at brukere sender oppdiktede brev
+  - ingen kostnad og ingen ny kode, fordi tilstanden allerede er slik (Sondres hotfiks, #56)
+  - ærlig: avviket fra SM-2 dokumenteres med målingene
+  - frigjør tid i en travel periode (Sondre er på 4.1)
+  - koden for brevet fra 3.2 og redigeringen fra 3.3 beholdes og er klare når en løsning finnes
+- **Ulemper og begrensninger:**
+  - **FR-14 og FR-15 leveres ikke for egen CV i v1.** Det er en del av kjernen i MVP-en (§ 7 i PRD-en: «FR-1 til FR-15 … er kjernen»).
+  - AK-ene i story 3.2 («ekte brev») blir ikke oppfylt, så det må avgjøres hvordan 3.2 avsluttes (redusert omfang eller utsatt).
+  - Brukerne får mindre verdi.
+- **Kostnad:** 0 kr og lite arbeid, bare dokumentasjon.
+- **Arkitektur:** ingen. Krever en endring i PRD-en og `epics.md` (omfanget av v1, FR-14 og FR-15, SM-2) gjennom correct-course.
+- **SM-2:** ikke oppfylt for brevet, og avviket dokumenteres. Det er ingen risiko for brukerne, fordi brevet ikke tilbys for egen CV.
+
+### D. Godta den kjente svakheten med advarsel (versjon 1)
+
+**Hva:** `BREV_FOR_EGEN_CV` slås på igjen med en tydelig advarsel i fanen om at brevet kan inneholde påstander som ikke står i CV-en, og at hver setning må sjekkes mot *Bygger på*.
+
+- **Nivå:** ingen oppdagelse. Advarselen er en generell merknad, ikke en markering.
+- **Fordeler:**
+  - lite arbeid og ingen kostnad
+  - brukeren får brevet og kan redigere det (3.3)
+- **Ulemper og begrensninger:**
+  - **Brukere kan sende brev med oppdiktede kvalifikasjoner som er troverdige og vanskelige å se.** Det strider mot kjerneløftet i produktet.
+  - Advarsler blir ofte oversett.
+- **Kostnad:** 0 kr.
+- **Arkitektur:** ingen. Krever en endring eller et dokumentert avvik i PRD-en.
+- **SM-2:** ikke oppfylt, og brukerne utsettes for risikoen.
 
 ### Andre muligheter (ikke vurdert i dybden)
 
-- **En annen modell for brevet,** for eksempel en sterkere modell bare for brevet. Krever en ny måling etter AD-11 og koster mer per brev. Kan kombineres med C.
-- **Gi brevet forklaringene fra gap-analysen** om hva som mangler i krav som er Delvis oppfylt. FR-18 holder i dag fritekst utenfor grunnlaget, så det krever en endring der.
+- **Gi brevet forklaringene fra gap-analysen** om hva som mangler i krav som er Delvis oppfylt. FR-18 holder i dag fritekst utenfor grunnlaget.
+- **Rette SM-1-svakheten i gap-analysen** (story 5.1). Det ville fjernet samarbeidsfunnene i par 3, men ikke funnene som bare skyldes brevprompten.
 
-## 3. Sammenstilling
+## 4. Begrensninger ved å teste kontrollkallet på de samme 42 brevene
 
-| | A Kodesjekk | B Strukturert svar | C Kontrollkall | D Godta |
-|---|---|---|---|---|
-| Ville stoppet samarbeid, bokføring og tysk | Nei | Delvis (ikke målt) | Trolig (ikke målt, men kan måles) | Nei |
-| Ekstra kostnad per brev | 0 | ca. +0,002–0,005 kr | ca. +0,014 kr | 0 |
-| Ekstra svartid | ~0 | liten | ca. +5–8 s | 0 |
-| Innsats | Liten | Stor | Middels til stor | Liten |
-| Endringer i arkitekturen | AD-4 (og FR-15) | AD-14, kontrakten, 3.3 | AD-3, AD-4, AD-14, 3.3 | Ingen (bare PRD-en) |
-| Berører Sondres område (3.3) | Nei | Ja | Ja (markeringene) | Ja (advarselen) |
-| Kan måles før produksjonen | Ja, gratis på 42 brev | Krever nye brevkall | Ja, ca. 0,6 kr på 42 brev | – |
+Å måle C mot de 42 brevene er billig (ca. 0,6 kr per runde) og krever ingen endring i produksjonen. Resultatet må likevel leses med disse begrensningene:
 
-## 4. Anbefaling
+1. **Overtilpasning:** brevene og funnene er kjent når kontrollprompten skrives. Blir prompten justert til de 42 brevene, blir resultatet for godt.
+   - **Tiltak:** skriv prompten med måling 2 og 4b som grunnlag, og test den på måling 5b, røyktestene og robusthetstestene uten å endre den.
+   - Eller lag nye brev med samme oppsett (ca. 0,3 kr) som ingen har sett.
+2. **Få uavhengige utfall:**
+   - Med temperatur 0 er brevene i et par nesten like, så de 42 brevene er i praksis 12–15 ulike tekster fra bare 4 CV-er.
+   - Det er bare 10–12 funn i klasse A og B, og de fleste er i par 3 og par 4.
+   - Én bom endrer treffraten med ca. 10 prosentpoeng, så usikkerheten er stor.
+3. **Merkingen er ikke låst:**
+   - Funnene er klassifisert av Claude og vurdert av Kevin, og grensen mellom klasse B og C er skjønn.
+   - Det finnes ingen fil som merker hver setning.
+   - **Tiltak:** lag en fil med de merkede setningene (A, B og C), godkjent av Kevin og Sondre, før kontrollen kjøres. Det er gratis manuelt arbeid.
+4. **Bare oppdagelse blir målt:** målingen viser om kontrollen *finner* funnene, ikke om SM-2 blir oppfylt.
+   - **C-fjerne:** effekten på SM-2 og brevkvaliteten (lengde, sammenheng, minst tre krav og to erfaringer) må måles med testsettet.
+   - **C-omskrive:** det må i tillegg måles om omskrivingen gir nye funn.
+5. **Testdataene ligner ikke ekte CV-er:** de 4 testparene er fiktive, korte og på norsk. Ekte CV-er kan være lengre, på engelsk, eller ha en annen form, og det er ikke dekket.
+6. **Samme modellfamilie:** bruker kontrollen samme modell som brevet, kan den overse de samme feilene. Bør måles både med samme og med en annen modell.
+7. **Variasjon:** kontrollen kan svare ulikt på samme brev. Kjør den 2–3 ganger på et utvalg for å måle stabiliteten.
+8. **Budsjettet:** ca. 0,6 kr per runde. Med 1,02 kr brukt er én runde innenfor stoppen ved 2 kr, men ikke to runder pluss en måling med testsettet. Et nytt tak må avtales.
 
-**Anbefalt: C som et målt forsøk først, med A som en billig sikring, og D som reserve med en tidsfrist.**
+## 5. Sammenstilling
 
-1. **Mål C før noe bygges inn i produksjonen.**
-   - Lag kontrollprompten og kjør den mot de 42 brevene fra målingene, med betalte kall etter kjøreboka (ca. 0,6 kr per runde).
-   - **Kriteriet:** C finner alle funnene i klasse A og B (9–12) og gir få falske treff i brev uten funn. Grensen avtales på forhånd, for eksempel høyst ett falskt treff per fem brev.
-   - Dette kan gjøres uten å endre pipelinen eller fanen, så produksjonen og Sondres område ikke berøres før resultatet er kjent.
-2. **Hvis C består:** ta det inn i pipelinen som markeringer i fanen, ikke som automatisk omskriving. Det krever correct-course for AD-3, AD-4, AD-14 og FR-15, og avtale med Sondre om visningen i 3.3. Slå deretter på `BREV_FOR_EGEN_CV`.
-3. **A** kan tas med som en gratis sikring (tall, årstall, egennavn og kontaktopplysninger fra CV-en). Det løser ikke SM-2 alene, og det bør ikke presenteres som om det gjør det.
-4. **Hvis C ikke består, eller correct-course ikke godkjenner et ekstra kall:**
-   - Velg D med en tydelig advarsel, og dokumenter avviket fra SM-2 i PRD-en og i refleksjonsrapporten.
-   - Vurder om `BREV_FOR_EGEN_CV` skal holdes av.
-   - B er et mulig neste steg i epic 5, men det er dyrt å bygge og har en kjent begrensning.
+| | A Kodesjekk | B1 Belegg per setning | B2 Belegg per avsnitt | C-markere | C-fjerne / C-omskrive | E Sterkere modell | F Bare demo i v1 | D Godta med advarsel |
+|---|---|---|---|---|---|---|---|---|
+| Oppdager | form (tall og navn) | sitater som mangler | avsnitt uten sitater | innholdet | innholdet | – | – | – |
+| Markerer | kan | kan | kan | **ja** | – | – | – | generell advarsel |
+| Forhindrer | kan fjerne | kan fjerne | kan fjerne | **nei** | **ja, det som oppdages** | **ja, ved kilden (ukjent)** | **ja, ingen brev for egen CV** | nei |
+| Ville tatt samarbeid, bokføring og tysk | nei | delvis | trolig nei | trolig | trolig | ukjent | – | nei |
+| SM-2 for brevet til brukeren | nei | delvis | lite | **nei** (uten endring i SM-2) | mulig | mulig | ikke oppfylt, ingen risiko | ikke oppfylt, med risiko |
+| Ekstra kostnad per brev | 0 | +0,002–0,005 kr | +0,001–0,002 kr | +0,014 kr | +0,014 / +0,045 kr | ca. +0,06 kr (pris ikke kontrollert) | 0 | 0 |
+| Ekstra svartid | ~0 | liten | liten | +5–8 s | +5–8 / +15–20 s | trolig noe | 0 | 0 |
+| Arbeid | lite | stort | middels | middels til stort | stort | lite | lite | lite |
+| Arkitektur og PRD | AD-4, FR-15 | AD-14, FR-15 | AD-14, FR-15 | AD-3, AD-4, AD-14, FR-15, SM-2 | AD-3, AD-4, AD-14, FR-15 | AD-3, AD-11 (egen modell for brevet) | PRD (v1, FR-14, FR-15, SM-2), `epics.md` | PRD (SM-2) |
+| Berører 3.3 (Sondre) | nei | ja | ja | ja | lite | nei | nei | ja (tekst) |
+| Kan måles før produksjonen | gratis, 42 brev | nye brevkall | nye brevkall | ca. 0,6 kr, 42 brev | 0,6 kr pluss testsettet | ca. 1,0 kr (over stoppen ved 2 kr) | – | – |
+
+## 6. Anbefaling (oppdatert)
+
+**For v1: F nå. Hvis tiden og budsjettet tillater det, kan det deretter gjøres et avgrenset forsøk med E og så C-fjerne. Bare et alternativ som *forhindrer* og er målt, kan slå på brevet for egen CV igjen.**
+
+1. **Velg F for v1 nå.**
+   - Brevet for egen CV blir stående av, og SM-2 for brevet dokumenteres som ikke oppfylt med målingene som grunnlag.
+   - Det er den eneste løsningen som verken utsetter brukerne for oppdiktede brev eller krever ny kode nå, og det er allerede tilstanden i produksjonen.
+   - Correct-course avgjør hvordan 3.2 avsluttes (omfanget av AK-ene og hva som flyttes til epic 5).
+2. **Mål deretter E, hvis budsjettet godkjennes.** E er den billigste veien til å *forhindre*: lite kode, ingen endring i skjemaet eller i 3.3. Det krever:
+   - et flagg i testsettet for en egen brevmodell
+   - et nytt budsjett, fordi målingen passerer stoppen ved 2 kr
+   - samme manuelle vurdering som før
+3. **Hvis E ikke holder, mål C-fjerne** (ikke C-markere) mot en låst og merket fil, med det som oppdages, delt fra det som forhindres (punkt 4). Deretter måles effekten på SM-2 med testsettet.
+4. **Ikke B2 alene.** I alle funnene vi har sett på, står den udokumenterte påstanden i et avsnitt med gyldige sitater, så B2 ville trolig oppdaget lite. B2 kan være nyttig sammen med C eller for visningen av «Bygger på».
+5. **A** kan tas med som en gratis sikring (tall, årstall, egennavn og kontaktopplysninger fra CV-en), men den løser ikke SM-2.
+6. **D og C-markere** oppfyller ikke SM-2 uten at SM-2 endres. De bør bare velges hvis dere bevisst endrer SM-2 og godtar at brukerne får brev med markerte eller uoppdagede feil.
 
 **Begrunnelse:**
-- Tre målinger viser at prompten alene ikke når SM-2.
-- Funnene ligger i hva påstanden betyr, ikke i formen, så bare en kontroll som vurderer innholdet (C) kan fange dem. A kan ikke, og B bare delvis.
-- C er det eneste tiltaket med en forventet stor effekt som også kan **måles billig på forhånd** med data som allerede finnes, og risikoen for produksjonen er lav fordi den ikke endres før resultatet er kjent.
-- Kostnaden holder seg godt under målet på 1 kr per kjøring.
-- D er ærlig, men svekker kjerneløftet i produktet, og bør bare velges hvis C ikke virker.
+- Tre målinger viser at prompten alene ikke når SM-2. Funnene ligger i hva påstanden betyr, ikke i formen.
+- Å *markere* gjør risikoen synlig, men fjerner den ikke. Bare det som *forhindrer* kan gi SM-2.
+- F er trygt og gratis nå, og holder døren åpen.
+- E og C-fjerne er de to forhindrende alternativene som kan måles uten å endre produksjonen, i den rekkefølgen kostnaden og arbeidet tilsier.
 
-## 5. Spørsmål til Kevin og Sondre
+## 7. Spørsmål til Kevin og Sondre
 
-1. Godtas målingen av C mot de 42 brevene som et eget steg, med egen godkjenning av kallene (ca. 0,6 kr)?
-2. Hvis C tas i bruk: skal funnene markeres for brukeren (anbefalt), eller skal brevet skrives automatisk på nytt?
-3. Hvem endrer visningen i fanen (3.3), og når? Sondre er på 4.1.
-4. Skal A tas med uansett?
-5. Hvis D blir valget: skal `BREV_FOR_EGEN_CV` slås på igjen med advarselen, eller holdes av til epic 5?
+1. Velger dere F for v1? Hvis ja: hvordan skal 3.2 avsluttes, og hva flyttes til epic 5?
+2. Skal E måles? Hvilken modell, og hvilket nytt kostnadstak (målingen passerer stoppen ved 2 kr)?
+3. Hvis C: skal det være C-fjerne eller C-omskrive? Og godtas oppsettet i punkt 4 (låst fil, delt test, nye brev)?
+4. Skal markering (C-markere) noen gang kunne telle for SM-2? I så fall må SM-2 og FR-15 endres.
+5. Skal A tas med uansett?
 6. Hvordan påvirker valget fristene for epic 3 og innleveringen?
 
-## 6. Signatur
+## 8. Signatur
 
 | | Beslutning | Dato |
 |---|---|---|
