@@ -27,6 +27,7 @@ describe("reducer", () => {
         kjoring: null,
         resultatdeler: { gap: null, brev: null },
         gapVersjon: 0,
+        kjoringTeller: 0,
       },
       visning: "forberedelse",
       kunngjoring: null,

@@ -71,6 +71,7 @@ function vis(gap: Partial<ResultatdelTilstand<GapAnalyse>>) {
               generert: svar,
               redigert: null,
               gapVersjon: 1,
+              foresporsel: 1,
               ...gap,
             },
           },

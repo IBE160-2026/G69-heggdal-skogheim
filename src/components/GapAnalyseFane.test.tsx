@@ -42,6 +42,7 @@ function vis(gap: Partial<ResultatdelTilstand<GapAnalyse>>) {
               generert: null,
               redigert: null,
               gapVersjon: 1,
+              foresporsel: 1,
               ...gap,
             },
           },

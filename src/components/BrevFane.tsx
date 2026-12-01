@@ -1,9 +1,10 @@
 "use client";
 
-import { CircleAlert } from "lucide-react";
+import { CircleAlert, Info } from "lucide-react";
 import { useEffect } from "react";
 
 import { Belegg, Feil } from "@/components/GapAnalyseFane";
+import { GenererPaaNytt } from "@/components/Verktoylinje";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -18,6 +19,7 @@ import {
 } from "@/lib/okt/brev";
 import { useOkt } from "@/lib/okt/OktProvider";
 import {
+  brevErUtdatert,
   genererer,
   synligResultat,
   type OktTilstand,
@@ -29,18 +31,23 @@ export const SKRIVER = "Skriver søknadsbrevet …";
 export const VENTER_PAA_GAP = "Venter på gap-analysen …";
 export const GAP_FEILET =
   "Denne delen bygger på gap-analysen. Prøv gap-analysen på nytt først.";
+export const BASERT_PAA_FORRIGE = "Basert på forrige analyse.";
+export const BREV_FEILET_I_BAKGRUNNEN =
+  "Søknadsbrevet kunne ikke lages. Åpne fanen for å prøve igjen.";
 
 const BREV_ID = "soknadsbrev-tekst";
 const ORDTELLER_ID = "soknadsbrev-ord";
 
 // Hva fanen viser før brevet er ferdig. Et brev som er bestilt, venter på gap-analysen.
+// Har en ny gap-analyse feilet, lages brevet fra den forrige (FR-19). Bare uten noen
+// analyse står brevet fast.
 type Ventetilstand = "venter" | "gapFeilet" | "skriver" | null;
 
 function ventetilstand(tilstand: OktTilstand): Ventetilstand {
   const { gap, brev } = tilstand.innhold.resultatdeler;
   if (brev?.status === "genererer") return "skriver";
   if (brev && brev.status !== "venter") return null;
-  if (gap?.status === "feil") return "gapFeilet";
+  if (gap?.status === "feil") return gap.generert ? "skriver" : "gapFeilet";
   return gap?.status === "ferdig" ? "skriver" : "venter";
 }
 
@@ -88,9 +95,10 @@ export function fjernetBeleggTekst(antall: number): string {
   return `${antall} belegg ble fjernet fordi det ikke fantes i CV-en.`;
 }
 
-// UX-DR16: brevfeltet med brevskrift, ordteller og plassholderne. Redigering kommer i
-// story 3.3, så feltet er skrivebeskyttet.
+// UX-DR16, FR-18: brevfeltet med brevskrift, ordteller og plassholderne. Teksten kan
+// redigeres, og ordtelleren og «Fyll inn før du sender» følger den redigerte teksten.
 function Brev({ brev }: { brev: Soknadsbrev }) {
+  const { dispatch } = useOkt();
   const fyllInn = plassholdere(brev.tekst);
   const ord = ordAntall(brev.tekst);
 
@@ -105,7 +113,9 @@ function Brev({ brev }: { brev: Soknadsbrev }) {
       <Textarea
         id={BREV_ID}
         value={brev.tekst}
-        readOnly
+        onChange={(hendelse) =>
+          dispatch({ type: "brevRedigert", tekst: hendelse.target.value })
+        }
         aria-describedby={ORDTELLER_ID}
         className="text-letter md:text-letter"
       />
@@ -159,9 +169,8 @@ export function BrevFane({ tilGap }: { tilGap: () => void }) {
     brev.status === "feil" ? (
       <Feil
         feilkode={brev.feilkode ?? "llm_feil"}
-        // Brevet har ingen verktøylinje med *Generer på nytt* før story 3.3, så
-        // *Prøv igjen* vises alltid.
-        medForrige={false}
+        // Står et forrige brev under varselet, gjør *Generer på nytt* det samme.
+        medForrige={synlig !== null}
         resultatdel="brev"
       />
     ) : null;
@@ -172,5 +181,29 @@ export function BrevFane({ tilGap }: { tilGap: () => void }) {
       {feil ? <div className="mb-4">{feil}</div> : null}
       <Brev brev={synlig} />
     </div>
+  );
+}
+
+const UTDATERT_ID = "soknadsbrev-utdatert";
+
+// UX-DR21: banneret øverst i brevfanen. Det er fast innhold, ikke en melding:
+// live-regionen har sagt fra («Søknadsbrevet er basert på forrige analyse.»). Knappen
+// beskrives av banneret, så den skilles fra *Generer på nytt* i verktøylinjen.
+export function UtdatertBrev() {
+  const { tilstand } = useOkt();
+  if (!brevErUtdatert(tilstand)) return null;
+
+  return (
+    <Alert role={undefined} className="mb-4">
+      <Info aria-hidden="true" />
+      <AlertDescription id={UTDATERT_ID} className="text-foreground">
+        {BASERT_PAA_FORRIGE}
+      </AlertDescription>
+      <GenererPaaNytt
+        resultatdel="brev"
+        beskrevetAv={UTDATERT_ID}
+        className="col-start-2 mt-2 h-11 justify-self-start px-4 lg:h-9"
+      />
+    </Alert>
   );
 }

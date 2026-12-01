@@ -447,4 +447,150 @@ describe("startGenerering for brevet", () => {
     expect(brevKall(mock)).toHaveLength(2);
     expect(okt.tilstand.innhold.resultatdeler.brev?.status).toBe("ferdig");
   });
+
+  it("deferred 3.1: et brev som startes på nytt mens gap genereres, venter og starter når gap er ferdig", async () => {
+    let gapNa: (svar: Response) => void = () => {};
+    let forste = true;
+    const mock = apiMock(
+      () => {
+        if (forste) {
+          forste = false;
+          return Promise.resolve(Response.json(svar));
+        }
+        return new Promise<Response>((ferdig) => (gapNa = ferdig));
+      },
+      "demo",
+      async () => Response.json(brev),
+    );
+    monterMed(mock);
+    act(() => okt.dispatch({ type: "eksempelValgt" }));
+    await vent();
+    act(() => okt.dispatch({ type: "brevBestilt" }));
+    await vent();
+    expect(okt.tilstand.innhold.resultatdeler.brev?.status).toBe("ferdig");
+
+    act(() => okt.startGenerering("gap"));
+    await vent();
+    act(() => okt.startGenerering("brev"));
+    await vent();
+
+    expect(okt.tilstand.innhold.resultatdeler.gap?.status).toBe("genererer");
+    expect(okt.tilstand.innhold.resultatdeler.brev?.status).toBe("venter");
+    expect(brevKall(mock)).toHaveLength(1);
+
+    const nyGap = { ...svar, krav: svar.krav.slice(1) };
+    await act(async () => gapNa(Response.json(nyGap)));
+    await vent();
+
+    expect(brevKall(mock)).toHaveLength(2);
+    const [, init] = brevKall(mock)[1];
+    expect(JSON.parse(String(init?.body)).gap).toEqual(lagGapGrunnlag(nyGap));
+    expect(okt.tilstand.innhold.resultatdeler.brev).toMatchObject({
+      status: "ferdig",
+      gapVersjon: 2,
+    });
+  });
+
+  // Første gap-svar lykkes, de neste feiler eller holdes tilbake til `gapNa`.
+  function medForrigeAnalyse() {
+    const gapSvar: (() => Promise<Response>)[] = [async () => Response.json(svar)];
+    const mock = apiMock(
+      () =>
+        (gapSvar.shift() ??
+          (async () => Response.json({ feil: { kode: "llm_feil" } }, { status: 502 })))(),
+      "demo",
+      async () => Response.json(brev),
+    );
+    return { mock, gapSvar };
+  }
+
+  it("FR-19: har en ny gap-analyse feilet, bygges brevet fra den forrige analysen", async () => {
+    const { mock } = medForrigeAnalyse();
+    monterMed(mock);
+    act(() => okt.dispatch({ type: "eksempelValgt" }));
+    await vent();
+    act(() => okt.dispatch({ type: "brevBestilt" }));
+    await vent();
+    act(() => okt.startGenerering("gap"));
+    await vent();
+    expect(okt.tilstand.innhold.resultatdeler.gap?.status).toBe("feil");
+
+    act(() => okt.startGenerering("brev"));
+    await vent();
+
+    expect(brevKall(mock)).toHaveLength(2);
+    const [, init] = brevKall(mock)[1];
+    expect(JSON.parse(String(init?.body)).gap).toEqual(lagGapGrunnlag(svar));
+    expect(okt.tilstand.innhold.resultatdeler.brev?.status).toBe("ferdig");
+  });
+
+  it("FR-19: et brev som venter på gap, sendes fra den forrige analysen når gap-analysen feiler", async () => {
+    const { mock, gapSvar } = medForrigeAnalyse();
+    let gapNa: (svar: Response) => void = () => {};
+    gapSvar.push(() => new Promise<Response>((ferdig) => (gapNa = ferdig)));
+    monterMed(mock);
+    act(() => okt.dispatch({ type: "eksempelValgt" }));
+    await vent();
+    act(() => okt.dispatch({ type: "brevBestilt" }));
+    await vent();
+    act(() => okt.startGenerering("gap"));
+    await vent();
+    act(() => okt.startGenerering("brev"));
+    await vent();
+    expect(okt.tilstand.innhold.resultatdeler.brev?.status).toBe("venter");
+    expect(brevKall(mock)).toHaveLength(1);
+
+    await act(async () =>
+      gapNa(Response.json({ feil: { kode: "llm_feil" } }, { status: 502 })),
+    );
+    await vent();
+
+    expect(okt.tilstand.innhold.resultatdeler.gap?.status).toBe("feil");
+    expect(brevKall(mock)).toHaveLength(2);
+    const [, init] = brevKall(mock)[1];
+    expect(JSON.parse(String(init?.body)).gap).toEqual(lagGapGrunnlag(svar));
+    expect(okt.tilstand.innhold.resultatdeler.brev?.status).toBe("ferdig");
+  });
+
+  it("R7: hver request har sitt eget nummer i tilstanden, adskilt fra kjøringen og gapVersjon", async () => {
+    const mock = apiMock(
+      async () => Response.json(svar),
+      "demo",
+      async () => Response.json(brev),
+    );
+    monterMed(mock);
+    act(() => okt.dispatch({ type: "eksempelValgt" }));
+    await vent();
+    act(() => okt.dispatch({ type: "brevBestilt" }));
+    await vent();
+    act(() => okt.startGenerering("brev"));
+    await vent();
+
+    const { resultatdeler, kjoring, gapVersjon } = okt.tilstand.innhold;
+    expect(kjoring?.id).toBe(1);
+    expect(gapVersjon).toBe(1);
+    expect(resultatdeler.gap?.foresporsel).toBe(1);
+    expect(resultatdeler.brev).toMatchObject({ status: "ferdig", foresporsel: 3 });
+  });
+
+  it("FR-24: et nytt demobrev sendes med demo, så ruten gir det lagrede brevet uten språkmodellen", async () => {
+    const mock = apiMock(
+      async () => Response.json(svar),
+      "demo",
+      async () => Response.json(brev),
+    );
+    monterMed(mock);
+    act(() => okt.dispatch({ type: "eksempelValgt" }));
+    await vent();
+    act(() => okt.dispatch({ type: "brevBestilt" }));
+    await vent();
+    act(() => okt.startGenerering("brev"));
+    await vent();
+
+    expect(brevKall(mock)).toHaveLength(2);
+    for (const [, init] of brevKall(mock)) {
+      expect(JSON.parse(String(init?.body)).demo).toBe(true);
+    }
+    expect(okt.tilstand.innhold.resultatdeler.brev?.generert).toEqual(brev);
+  });
 });

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import Home from "@/app/page";
@@ -9,13 +9,20 @@ import { OktProvider } from "@/lib/okt/OktProvider";
 import { reducer, startTilstand } from "@/lib/okt/tilstand";
 import { apiMock, brevKall, demoBrev, demoSvar } from "@/testhjelp/gap";
 
-import { GAP_FEILET, SKRIVER, VENTER_PAA_GAP } from "./BrevFane";
+import {
+  BASERT_PAA_FORRIGE,
+  BREV_FEILET_I_BAKGRUNNEN,
+  GAP_FEILET,
+  SKRIVER,
+  VENTER_PAA_GAP,
+} from "./BrevFane";
+import { ANALYSER_ID } from "./CvPanel";
+import { Kunngjoring } from "./Kunngjoring";
 
 // Brevet for egen CV er skrudd av i `brevFlagg.ts` til målingen i story 3.2 er bestått.
 // Testene her slår det på, så flyten for egen CV er testet når det skrus på igjen.
 const flagg = vi.hoisted(() => ({ BREV_FOR_EGEN_CV: true }));
 vi.mock("@/lib/okt/brevFlagg", () => flagg);
-import { Kunngjoring } from "./Kunngjoring";
 
 let gap: GapAnalyse;
 let brev: Soknadsbrev;
@@ -52,10 +59,10 @@ async function vent() {
 }
 
 // Starter eksempelet og holder svarene tilbake til testen kaller `gapNa` og `brevNa`.
-async function apneEksempelet() {
+async function apneEksempelet(modus: "demo" | "ekte" = "demo") {
   mock = apiMock(
     () => new Promise<Response>((ferdig) => (gapNa = ferdig)),
-    "demo",
+    modus,
     () => new Promise<Response>((ferdig) => (brevNa = ferdig)),
   );
   vi.stubGlobal("fetch", mock);
@@ -180,7 +187,7 @@ describe("fanen Søknadsbrev", () => {
     expect(document.activeElement).toBe(gapFane());
   });
 
-  it("UX-DR16: ferdig brev står i et skrivebeskyttet felt med brevskrift, ordteller og plassholderne", async () => {
+  it("UX-DR16: ferdig brev står i et redigerbart felt med brevskrift, ordteller og plassholderne", async () => {
     await apneEksempelet();
     await gapFerdig();
     await apne(brevFane());
@@ -189,7 +196,7 @@ describe("fanen Søknadsbrev", () => {
     const felt = screen.getByRole("textbox", { name: "Søknadsbrev" }) as HTMLTextAreaElement;
     expect(felt.tagName).toBe("TEXTAREA");
     expect(felt.value).toBe(brev.tekst);
-    expect(felt.readOnly).toBe(true);
+    expect(felt.readOnly).toBe(false);
     expect(felt.className).toContain("text-letter");
     expect(felt.closest(".max-w-letter-max")).not.toBeNull();
     expect(panel().getAttribute("aria-busy")).toBeNull();
@@ -340,5 +347,302 @@ describe("fanen Søknadsbrev", () => {
 
     await brevFerdig();
     expect(screen.getByRole("textbox", { name: "Søknadsbrev" })).toBeTruthy();
+  });
+});
+
+describe("redigere, kopiere og lage søknadsbrevet på nytt", () => {
+  afterEach(() => {
+    Reflect.deleteProperty(navigator, "clipboard");
+  });
+
+  async function ferdigBrev() {
+    await apneEksempelet();
+    await gapFerdig();
+    await apne(brevFane());
+    await brevFerdig();
+  }
+
+  function felt() {
+    return screen.getByRole("textbox", { name: "Søknadsbrev" }) as HTMLTextAreaElement;
+  }
+
+  function rediger(tekst: string) {
+    fireEvent.change(felt(), { target: { value: tekst } });
+  }
+
+  function kopier() {
+    return screen.getByRole("button", { name: "Kopier" });
+  }
+
+  function generer() {
+    return screen.getByRole("button", { name: "Generer på nytt" });
+  }
+
+  function utklippstavle() {
+    const skriv = vi.fn(async (tekst: string) => {
+      void tekst;
+    });
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: skriv },
+    });
+    return skriv;
+  }
+
+  const REDIGERT = "Hei [Navn på mottaker]. Dette er mitt redigerte brev.";
+  const LLM_FEIL = () => Response.json({ feil: { kode: "llm_feil" } }, { status: 502 });
+
+  it("FR-18: brevet kan redigeres, ordtelleren og Fyll inn følger teksten, fanen viser «· redigert», og gap endres ikke", async () => {
+    await ferdigBrev();
+    const byggerPaa = screen.getByRole("region", { name: "Bygger på" }).textContent;
+
+    rediger(REDIGERT);
+
+    expect(felt().value).toBe(REDIGERT);
+    const teller = document.getElementById(felt().getAttribute("aria-describedby")!);
+    expect(teller?.textContent).toBe("6 ord. Målet er 250–400.");
+    expect(screen.getByText("Fyll inn før du sender: [Navn på mottaker]")).toBeTruthy();
+    expect(screen.getByRole("region", { name: "Bygger på" }).textContent).toBe(byggerPaa);
+    expect(brevFane().textContent).toBe("Søknadsbrev · redigert");
+    expect(screen.getByRole("tab", { name: "Søknadsbrev · redigert" })).toBeTruthy();
+    expect(gapFane().textContent).toBe("Gap-analyse og nøkkelord");
+  });
+
+  it("FR-20: Kopier kopierer bare brevteksten slik den står etter redigering, uten Bygger på", async () => {
+    await ferdigBrev();
+    const skriv = utklippstavle();
+    rediger(REDIGERT);
+
+    fireEvent.click(kopier());
+    await vent();
+
+    expect(skriv).toHaveBeenCalledWith(REDIGERT);
+    expect(live()).toBe("Kopiert.");
+  });
+
+  it("FR-19, FR-24: Generer på nytt uten redigering sender én ny request uten dialog, og demobrevet vises igjen", async () => {
+    await ferdigBrev();
+
+    fireEvent.click(generer());
+    await vent();
+
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+    expect(brevKall(mock)).toHaveLength(2);
+    const body = JSON.parse(String(brevKall(mock)[1][1]?.body));
+    expect(body.demo).toBe(true);
+    expect(body.gap.krav).toHaveLength(gap.krav.length);
+    expect(panel().textContent).toContain(SKRIVER);
+
+    await brevFerdig();
+    expect(felt().value).toBe(brev.tekst);
+  });
+
+  it("UX-DR11: under generering har begge knappene aria-disabled, beholder fokus og gjør ingenting", async () => {
+    await ferdigBrev();
+    const skriv = utklippstavle();
+
+    generer().focus();
+    fireEvent.click(generer());
+    await vent();
+
+    expect(kopier().getAttribute("aria-disabled")).toBe("true");
+    expect(generer().getAttribute("aria-disabled")).toBe("true");
+    expect(kopier().hasAttribute("disabled")).toBe(false);
+    expect(document.activeElement).toBe(generer());
+
+    fireEvent.click(generer());
+    fireEvent.click(kopier());
+    await vent();
+    expect(brevKall(mock)).toHaveLength(2);
+    expect(skriv).not.toHaveBeenCalled();
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+  });
+
+  it("UX-DR18: et redigert brev gir dialogen «Lage nytt søknadsbrev?», Avbryt endrer ingenting og gir fokus tilbake", async () => {
+    await ferdigBrev();
+    rediger(REDIGERT);
+
+    fireEvent.click(generer());
+    await vent();
+
+    const dialog = screen.getByRole("alertdialog");
+    expect(dialog.textContent).toContain("Lage nytt søknadsbrev?");
+    expect(dialog.textContent).toContain(
+      "Redigeringene dine i Søknadsbrev blir overskrevet. Det nye bygger på CV-teksten og annonsen, ikke på endringene dine. Andre faner endres ikke.",
+    );
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Avbryt" }));
+
+    fireEvent.click(screen.getByRole("button", { name: "Avbryt" }));
+    await vent();
+
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+    expect(brevKall(mock)).toHaveLength(1);
+    expect(felt().value).toBe(REDIGERT);
+    expect(document.activeElement).toBe(generer());
+  });
+
+  it("UX-DR18: Lag ny sender en ny request, og det nye brevet erstatter redigeringen", async () => {
+    await ferdigBrev();
+    rediger(REDIGERT);
+    fireEvent.click(generer());
+    await vent();
+
+    fireEvent.click(screen.getByRole("button", { name: "Lag ny" }));
+    await vent();
+
+    expect(brevKall(mock)).toHaveLength(2);
+    expect(document.activeElement).toBe(generer());
+    await brevFerdig();
+    expect(felt().value).toBe(brev.tekst);
+    expect(brevFane().textContent).toBe("Søknadsbrev");
+  });
+
+  it("UX-DR18: Analyser med et redigert brev og endret tekst lister Søknadsbrev i dialogen (ekte modus)", async () => {
+    await apneEksempelet("ekte");
+    await gapFerdig();
+    await apne(brevFane());
+    await brevFerdig();
+    rediger(REDIGERT);
+    fireEvent.click(screen.getByRole("button", { name: "Endre CV-tekst" }));
+    await vent();
+    fireEvent.click(screen.getByRole("checkbox"));
+    const cv = screen.getByLabelText("CV-tekst") as HTMLTextAreaElement;
+    fireEvent.change(cv, { target: { value: `${cv.value} Ny erfaring` } });
+
+    fireEvent.click(document.getElementById(ANALYSER_ID)!);
+    await vent();
+
+    expect(screen.getByRole("alertdialog").textContent).toContain("Søknadsbrev");
+  });
+
+  it("UX-DR21, UX-DR23: når gap genereres på nytt, får brevet banneret og live-meldingen, og lages ikke på nytt av seg selv", async () => {
+    await ferdigBrev();
+    await apne(gapFane());
+
+    fireEvent.click(generer());
+    await vent();
+    await gapFerdig();
+
+    expect(live()).toContain("Søknadsbrevet er basert på forrige analyse.");
+    expect(brevKall(mock)).toHaveLength(1);
+
+    await apne(brevFane());
+    const banner = screen
+      .getByText(BASERT_PAA_FORRIGE)
+      .closest<HTMLElement>("[data-slot=alert]")!;
+    expect(banner.getAttribute("role")).toBeNull();
+    expect(panel().firstElementChild).toBe(banner);
+    const knapp = within(banner).getByRole("button", { name: "Generer på nytt" });
+    const beskrivelse = document.getElementById(knapp.getAttribute("aria-describedby")!);
+    expect(beskrivelse?.textContent).toBe(BASERT_PAA_FORRIGE);
+    expect(banner.contains(beskrivelse)).toBe(true);
+
+    fireEvent.click(knapp);
+    await vent();
+
+    expect(brevKall(mock)).toHaveLength(2);
+    expect(screen.queryByText(BASERT_PAA_FORRIGE)).toBeNull();
+    expect(document.activeElement).toBe(panel());
+    await brevFerdig();
+    expect(screen.queryByText(BASERT_PAA_FORRIGE)).toBeNull();
+  });
+
+  it("UX-DR24: Lag ny fra banneret med et redigert brev gir fokus til brevpanelet når banneret forsvinner", async () => {
+    await ferdigBrev();
+    rediger(REDIGERT);
+    await apne(gapFane());
+    fireEvent.click(generer());
+    await vent();
+    await gapFerdig();
+    await apne(brevFane());
+    const banner = screen
+      .getByText(BASERT_PAA_FORRIGE)
+      .closest<HTMLElement>("[data-slot=alert]")!;
+
+    fireEvent.click(within(banner).getByRole("button", { name: "Generer på nytt" }));
+    await vent();
+    expect(screen.getByRole("alertdialog").textContent).toContain("Lage nytt søknadsbrev?");
+    fireEvent.click(screen.getByRole("button", { name: "Lag ny" }));
+    await vent();
+
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+    expect(brevKall(mock)).toHaveLength(2);
+    expect(screen.queryByText(BASERT_PAA_FORRIGE)).toBeNull();
+    expect(document.activeElement).toBe(panel());
+  });
+
+  it("UX-DR21: en ny gap-analyse som feiler, gjør ikke brevet utdatert", async () => {
+    await ferdigBrev();
+    await apne(gapFane());
+
+    fireEvent.click(generer());
+    await vent();
+    await gapFerdig(LLM_FEIL());
+    await apne(brevFane());
+
+    expect(screen.queryByText(BASERT_PAA_FORRIGE)).toBeNull();
+  });
+
+  it("deferred 3.1: Prøv igjen mens gap genereres på nytt, viser «Venter på gap-analysen …», og brevet starter når gap er ferdig", async () => {
+    await apneEksempelet();
+    await gapFerdig();
+    await apne(brevFane());
+    await brevFerdig(LLM_FEIL());
+    await apne(gapFane());
+    fireEvent.click(generer());
+    await vent();
+    await apne(brevFane());
+
+    fireEvent.click(screen.getByRole("button", { name: "Prøv igjen" }));
+    await vent();
+
+    expect(panel().textContent).toContain(VENTER_PAA_GAP);
+    expect(panel().getAttribute("aria-busy")).toBe("true");
+    expect(brevKall(mock)).toHaveLength(1);
+
+    await gapFerdig();
+    expect(brevKall(mock)).toHaveLength(2);
+    await brevFerdig();
+    expect(felt().value).toBe(brev.tekst);
+  });
+
+  it("UX-DR23: en feil i brevet mens gap-fanen er åpen, vises med role=alert over fanene og forsvinner når brevfanen åpnes", async () => {
+    await apneEksempelet();
+    await gapFerdig();
+    await apne(brevFane());
+    await apne(gapFane());
+
+    await brevFerdig(LLM_FEIL());
+
+    const varsel = screen.getByRole("alert");
+    expect(varsel.textContent).toBe(BREV_FEILET_I_BAKGRUNNEN);
+    expect(BREV_FEILET_I_BAKGRUNNEN).toBe(
+      "Søknadsbrevet kunne ikke lages. Åpne fanen for å prøve igjen.",
+    );
+    expect(
+      varsel.compareDocumentPosition(gapFane()) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(document.querySelector("[data-sonner-toast]")).toBeNull();
+
+    await apne(brevFane());
+
+    expect(screen.queryByText(BREV_FEILET_I_BAKGRUNNEN)).toBeNull();
+    expect(screen.getByRole("button", { name: "Prøv igjen" })).toBeTruthy();
+  });
+
+  it("FR-19: etter en ny generering som feiler, står det forrige brevet under varselet uten Prøv igjen", async () => {
+    await ferdigBrev();
+    rediger(REDIGERT);
+    fireEvent.click(generer());
+    await vent();
+    fireEvent.click(screen.getByRole("button", { name: "Lag ny" }));
+    await vent();
+
+    await brevFerdig(LLM_FEIL());
+
+    expect(screen.getByRole("alert")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Prøv igjen" })).toBeNull();
+    expect(felt().value).toBe(REDIGERT);
+    expect(brevFane().textContent).toBe("Søknadsbrev · redigert");
   });
 });
