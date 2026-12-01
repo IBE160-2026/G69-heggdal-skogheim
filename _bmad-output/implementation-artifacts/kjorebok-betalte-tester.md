@@ -133,7 +133,7 @@ Tall og beslutninger står i spec-en (B1, B5, B6 og kostnadsanslaget).
 - `cv.txt` og `fasit.md` fra par 1
 - `testdata/robusthet/annonse-med-instruks.txt` som annonse
 
-Tørrkjøringen med `--mock` 2026-12-01 ga 200 for både gap og brev. Skriptet står i sesjonsloggen.
+Tørrkjøringen med `--mock` 2026-12-01 ga 200 for både gap og brev. Innholdet i skriptet føres i sesjonsloggen sammen med resultatet.
 
 | Felt | Verdi |
 |---|---|
