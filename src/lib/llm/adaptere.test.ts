@@ -370,3 +370,23 @@ describe("adapterne for søknadsbrevet", () => {
     await expect(skriv({ MISTRAL_API_KEY: "x" }, kontroller.signal)).rejects.toBe(ingenUtdata);
   });
 });
+
+describe("adapterne for CV-forbedringer", () => {
+  it.each([
+    ["Mistral", { MISTRAL_API_KEY: "x" }],
+    ["OpenAI", { LLM_LEVERANDOR: "openai", OPENAI_API_KEY: "x" }],
+  ])("AD-3: %s kaster til del B av story 4.1 og kaller ikke språkmodellen", async (_navn, env) => {
+    const klient = lagEkteKlient(env);
+
+    expect(klient.foreslaCvForbedringer).toBeTypeOf("function");
+    await expect(
+      klient.foreslaCvForbedringer!({
+        cvTekst: "CV",
+        annonse: "Annonse",
+        gap: { krav: [], nokkelord: [] },
+        signal: new AbortController().signal,
+      }),
+    ).rejects.toThrow("del B av story 4.1");
+    expect(generer).not.toHaveBeenCalled();
+  });
+});

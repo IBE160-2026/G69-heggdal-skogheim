@@ -6,6 +6,7 @@ import { annonseStatus, cvStatus } from "@/lib/kjerne/grenser";
 import { masker } from "@/lib/kjerne/masker";
 import { finnNokkelord, ord, treffprosent } from "@/lib/kjerne/treffprosent";
 import { brevSvar, type Soknadsbrev } from "@/lib/kontrakt/brev";
+import { type CvForbedringer, cvSvar } from "@/lib/kontrakt/cv";
 import { FEIL_STATUS, type Feilkode, type FeilSvar } from "@/lib/kontrakt/feil";
 import {
   type GapAnalyse,
@@ -36,7 +37,7 @@ export type GenererValg = {
 
 export type GenererSvar = {
   status: number;
-  json: GapAnalyse | Soknadsbrev | FeilSvar;
+  json: GapAnalyse | Soknadsbrev | CvForbedringer | FeilSvar;
 };
 
 type Env = Record<string, string | undefined>;
@@ -235,10 +236,11 @@ function kjor(
   body: unknown,
   modus: "demo" | "ekte",
   kontekst: Kontekst,
-): Promise<GapAnalyse | Soknadsbrev> {
+): Promise<GapAnalyse | Soknadsbrev | CvForbedringer> {
   if (resultatdel === "gap") return kjorGap(body, modus, kontekst);
   if (resultatdel === "brev") return kjorBrev(body, modus, kontekst);
-  // CV og ATS bygges i epic 4.
+  if (resultatdel === "cv") return kjorCv(body, modus, kontekst);
+  // ATS bygges i story 4.2.
   throw new GenereringsFeil("ugyldig_inndata");
 }
 
@@ -356,5 +358,60 @@ async function kjorBrev(
     tekst: parsed.data.tekst,
     byggerPaa: [...new Set(kontrollert.belegg)],
     fjernetBelegg: kontrollert.fjernetBelegg,
+  };
+}
+
+// FR-16, AD-14: CV-forbedringene, med samme pipeline som brevet. Forslag der «Gjelder»
+// ikke står i CV-teksten, fjernes og telles i `fjernetForslag`. De returneres aldri.
+async function kjorCv(
+  body: unknown,
+  modus: "demo" | "ekte",
+  kontekst: Kontekst,
+): Promise<CvForbedringer> {
+  // 1. Inndata. Grunnlaget er påkrevd, og grensene står i `gapGrunnlag` (AD-5).
+  // 2. Den kanoniske CV-teksten.
+  const inndata = lesInndata(body);
+  const { kanonisk, annonse, gap } = inndata;
+  if (!gap) throw new GenereringsFeil("ugyldig_inndata");
+
+  // 3. Til del B av story 4.1 finnes bare demosvaret, så egen CV avvises i begge modi,
+  // før rate-limit, så ingenting telles. D. Rate-limit.
+  if (!erDemoeksempel(kanonisk, annonse)) throw new GenereringsFeil("ugyldig_inndata");
+  const klient = velgKlient(inndata, modus, kontekst);
+
+  // `kontrollerKrav` på grunnlaget før adapteren (NFR-9).
+  const grunnlag = kontrollertGrunnlag(gap, kanonisk);
+
+  // 4. Adapteren. En klient uten metoden svarer som en adapter som kaster.
+  const foresla = klient.foreslaCvForbedringer;
+  if (!foresla) throw new Error("Klienten lager ikke CV-forbedringer.");
+  const svar = await kallAdapter(
+    (signal) =>
+      foresla.call(klient, { cvTekst: kanonisk, annonse, gap: grunnlag, signal }),
+    kontekst,
+  );
+
+  // 5. Svarskjemaet med grensene.
+  const parsed = cvSvar.safeParse(svar);
+  if (!parsed.success) throw new GenereringsFeil("ugyldig_svar");
+
+  // 6. Beleggkontroll av «Gjelder» med samme regel som i gap-analysen (AD-14).
+  const forslag = parsed.data.forslag
+    .map((f) => ({ ...f, gjelder: f.gjelder.replace(LISTETEGN_FORST, "").trimEnd() }))
+    .filter((f) => kontrollerBelegg([f.gjelder], kanonisk).fjernetBelegg === 0);
+
+  // Helt like forslag står én gang, og det første beholdes. Gjøres etter
+  // beleggkontrollen, så `fjernetForslag` bare teller forslag uten gyldig belegg.
+  const sett = new Set<string>();
+  const unike = forslag.filter((f) => {
+    const nokkel = JSON.stringify([f.gjelder, f.forslag, f.hvorfor]);
+    if (sett.has(nokkel)) return false;
+    sett.add(nokkel);
+    return true;
+  });
+
+  return {
+    forslag: unike,
+    fjernetForslag: parsed.data.forslag.length - forslag.length,
   };
 }

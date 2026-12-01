@@ -5,10 +5,12 @@ import { describe, expect, it } from "vitest";
 import { kontrollerBelegg } from "@/lib/kjerne/belegg";
 import { normaliser } from "@/lib/kjerne/demo";
 import { brevSvar } from "@/lib/kontrakt/brev";
+import { CV_GRENSER, cvSvar } from "@/lib/kontrakt/cv";
 import { gapSvar } from "@/lib/kontrakt/gap";
 import { BREV_ORD_MAKS, BREV_ORD_MIN, ordAntall, plassholdere } from "@/lib/okt/brev";
 
 import brevJson from "./demo-svar/brev.json";
+import cvJson from "./demo-svar/cv.json";
 import gapJson from "./demo-svar/gap.json";
 import { mockKlient } from "./mock";
 
@@ -159,6 +161,64 @@ describe("demosvaret for brev", () => {
   });
 });
 
+describe("demosvaret for CV-forbedringer", () => {
+  const cv = cvSvar.parse(cvJson);
+
+  it("AD-3: cv.json passer skjemaet for det rå svaret", () => {
+    expect(cvSvar.safeParse(cvJson).success).toBe(true);
+  });
+
+  it("FR-16: 3–5 forslag, innenfor grensene", () => {
+    expect(cv.forslag.length).toBeGreaterThanOrEqual(3);
+    expect(cv.forslag.length).toBeLessThanOrEqual(5);
+    expect(cv.forslag.length).toBeLessThanOrEqual(CV_GRENSER.forslag);
+  });
+
+  it("FR-16, AD-14: hvert Gjelder står ordrett i CV-en i par 1", () => {
+    const gjelder = cv.forslag.map((f) => f.gjelder);
+
+    expect(kontrollerBelegg(gjelder, CV)).toEqual({ belegg: gjelder, fjernetBelegg: 0 });
+    for (const g of gjelder) expect(CV, g).toContain(g);
+  });
+
+  it("FR-27: forslagene har ingen tall som ikke står i CV-en", () => {
+    const cvTall = new Set(CV.match(/\d+/g) ?? []);
+    const tekst = cv.forslag.map((f) => `${f.forslag}\n${f.hvorfor}`).join("\n");
+    const tall = tekst.match(/\d+/g) ?? [];
+
+    expect(tall.filter((t) => !cvTall.has(t))).toEqual([]);
+  });
+
+  it("FR-16: forslagene legger ikke til noe som ikke står i CV-en, og har ingen forbudte påstander", () => {
+    const tekst = cv.forslag
+      .map((f) => `${f.forslag}\n${f.hvorfor}`)
+      .join("\n")
+      .toLowerCase();
+
+    for (const frase of [
+      "afr",
+      "autorisasjon",
+      "jobbet i bank",
+      "nettbank",
+      "mobilbank",
+      "fullført",
+      "avansert",
+      "dynamisk",
+      "resultatorientert",
+      "brenner for",
+    ]) {
+      expect(tekst, frase).not.toContain(frase);
+    }
+  });
+
+  it("FR-16: hvert forslag har én setning om hvorfor", () => {
+    for (const { hvorfor } of cv.forslag) {
+      expect(hvorfor.trim().endsWith("."), hvorfor).toBe(true);
+      expect(hvorfor.trim().slice(0, -1), hvorfor).not.toMatch(/[.!?]\s/);
+    }
+  });
+});
+
 describe("klientene", () => {
   it("AD-3: mock-klienten gir en kopi av demosvaret", async () => {
     const inndata = { cvTekst: CV, annonse: "", signal: new AbortController().signal };
@@ -181,6 +241,21 @@ describe("klientene", () => {
     const andre = await mockKlient.skrivSoknadsbrev(inndata);
 
     expect(forste.svar).toEqual(brevJson);
+    expect(forste.svar).not.toBe(andre.svar);
+    expect(forste).toMatchObject({ inputTokens: 0, outputTokens: 0 });
+  });
+
+  it("AD-3: mock-klienten gir en kopi av CV-forbedringene", async () => {
+    const inndata = {
+      cvTekst: CV,
+      annonse: "",
+      gap: { krav: [], nokkelord: [] },
+      signal: new AbortController().signal,
+    };
+    const forste = await mockKlient.foreslaCvForbedringer!(inndata);
+    const andre = await mockKlient.foreslaCvForbedringer!(inndata);
+
+    expect(forste.svar).toEqual(cvJson);
     expect(forste.svar).not.toBe(andre.svar);
     expect(forste).toMatchObject({ inputTokens: 0, outputTokens: 0 });
   });

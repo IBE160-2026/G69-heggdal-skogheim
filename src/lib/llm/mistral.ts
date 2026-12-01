@@ -2,7 +2,11 @@ import "server-only";
 
 import { createMistral } from "@ai-sdk/mistral";
 
-import { analyseGapMed, skrivSoknadsbrevMed } from "./felles";
+import {
+  analyseGapMed,
+  foreslaCvForbedringerIkkeBygget,
+  skrivSoknadsbrevMed,
+} from "./felles";
 import type { LlmKlient } from "./klient";
 
 export type Resonnering = "none" | "low";
@@ -50,5 +54,6 @@ export function lagMistralKlient(apiKey: string, modell: string): LlmKlient {
   return {
     analyseGap: (inndata) => analyseGapMed(mistral(modell), valg, inndata),
     skrivSoknadsbrev: (inndata) => skrivSoknadsbrevMed(mistral(modell), valg, inndata),
+    foreslaCvForbedringer: foreslaCvForbedringerIkkeBygget,
   };
 }

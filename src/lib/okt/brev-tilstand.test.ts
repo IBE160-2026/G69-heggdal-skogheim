@@ -7,7 +7,7 @@ import { demoBrev, demoSvar } from "@/testhjelp/gap";
 import {
   BREV_KLART,
   BREV_UTDATERT,
-  brevErUtdatert,
+  erUtdatert,
   FANENAVN,
   reducer,
   redigerteFaner,
@@ -36,7 +36,7 @@ function medGap(): OktTilstand {
 const BREV = { resultatdel: "brev" as const, kjoringId: 1, gapVersjon: 1, foresporsel: 2 };
 
 function brevStartet(): OktTilstand {
-  const bestilt = reducer(medGap(), { type: "brevBestilt" });
+  const bestilt = reducer(medGap(), { type: "delBestilt", resultatdel: "brev" });
   return reducer(bestilt, { type: "genereringStartet", ...BREV });
 }
 
@@ -48,8 +48,8 @@ describe("brevet i økt-tilstanden", () => {
     expect(FANENAVN.brev).toBe("Søknadsbrev");
   });
 
-  it("UX-DR19: brevBestilt setter brevet til venter med versjonen av gap-analysen", () => {
-    const neste = reducer(medGap(), { type: "brevBestilt" });
+  it("UX-DR19: delBestilt setter brevet til venter med versjonen av gap-analysen", () => {
+    const neste = reducer(medGap(), { type: "delBestilt", resultatdel: "brev" });
 
     expect(neste.innhold.resultatdeler.brev).toEqual({
       status: "venter",
@@ -61,10 +61,10 @@ describe("brevet i økt-tilstanden", () => {
     });
   });
 
-  it("UX-DR19: brevBestilt uten kjøring eller med et brev som finnes, endrer ingenting", () => {
-    expect(reducer(startTilstand, { type: "brevBestilt" })).toBe(startTilstand);
+  it("UX-DR19: delBestilt uten kjøring eller med et brev som finnes, endrer ingenting", () => {
+    expect(reducer(startTilstand, { type: "delBestilt", resultatdel: "brev" })).toBe(startTilstand);
     const startet = brevStartet();
-    expect(reducer(startet, { type: "brevBestilt" })).toBe(startet);
+    expect(reducer(startet, { type: "delBestilt", resultatdel: "brev" })).toBe(startet);
   });
 
   it("AD-6: brevet endrer ikke gap-analysen eller innhold.gapVersjon", () => {
@@ -111,7 +111,7 @@ describe("brevet i økt-tilstanden", () => {
   });
 
   it("AD-6: et svar når brevet ikke genereres, forkastes", () => {
-    const bestilt = reducer(medGap(), { type: "brevBestilt" });
+    const bestilt = reducer(medGap(), { type: "delBestilt", resultatdel: "brev" });
 
     expect(
       reducer(bestilt, { type: "genereringFerdig", ...BREV, data: brev }),
@@ -220,11 +220,11 @@ describe("redigering av brevet", () => {
   });
 });
 
-describe("brevVenterPaaGap", () => {
+describe("venterPaaGap for brevet", () => {
   it("deferred 3.1: et ferdig eller feilet brev settes til venter og beholder det forrige brevet", () => {
     const redigert = reducer(brevFerdig(), { type: "brevRedigert", tekst: "Ny tekst" });
 
-    const neste = reducer(redigert, { type: "brevVenterPaaGap" });
+    const neste = reducer(redigert, { type: "venterPaaGap", resultatdel: "brev" });
 
     expect(neste.innhold.resultatdeler.brev).toMatchObject({
       status: "venter",
@@ -240,15 +240,15 @@ describe("brevVenterPaaGap", () => {
       feilkode: "llm_feil",
     });
     expect(
-      reducer(feilet, { type: "brevVenterPaaGap" }).innhold.resultatdeler.brev,
+      reducer(feilet, { type: "venterPaaGap", resultatdel: "brev" }).innhold.resultatdeler.brev,
     ).toMatchObject({ status: "venter", feilkode: null });
   });
 
   it("deferred 3.1: et brev som genereres, og et brev som ikke er bestilt, endres ikke", () => {
     const startet = brevStartet();
-    expect(reducer(startet, { type: "brevVenterPaaGap" })).toBe(startet);
+    expect(reducer(startet, { type: "venterPaaGap", resultatdel: "brev" })).toBe(startet);
     const gapFerdig = medGap();
-    expect(reducer(gapFerdig, { type: "brevVenterPaaGap" })).toBe(gapFerdig);
+    expect(reducer(gapFerdig, { type: "venterPaaGap", resultatdel: "brev" })).toBe(gapFerdig);
   });
 });
 
@@ -267,7 +267,7 @@ describe("brevet basert på forrige analyse", () => {
   });
 
   it("UX-DR23: uten et brev som vises, meldes bare gap-analysen", () => {
-    const bestilt = reducer(medGap(), { type: "brevBestilt" });
+    const bestilt = reducer(medGap(), { type: "delBestilt", resultatdel: "brev" });
     const startet = reducer(bestilt, { type: "genereringStartet", ...GAP2 });
     const ferdig = reducer(startet, { type: "genereringFerdig", ...GAP2, data: gap });
 
@@ -284,7 +284,7 @@ describe("brevet basert på forrige analyse", () => {
     expect(ferdig.kunngjoring?.tekst).toBe(
       "Søknadsbrevet er klart. Søknadsbrevet er basert på forrige analyse.",
     );
-    expect(brevErUtdatert(ferdig)).toBe(true);
+    expect(erUtdatert(ferdig, "brev")).toBe(true);
   });
 
   it("UX-DR21: en gap-analyse som feilet, gjør ikke brevet utdatert", () => {
@@ -295,7 +295,7 @@ describe("brevet basert på forrige analyse", () => {
       feilkode: "llm_feil",
     });
 
-    expect(brevErUtdatert(feilet)).toBe(false);
+    expect(erUtdatert(feilet, "brev")).toBe(false);
   });
 });
 

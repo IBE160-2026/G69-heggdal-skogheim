@@ -3,6 +3,7 @@
 import { vi } from "vitest";
 
 import type { Soknadsbrev } from "@/lib/kontrakt/brev";
+import type { CvForbedringer } from "@/lib/kontrakt/cv";
 import { DEMO_ANNONSE, DEMO_CV } from "@/lib/kontrakt/demo";
 import type { GapAnalyse } from "@/lib/kontrakt/gap";
 import type { Modus } from "@/lib/kontrakt/status";
@@ -47,11 +48,33 @@ export async function demoBrev(): Promise<Soknadsbrev> {
   }
 }
 
+// CV-forbedringene API-et gir for demoeksempelet, med grunnlaget fra demosvaret for gap.
+export async function demoCv(): Promise<CvForbedringer> {
+  const gap = await demoSvar();
+  const logg = vi.spyOn(console, "log").mockImplementation(() => {});
+  try {
+    const { status, json } = await generer(
+      "cv",
+      {
+        cvTekst: DEMO_CV,
+        annonse: DEMO_ANNONSE,
+        demo: true,
+        gap: lagGapGrunnlag(gap),
+      },
+      {},
+    );
+    if (status !== 200 || "feil" in json) throw new Error("CV-forbedringene feilet.");
+    return json as CvForbedringer;
+  } finally {
+    logg.mockRestore();
+  }
+}
+
 type Svar = (init?: RequestInit) => Promise<Response> | Response;
 
-// `fetch` som svarer på /api/status, /api/generer/gap og /api/generer/brev. `gap` og
-// `brev` bestemmer svarene. Uten `brev` kaster et kall for brevet.
-export function apiMock(gap: Svar, modus: Modus = "demo", brev?: Svar) {
+// `fetch` som svarer på /api/status og /api/generer/gap, /brev og /cv. `gap`, `brev` og
+// `cv` bestemmer svarene. Uten `brev` eller `cv` kaster et kall for den delen.
+export function apiMock(gap: Svar, modus: Modus = "demo", brev?: Svar, cv?: Svar) {
   return vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
     if (String(url) === "/api/status") {
       return Response.json({
@@ -67,6 +90,10 @@ export function apiMock(gap: Svar, modus: Modus = "demo", brev?: Svar) {
       init?.signal?.throwIfAborted();
       return brev(init);
     }
+    if (String(url) === "/api/generer/cv" && cv) {
+      init?.signal?.throwIfAborted();
+      return cv(init);
+    }
     throw new Error(`Uventet URL: ${String(url)}`);
   });
 }
@@ -77,4 +104,8 @@ export function brevKall(mock: ReturnType<typeof apiMock>) {
 
 export function gapKall(mock: ReturnType<typeof apiMock>) {
   return mock.mock.calls.filter(([url]) => String(url) === "/api/generer/gap");
+}
+
+export function cvKall(mock: ReturnType<typeof apiMock>) {
+  return mock.mock.calls.filter(([url]) => String(url) === "/api/generer/cv");
 }

@@ -111,15 +111,17 @@ describe("Resultat", () => {
     expect(document.querySelectorAll("h1")).toHaveLength(1);
   });
 
-  it("UX-DR10: for eksempelet to faner, Gap-analyse og nøkkelord valgt og Søknadsbrev, i en tabliste", async () => {
+  it("UX-DR10: for eksempelet tre faner, Gap-analyse og nøkkelord valgt, Søknadsbrev og CV-forbedringer, i en tabliste", async () => {
     await apneEksempelet();
 
     const faner = screen.getAllByRole("tab");
-    expect(faner).toHaveLength(2);
+    expect(faner).toHaveLength(3);
     expect(faner[0].textContent).toContain("Gap-analyse og nøkkelord");
     expect(faner[0].getAttribute("aria-selected")).toBe("true");
     expect(faner[1].textContent).toBe("Søknadsbrev");
     expect(faner[1].getAttribute("aria-selected")).toBe("false");
+    expect(faner[2].textContent).toBe("CV-forbedringer");
+    expect(faner[2].getAttribute("aria-selected")).toBe("false");
     expect(screen.getByRole("tablist")).toBeTruthy();
   });
 

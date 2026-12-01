@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { soknadsbrev } from "@/lib/kontrakt/brev";
+import { cvForbedringer } from "@/lib/kontrakt/cv";
 import { DEMO_ANNONSE, DEMO_CV } from "@/lib/kontrakt/demo";
 import { generer } from "@/lib/pipeline/generer";
 
@@ -98,6 +99,30 @@ describe("POST /api/generer/[resultatdel]", () => {
 
     expect(svar.status).toBe(200);
     expect(soknadsbrev.safeParse(await svar.json()).success).toBe(true);
+  });
+
+  it("FR-16: cv med gap for demoeksempelet gir 200 og CV-forbedringene", async () => {
+    const svar = await post(
+      "cv",
+      JSON.stringify({
+        cvTekst: DEMO_CV,
+        annonse: DEMO_ANNONSE,
+        demo: true,
+        gap: { krav: [], nokkelord: [] },
+      }),
+    );
+
+    expect(svar.status).toBe(200);
+    expect(cvForbedringer.safeParse(await svar.json()).success).toBe(true);
+  });
+
+  it("AD-5: cv uten gap gir 400 ugyldig_inndata", async () => {
+    const svar = await post("cv", JSON.stringify({ cvTekst: DEMO_CV, annonse: DEMO_ANNONSE }));
+
+    expect(svar.status).toBe(400);
+    await expect(svar.json()).resolves.toEqual({
+      feil: { kode: "ugyldig_inndata" },
+    });
   });
 
   it("AD-5: brev uten gap gir 400 ugyldig_inndata", async () => {

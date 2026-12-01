@@ -1,18 +1,21 @@
 "use client";
 
 import { ChevronDown, CircleAlert, Loader2 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
-import {
-  BREV_FEILET_I_BAKGRUNNEN,
-  BrevFane,
-  UtdatertBrev,
-  brevLages,
-} from "@/components/BrevFane";
+import { BrevFane } from "@/components/BrevFane";
+import { CvFane } from "@/components/CvFane";
 import { CV_FELT_ID, VELG_CV_ID } from "@/components/CvPanel";
 import { INNHOLD } from "@/components/Forberedelse";
 import { GapAnalyseFane } from "@/components/GapAnalyseFane";
+import {
+  delLages,
+  FEILET_I_BAKGRUNNEN,
+  feiletIBakgrunnen,
+  Utdatert,
+  visVerktoylinje,
+} from "@/components/GapAvhengigFane";
 import { FANENAVN_GAP, GapVerktoylinje } from "@/components/GapVerktoylinje";
 import { Verktoylinje } from "@/components/Verktoylinje";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -40,13 +43,14 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/components/ui/tabs";
-import { BREV_FOR_EGEN_CV } from "@/lib/okt/brevFlagg";
+import { BREV_FOR_EGEN_CV, CV_FOR_EGEN_CV } from "@/lib/okt/brevFlagg";
 import { useOkt } from "@/lib/okt/OktProvider";
 import {
   FANENAVN,
   genererer,
   synligResultat,
   visesRedigert,
+  type GapAvhengigDel,
   type GenerertResultatdel,
 } from "@/lib/okt/tilstand";
 
@@ -67,9 +71,20 @@ function Spinner() {
   );
 }
 
-// Resultatsiden (UX-DR9, UX-DR10). Fanene er gap-analysen og søknadsbrevet (story 3.1
-// og 3.2). Toppfeltet har *Endre CV-tekst* og *Ny analyse* (FR-3,
-// FR-21), under 640 px i menyen «Valg».
+// Fanene som bygger på gap, i rekkefølgen de vises, med innholdet i panelet. `forEgenCv`
+// er flagget som styrer fanen for egen CV. Det leses ved hver visning, ikke ved import.
+const GAP_FANER: {
+  del: GapAvhengigDel;
+  Fane: (props: { tilGap: () => void }) => ReactNode;
+  forEgenCv: () => boolean;
+}[] = [
+  { del: "brev", Fane: BrevFane, forEgenCv: () => BREV_FOR_EGEN_CV },
+  { del: "cv", Fane: CvFane, forEgenCv: () => CV_FOR_EGEN_CV },
+];
+
+// Resultatsiden (UX-DR9, UX-DR10). Fanene er gap-analysen, søknadsbrevet (story 3.1 og
+// 3.2) og CV-forbedringene (story 4.1). Toppfeltet har *Endre CV-tekst* og *Ny analyse*
+// (FR-3, FR-21), under 640 px i menyen «Valg».
 export function Resultat() {
   const { tilstand, dispatch } = useOkt();
   const overskrift = useRef<HTMLHeadingElement>(null);
@@ -85,21 +100,15 @@ export function Resultat() {
   // FR-19: under en ny generering ligger den forrige analysen bare i tilstanden.
   const analyse = synligResultat(gap);
   const redigert = visesRedigert(gap);
-  // Søknadsbrevet vises alltid for eksempelet. For egen CV styres det av
-  // `BREV_FOR_EGEN_CV`, som er skrudd av til målingen i story 3.2 er bestått.
-  const visBrev =
-    BREV_FOR_EGEN_CV || tilstand.innhold.kjoring?.erEksempel === true;
-  const brevLager = brevLages(tilstand);
-  const brev = tilstand.innhold.resultatdeler.brev;
-  const brevRedigert = visesRedigert(brev);
+  // Søknadsbrevet og CV-forbedringene vises alltid for eksempelet. For egen CV styres de
+  // av flagget til hver fane (`forEgenCv`), som er skrudd av til målingene er bestått.
+  const erEksempel = tilstand.innhold.kjoring?.erEksempel === true;
+  const synlige = GAP_FANER.filter(({ forEgenCv }) => erEksempel || forEgenCv());
   const [valgtFane, setValgtFane] = useState<GenerertResultatdel>("gap");
-  const fane = visBrev ? valgtFane : "gap";
-  // UX-DR23: en feil i brevet mens en annen fane er åpen. Varselet forsvinner når fanen
-  // *Søknadsbrev* åpnes, der feilen vises med *Prøv igjen*.
-  const brevFeiletIBakgrunnen = fane !== "brev" && brev?.status === "feil";
-  // UX-DR11: verktøylinjen står fast over brevet, også under en ny generering, så knappen
-  // beholder fokus. Ved feil uten et forrige brev har varselet *Prøv igjen* i stedet.
-  const visBrevVerktoylinje = brevLager || synligResultat(brev) !== null;
+  const fane = synlige.some(({ del }) => del === valgtFane) ? valgtFane : "gap";
+  // UX-DR23: en feil i en del som bygger på gap, mens en annen fane er åpen. Varselet
+  // forsvinner når fanen åpnes, der feilen vises med *Prøv igjen*.
+  const feiletIBakgrunn = synlige.filter(({ del }) => feiletIBakgrunnen(tilstand, del, fane));
   const gapFane = useRef<HTMLButtonElement>(null);
 
   // Fokus til «Resultat» når siden åpnes (UX-DR24).
@@ -250,12 +259,12 @@ export function Resultat() {
         </AlertDialogContent>
       </AlertDialog>
       <main className={`${INNHOLD} flex flex-1 flex-col pt-5 pb-8`}>
-        {brevFeiletIBakgrunnen ? (
-          <Alert variant="destructive" className="mb-4">
+        {feiletIBakgrunn.map(({ del }) => (
+          <Alert key={del} variant="destructive" className="mb-4">
             <CircleAlert aria-hidden="true" />
-            <AlertDescription>{BREV_FEILET_I_BAKGRUNNEN}</AlertDescription>
+            <AlertDescription>{FEILET_I_BAKGRUNNEN[del]}</AlertDescription>
           </Alert>
-        ) : null}
+        ))}
         <Tabs
           value={fane}
           onValueChange={(verdi) => setValgtFane(verdi as GenerertResultatdel)}
@@ -272,13 +281,13 @@ export function Resultat() {
               {redigert ? " · redigert" : null}
               {lager ? <Spinner /> : null}
             </TabsTrigger>
-            {visBrev ? (
-              <TabsTrigger value="brev" className="h-11 flex-none px-3 lg:h-9">
-                {FANENAVN.brev}
-                {brevRedigert ? " · redigert" : null}
-                {brevLager ? <Spinner /> : null}
+            {synlige.map(({ del }) => (
+              <TabsTrigger key={del} value={del} className="h-11 flex-none px-3 lg:h-9">
+                {FANENAVN[del]}
+                {visesRedigert<unknown>(tilstand.innhold.resultatdeler[del]) ? " · redigert" : null}
+                {delLages(tilstand, del) ? <Spinner /> : null}
               </TabsTrigger>
-            ) : null}
+            ))}
           </TabsList>
           <TabsContent
             value="gap"
@@ -294,18 +303,19 @@ export function Resultat() {
             {gap?.status === "feil" && !analyse ? null : <GapVerktoylinje />}
             <GapAnalyseFane />
           </TabsContent>
-          {visBrev ? (
+          {synlige.map(({ del, Fane }) => (
             <TabsContent
-              value="brev"
+              key={del}
+              value={del}
               tabIndex={-1}
-              aria-busy={brevLager ? true : undefined}
+              aria-busy={delLages(tilstand, del) ? true : undefined}
               className="pt-4 text-base"
             >
-              <UtdatertBrev />
-              {visBrevVerktoylinje ? <Verktoylinje resultatdel="brev" /> : null}
-              <BrevFane tilGap={tilGap} />
+              <Utdatert resultatdel={del} />
+              {visVerktoylinje(tilstand, del) ? <Verktoylinje resultatdel={del} /> : null}
+              <Fane tilGap={tilGap} />
             </TabsContent>
-          ) : null}
+          ))}
         </Tabs>
       </main>
     </>

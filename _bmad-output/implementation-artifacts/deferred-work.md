@@ -158,3 +158,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-1-soknadsbrevet-for-demoeksempelet.md`
   summary: Story 3.2 must test that letter requests rejected before the adapter do not use the rate limit, and test `kontrollertGrunnlag` with list markers and duplicate evidence.
   evidence: Verification-gap review of 3.1; today the own-CV rejection happens before `velgKlient`.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-1-cv-forbedringer-demo.md`
+  summary: Story 4.1 part B — real CV improvements: prompt in `lib/llm/prompter/`, `foreslaCvForbedringer` in the Mistral and OpenAI adapters, `npm run testsett` extended with the CV part and run three times per test pair (SM-1, SM-2 for CV), then turn on the tab for own CV. At the same time: remove the own-CV rejection in `kjorCv` (`src/lib/pipeline/generer.ts`), make `LlmKlient.foreslaCvForbedringer` required, and update `scripts/kjor-testsett.ts` and `scripts/testsett/*.test.ts`.
+  evidence: Split from story 4.1 by Sondre on 2026-12-01. Part A (demo, contract, pipeline, mock and the full tab) ships first. Part B needs paid measurement under the kjørebok, and the letter prompt in 3.2 needed several rounds before SM-2 was met.
