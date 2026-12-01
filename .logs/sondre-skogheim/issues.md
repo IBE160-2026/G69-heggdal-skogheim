@@ -11,11 +11,12 @@
 - [ ] 2026-11-19 [personvernboks-misbrukslogger](970-2026-11-24-12-32-42-personvernboks-misbrukslogger.md) — Kildesjekk at Mistral beholder API-trafikk i 30 dager for misbruk (deferred-work.md)
 - [ ] 2026-11-30 [brukertest-2-8](972-2026-11-20-20-38-53-brukertest-2-8.md) — Gå gjennom resultatene og SM-10 (2 av 3 ja, forbehold om T4, 7 analyser mot maks 6) før story 2.8 avsluttes
 - [ ] 2026-11-19 [brukertest-2-8](972-2026-11-20-20-38-53-brukertest-2-8.md) — Refleksjonsrapporten: SM-10 2 av 3 akkurat på grensen, og T3s innvending om ChatGPT
-- [ ] 2026-11-19 [story-3-1-soknadsbrev-demo](964-2026-11-30-16-00-52-story-3-1-soknadsbrev-demo.md) — R7 fra retro epic 2 (egen teller for kjøringen) tas i 3.3
 - [ ] 2026-11-19 [story-3-1-soknadsbrev-demo](964-2026-11-30-16-00-52-story-3-1-soknadsbrev-demo.md) — Slett kevin-maaling-3-2 hos OpenAI når målingen i 3.2 er ferdig
+- [ ] 2026-12-01 [story-3-3-redigere-brev](963-2026-12-01-14-57-23-story-3-3-redigere-brev.md) — Brevet for egen CV er skrudd av (BREV_FOR_EGEN_CV=false); skru på når Kevins nye måling oppfyller SM-2
 
 ## Løst
 
+- [x] 2026-11-19 [story-3-1-soknadsbrev-demo](964-2026-11-30-16-00-52-story-3-1-soknadsbrev-demo.md) — R7 fra retro epic 2 (egen teller for kjøringen) tas i 3.3 (løst 2026-12-01, PR #57)
 - [x] 2026-11-19 [story-3-1-soknadsbrev-demo](964-2026-11-30-16-00-52-story-3-1-soknadsbrev-demo.md) — Sjekk Søknadsbrev med Prøv med eksempel i forhåndsvisningen (lys/mørk, mobil) før PR-en for 3.1 flettes, og sett 3-1 til done etterpå (løst 2026-12-01: PR #54 flettet, 3-1 done)
 - [x] 2026-11-19 [retro-epic-2](966-2026-11-30-15-15-06-retro-epic-2.md) — Retro epic 2, tiltak 2: test som klikker Kopier og Generer på nytt under ny generering av redigert analyse (R1) (løst 2026-11-30: spec-synlig-analyse)
 - [x] 2026-11-19 [retro-epic-2](966-2026-11-30-15-15-06-retro-epic-2.md) — Retro epic 2, tiltak 1: én hjelpefunksjon for synlig analyse og redigert (A1), før eller i 3.1 (løst 2026-11-30: spec-synlig-analyse)
