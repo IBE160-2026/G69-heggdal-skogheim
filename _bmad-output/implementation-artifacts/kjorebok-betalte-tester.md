@@ -195,3 +195,5 @@ Tørrkjøringen med `--mock` 2026-12-01 ga 200 for både gap og brev. Innholdet 
   - Gap-prompten er ikke endret i runde 1. Det samme avviket var der i **måling 2**, men det ble ikke fanget opp i `vurdering-3-2-brev.md` (rettet der 2026-12-01).
   - Brevet bygger på grunnlaget fra gap-analysen. Derfor får «erfaring med brukerstøtte» støtte som et Oppfylt krav.
 - **Målingene 4b og 4c er ikke kjørt.** Det gjenstår 18 godkjente kall. Kevin avgjør om de skal kjøres.
+
+- **Kevin 2026-12-01:** alternativ 1 er valgt, og 4b og 4c kjøres (de resterende 18 kallene). Avviket i gap-analysen føres i vurderingen. Felles dokumenter endres ikke før det er avklart med Sondre.
