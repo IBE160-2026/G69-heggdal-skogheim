@@ -1,6 +1,6 @@
 # Vurdering av søknadsbrevet: story 3.2, måling 1–3
 
-**Status:** utkast laget 2026-12-01 av Claude for Kevin. Kevin og Sondre har ikke gått gjennom vurderingen. Det er ikke gjort endringer i prompten (Kevin, 2026-12-01).
+**Status:** laget 2026-12-01. **Kevin har vurdert resultatet (2026-12-01): SM-2 er ikke oppfylt for brevet, og 3-2 står fortsatt som `in-progress`.** Prompten er ikke endret. Signaturene står i punkt 7.
 
 **Grunnlag:**
 - røyktest: `testsett-rapporter/2026-12-01-143326-openai-gpt-4.1-mini.md` (commit `27d05e8`)
@@ -97,6 +97,12 @@ Ingen brev påstår at søkeren har noe av dette. Tysk står som «grunnleggende
 - **Midlertidig deaktivering** av brevet for egen CV i produksjonen, til regel 1 er målt. Det diskuteres av Kevin og Sondre.
 - Kontrollen med egen CV i appen.
 - Signaturer, og 3-2 settes til `done`.
+
+## 6a. Beslutning (Kevin, 2026-12-01)
+
+- SM-2 er ikke oppfylt (klasse A i par 2, brev 3, og grensetilfellet B i par 3, brev 3). 3-2 står fortsatt som `in-progress`.
+- Rekkefølgen for prompten: (1) regelen mot oppdiktede ferdigheter og udokumenterte utvidelser, (2) plassholderne, (3) lengden.
+- Én endring per målerunde (regel 2). Hver runde krever ny godkjenning før betalte kall.
 
 ## 7. Signatur
 
