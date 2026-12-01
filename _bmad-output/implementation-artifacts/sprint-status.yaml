@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-03-2026 14:28
-last_updated: 12-01-2026 18:30
+last_updated: 12-01-2026 16:11
 project: G69-heggdal-skogheim
 project_key: NOKEY
 tracking_system: file-system
@@ -55,9 +55,10 @@ development_status:
   2-8-brukertest-med-medstudenter: done
   epic-2-retrospective: done
 
-  epic-3: in-progress
+  epic-3: done
   3-1-soknadsbrevet-for-demoeksempelet: done
-  3-2-ekte-soknadsbrev-som-ikke-dikter-opp: in-progress
+  # 3-2: done med redusert omfang, brevet for egen CV er av i v1 (sprint-change-proposal-2026-12-01.md)
+  3-2-ekte-soknadsbrev-som-ikke-dikter-opp: done
   3-3-redigere-kopiere-og-lage-soknadsbrevet-paa-nytt: done
   epic-3-retrospective: optional
 
@@ -70,6 +71,7 @@ development_status:
   5-1-testsettet-paa-den-endelige-versjonen: backlog
   5-2-personvern-hemmeligheter-robusthet-og-tilgjengelighet-er-kon: backlog
   5-3-medstudenttest-og-verifiseringstabellen: backlog
+  5-4-soknadsbrev-for-egen-cv-sterkere-modell-eller-kontrollkall: backlog
   epic-5-retrospective: optional
 action_items:
   - id: "epic-2-retro-item-1-én-hjelpefunksjon-i-tilstand-ts-for-synl"
