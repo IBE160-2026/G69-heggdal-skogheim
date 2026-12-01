@@ -9,8 +9,8 @@ import {
   CV_START,
   GRUNNLAG_SLUTT,
   GRUNNLAG_START,
-  utenAvgrensere,
 } from "./gap";
+import { grunnlagBrukermelding } from "./grunnlag";
 
 // FR-14, FR-15, FR-27, NFR-5, NFR-9, AD-3: prompten for søknadsbrevet. CV-teksten,
 // annonsen og grunnlaget fra gap-analysen er upålitelige data. De står mellom
@@ -54,44 +54,12 @@ Bygger på (byggerPaa):
 Språk:
 - Skriv brevet på naturlig bokmål, også når CV-teksten eller annonsen er på et annet språk. Sitatene i byggerPaa står ordrett på originalspråket.`;
 
-// Bare de låste feltene i grunnlaget, i fast rekkefølge, uten fritekst (FR-18). Hver
-// tekst renses for avgrensere før den skrives som kompakt JSON.
-function grunnlagJson({ krav, nokkelord }: GapGrunnlag): string {
-  return JSON.stringify({
-    krav: krav.map(({ tekst, kategori, belegg }) => ({
-      tekst: utenAvgrensere(tekst),
-      kategori,
-      belegg: belegg.map(utenAvgrensere),
-    })),
-    nokkelord: nokkelord.map(({ tekst, kravIndeks }) => ({
-      tekst: utenAvgrensere(tekst),
-      kravIndeks,
-    })),
-  });
-}
-
-export function brevBrukermelding({
-  cvTekst,
-  annonse,
-  gap,
-}: {
+// Brevets brukermelding er den delte meldingen for delene som bygger på gap-analysen
+// (`grunnlag.ts`), uendret fra story 3.2.
+export function brevBrukermelding(data: {
   cvTekst: string;
   annonse: string;
   gap: GapGrunnlag;
 }): string {
-  return [
-    CV_START,
-    utenAvgrensere(cvTekst),
-    CV_SLUTT,
-    "",
-    ANNONSE_START,
-    utenAvgrensere(annonse),
-    ANNONSE_SLUTT,
-    "",
-    GRUNNLAG_START,
-    // JSON escaper ikke `<` og `>`, så en avgrenser i en tekst står ordrett i JSON-en.
-    // Den er allerede fjernet over, og dette er en ekstra sikring.
-    utenAvgrensere(grunnlagJson(gap)),
-    GRUNNLAG_SLUTT,
-  ].join("\n");
+  return grunnlagBrukermelding(data);
 }

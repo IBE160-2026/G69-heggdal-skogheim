@@ -9,6 +9,7 @@ import { finnNokkelord, ord, treffprosent } from "@/lib/kjerne/treffprosent";
 import { type AtsForslagListe, atsSvar } from "@/lib/kontrakt/ats";
 import { brevSvar, type Soknadsbrev } from "@/lib/kontrakt/brev";
 import { type CvForbedringer, cvSvar } from "@/lib/kontrakt/cv";
+import { ATS_FOR_EGEN_CV, CV_FOR_EGEN_CV } from "@/lib/kontrakt/egenCvFlagg";
 import { FEIL_STATUS, type Feilkode, type FeilSvar } from "@/lib/kontrakt/feil";
 import {
   type GapAnalyse,
@@ -30,11 +31,18 @@ import { lagStatus } from "./status";
 
 export type Klienter = { mock: LlmKlient; ekte: LlmKlient };
 
+// Forslagsdelene som har en sperre for egen CV (FR-16, FR-17).
+export type ForslagDel = "cv" | "ats";
+
 export type GenererValg = {
   // `request.signal`. Kombineres med tidsgrensen for språkmodellen (AD-8).
   signal?: AbortSignal;
   // Tester injiserer klienter, så ingen nettverkskall skjer.
   klienter?: Klienter;
+  // Overstyrer sperren for egen CV for de oppgitte forslagsdelene, også når flagget er av.
+  // Bare det lokale testsettet sender den (`--del cv` sender ["cv"]), for å måle før
+  // flagget slås på. API-ruten sender den aldri, og en test i `route.test.ts` låser det.
+  egenCvFor?: readonly ForslagDel[];
 };
 
 export type GenererSvar = {
@@ -74,7 +82,7 @@ export async function generer(
   resultatdel: string,
   body: unknown,
   env: Env,
-  { signal, klienter }: GenererValg = {},
+  { signal, klienter, egenCvFor = [] }: GenererValg = {},
 ): Promise<GenererSvar> {
   const start = performance.now();
   const modus = lagStatus(env).modus;
@@ -92,6 +100,7 @@ export async function generer(
         klienter: klienter ?? { mock: mockKlient, ekte: lagEkteKlient(env) },
         signal,
         tokens,
+        egenCvFor,
       }),
     };
   } catch (feil) {
@@ -125,6 +134,7 @@ type Kontekst = {
   klienter: Klienter;
   signal: AbortSignal | undefined;
   tokens: Tokens;
+  egenCvFor: readonly ForslagDel[];
 };
 
 // FR-12: like nøkkelord (små og store bokstaver, bindestrek og tegnsetting) telles
@@ -363,14 +373,30 @@ async function kjorBrev(
   };
 }
 
+// Flagget for egen CV per forslagsdel. Leses ved hvert kall, ikke når modulen lastes.
+function egenCvPaa(del: ForslagDel): boolean {
+  return del === "cv" ? CV_FOR_EGEN_CV : ATS_FOR_EGEN_CV;
+}
+
+// Delene testsettet kan overstyre sperren for (`egenCvFor`). Bare `cv` nå. Del B av
+// story 4.2 legger til "ats". Til da er ATS for egen CV avvist overalt, også i testsettet.
+const OVERSTYRBARE: readonly ForslagDel[] = ["cv"];
+
+const METODE = {
+  cv: "foreslaCvForbedringer",
+  ats: "foreslaAts",
+} as const satisfies Record<ForslagDel, keyof LlmKlient>;
+
 // Steg 1–4 for forslagene som bygger på gap (CV-forbedringer og ATS-forslag), med samme
-// pipeline som brevet. Til del B av story 4.1 og 4.2 finnes bare demosvarene, så egen CV
-// avvises i begge modi, før rate-limit, så ingenting telles.
+// pipeline som brevet. Sperren gjelder per del (del B av story 4.1): egen CV slipper
+// gjennom bare når flagget for delen er på, eller når `egenCvFor` har delen (bare
+// testsettet). Ellers avvises den med `ugyldig_inndata` i begge modi, før rate-limit, så
+// ingenting telles. Demoeksempelet slipper alltid gjennom.
 async function forslagFraAdapter(
   body: unknown,
   modus: "demo" | "ekte",
   kontekst: Kontekst,
-  metode: "foreslaCvForbedringer" | "foreslaAts",
+  del: ForslagDel,
 ): Promise<{ svar: unknown; kanonisk: string; grunnlag: GapGrunnlag }> {
   // 1. Inndata. Grunnlaget er påkrevd, og grensene står i `gapGrunnlag` (AD-5).
   // 2. Den kanoniske CV-teksten.
@@ -378,15 +404,20 @@ async function forslagFraAdapter(
   const { kanonisk, annonse, gap } = inndata;
   if (!gap) throw new GenereringsFeil("ugyldig_inndata");
 
-  // 3. Bare demoeksempelet (se over). D. Rate-limit.
-  if (!erDemoeksempel(kanonisk, annonse)) throw new GenereringsFeil("ugyldig_inndata");
+  // 3. Sperren for egen CV per del (se over). D. Rate-limit.
+  const slippes =
+    erDemoeksempel(kanonisk, annonse) ||
+    egenCvPaa(del) ||
+    (OVERSTYRBARE.includes(del) && kontekst.egenCvFor.includes(del));
+  if (!slippes) throw new GenereringsFeil("ugyldig_inndata");
   const klient = velgKlient(inndata, modus, kontekst);
 
   // `kontrollerKrav` på grunnlaget før adapteren (NFR-9).
   const grunnlag = kontrollertGrunnlag(gap, kanonisk);
 
-  // 4. Adapteren. En klient uten metoden svarer som en adapter som kaster.
-  const foresla = klient[metode];
+  // 4. Adapteren. En klient uten metoden (ATS til del B av story 4.2) svarer som en
+  // adapter som kaster.
+  const foresla = klient[METODE[del]];
   if (!foresla) throw new Error("Klienten lager ikke denne resultatdelen.");
   const svar = await kallAdapter(
     (signal) =>
@@ -426,12 +457,7 @@ async function kjorCv(
   modus: "demo" | "ekte",
   kontekst: Kontekst,
 ): Promise<CvForbedringer> {
-  const { svar, kanonisk } = await forslagFraAdapter(
-    body,
-    modus,
-    kontekst,
-    "foreslaCvForbedringer",
-  );
+  const { svar, kanonisk } = await forslagFraAdapter(body, modus, kontekst, "cv");
 
   // 5. Svarskjemaet med grensene.
   const parsed = cvSvar.safeParse(svar);
@@ -458,12 +484,7 @@ async function kjorAts(
   modus: "demo" | "ekte",
   kontekst: Kontekst,
 ): Promise<AtsForslagListe> {
-  const { svar, kanonisk, grunnlag } = await forslagFraAdapter(
-    body,
-    modus,
-    kontekst,
-    "foreslaAts",
-  );
+  const { svar, kanonisk, grunnlag } = await forslagFraAdapter(body, modus, kontekst, "ats");
 
   // 5. Svarskjemaet med grensene.
   const parsed = atsSvar.safeParse(svar);

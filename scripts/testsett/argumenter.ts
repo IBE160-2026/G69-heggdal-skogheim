@@ -7,10 +7,11 @@ export function manglerNokkel(leverandor: Leverandor): string {
 // Flaggene til `npm run testsett` (story 2.4). Prisene er kroner per million
 // tokens. De er påkrevd ved ekte kjøring og står aldri i koden.
 // Delen som måles (story 3.2). `brev` kjører én gap-analyse per par og så brevet
-// `ganger` ganger på det samme grunnlaget (B1).
-export type Del = "gap" | "brev";
+// `ganger` ganger på det samme grunnlaget (B1). `cv` gjør det samme for
+// CV-forbedringene (del B av story 4.1).
+export type Del = "gap" | "brev" | "cv";
 
-export const DELER: readonly Del[] = ["gap", "brev"];
+export const DELER: readonly Del[] = ["gap", "brev", "cv"];
 
 export type Valg = {
   leverandor: Leverandor;
@@ -32,8 +33,9 @@ export const BRUK = `Bruk: npm run testsett -- --leverandor mistral|openai [valg
 
   --leverandor mistral|openai  påkrevd
   --modell <navn>              standard mistral-medium-latest eller gpt-4.1-mini
-  --del gap|brev               delen som måles (standard gap). brev kjører én gap-analyse
-                               per par og brevet --ganger ganger på det samme grunnlaget
+  --del gap|brev|cv            delen som måles (standard gap). brev og cv kjører én
+                               gap-analyse per par og så brevet eller CV-forbedringene
+                               --ganger ganger på det samme grunnlaget
   --ganger <antall>            kjøringer per par, heltall fra 1 (standard ${STANDARD_GANGER})
   --par <mappe>                bare ett par, for eksempel par-2-it-support
   --pris-inn <kr>              kroner per million input-tokens (påkrevd uten --mock)
@@ -100,7 +102,7 @@ export function lesArgumenter(
 
   const delTekst = verdier.get("del")?.toLowerCase() ?? "gap";
   const del = DELER.find((d) => d === delTekst);
-  if (del === undefined) return feil(`Ukjent del: ${delTekst}. Velg gap eller brev.`);
+  if (del === undefined) return feil(`Ukjent del: ${delTekst}. Velg gap, brev eller cv.`);
 
   const par = verdier.get("par") ?? null;
   if (par !== null && !kjentePar.includes(par)) {

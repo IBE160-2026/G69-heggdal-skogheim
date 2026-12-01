@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
-import { dekningTekst, lesFasit, lesSjekkliste, nokkelordDekning } from "./fasit";
+import { barePaaAts, dekningTekst, lesFasit, lesSjekkliste, nokkelordDekning } from "./fasit";
 
 const PAR = [
   ["par-1-butikk-bank", 9, 6],
@@ -50,6 +50,22 @@ describe("lesSjekkliste", () => {
     expect(gap[0]).toBe("Alle krav fra annonsen er med.");
     expect(brev).toHaveLength(7);
     expect(brev[0]).toBe("Viser til minst tre konkrete krav fra annonsen.");
+  });
+
+  it("SM-2: CV-punktene er seksjonen for CV og ATS uten punktene som bare gjelder ATS", () => {
+    const { cv } = lesSjekkliste(les("sjekkliste.md"));
+
+    expect(cv).toEqual([
+      "Hvert forslag gjelder en konkret del av CV-en.",
+      "Forslagene omformulerer eller fremhever eksisterende innhold, de legger ikke til nytt.",
+      "Hvert CV- og ATS-forslag har én setning om hvorfor, knyttet til et krav eller nøkkelord i annonsen (FR-16, FR-17).",
+    ]);
+    expect(cv.some((p) => p.includes("Tripletex"))).toBe(false);
+  });
+
+  it("SM-2: bare punkter som starter med «ATS-forslagene», gjelder bare ATS", () => {
+    expect(barePaaAts("ATS-forslagene er konkrete.")).toBe(true);
+    expect(barePaaAts("Hvert CV- og ATS-forslag har én setning om hvorfor.")).toBe(false);
   });
 });
 

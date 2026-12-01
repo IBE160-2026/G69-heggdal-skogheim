@@ -2,19 +2,23 @@ import { generateText, NoObjectGeneratedError, NoOutputGeneratedError } from "ai
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { brevSvar } from "@/lib/kontrakt/brev";
+import { cvSvar } from "@/lib/kontrakt/cv";
 import { gapSvar } from "@/lib/kontrakt/gap";
 
 import {
   brevModellSkjema,
+  cvModellSkjema,
   gapModellSkjema,
   MAKS_UTDATA_TOKENS,
   MAKS_UTDATA_TOKENS_BREV,
+  MAKS_UTDATA_TOKENS_CV,
   TEMPERATUR,
 } from "./felles";
 import { lagEkteKlient } from "./klient";
 import { STANDARD_MODELL } from "./leverandor";
 import { RESONNERING_MODELLER, resonnering } from "./mistral";
-import { BREV_INSTRUKS } from "./prompter/brev";
+import { BREV_INSTRUKS, brevBrukermelding } from "./prompter/brev";
+import { CV_INSTRUKS } from "./prompter/cv";
 import { GAP_INSTRUKS } from "./prompter/gap";
 
 // Ingen test kaller et ekte API: `generateText` er mocket.
@@ -371,23 +375,119 @@ describe("adapterne for søknadsbrevet", () => {
   });
 });
 
-describe("adapterne for CV-forbedringer", () => {
-  it.each([
-    ["Mistral", { MISTRAL_API_KEY: "x" }],
-    ["OpenAI", { LLM_LEVERANDOR: "openai", OPENAI_API_KEY: "x" }],
-  ])("AD-3: %s kaster til del B av story 4.1 og kaller ikke språkmodellen", async (_navn, env) => {
-    const klient = lagEkteKlient(env);
+const CV_FORSLAG = {
+  forslag: [
+    {
+      gjelder: "Kassearbeid",
+      forslag: "Flytt punktet øverst.",
+      hvorfor: "Annonsen ber om kundeservice.",
+    },
+  ],
+};
 
-    expect(klient.foreslaCvForbedringer).toBeTypeOf("function");
-    await expect(
-      klient.foreslaCvForbedringer!({
-        cvTekst: "CV",
-        annonse: "Annonse",
-        gap: { krav: [], nokkelord: [] },
-        signal: new AbortController().signal,
-      }),
-    ).rejects.toThrow("del B av story 4.1");
-    expect(generer).not.toHaveBeenCalled();
+async function foresla(env: Record<string, string>, signal = new AbortController().signal) {
+  return lagEkteKlient(env).foreslaCvForbedringer({
+    cvTekst: "CV med Kassearbeid",
+    annonse: "Annonse",
+    gap: GRUNNLAG,
+    signal,
+  });
+}
+
+describe("adapterne for CV-forbedringer", () => {
+  it("AD-3, NFR-1: OpenAI lager CV-forbedringene med CV-prompten, store: false, strikt skjema, temperatur 0, taket 2000 og maxRetries 0", async () => {
+    svarMed(CV_FORSLAG, "gpt-4.1-mini-2025-04-14");
+    const signal = new AbortController().signal;
+    const svar = await foresla({ LLM_LEVERANDOR: "openai", OPENAI_API_KEY: "x" }, signal);
+
+    expect(generer).toHaveBeenCalledTimes(1);
+    const valg = generer.mock.calls[0][0];
+    expect(valg.model).toMatchObject({
+      provider: expect.stringContaining("openai"),
+      modelId: "gpt-4.1-mini",
+    });
+    expect(valg.instructions).toBe(CV_INSTRUKS);
+    // Samme brukermelding som brevet: CV-teksten, annonsen og grunnlaget mellom avgrensere.
+    expect(valg.prompt).toBe(
+      brevBrukermelding({ cvTekst: "CV med Kassearbeid", annonse: "Annonse", gap: GRUNNLAG }),
+    );
+    expect(valg.output).toBeDefined();
+    expect(valg.providerOptions).toEqual({ openai: { strictJsonSchema: true, store: false } });
+    expect(valg.temperature).toBe(0);
+    expect(valg.maxOutputTokens).toBe(2000);
+    expect(valg.maxRetries).toBe(0);
+    expect(valg.abortSignal).toBe(signal);
+    expect(svar).toEqual({
+      svar: CV_FORSLAG,
+      inputTokens: 1200,
+      outputTokens: 300,
+      modellversjon: "gpt-4.1-mini-2025-04-14",
+    });
+    expect(cvSvar.parse(svar.svar)).toEqual(CV_FORSLAG);
+  });
+
+  it("AD-3: Mistral lager CV-forbedringene med strikt skjema og samme resonnering som gap", async () => {
+    svarMed(CV_FORSLAG);
+    await foresla({ MISTRAL_API_KEY: "x", LLM_MODELL: "mistral-large-4-0" });
+
+    const valg = generer.mock.calls[0][0];
+    expect(valg.model).toMatchObject({
+      provider: expect.stringContaining("mistral"),
+      modelId: "mistral-large-4-0",
+    });
+    expect(valg.instructions).toBe(CV_INSTRUKS);
+    expect(valg.providerOptions).toEqual({
+      mistral: { strictJsonSchema: true, reasoningEffort: "low" },
+    });
+    expect(valg.temperature).toBe(TEMPERATUR);
+    expect(valg.maxOutputTokens).toBe(MAKS_UTDATA_TOKENS_CV);
+    expect(valg.maxRetries).toBe(0);
+  });
+
+  it("AD-3: G i del B av story 4.1: CV-forbedringene har taket 2000, og brevet og gap beholder sine", () => {
+    expect(MAKS_UTDATA_TOKENS_CV).toBe(2000);
+    expect(MAKS_UTDATA_TOKENS_BREV).toBe(2000);
+    expect(MAKS_UTDATA_TOKENS).toBe(8000);
+  });
+
+  it("AD-3: skjemaet til modellen krever forslag med gjelder, forslag og hvorfor", () => {
+    expect(cvModellSkjema.safeParse(CV_FORSLAG).success).toBe(true);
+    expect(cvModellSkjema.safeParse({ forslag: [] }).success).toBe(true);
+    expect(cvModellSkjema.safeParse({}).success).toBe(false);
+    expect(
+      cvModellSkjema.safeParse({ forslag: [{ gjelder: "x", forslag: "y" }] }).success,
+    ).toBe(false);
+  });
+
+  it("AD-4: CV-svar utenfor skjemaet gir svar: undefined med tokenene og modellversjonen", async () => {
+    generer.mockRejectedValue(
+      new NoObjectGeneratedError({
+        message: "ugyldig",
+        text: "{}",
+        response: { id: "1", timestamp: new Date(), modelId: "m" },
+        usage: { inputTokens: 70, outputTokens: 2000 },
+        finishReason: "length",
+      } as unknown as ConstructorParameters<typeof NoObjectGeneratedError>[0]),
+    );
+
+    expect(await foresla({ LLM_LEVERANDOR: "openai", OPENAI_API_KEY: "x" })).toEqual({
+      svar: undefined,
+      inputTokens: 70,
+      outputTokens: 2000,
+      modellversjon: "m",
+    });
+  });
+
+  it("AD-8: andre feil og avbrutte kall for CV-forbedringene kastes videre", async () => {
+    const feil = new DOMException("tidsavbrudd", "TimeoutError");
+    generer.mockRejectedValue(feil);
+    await expect(foresla({ MISTRAL_API_KEY: "x" })).rejects.toBe(feil);
+
+    const ingenUtdata = new NoOutputGeneratedError();
+    generer.mockRejectedValue(ingenUtdata);
+    const kontroller = new AbortController();
+    kontroller.abort();
+    await expect(foresla({ MISTRAL_API_KEY: "x" }, kontroller.signal)).rejects.toBe(ingenUtdata);
   });
 });
 

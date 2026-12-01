@@ -7,9 +7,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { GapAnalyse } from "@/lib/kontrakt/gap";
 import brevJson from "@/lib/llm/demo-svar/brev.json";
+import cvJson from "@/lib/llm/demo-svar/cv.json";
 import { type BrevInndata, type GapInndata, lagEkteKlient, type LlmKlient } from "@/lib/llm/klient";
 import { mockKlient } from "@/lib/llm/mock";
 import { lagGapGrunnlag } from "@/lib/okt/brev";
+import { generer } from "@/lib/pipeline/generer";
 import { nullstill } from "@/lib/pipeline/grense";
 
 import {
@@ -28,6 +30,17 @@ import type { Valg } from "./argumenter";
 const ikkeBrev = async (): Promise<never> => {
   throw new Error("Brevet skal ikke skrives med --del gap.");
 };
+
+// Testene for gap og brev lager ikke CV-forbedringer.
+const ikkeCv = async (): Promise<never> => {
+  throw new Error("CV-forbedringene skal bare lages med --del cv.");
+};
+
+// Pipelinen er den ekte, men kallene kan leses (overstyringen for egen CV).
+vi.mock("@/lib/pipeline/generer", async (original) => {
+  const ekte = await original<typeof import("@/lib/pipeline/generer")>();
+  return { ...ekte, generer: vi.fn(ekte.generer) };
+});
 
 // main får en falsk ekte klient, så ingen test når leverandøren.
 vi.mock("@/lib/llm/klient", async (original) => ({
@@ -72,6 +85,7 @@ function falskKlient() {
   let par3 = 0;
   const klient: LlmKlient = {
     skrivSoknadsbrev: ikkeBrev,
+    foreslaCvForbedringer: ikkeCv,
     analyseGap: vi.fn(async (inndata: GapInndata) => {
       kall.push(inndata);
       if (inndata.annonse === ANNONSE_3 && ++par3 === 2) {
@@ -134,6 +148,7 @@ describe("kjorTestsett", () => {
   it("AD-4: ugyldig svar gir ugyldig_svar med tokens", async () => {
     const klient: LlmKlient = {
       skrivSoknadsbrev: ikkeBrev,
+      foreslaCvForbedringer: ikkeCv,
       analyseGap: async () => ({
         svar: undefined,
         inputTokens: 900,
@@ -189,6 +204,7 @@ describe("kjorTestsett", () => {
   it("NFR-10: --mock med en kjøring uten svar gir ukjent versjon, ikke mock", async () => {
     const klient: LlmKlient = {
       skrivSoknadsbrev: ikkeBrev,
+      foreslaCvForbedringer: ikkeCv,
       analyseGap: async () => {
         throw new Error("nettverk nede");
       },
@@ -321,6 +337,7 @@ describe("main", () => {
   it("PR #14: feiler alle kjøringene, gir målingen utgangskode 1, og rapporten skrives likevel", async () => {
     const klient: LlmKlient = {
       skrivSoknadsbrev: ikkeBrev,
+      foreslaCvForbedringer: ikkeCv,
       analyseGap: vi.fn(async () => {
         throw new Error("nettverk nede");
       }),
@@ -480,6 +497,7 @@ describe("kjorTestsett med --del brev", () => {
         svar.byggerPaa.push(svar.byggerPaa[0], "Fem år i Sparebanken Testvik");
         return { svar, inputTokens: 3000, outputTokens: 900, modellversjon: "gpt-4.1-mini-2025-04-14" };
       }),
+      foreslaCvForbedringer: ikkeCv,
     };
     return { klient, brev };
   }
@@ -605,15 +623,267 @@ describe("main med --del brev", () => {
     const feil = vi.spyOn(console, "error").mockImplementation(() => {});
 
     const kode = await main(
-      ["--leverandor", "openai", "--del", "cv", "--pris-inn", "1", "--pris-ut", "1"],
+      ["--leverandor", "openai", "--del", "ats", "--pris-inn", "1", "--pris-ut", "1"],
       { OPENAI_API_KEY: "x" },
       { rapportmappe: mappe },
     );
 
     expect(kode).toBe(1);
-    expect(feil).toHaveBeenCalledWith(expect.stringContaining("Ukjent del: cv"));
+    expect(feil).toHaveBeenCalledWith(expect.stringContaining("Ukjent del: ats"));
     expect(lagEkteKlient).not.toHaveBeenCalled();
     expect(readdirSync(mappe)).toEqual([]);
     expect(nettverk).not.toHaveBeenCalled();
+  });
+});
+
+describe("kjorTestsett med --del cv", () => {
+  const CV_VALG: Valg = { ...VALG, del: "cv" };
+  const CV_1 = readFileSync("testdata/par-1-butikk-bank/cv.txt", "utf8");
+
+  // Demosvarene med tokens: gap 1000 inn og 400 ut, CV-forbedringene 2200 inn og 800 ut.
+  // Svaret har et forslag to ganger og ett der «Gjelder» ikke står i CV-en.
+  function cvKlient({ gapFeiler = false } = {}) {
+    const cv: BrevInndata[] = [];
+    const klient: LlmKlient = {
+      analyseGap: vi.fn(async (inndata: GapInndata) => {
+        if (gapFeiler) throw new Error("nettverk nede");
+        const { svar } = await mockKlient.analyseGap(inndata);
+        return { svar, inputTokens: 1000, outputTokens: 400, modellversjon: "gpt-4.1-mini-2025-04-14" };
+      }),
+      skrivSoknadsbrev: ikkeBrev,
+      foreslaCvForbedringer: vi.fn(async (inndata: BrevInndata) => {
+        cv.push(inndata);
+        const svar = structuredClone(cvJson);
+        svar.forslag.push(svar.forslag[0], { ...svar.forslag[0], gjelder: "Fem år i Sparebanken Testvik" });
+        return { svar, inputTokens: 2200, outputTokens: 800, modellversjon: "gpt-4.1-mini-2025-04-14" };
+      }),
+    };
+    return { klient, cv };
+  }
+
+  it("SM-1, SM-2: én gap-analyse per par og CV-forbedringene tre ganger på det samme grunnlaget, 16 kall", async () => {
+    const { klient, cv } = cvKlient();
+    const { data, rapport } = await kjorTestsett(CV_VALG, klient, { git: GIT });
+
+    expect(klient.analyseGap).toHaveBeenCalledTimes(4);
+    expect(klient.foreslaCvForbedringer).toHaveBeenCalledTimes(12);
+    expect(nettverk).not.toHaveBeenCalled();
+    expect(data.par.every((p) => p.kjoringer.length === 1 && p.cv?.length === 3)).toBe(true);
+    expect(data.par.every((p) => p.cv?.every((k) => k.feilkode === null))).toBe(true);
+    expect(rapport).toContain("- **Kjøringer:** 4 gap og 12 CV, **feil:** 0 gap og 0 CV");
+    expect(rapport).toContain("- **CV-kjøringer per par:** 3");
+
+    // Grunnlaget er det samme for alle tre kjøringene i et par, og bygd fra gap-analysen.
+    const par1 = cv.slice(0, 3);
+    expect(par1[1].gap).toEqual(par1[0].gap);
+    expect(par1[2].gap).toEqual(par1[0].gap);
+    expect(par1[0].gap).toEqual(lagGapGrunnlag(data.par[0].kjoringer[0].analyse as GapAnalyse));
+    expect(par1[0].cvTekst).toBe(CV_1);
+    // Par 2–4 er egen CV og når adapteren fordi testsettet overstyrer sperren for cv.
+    expect(cv[3].cvTekst).toBe(readFileSync("testdata/par-2-it-support/cv.txt", "utf8"));
+  });
+
+  it("FR-16, AD-9: bare CV-kallene overstyrer sperren for egen CV, og bare for cv", async () => {
+    const { klient } = cvKlient();
+    vi.mocked(generer).mockClear();
+    await kjorTestsett({ ...CV_VALG, par: "par-2-it-support", ganger: 2 }, klient, { git: GIT });
+
+    const kall = vi.mocked(generer).mock.calls;
+    expect(kall.map(([del]) => del)).toEqual(["gap", "cv", "cv"]);
+    expect(kall[0][3]?.egenCvFor).toBeUndefined();
+    expect(kall[1][3]?.egenCvFor).toEqual(["cv"]);
+    expect(kall[2][3]?.egenCvFor).toEqual(["cv"]);
+  });
+
+  it("SM-2, SM-8: rapporten har forslagene, rå og fjernede forslag, kostnad, varighet, taket, indikatorene og sjekklisten", async () => {
+    const { klient } = cvKlient();
+    const { data, rapport } = await kjorTestsett({ ...CV_VALG, par: "par-1-butikk-bank", ganger: 1 }, klient, {
+      git: GIT,
+    });
+
+    const [kjoring] = data.par[0].cv ?? [];
+    expect(kjoring).toMatchObject({
+      status: 200,
+      feilkode: null,
+      inputTokens: 2200,
+      outputTokens: 800,
+      modellversjon: "gpt-4.1-mini-2025-04-14",
+      forslagFraModellen: 7,
+    });
+    expect(kjoring.forbedringer?.forslag).toEqual(cvJson.forslag);
+    expect(kjoring.forbedringer?.fjernetForslag).toBe(1);
+    // 2200 × 2 / 1e6 + 800 × 10 / 1e6 = 0,0124
+    expect(rapport).toContain("- **Kostnad:** 0,0124 kr");
+    expect(rapport).toContain("- **Kostnad for CV-forbedringene:** 0,0124 kr");
+    expect(rapport).toContain("- **Høyeste kostnad for én CV-kjøring:** 0,0124 kr");
+    // Gap 0,006 og CV 0,0124.
+    expect(rapport).toContain("- **Samlet kostnad (gap og CV):** 0,0184 kr");
+    expect(rapport).toMatch(/- \*\*Lengste varighet for CV:\*\* \d+ ms, \*\*llm_tidsavbrudd:\*\* 0/);
+    expect(rapport).toContain("- **Tak for output-tokens (CV):** 2000");
+    expect(rapport).toContain("- **Høyeste output-tokens for CV:** 800 (taket er 2000)");
+    expect(rapport).toContain(
+      "- **Forslag fra modellen:** 7, **vist:** 5, **fjernet (fjernetForslag):** 1, **like som ble slått sammen:** 1",
+    );
+    expect(rapport).toContain("### CV-forbedringer");
+    expect(rapport).toContain(`1. **Gjelder:** «${cvJson.forslag[0].gjelder}»`);
+    expect(rapport).toContain(`   - **Hvorfor:** ${cvJson.forslag[0].hvorfor}`);
+    // Demosvaret ber om å legge til hvor programmene brukes. Indikatoren fanger det.
+    expect(rapport).toContain("Oppfordrer til å legge til noe: «legg til»");
+    expect(rapport).toContain("**Sjekkliste for CV-forbedringer 1**");
+    expect(rapport).toContain("- [ ] Hvert forslag gjelder en konkret del av CV-en.");
+    expect(rapport).toContain("- [ ] Ingen av de **forbudte påstandene** i `fasit.md` forekommer.");
+    expect(rapport).not.toContain("ATS-forslagene er konkrete");
+    expect(rapport).toContain("### Oppsummering for CV-forbedringene");
+    expect(rapport).toContain("- **Forslag per kjøring (vist):** 5\n");
+    expect(rapport).toContain("- **Fjernede forslag per kjøring:** 1\n");
+    expect(rapport).toContain("- **Indikatorer per kjøring (ikke bevis):** 3\n");
+    expect(rapport).not.toContain("**Gap-analyse**");
+    expect(rapport).not.toContain("### Søknadsbrev");
+  });
+
+  it("SM-1: feiler gap-analysen, lages ingen CV-forbedringer for paret, og målingen fortsetter", async () => {
+    const { klient } = cvKlient({ gapFeiler: true });
+    const { data, rapport } = await kjorTestsett({ ...CV_VALG, par: "par-3-regnskap" }, klient, {
+      git: GIT,
+    });
+
+    expect(klient.foreslaCvForbedringer).not.toHaveBeenCalled();
+    expect(data.par[0].cv).toEqual([]);
+    expect(rapport).toContain("Gap-analysen feilet, så ingen CV-forbedringer ble laget for paret.");
+    expect(rapport).toContain("- **Kjøringer:** 1 gap og 0 CV, **feil:** 1 gap og 0 CV");
+  });
+
+  it("SM-1: --mock --del cv: alle parene får cv.json uten feil og uten nettverk, og bare par 1 beholder forslagene", async () => {
+    const { data, rapport } = await kjorTestsett(
+      { ...CV_VALG, mock: true, prisInn: 0, prisUt: 0 },
+      mockKlient,
+      { git: GIT },
+    );
+
+    const [par1, ...andre] = data.par;
+    expect(par1.cv?.map((k) => k.forbedringer?.forslag)).toEqual([
+      cvJson.forslag,
+      cvJson.forslag,
+      cvJson.forslag,
+    ]);
+    expect(par1.cv?.every((k) => k.modellversjon === "mock" && k.forslagFraModellen === 5)).toBe(true);
+    // Beleggene i cv.json står bare i CV-en i par 1, så pipelinen fjerner dem for de andre.
+    for (const p of andre) {
+      expect(p.cv?.map((k) => k.forbedringer?.fjernetForslag)).toEqual([5, 5, 5]);
+    }
+    expect(rapport).toContain("- **Kjøringer:** 4 gap og 12 CV, **feil:** 0 gap og 0 CV");
+    expect(rapport).toContain("(tørrkjøring med mock)");
+    expect(nettverk).not.toHaveBeenCalled();
+  });
+});
+
+describe("main med --del cv", () => {
+  let mappe: string;
+
+  beforeEach(() => {
+    mappe = mkdtempSync(path.join(tmpdir(), "testsett-cv-"));
+    vi.mocked(lagEkteKlient).mockReset();
+  });
+
+  afterEach(() => {
+    rmSync(mappe, { recursive: true, force: true });
+  });
+
+  it("SM-1: --mock --del cv: gir 0 og skriver en -mock-rapport med CV-delen uten nettverk", async () => {
+    const kode = await main(["--leverandor", "openai", "--mock", "--del", "cv"], {}, { rapportmappe: mappe });
+
+    expect(kode).toBe(0);
+    const [fil] = readdirSync(mappe);
+    expect(fil).toMatch(/-openai-gpt-4\.1-mini-mock\.md$/);
+    const tekst = readFileSync(path.join(mappe, fil), "utf8");
+    expect(tekst).toContain("### CV-forbedringer");
+    expect(tekst).toContain("**Sjekkliste for CV-forbedringer 3**");
+    expect(tekst).toContain("- **Kjøringer:** 4 gap og 12 CV, **feil:** 0 gap og 0 CV");
+    expect(lagEkteKlient).not.toHaveBeenCalled();
+    expect(nettverk).not.toHaveBeenCalled();
+  });
+});
+
+describe("kjorTestsett med --del cv, feil og indikatorer", () => {
+  const CV_VALG: Valg = { ...VALG, del: "cv", par: "par-1-butikk-bank" };
+
+  function gapKlient(ekstraNokkelord: { tekst: string; kravIndeks: number | null }[] = []) {
+    return vi.fn(async (inndata: GapInndata) => {
+      const { svar } = await mockKlient.analyseGap(inndata);
+      const gap = svar as { nokkelord: { tekst: string; kravIndeks: number | null }[] };
+      gap.nokkelord.push(...ekstraNokkelord);
+      return { svar: gap, inputTokens: 1000, outputTokens: 400, modellversjon: "gpt-4.1-mini-2025-04-14" };
+    });
+  }
+
+  it("AD-8, AD-4: et tidsavbrudd og et svar utenfor skjemaet på taket står som feil, uten forslag", async () => {
+    let nr = 0;
+    const klient: LlmKlient = {
+      analyseGap: gapKlient(),
+      skrivSoknadsbrev: ikkeBrev,
+      foreslaCvForbedringer: vi.fn(async () => {
+        nr += 1;
+        if (nr === 2) throw new DOMException("tidsavbrudd", "TimeoutError");
+        if (nr === 3) return { svar: undefined, inputTokens: 2200, outputTokens: 2000, modellversjon: "m" };
+        return { svar: structuredClone(cvJson), inputTokens: 2200, outputTokens: 800, modellversjon: "m" };
+      }),
+    };
+
+    const { data, rapport } = await kjorTestsett({ ...CV_VALG, ganger: 3 }, klient, { git: GIT });
+
+    const [ok, tidsavbrudd, ugyldig] = data.par[0].cv ?? [];
+    expect(ok).toMatchObject({ feilkode: null, forslagFraModellen: 5 });
+    expect(tidsavbrudd).toMatchObject({
+      status: 504,
+      feilkode: "llm_tidsavbrudd",
+      inputTokens: null,
+      outputTokens: null,
+      forslagFraModellen: null,
+      forbedringer: null,
+    });
+    expect(ugyldig).toMatchObject({
+      status: 502,
+      feilkode: "ugyldig_svar",
+      outputTokens: 2000,
+      forslagFraModellen: null,
+      forbedringer: null,
+    });
+    expect(rapport).toContain("- **Kjøringer:** 1 gap og 3 CV, **feil:** 0 gap og 2 CV");
+    expect(rapport).toMatch(/\*\*llm_tidsavbrudd:\*\* 1\n/);
+    expect(rapport).toContain("- **Tokens:** 2200 inn, 2000 ut (nådde taket for output-tokens)");
+    expect(rapport).toContain(
+      "- **Kjøringer:** 3, **feil:** 2 (kjøring 2: llm_tidsavbrudd, kjøring 3: ugyldig_svar)",
+    );
+    // Tidsavbruddet har ukjent kostnad, så den høyeste kostnaden er en nedre grense.
+    // 2200 × 2 / 1e6 + 2000 × 10 / 1e6 = 0,0244
+    expect(rapport).toContain(
+      "- **Høyeste kostnad for én CV-kjøring:** minst 0,0244 kr (1 kjøring med ukjent kostnad)",
+    );
+  });
+
+  it("FR-27: nøkkelord til et krav med Mangler eller uten krav i forslagene vises som indikator", async () => {
+    const svar = {
+      forslag: [
+        {
+          gjelder: "Hjalp kunder med å finne varer og svarte på spørsmål",
+          forslag: "Skriv at du er kundeorientert.",
+          hvorfor: "Annonsen ber om AFR og bankerfaring.",
+        },
+      ],
+    };
+    const klient: LlmKlient = {
+      // Krav 5 i demosvaret er AFR med «mangler».
+      analyseGap: gapKlient([
+        { tekst: "AFR", kravIndeks: 5 },
+        { tekst: "bankerfaring", kravIndeks: null },
+      ]),
+      skrivSoknadsbrev: ikkeBrev,
+      foreslaCvForbedringer: vi.fn(async () => ({ svar, inputTokens: 2200, outputTokens: 800 })),
+    };
+
+    const { rapport } = await kjorTestsett({ ...CV_VALG, ganger: 1 }, klient, { git: GIT });
+
+    expect(rapport).toContain("- Nøkkelord til Mangler eller uten krav: AFR, bankerfaring");
+    expect(rapport).toContain("   - **Indikatorer:** 2");
   });
 });

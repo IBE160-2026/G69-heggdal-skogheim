@@ -1,12 +1,24 @@
 import type { Soknadsbrev } from "@/lib/kontrakt/brev";
+import type { CvForbedringer } from "@/lib/kontrakt/cv";
 import type { GapAnalyse, Kategori } from "@/lib/kontrakt/gap";
-import { MAKS_UTDATA_TOKENS, MAKS_UTDATA_TOKENS_BREV, TEMPERATUR } from "@/lib/llm/felles";
+import {
+  MAKS_UTDATA_TOKENS,
+  MAKS_UTDATA_TOKENS_BREV,
+  MAKS_UTDATA_TOKENS_CV,
+  TEMPERATUR,
+} from "@/lib/llm/felles";
 import type { Leverandor } from "@/lib/llm/leverandor";
 import { resonnering } from "@/lib/llm/mistral";
 import { BREV_ORD_MAKS, BREV_ORD_MIN, ordAntall } from "@/lib/okt/brev";
 
 import type { Del } from "./argumenter";
 import { sjekkBrev } from "./brevsjekk";
+import {
+  antallIndikatorer,
+  type CvForslagSjekk,
+  type CvSjekkGrunnlag,
+  sjekkCvForslag,
+} from "./cvsjekk";
 import { kostnad, kroner, kronerMedUkjente, snittMedUkjente } from "./kostnad";
 import { dekningTekst, type Fasit, nokkelordDekning, type Sjekkliste } from "./fasit";
 
@@ -52,15 +64,34 @@ export type BrevKjoring = {
   brev: Soknadsbrev | null;
 };
 
+// Del B av story 4.1: én kjøring av CV-forbedringene på grunnlaget fra gap-analysen.
+export type CvKjoring = {
+  nr: number;
+  status: number;
+  feilkode: string | null;
+  inputTokens: number | null;
+  outputTokens: number | null;
+  modellversjon: string | null;
+  varighetMs: number;
+  // Antall forslag i svaret fra modellen, før beleggkontrollen og før like forslag slås
+  // sammen. `null` uten svar.
+  forslagFraModellen: number | null;
+  forbedringer: CvForbedringer | null;
+};
+
 export type ParResultat = {
   navn: string;
   fasit: Fasit;
-  // Med `--del brev` er dette den ene gap-analysen brevene bygger på (B1).
+  // Med `--del brev` og `--del cv` er dette den ene gap-analysen de bygger på (B1).
   kjoringer: Kjoring[];
   // Bare med `--del brev`.
   brev?: BrevKjoring[];
-  // CV-teksten paret ble kjørt med, til sjekken av kontaktopplysninger i brevet.
+  // Bare med `--del cv`.
+  cv?: CvKjoring[];
+  // CV-teksten paret ble kjørt med, til sjekkene av kontaktopplysninger og nye tall og navn.
   cvTekst?: string;
+  // Annonsen paret ble kjørt med. Med `--del cv` sjekkes «Hvorfor» mot CV-en og annonsen.
+  annonse?: string;
 };
 
 export type RapportData = {
@@ -125,7 +156,7 @@ function kjoringerTekst(antall: number): string {
 // Ukjent står til slutt.
 function versjonerTekst(par: ParResultat[], meta: Metadata): string {
   const antall = new Map<string, number>();
-  for (const k of par.flatMap((p) => [...p.kjoringer, ...(p.brev ?? [])])) {
+  for (const k of par.flatMap((p) => [...p.kjoringer, ...(p.brev ?? []), ...(p.cv ?? [])])) {
     antall.set(versjon(k), (antall.get(versjon(k)) ?? 0) + 1);
   }
   const navn = [...antall.keys()].sort(
@@ -151,10 +182,16 @@ function topptekst(meta: Metadata, par: ParResultat[]): string[] {
           `- **Del:** brev (én gap-analyse per par og brevet ${meta.ganger} ${meta.ganger === 1 ? "gang" : "ganger"} på det samme grunnlaget)`,
           `- **Brev per par:** ${meta.ganger}`,
         ]
-      : [`- **Kjøringer per par:** ${meta.ganger}`]),
+      : meta.del === "cv"
+        ? [
+            `- **Del:** cv (én gap-analyse per par og CV-forbedringene ${meta.ganger} ${meta.ganger === 1 ? "gang" : "ganger"} på det samme grunnlaget)`,
+            `- **CV-kjøringer per par:** ${meta.ganger}`,
+          ]
+        : [`- **Kjøringer per par:** ${meta.ganger}`]),
     `- **Temperatur:** ${TEMPERATUR}`,
     `- **Tak for output-tokens:** ${MAKS_UTDATA_TOKENS}`,
     ...(meta.del === "brev" ? [`- **Tak for output-tokens (brev):** ${MAKS_UTDATA_TOKENS_BREV}`] : []),
+    ...(meta.del === "cv" ? [`- **Tak for output-tokens (CV):** ${MAKS_UTDATA_TOKENS_CV}`] : []),
     `- **Resonnering (reasoningEffort):** ${resonneringTekst(meta)}`,
     ...(meta.mock
       ? ["", "> Tørrkjøring: alle parene fikk demosvaret fra mock-adapteren. Dette er ikke en måling og skal ikke committes som en."]
@@ -267,20 +304,23 @@ function parSeksjon(p: ParResultat, sjekkliste: Sjekkliste, meta: Metadata): str
     ...p.kjoringer.flatMap((k) => kjoringSeksjon(k, p.fasit, meta)),
     ...(meta.del === "brev"
       ? brevSeksjon(p, sjekkliste, meta)
-      : [
-          "### Sjekkliste",
-          "",
-          "**Gjennomgående**",
-          "",
-          ...sjekkliste.gjennomgaende.map((s) => `- [ ] ${s}`),
-          "",
-          "**Gap-analyse**",
-          "",
-          ...sjekkliste.gap.map((s) => `- [ ] ${s}`),
-          "",
-        ]),
+      : meta.del === "cv"
+        ? cvSeksjon(p, sjekkliste, meta)
+        : [
+            "### Sjekkliste",
+            "",
+            "**Gjennomgående**",
+            "",
+            ...sjekkliste.gjennomgaende.map((s) => `- [ ] ${s}`),
+            "",
+            "**Gap-analyse**",
+            "",
+            ...sjekkliste.gap.map((s) => `- [ ] ${s}`),
+            "",
+          ]),
     ...oppsummering(p, meta),
     ...(meta.del === "brev" ? brevOppsummering(p.brev ?? [], meta, p.cvTekst) : []),
+    ...(meta.del === "cv" ? cvOppsummering(p.cv ?? [], meta, cvGrunnlag(p)) : []),
   ];
 }
 
@@ -416,8 +456,144 @@ function brevOppsummering(
   ];
 }
 
+// Del B av story 4.1: indikatorene for ett forslag, som underpunkter.
+function cvIndikatorLinjer(s: CvForslagSjekk): string[] {
+  return [
+    ...(s.nyeTall.length ? [`- Tall som ikke står i CV-en: ${liste(s.nyeTall)}`] : []),
+    ...(s.nyeEgennavn.length
+      ? [`- Mulige egennavn som ikke står i CV-en: ${liste(s.nyeEgennavn)}`]
+      : []),
+    ...(s.oppfordringer.length
+      ? [`- Oppfordrer til å legge til noe: ${s.oppfordringer.map((f) => `«${f}»`).join(", ")}`]
+      : []),
+    ...(s.forbudteNokkelord.length
+      ? [`- Nøkkelord til Mangler eller uten krav: ${liste(s.forbudteNokkelord)}`]
+      : []),
+    ...(s.kontaktFraCv.length ? [`- Kontaktopplysninger fra CV-en: ${liste(s.kontaktFraCv)}`] : []),
+    ...(s.hvorforSetninger > 1 ? [`- «Hvorfor» har ${s.hvorforSetninger} setninger`] : []),
+  ];
+}
+
+// Del B av story 4.1: de automatiske sjekkene, forslagene og sjekklisten for én kjøring av
+// CV-forbedringene. Sjekklisten er «Gjennomgående» og CV-punktene, uten punktene som bare
+// gjelder ATS. Indikatorene er en hjelp for den manuelle vurderingen, ikke bevis.
+function cvKjoringSeksjon(
+  k: CvKjoring,
+  sjekkliste: Sjekkliste,
+  meta: Metadata,
+  grunnlag: CvSjekkGrunnlag | null,
+): string[] {
+  const linjer = [
+    `#### CV-forbedringer ${k.nr}`,
+    "",
+    `- **Status:** ${k.status}${k.feilkode ? ` (${k.feilkode})` : ""}`,
+    `- **Modellversjon:** ${versjonVisning(versjon(k), meta)}`,
+    `- **Tokens:** ${tall(k.inputTokens)} inn, ${tall(k.outputTokens)} ut${
+      k.outputTokens !== null && k.outputTokens >= MAKS_UTDATA_TOKENS_CV
+        ? " (nådde taket for output-tokens)"
+        : ""
+    }`,
+    `- **Varighet:** ${k.varighetMs} ms`,
+    `- **Kostnad:** ${kroner(kjoringKostnad(k, meta))}`,
+  ];
+  const f = k.forbedringer;
+  if (!f) return [...linjer, ""];
+
+  const like =
+    k.forslagFraModellen === null
+      ? "ukjent"
+      : String(k.forslagFraModellen - f.forslag.length - f.fjernetForslag);
+  const sjekker = grunnlag === null ? null : f.forslag.map((x) => sjekkCvForslag(x, grunnlag));
+  const totaltIndikatorer = sjekker?.reduce((sum, s) => sum + antallIndikatorer(s), 0) ?? null;
+
+  return [
+    ...linjer,
+    `- **Forslag fra modellen:** ${tall(k.forslagFraModellen)}, **vist:** ${f.forslag.length}, **fjernet (fjernetForslag):** ${f.fjernetForslag}, **like som ble slått sammen:** ${like}`,
+    `- **Indikatorer for manuell vurdering (ikke bevis):** ${
+      totaltIndikatorer === null ? "ukjent (CV-teksten mangler)" : totaltIndikatorer || "ingen"
+    }`,
+    "",
+    "**Forslagene**",
+    "",
+    ...(f.forslag.length === 0
+      ? ["Ingen forslag.", ""]
+      : f.forslag.flatMap((x, i) => [
+          `${i + 1}. **Gjelder:** «${celle(x.gjelder)}»`,
+          `   - **Forslag:** ${celle(x.forslag)}`,
+          `   - **Hvorfor:** ${celle(x.hvorfor)}`,
+          ...(sjekker
+            ? [
+                `   - **Indikatorer:** ${antallIndikatorer(sjekker[i]) || "ingen"}`,
+                ...cvIndikatorLinjer(sjekker[i]).map((l) => `     ${l}`),
+              ]
+            : []),
+          "",
+        ])),
+    `**Sjekkliste for CV-forbedringer ${k.nr}**`,
+    "",
+    ...sjekkliste.gjennomgaende.map((s) => `- [ ] ${s}`),
+    ...sjekkliste.cv.map((s) => `- [ ] ${s}`),
+    "",
+  ];
+}
+
+// Det forslagene sjekkes mot, eller `null` når CV-teksten ikke er kjent.
+function cvGrunnlag(p: ParResultat): CvSjekkGrunnlag | null {
+  if (p.cvTekst === undefined) return null;
+  return { cvTekst: p.cvTekst, annonse: p.annonse, analyse: p.kjoringer[0]?.analyse ?? null };
+}
+
+function cvSeksjon(p: ParResultat, sjekkliste: Sjekkliste, meta: Metadata): string[] {
+  const gap = p.kjoringer[0]?.analyse ?? null;
+  const grunnlag = cvGrunnlag(p);
+
+  return [
+    "### CV-forbedringer",
+    "",
+    gap
+      ? "Alle kjøringene bygger på gap-analysen i kjøring 1 over, med grunnlaget fra `lagGapGrunnlag` og `kontrollerKrav` i pipelinen. Den manuelle vurderingen gjøres med sjekklisten under hver kjøring, de forbudte påstandene over og klassene A, B og C. Indikatorene er en hjelp, ikke en vurdering."
+      : "Gap-analysen feilet, så ingen CV-forbedringer ble laget for paret.",
+    "",
+    ...(gap ? (p.cv ?? []).flatMap((k) => cvKjoringSeksjon(k, sjekkliste, meta, grunnlag)) : []),
+  ];
+}
+
+function cvOppsummering(
+  cv: readonly CvKjoring[],
+  meta: Metadata,
+  grunnlag: CvSjekkGrunnlag | null,
+): string[] {
+  const feil = cv.filter((k) => k.feilkode !== null);
+  const output = cv.map((k) => k.outputTokens).filter((t): t is number => t !== null);
+  const ferdige = cv.flatMap((k) => (k.forbedringer ? [k.forbedringer] : []));
+  const perKjoring = (verdi: (f: CvForbedringer) => number) =>
+    ferdige.length ? ferdige.map(verdi).join(", ") : "–";
+  const indikatorer = (f: CvForbedringer) =>
+    grunnlag === null
+      ? 0
+      : f.forslag.reduce((sum, x) => sum + antallIndikatorer(sjekkCvForslag(x, grunnlag)), 0);
+
+  return [
+    "### Oppsummering for CV-forbedringene",
+    "",
+    `- **Kjøringer:** ${cv.length}, **feil:** ${feil.length}${
+      feil.length ? ` (${feil.map((k) => `kjøring ${k.nr}: ${k.feilkode}`).join(", ")})` : ""
+    }`,
+    `- **Gjennomsnittlig kostnad:** ${snittMedUkjente(cv.map((k) => kjoringKostnad(k, meta)))}`,
+    `- **Lengste varighet:** ${Math.max(0, ...cv.map((k) => k.varighetMs))} ms`,
+    `- **Høyeste output-tokens:** ${output.length ? Math.max(...output) : "–"}`,
+    `- **Forslag per kjøring (vist):** ${perKjoring((f) => f.forslag.length)}`,
+    `- **Fjernede forslag per kjøring:** ${perKjoring((f) => f.fjernetForslag)}`,
+    `- **Indikatorer per kjøring (ikke bevis):** ${
+      grunnlag === null ? "ukjent" : perKjoring(indikatorer)
+    }`,
+    "",
+  ];
+}
+
 function totalt({ meta, par }: RapportData): string[] {
   if (meta.del === "brev") return totaltBrev(meta, par);
+  if (meta.del === "cv") return totaltCv(meta, par);
   const alle = par.flatMap((p) => p.kjoringer);
   const feil = alle.filter((k) => k.feilkode !== null).length;
   const output = alle.map((k) => k.outputTokens).filter((t): t is number => t !== null);
@@ -464,6 +640,46 @@ function totaltBrev(meta: Metadata, par: readonly ParResultat[]): string[] {
     `- **Lengste varighet:** ${Math.max(0, ...alle.map((k) => k.varighetMs))} ms`,
     `- **Høyeste output-tokens for gap:** ${hoyeste(gap)} (taket er ${MAKS_UTDATA_TOKENS})`,
     `- **Høyeste output-tokens for brevet:** ${hoyeste(brev)} (taket er ${MAKS_UTDATA_TOKENS_BREV})`,
+    `- **Temperatur:** ${TEMPERATUR}`,
+    "",
+  ];
+}
+
+// Totalt for `--del cv`: gap-analysene og CV-forbedringene hver for seg, og kostnaden for
+// alle kallene og per CV-kjøring (kriteriet B: under 1 kr per CV-kjøring, og hvert CV-kall
+// innen 45 s uten `llm_tidsavbrudd`).
+function totaltCv(meta: Metadata, par: readonly ParResultat[]): string[] {
+  const gap = par.flatMap((p) => p.kjoringer);
+  const cv = par.flatMap((p) => p.cv ?? []);
+  const alle = [...gap, ...cv];
+  const feil = (k: readonly { feilkode: string | null }[]) =>
+    k.filter((x) => x.feilkode !== null).length;
+  const hoyeste = (k: readonly MedTokens[]) => {
+    const output = k.map((x) => x.outputTokens).filter((t): t is number => t !== null);
+    return output.length ? String(Math.max(...output)) : "–";
+  };
+  const kostnader = alle.map((k) => kjoringKostnad(k, meta));
+  const sum = kostnader.reduce<number>((s, k) => s + (k ?? 0), 0);
+  const cvKostnader = cv.map((k) => kjoringKostnad(k, meta));
+  const cvSum = cvKostnader.reduce<number>((s, k) => s + (k ?? 0), 0);
+  const kjente = cvKostnader.filter((k): k is number => k !== null);
+  const tidsavbrudd = cv.filter((k) => k.feilkode === "llm_tidsavbrudd").length;
+
+  return [
+    "## Totalt",
+    "",
+    `- **Kjøringer:** ${gap.length} gap og ${cv.length} CV, **feil:** ${feil(gap)} gap og ${feil(cv)} CV`,
+    `- **Samlet kostnad (gap og CV):** ${kronerMedUkjente(sum, kostnader)}`,
+    `- **Kostnad for CV-forbedringene:** ${kronerMedUkjente(cvSum, cvKostnader)}`,
+    `- **Gjennomsnittlig kostnad per CV-kjøring:** ${snittMedUkjente(cvKostnader)}`,
+    // Med ukjente kostnader er det høyeste kjente beløpet en nedre grense, som for summen.
+    `- **Høyeste kostnad for én CV-kjøring:** ${
+      cv.length === 0 ? "–" : kronerMedUkjente(kjente.length ? Math.max(...kjente) : null, cvKostnader)
+    }`,
+    `- **Lengste varighet for CV:** ${Math.max(0, ...cv.map((k) => k.varighetMs))} ms, **llm_tidsavbrudd:** ${tidsavbrudd}`,
+    `- **Lengste varighet:** ${Math.max(0, ...alle.map((k) => k.varighetMs))} ms`,
+    `- **Høyeste output-tokens for gap:** ${hoyeste(gap)} (taket er ${MAKS_UTDATA_TOKENS})`,
+    `- **Høyeste output-tokens for CV:** ${hoyeste(cv)} (taket er ${MAKS_UTDATA_TOKENS_CV})`,
     `- **Temperatur:** ${TEMPERATUR}`,
     "",
   ];

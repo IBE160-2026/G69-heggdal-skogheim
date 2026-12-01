@@ -8,9 +8,22 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-type Body = { model?: string; store?: boolean; text?: { format?: { strict?: boolean } } };
+type Body = {
+  model?: string;
+  store?: boolean;
+  temperature?: number;
+  max_output_tokens?: number;
+  text?: { format?: { strict?: boolean; name?: string } };
+};
 
-async function sendtForesporsel(): Promise<{ url: string; body: Body }> {
+type Klient = ReturnType<typeof lagOpenAiKlient>;
+
+const SIGNAL = () => new AbortController().signal;
+
+async function sendtForesporsel(
+  kall: (klient: Klient) => Promise<unknown> = (klient) =>
+    klient.analyseGap({ cvTekst: "CV", annonse: "Annonse", signal: SIGNAL() }),
+): Promise<{ url: string; body: Body }> {
   let fanget: { url: string; body: Body } | undefined;
   const stoppet = vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
     fanget = { url: String(url), body: JSON.parse(String(init?.body)) };
@@ -18,13 +31,9 @@ async function sendtForesporsel(): Promise<{ url: string; body: Body }> {
   });
   vi.stubGlobal("fetch", stoppet);
 
-  await expect(
-    lagOpenAiKlient("test-nokkel", "gpt-4.1-mini").analyseGap({
-      cvTekst: "CV",
-      annonse: "Annonse",
-      signal: new AbortController().signal,
-    }),
-  ).rejects.toThrow("stoppet i testen");
+  await expect(kall(lagOpenAiKlient("test-nokkel", "gpt-4.1-mini"))).rejects.toThrow(
+    "stoppet i testen",
+  );
 
   expect(stoppet).toHaveBeenCalledTimes(1);
   if (!fanget) throw new Error("Ingen forespørsel ble sendt.");
@@ -43,5 +52,24 @@ describe("OpenAI-adapteren", () => {
     expect(body.model).toBe("gpt-4.1-mini");
     expect(body.store).toBe(false);
     expect(body.text?.format?.strict).toBe(true);
+  });
+
+  it("NFR-1 og AD-3: forespørselen for CV-forbedringene sender store: false, strikt skjema, temperatur 0 og taket 2000", async () => {
+    const { url, body } = await sendtForesporsel((klient) =>
+      klient.foreslaCvForbedringer({
+        cvTekst: "CV",
+        annonse: "Annonse",
+        gap: { krav: [], nokkelord: [] },
+        signal: SIGNAL(),
+      }),
+    );
+
+    expect(url).toContain("/responses");
+    expect(body.model).toBe("gpt-4.1-mini");
+    expect(body.store).toBe(false);
+    expect(body.text?.format?.strict).toBe(true);
+    expect(body.text?.format?.name).toBe("cv_forbedringer");
+    expect(body.temperature).toBe(0);
+    expect(body.max_output_tokens).toBe(2000);
   });
 });

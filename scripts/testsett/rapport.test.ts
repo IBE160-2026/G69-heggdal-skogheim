@@ -412,6 +412,9 @@ describe("rapporten og hemmeligheter", () => {
   it("NFR-10: en falsk nøkkel i env havner ikke i rapporten eller konsollen", async () => {
     const klient: LlmKlient = {
       skrivSoknadsbrev: ikkeBrev,
+      foreslaCvForbedringer: async (): Promise<never> => {
+        throw new Error("CV-forbedringene skal bare lages med --del cv.");
+      },
       analyseGap: async () => ({ svar: null, inputTokens: 10, outputTokens: 1 }),
     };
     const valg: Valg = {

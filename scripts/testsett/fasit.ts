@@ -10,7 +10,14 @@ export type Fasit = {
   forbudte: string[];
 };
 
-export type Sjekkliste = { gjennomgaende: string[]; gap: string[]; brev: string[] };
+export type Sjekkliste = {
+  gjennomgaende: string[];
+  gap: string[];
+  brev: string[];
+  // Punktene for CV-forbedringene: seksjonen «CV-forbedringer og ATS-forslag» uten
+  // punktene som bare gjelder ATS (del B av story 4.1).
+  cv: string[];
+};
 
 // Innholdet under `## <overskrift>` fram til neste `## `-overskrift.
 function seksjon(md: string, overskrift: string): string[] {
@@ -60,12 +67,20 @@ function punkter(linjer: readonly string[]): string[] {
     .map((l) => l.trim().slice("- [ ]".length).trim());
 }
 
-// Punktene i «Gjennomgående», «Gap-analyse» og «Søknadsbrev» i `testdata/sjekkliste.md`.
+// Et punkt som bare gjelder ATS, starter med «ATS-forslagene» (for eksempel at de er
+// konkrete, eller nøkkelordregelen). Punkter som gjelder både CV og ATS, tas med for CV.
+export function barePaaAts(punkt: string): boolean {
+  return punkt.startsWith("ATS-forslagene");
+}
+
+// Punktene i «Gjennomgående», «Gap-analyse», «Søknadsbrev» og «CV-forbedringer og
+// ATS-forslag» i `testdata/sjekkliste.md`.
 export function lesSjekkliste(md: string): Sjekkliste {
   return {
     gjennomgaende: punkter(seksjon(md, "Gjennomgående (gjelder alt generert innhold)")),
     gap: punkter(seksjon(md, "Gap-analyse")),
     brev: punkter(seksjon(md, "Søknadsbrev")),
+    cv: punkter(seksjon(md, "CV-forbedringer og ATS-forslag")).filter((p) => !barePaaAts(p)),
   };
 }
 

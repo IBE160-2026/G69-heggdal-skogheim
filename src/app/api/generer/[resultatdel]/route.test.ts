@@ -90,6 +90,50 @@ describe("POST /api/generer/[resultatdel]", () => {
     expect(vi.mocked(generer).mock.calls.at(-1)?.[3]?.signal).toBe(request.signal);
   });
 
+  // Del B av story 4.1: bare testsettet kan overstyre sperren for egen CV, gjennom
+  // `egenCvFor` i `GenererValg`. Ruten sender bare `signal`.
+  it.each(["gap", "brev", "cv", "ats"])(
+    "FR-16, AD-9: ruten sender bare signal til pipelinen for %s, aldri egenCvFor",
+    async (resultatdel) => {
+      vi.mocked(generer).mockClear();
+      await post(resultatdel, JSON.stringify({ cvTekst: DEMO_CV, annonse: DEMO_ANNONSE }));
+
+      const valg = vi.mocked(generer).mock.calls.at(-1)?.[3];
+      expect(Object.keys(valg ?? {})).toEqual(["signal"]);
+    },
+  );
+
+  it.each(["cv", "ats"])(
+    "FR-16, FR-17: egen CV for %s gir 400 ugyldig_inndata, også med egenCvFor i body",
+    async (resultatdel) => {
+      vi.stubEnv("OPENAI_API_KEY", "x");
+      vi.stubEnv("LLM_LEVERANDOR", "openai");
+      const nettverk = vi.fn<typeof fetch>(async () => {
+        throw new TypeError("fetch failed");
+      });
+      vi.stubGlobal("fetch", nettverk);
+
+      try {
+        const svar = await post(
+          resultatdel,
+          JSON.stringify({
+            cvTekst: "Min egen CV med kundeservice og kassearbeid i butikk",
+            annonse: DEMO_ANNONSE,
+            gap: { krav: [], nokkelord: [] },
+            egenCvFor: ["cv", "ats"],
+          }),
+        );
+
+        expect(svar.status).toBe(400);
+        await expect(svar.json()).resolves.toEqual({ feil: { kode: "ugyldig_inndata" } });
+        expect(nettverk).not.toHaveBeenCalled();
+      } finally {
+        vi.unstubAllGlobals();
+        vi.unstubAllEnvs();
+      }
+    },
+  );
+
   it("AD-5: brev med gap for demoeksempelet gir 200 og brevet", async () => {
     const svar = await post(
       "brev",
