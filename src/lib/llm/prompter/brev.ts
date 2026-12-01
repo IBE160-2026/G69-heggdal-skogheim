@@ -45,7 +45,6 @@ Bare det CV-teksten dokumenterer:
 - Beskriv det søkeren har, med CV-tekstens egne ord. Bruk ikke annonsens betegnelse på en erfaring, ferdighet, egenskap eller et nivå om søkeren hvis CV-teksten ikke bruker den.
 - Nøkkelord som hører til et krav med "mangler", eller som ikke hører til noe krav, brukes ikke om det søkeren har.
 - Står det ikke noe nivå i CV-teksten, skriv ikke noe nivå. Gjør aldri en utdanning som pågår, til en fullført utdanning.
-- Beskriv en erfaring som det søkeren gjorde, med CV-tekstens ord. Skriv aldri hva erfaringen har gitt, lært, utviklet eller styrket hos søkeren, og aldri at den ligner på, gir innsikt i eller dekker et krav. Vil du knytte en erfaring til stillingen, skriv det som søkerens ønske eller motivasjon, for eksempel «Det vil jeg gjerne bruke hos dere».
 
 Bygger på (byggerPaa):
 - En liste med de utdragene fra CV-teksten som brevet bygger på, høyst 15.

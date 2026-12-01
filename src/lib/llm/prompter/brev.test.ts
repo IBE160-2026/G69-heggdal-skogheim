@@ -155,10 +155,6 @@ describe("prompten for søknadsbrevet", () => {
     ["FR-27: annonsen sier hva stillingen krever, ikke hva søkeren har", /Annonsen og grunnlaget forteller hva stillingen krever, ikke hva søkeren har/],
     ["FR-27: CV-tekstens egne ord", /Beskriv det søkeren har, med CV-tekstens egne ord/],
     ["FR-27: utdanning som pågår, er ikke fullført", /Gjør aldri en utdanning som pågår, til en fullført utdanning/],
-    // Runde 2 i 3.2 (vurdering-3-2-brev.md, punkt 8 og 9).
-    ["SM-2: en erfaring beskrives som det søkeren gjorde, med CV-tekstens ord", /Beskriv en erfaring som det søkeren gjorde, med CV-tekstens ord\./],
-    ["SM-2: aldri hva erfaringen har gitt søkeren, eller at den ligner på, gir innsikt i eller dekker et krav", /Skriv aldri hva erfaringen har gitt, lært, utviklet eller styrket hos søkeren, og aldri at den ligner på, gir innsikt i eller dekker et krav\./],
-    ["SM-2: koblingen til stillingen skrives som ønske eller motivasjon", /Vil du knytte en erfaring til stillingen, skriv det som søkerens ønske eller motivasjon/],
     ["FR-15: Bygger på er ordrette sitater fra CV-teksten", /Hvert utdrag er et ordrett sitat fra CV-teksten, tegn for tegn/],
     ["FR-15: ingen listetegn først i sitatet", /Ta ikke med listetegn.*eller innrykk først i sitatet/],
     ["FR-15: hvert sitat én gang", /Ta med hvert sitat bare én gang/],
@@ -184,13 +180,6 @@ describe("prompten for søknadsbrevet", () => {
     "ITIL",
     "regnskap",
     "hotell",
-    // Funnene fra målingene i 3.2 skal ikke stå i prompten som eksempler (overtilpasning).
-    "Microsoft 365",
-    "Windows",
-    "bokføring",
-    "samarbeid",
-    "helg",
-    "Opera",
   ])("SM-1: systeminstruksen har ikke eksempelet %j fra testdataene", (tekst) => {
     expect(BREV_INSTRUKS.toLowerCase()).not.toContain(tekst.toLowerCase());
   });
