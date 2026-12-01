@@ -131,6 +131,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-7-endre-cv-tekst-gaa-tilbake-og-starte-paa-nytt.md`
   summary: AD-6 says *Ny analyse* clears all of `innhold`, including `gapVersjon`, but story 2.7 keeps `gapVersjon` on purpose; agree with Sondre whether AD-6 should say so (together with the open AD-6 point about a failed generation keeping `generert` and `redigert`, PR #41).
   evidence: `kjoring.id` is `gapVersjon + 1` (`medKjoring` in `src/lib/okt/tilstand.ts`), so resetting it would reuse ids and let a late answer match a new run. Kevin decided 2026-11-24 to record the deviation here and not edit ARCHITECTURE-SPINE.md now.
+  status: R7 lukket i story 3.3. `kjoring.id` kommer nå fra `innhold.kjoringTeller`, adskilt fra `gapVersjon`, og hver request har et eget nummer (`foresporsel`) som `gjelder` sjekker. Begge tellerne beholdes ved *Ny analyse*; spørsmålet om AD-6 skal si det, står fortsatt åpent.
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-7-endre-cv-tekst-gaa-tilbake-og-starte-paa-nytt.md`
   summary: EXPERIENCE.md says *Tilbake til resultatet* shows "bare når det finnes resultater", but Kevin chose (2026-11-24, alternative A) to show it whenever a run exists and the text is unchanged, also while generating and after a failure; agree with Sondre whether EXPERIENCE.md (the component table and the state "Tilbake fra *Endre CV-tekst*") should be updated.
   evidence: Without it, a user who presses *Endre CV-tekst* during a generation or after a failure has no way back to the result except a new run (a new paid call in real mode). Kevin decided to record the deviation here and not edit EXPERIENCE.md now.
@@ -149,9 +150,11 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-1-soknadsbrevet-for-demoeksempelet.md`
   summary: Story 3.3 must announce a letter failure in the background with `role="alert"` («Søknadsbrevet kunne ikke lages. Åpne fanen for å prøve igjen.», EXPERIENCE.md l.183).
   evidence: In 3.1 a letter error is only shown inside the letter tab.
+  status: Lukket i story 3.3 (`spec-3-3-redigere-kopiere-og-lage-soknadsbrevet-paa-nytt.md`). `Resultat.tsx` viser en destruktiv `Alert` med `role="alert"` over fanene mens brevet har feilet og fanen *Søknadsbrev* ikke er valgt.
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-1-soknadsbrevet-for-demoeksempelet.md`
   summary: Story 3.3 must make *Prøv igjen* in the letter tab work (or show the waiting state) when the gap analysis is being regenerated after a letter error.
   evidence: `startGenerering("brev")` does nothing while gap is not `ferdig`, so the button gives no feedback in that state.
+  status: Lukket i story 3.3. Venter eller genereres gap-analysen, setter `startGenerering("brev")` brevet til `venter` (`brevVenterPaaGap`), fanen viser «Venter på gap-analysen …», og brevet starter når gap er ferdig.
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-1-soknadsbrevet-for-demoeksempelet.md`
   summary: Story 3.2 must test that letter requests rejected before the adapter do not use the rate limit, and test `kontrollertGrunnlag` with list markers and duplicate evidence.
   evidence: Verification-gap review of 3.1; today the own-CV rejection happens before `velgKlient`.

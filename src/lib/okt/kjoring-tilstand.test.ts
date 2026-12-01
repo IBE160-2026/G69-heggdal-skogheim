@@ -37,6 +37,7 @@ function startet(tilstand: OktTilstand): OktTilstand {
     resultatdel: "gap",
     kjoringId: kjoring.id,
     gapVersjon: tilstand.innhold.gapVersjon + 1,
+    foresporsel: tilstand.innhold.gapVersjon + 11,
   });
 }
 
@@ -169,6 +170,7 @@ describe("genereringer", () => {
       generert: null,
       redigert: null,
       gapVersjon: 1,
+      foresporsel: 11,
     });
     expect(neste.kunngjoring?.tekst).toBe(ANALYSERER);
   });
@@ -181,6 +183,7 @@ describe("genereringer", () => {
       resultatdel: "gap",
       kjoringId: 1,
       gapVersjon: 1,
+      foresporsel: 11,
       data: svar,
     });
 
@@ -202,6 +205,7 @@ describe("genereringer", () => {
       resultatdel: "gap",
       kjoringId: 1,
       gapVersjon: 1,
+      foresporsel: 11,
       feilkode: "llm_tidsavbrudd",
     });
 
@@ -220,6 +224,7 @@ describe("genereringer", () => {
       resultatdel: "gap",
       kjoringId: 1,
       gapVersjon: 1,
+      foresporsel: 11,
       feilkode: "llm_feil",
     });
 
@@ -227,8 +232,8 @@ describe("genereringer", () => {
   });
 
   it.each([
-    ["gammel kjoring.id", { kjoringId: 0, gapVersjon: 1 }],
-    ["gammel gapVersjon", { kjoringId: 1, gapVersjon: 0 }],
+    ["gammel kjoring.id", { kjoringId: 0, gapVersjon: 1, foresporsel: 11 }],
+    ["gammel gapVersjon", { kjoringId: 1, gapVersjon: 0, foresporsel: 11 }],
   ])("AD-6: svar for %s forkastes", (_navn, merke) => {
     const tilstand = startet(reducer(startTilstand, { type: "eksempelValgt" }));
 
@@ -259,6 +264,7 @@ describe("genereringer", () => {
         resultatdel: "gap",
         kjoringId: 7,
         gapVersjon: 1,
+        foresporsel: 11,
       }),
     ).toBe(tilstand);
   });
@@ -275,6 +281,7 @@ describe("genereringer", () => {
         resultatdel: "gap",
         kjoringId: 1,
         gapVersjon: 1,
+        foresporsel: 11,
         data: svar,
       }),
     ).toBe(tilstand);
@@ -291,6 +298,7 @@ describe("genereringer", () => {
       resultatdel: "gap",
       kjoringId: 1,
       gapVersjon: 1,
+      foresporsel: 11,
       data: svar,
     });
 
@@ -315,6 +323,7 @@ function ferdigAnalyse(): OktTilstand {
     resultatdel: "gap",
     kjoringId: tilstand.innhold.kjoring!.id,
     gapVersjon: tilstand.innhold.gapVersjon,
+    foresporsel: tilstand.innhold.gapVersjon + 10,
     data: svar,
   });
 }
@@ -446,7 +455,7 @@ describe("nyAnalyseBekreftet", () => {
 
     const neste = reducer(tilstand, { type: "nyAnalyseBekreftet" });
 
-    expect(neste.innhold).toEqual({ ...startTilstand.innhold, gapVersjon: 1 });
+    expect(neste.innhold).toEqual({ ...startTilstand.innhold, gapVersjon: 1, kjoringTeller: 1 });
     expect(neste.visning).toBe("forberedelse");
   });
 

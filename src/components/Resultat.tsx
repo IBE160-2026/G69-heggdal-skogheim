@@ -1,14 +1,21 @@
 "use client";
 
-import { ChevronDown, Loader2 } from "lucide-react";
+import { ChevronDown, CircleAlert, Loader2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
-import { BrevFane, brevLages } from "@/components/BrevFane";
+import {
+  BREV_FEILET_I_BAKGRUNNEN,
+  BrevFane,
+  UtdatertBrev,
+  brevLages,
+} from "@/components/BrevFane";
 import { CV_FELT_ID, VELG_CV_ID } from "@/components/CvPanel";
 import { INNHOLD } from "@/components/Forberedelse";
 import { GapAnalyseFane } from "@/components/GapAnalyseFane";
 import { FANENAVN_GAP, GapVerktoylinje } from "@/components/GapVerktoylinje";
+import { Verktoylinje } from "@/components/Verktoylinje";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -83,8 +90,16 @@ export function Resultat() {
   const visBrev =
     BREV_FOR_EGEN_CV || tilstand.innhold.kjoring?.erEksempel === true;
   const brevLager = brevLages(tilstand);
+  const brev = tilstand.innhold.resultatdeler.brev;
+  const brevRedigert = visesRedigert(brev);
   const [valgtFane, setValgtFane] = useState<GenerertResultatdel>("gap");
   const fane = visBrev ? valgtFane : "gap";
+  // UX-DR23: en feil i brevet mens en annen fane er åpen. Varselet forsvinner når fanen
+  // *Søknadsbrev* åpnes, der feilen vises med *Prøv igjen*.
+  const brevFeiletIBakgrunnen = fane !== "brev" && brev?.status === "feil";
+  // UX-DR11: verktøylinjen står fast over brevet, også under en ny generering, så knappen
+  // beholder fokus. Ved feil uten et forrige brev har varselet *Prøv igjen* i stedet.
+  const visBrevVerktoylinje = brevLager || synligResultat(brev) !== null;
   const gapFane = useRef<HTMLButtonElement>(null);
 
   // Fokus til «Resultat» når siden åpnes (UX-DR24).
@@ -235,6 +250,12 @@ export function Resultat() {
         </AlertDialogContent>
       </AlertDialog>
       <main className={`${INNHOLD} flex flex-1 flex-col pt-5 pb-8`}>
+        {brevFeiletIBakgrunnen ? (
+          <Alert variant="destructive" className="mb-4">
+            <CircleAlert aria-hidden="true" />
+            <AlertDescription>{BREV_FEILET_I_BAKGRUNNEN}</AlertDescription>
+          </Alert>
+        ) : null}
         <Tabs
           value={fane}
           onValueChange={(verdi) => setValgtFane(verdi as GenerertResultatdel)}
@@ -254,6 +275,7 @@ export function Resultat() {
             {visBrev ? (
               <TabsTrigger value="brev" className="h-11 flex-none px-3 lg:h-9">
                 {FANENAVN.brev}
+                {brevRedigert ? " · redigert" : null}
                 {brevLager ? <Spinner /> : null}
               </TabsTrigger>
             ) : null}
@@ -279,6 +301,8 @@ export function Resultat() {
               aria-busy={brevLager ? true : undefined}
               className="pt-4 text-base"
             >
+              <UtdatertBrev />
+              {visBrevVerktoylinje ? <Verktoylinje resultatdel="brev" /> : null}
               <BrevFane tilGap={tilGap} />
             </TabsContent>
           ) : null}

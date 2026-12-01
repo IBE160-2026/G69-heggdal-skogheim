@@ -30,6 +30,7 @@ function ferdig(analyse: GapAnalyse = svar): OktTilstand {
     resultatdel: "gap" as const,
     kjoringId: valgt.innhold.kjoring!.id,
     gapVersjon: 1,
+    foresporsel: 11,
   };
   const startet = reducer(valgt, { type: "genereringStartet", ...merke });
   return reducer(startet, { type: "genereringFerdig", ...merke, data: analyse });
@@ -134,6 +135,7 @@ describe("kravRedigert", () => {
       resultatdel: "gap" as const,
       kjoringId: redigert.innhold.kjoring!.id,
       gapVersjon: 2,
+      foresporsel: 12,
     };
     const startet = reducer(redigert, { type: "genereringStartet", ...merke });
     const gap = startet.innhold.resultatdeler.gap!;
@@ -151,6 +153,7 @@ describe("kravRedigert", () => {
       resultatdel: "gap",
       kjoringId: redigert.innhold.kjoring!.id,
       gapVersjon: 2,
+      foresporsel: 12,
     });
 
     expect(rediger(startet, 0, "tekst", "Enda en endring")).toBe(startet);
@@ -163,6 +166,7 @@ describe("kravRedigert", () => {
       resultatdel: "gap" as const,
       kjoringId: redigert.innhold.kjoring!.id,
       gapVersjon: 2,
+      foresporsel: 12,
     };
     const startet = reducer(redigert, { type: "genereringStartet", ...merke });
     const feilet = reducer(startet, {
@@ -185,6 +189,7 @@ describe("kravRedigert", () => {
       resultatdel: "gap" as const,
       kjoringId: redigert.innhold.kjoring!.id,
       gapVersjon: 2,
+      foresporsel: 12,
     };
     const startet = reducer(redigert, { type: "genereringStartet", ...merke });
     const feilet = reducer(startet, {
@@ -208,6 +213,7 @@ describe("kravRedigert", () => {
       resultatdel: "gap" as const,
       kjoringId: redigert.innhold.kjoring!.id,
       gapVersjon: 2,
+      foresporsel: 12,
     };
     const startet = reducer(redigert, { type: "genereringStartet", ...merke });
     const nytt: GapAnalyse = { ...svar, stilling: "Ny stilling" };
@@ -231,6 +237,7 @@ describe("kravRedigert", () => {
       resultatdel: "gap",
       kjoringId,
       gapVersjon: 2,
+      foresporsel: 12,
     });
 
     expect(
@@ -239,6 +246,7 @@ describe("kravRedigert", () => {
         resultatdel: "gap",
         kjoringId,
         gapVersjon: 1,
+        foresporsel: 11,
         feilkode: "llm_feil",
       }),
     ).toBe(startet);
@@ -253,12 +261,14 @@ describe("kravRedigert", () => {
       resultatdel: "gap",
       kjoringId,
       gapVersjon: 2,
+      foresporsel: 12,
     });
     const neste = reducer(startet, {
       type: "genereringFerdig",
       resultatdel: "gap",
       kjoringId,
       gapVersjon: 1,
+      foresporsel: 11,
       data: { ...svar, stilling: "Sent svar" },
     });
     const gap = neste.innhold.resultatdeler.gap!;
@@ -276,6 +286,7 @@ describe("kravRedigert", () => {
       resultatdel: "gap" as const,
       kjoringId: redigert.innhold.kjoring!.id,
       gapVersjon: 2,
+      foresporsel: 12,
     };
     const startet = reducer(redigert, { type: "genereringStartet", ...merke });
     const feilet = reducer(startet, {
@@ -335,6 +346,7 @@ describe("redigerteFaner", () => {
       resultatdel: "gap",
       kjoringId: tilstand.innhold.kjoring!.id,
       gapVersjon: tilstand.innhold.gapVersjon + 1,
+      foresporsel: tilstand.innhold.gapVersjon + 11,
     });
   }
 
@@ -363,6 +375,7 @@ describe("redigerteFaner", () => {
       resultatdel: "gap",
       kjoringId: startet.innhold.kjoring!.id,
       gapVersjon: startet.innhold.gapVersjon,
+      foresporsel: startet.innhold.gapVersjon + 10,
       feilkode: "llm_feil",
     });
     expect(feilet.innhold.resultatdeler.gap!.status).toBe("feil");
@@ -376,7 +389,7 @@ describe("synligResultat og visesRedigert", () => {
     status: GenereringStatus,
     redigert: GapAnalyse | null,
   ): ResultatdelTilstand<GapAnalyse> {
-    return { status, feilkode: null, generert: svar, redigert, gapVersjon: 1 };
+    return { status, feilkode: null, generert: svar, redigert, gapVersjon: 1, foresporsel: 11 };
   }
 
   function endret(): GapAnalyse {
