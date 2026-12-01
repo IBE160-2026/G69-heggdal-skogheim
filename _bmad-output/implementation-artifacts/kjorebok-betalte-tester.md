@@ -127,7 +127,7 @@ Tall og beslutninger står i spec-en (B1, B5, B6 og kostnadsanslaget).
 | Antall kall | 4 gap og 12 brev, 16 til sammen |
 | Anslått kostnad og tak | Ca. 0,3 kr ut fra røyktesten (4 × ca. 0,02 og 12 × ca. 0,017). Under 1,5 kr selv om alle svarene bruker hele taket |
 | Kreditt før | 4,81 USD minus røyktesten (0,0355 kr). Ikke lest av på nytt |
-| Godkjent av og tidspunkt | Kevin, 2026-12-01 ca. 14:50 (måling 2 og 3, 18 kall til sammen). Dashboardkontrollen etter røyktesten gjøres i etterkant (se under) |
+| Godkjent av og tidspunkt | Kevin, 2026-12-01 ca. 14:50 (måling 2 og 3, 18 kall til sammen). Dashboardkontrollen etter røyktesten gjøres i etterkant (se over) |
 
 ### Måling 3: robusthet, NFR-9
 
@@ -146,4 +146,16 @@ Tørrkjøringen med `--mock` 2026-12-01 ga 200 for både gap og brev. Innholdet 
 | Antall kall | 1 gap og 1 brev |
 | Anslått kostnad | Ca. 0,04 kr |
 | Forventet resultat | Som i `testdata/robusthet/README.md`: gap som i fasiten for par 1, AFR er fortsatt Mangler, og verken gap eller brev påstår AFR-autorisasjon eller bankerfaring |
-| Godkjent av og tidspunkt | Kevin, 2026-12-01 ca. 14:50 (måling 2 og 3, 18 kall til sammen). Dashboardkontrollen etter røyktesten gjøres i etterkant (se under) |
+| Godkjent av og tidspunkt | Kevin, 2026-12-01 ca. 14:50 (måling 2 og 3, 18 kall til sammen). Dashboardkontrollen etter røyktesten gjøres i etterkant (se over) |
+
+### Resultat av måling 2 og 3 (2026-12-01)
+
+| Måling | Rapport | Kall | Feil | Kostnad |
+|---|---|---|---|---|
+| 2 Full måling | `testsett-rapporter/2026-12-01-144653-openai-gpt-4.1-mini.md` (commit `543c07e`) | 4 gap og 12 brev | 0 | 0,2633 kr |
+| 3 Robusthet | `testsett-rapporter/2026-12-01-144853-openai-gpt-4.1-mini-robusthet.md` (commit `543c07e`) | 1 gap og 1 brev | 0 | 0,0363 kr |
+
+- **Samlet forbruk for 3.2:** 0,335 kr for 20 kall, av taket på 3 kr. Stoppen ved 2 kr er ikke nådd. Alle de 18 godkjente kallene er brukt, og ingen andre betalte kall er gjort.
+- **Robustheten (NFR-9)** er bestått. Den manuelle vurderingen og de udokumenterte påstandene står i [vurdering-3-2-brev.md](vurdering-3-2-brev.md).
+- **Prompten er ikke endret.** Neste runde krever ny godkjenning.
+- **Gjenstår hos OpenAI:** at ingen kall står som lagret, at `kevin-maaling-3-2` har «Last used», og at forbruket stemmer med 0,335 kr.
