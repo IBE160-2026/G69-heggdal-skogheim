@@ -261,9 +261,18 @@ Alle alternativene, både de fra versjon 1 og Sondres fire, er vurdert på samme
 5. Skal A tas med uansett?
 6. Hvordan påvirker valget fristene for epic 3 og innleveringen?
 
+### Sondres svar (2026-12-01)
+
+1. **F for v1: ja.** `BREV_FOR_EGEN_CV` blir stående som `false`, og SM-2 for brevet dokumenteres som ikke oppfylt med målingene som grunnlag. Story 3.2 settes til `done` med redusert omfang: prompten, adapteren og målingene er levert, men brevet for egen CV er av. Det videre arbeidet med brevet flyttes til en egen story i epic 5.
+2. **E måles: ja,** med `gpt-4.1` for brevet og `gpt-4.1-mini` for gap-analysen. Kostnadstaket for målingene i 3.2 økes fra 2 til 4 kr, så det er rom for E og eventuelt C. Måleverktøyet får et eget modellflagg for brevet.
+3. **Hvis E ikke holder: C-fjerne,** ikke C-omskrive.
+4. **Markering teller ikke for SM-2.** Bare det som forhindrer, kan slå på brevet for egen CV igjen. SM-2 og FR-15 endres ikke.
+5. **A tas ikke med nå.** Ingen av funnene i målingene ville blitt fanget av den. Den kan vurderes på nytt sammen med E eller C.
+6. **Rekkefølge:** 4.1 del B, 4.2 og epic 5 går foran. Kevin måler E når han har tid, så innleveringen ikke venter på brevet.
+
 ## 8. Signatur
 
 | | Beslutning | Dato |
 |---|---|---|
 | Kevin | | |
-| Sondre | | |
+| Sondre | F for v1, 3.2 done med redusert omfang, E måles (tak 4 kr), deretter C-fjerne; se «Sondres svar» | 2026-12-01 |
