@@ -173,7 +173,7 @@ context:
     - **AK 5:** gjelder ikke.
   - **Avvik:** A1–A3, ført og godkjent i resultatfilen (S1 og S2).
   - **Utenfor Definition of Done for 2.8:**
-    - Sondres endring av «Mangler» før epic 3 flettes (S4).
+    - Sondres endring av «Mangler» før epic 3 flettes (S4). Løst 2026-11-30 i PR #49 (`dc9298a`), etter testperioden.
     - To punkter i `deferred-work.md`.
     - Refleksjonsrapporten (S3 og T3).
     - Sondres signatur i beslutningsgrunnlaget, som han setter i PR-en for avslutningen.

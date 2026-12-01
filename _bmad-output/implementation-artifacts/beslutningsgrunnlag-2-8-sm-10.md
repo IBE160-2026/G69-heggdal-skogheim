@@ -2,7 +2,7 @@
 
 **Til:** Kevin og Sondre, til den felles gjennomgangen av resultatene.
 **Utarbeidet:** 2026-11-30, ut fra [resultatfilen](brukertest-2-8-resultater.md) og den vedtatte [spec-en](spec-2-8-brukertest-med-medstudenter.md). Ingen nye opplysninger er lagt til.
-**Status:** gjennomgått av Kevin og Sondre 2026-11-30. Beslutningene står i punkt 6 og i punkt 7 i resultatfilen. Kevin har godkjent dem, og Sondre signerer i PR-en for avslutningen.
+**Status:** gjennomgått av Kevin og Sondre 2026-11-30. Beslutningene står i punkt 6 og i punkt 7 i resultatfilen. Begge har godkjent dem. Sondre signerte i PR-en for avslutningen (#50).
 
 ## 1. Fakta
 
@@ -98,6 +98,7 @@ Sondre har fylt ut sin rad i PR-en for avslutningen (#50). **«Mangler»-endring
     - Sondre gjør en liten endring på en egen gren før epic 3 flettes. Teksten skal gjøre det tydelig at «Mangler» betyr at CV-en ikke nevner kravet, ikke at personen mangler erfaringen.
     - T2–T4 verken bekrefter eller avkrefter funnet fra T1.
     - Endringen er ikke en del av story 2.8.
+    - **Løst 2026-11-30** i PR #49 (`dc9298a`): under overskriften Mangler står nå «Står ikke i CV-en. Har du erfaringen, trykk Endre CV-tekst og legg den inn.» Rettingen ble gjort etter testperioden.
   - **Skillet mellom krav og fordeler (T2):** føres i `deferred-work.md` og håndteres i epic 5. Det er den kjente svakheten fra story 2.4.
   - **Mer konkrete forslag til forbedring (T2):** dekkes av epic 4. Det gjøres ingen egen endring.
   - **At appen ikke navngir typen erfaring (T4):** føres i `deferred-work.md` med lav prioritet.
