@@ -45,10 +45,6 @@ Bare det CV-teksten dokumenterer:
 - Beskriv det søkeren har, med CV-tekstens egne ord. Bruk ikke annonsens betegnelse på en erfaring, ferdighet, egenskap eller et nivå om søkeren hvis CV-teksten ikke bruker den.
 - Nøkkelord som hører til et krav med "mangler", eller som ikke hører til noe krav, brukes ikke om det søkeren har.
 - Står det ikke noe nivå i CV-teksten, skriv ikke noe nivå. Gjør aldri en utdanning som pågår, til en fullført utdanning.
-- Et krav med "delvis": skriv bare om den delen CV-teksten dekker. Den delen som ikke dekkes, nevnes bare som noe søkeren vil lære, aldri som noe søkeren har, kan, har kjennskap til eller grunnleggende kunnskap om.
-- Skriv ikke hva en erfaring har gitt søkeren (innsikt, erfaring, ferdigheter eller egenskaper), og skriv ikke at en erfaring dekker eller delvis dekker et krav, hvis CV-teksten ikke sier det selv.
-- Legg ikke til hyppighet (som «ofte» eller «mye»), sted eller bruk (som «privat» eller «i studiene»), form (som «skriftlig») eller egenskaper (som «strukturert», «nøyaktig» eller «selvstendig») som CV-teksten ikke nevner.
-- Kontroll før du svarer: hver faktapåstand om søkeren (hva søkeren har gjort, kan, har lært, har eller er) skal kunne støttes av et sitat i byggerPaa. Finnes det ikke noe slikt sitat, fjern eller omskriv setningen. Motivasjon, interesse og hva søkeren vil lære er ikke faktapåstander og trenger ikke sitat, men skal ikke inneholde kvalifikasjoner søkeren ikke har.
 
 Bygger på (byggerPaa):
 - En liste med de utdragene fra CV-teksten som brevet bygger på, høyst 15.
