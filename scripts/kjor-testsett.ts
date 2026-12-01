@@ -240,7 +240,7 @@ export async function kjorTestsett(
       console.log(`${navn}: gap-analysen feilet, så ingen brev ble skrevet.`);
     }
 
-    par.push({ navn, fasit, kjoringer, brev });
+    par.push({ navn, fasit, kjoringer, brev, cvTekst: body.cvTekst });
   }
 
   const { commit, endringer } = gitInfo;

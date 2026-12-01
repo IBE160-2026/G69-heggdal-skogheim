@@ -336,6 +336,25 @@ describe("lagRapport med --del brev", () => {
     );
   });
 
+  it("SM-2, FR-14: indikatorer og kontaktopplysninger fra CV-en vises per brev og i oppsummeringen", () => {
+    const d = brevData();
+    d.par[0].cvTekst = "JONAS EKSEMPELSEN\nE-post: jonas@example.no | Telefon: 400 00 002";
+    const brev = d.par[0].brev![0].brev!;
+    brev.tekst = "Jonas Eksempelsen\njonas@example.no\n\nVeiledningen har gitt meg erfaring.";
+    const r = lagRapport(d);
+
+    expect(r).toContain("- **Kontaktopplysninger fra CV-en i brevet:** navn, e-post\n");
+    expect(r).toContain(
+      "- **Indikatorer for manuell vurdering (ikke bevis):** 1\n  - «gitt meg»: «Veiledningen har gitt meg erfaring.»\n",
+    );
+    expect(r).toContain("- **Indikatorer per brev (ikke bevis):** 1\n");
+    expect(r).toContain("- **Brev med kontaktopplysninger fra CV-en:** 1 av 1\n");
+    // Uten CV-teksten er kontaktsjekken ukjent, ikke «ingen».
+    expect(rapport).toContain("- **Kontaktopplysninger fra CV-en i brevet:** ukjent (CV-teksten mangler)");
+    expect(rapport).toContain("- **Indikatorer for manuell vurdering (ikke bevis):** ingen\n");
+    expect(rapport).toContain("- **Brev med kontaktopplysninger fra CV-en:** ukjent\n");
+  });
+
   it("SM-2: brevet står som sitat, så modellteksten ikke lager overskrifter i rapporten", () => {
     expect(rapport).toContain("> [Ditt navn]\n>\n> Jeg søker som IT-brukerstøtte.");
     expect(rapport).toContain("> # Overskrift");

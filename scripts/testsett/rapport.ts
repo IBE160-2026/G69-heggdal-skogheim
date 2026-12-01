@@ -59,6 +59,8 @@ export type ParResultat = {
   kjoringer: Kjoring[];
   // Bare med `--del brev`.
   brev?: BrevKjoring[];
+  // CV-teksten paret ble kjørt med, til sjekken av kontaktopplysninger i brevet.
+  cvTekst?: string;
 };
 
 export type RapportData = {
@@ -278,7 +280,7 @@ function parSeksjon(p: ParResultat, sjekkliste: Sjekkliste, meta: Metadata): str
           "",
         ]),
     ...oppsummering(p, meta),
-    ...(meta.del === "brev" ? brevOppsummering(p.brev ?? [], meta) : []),
+    ...(meta.del === "brev" ? brevOppsummering(p.brev ?? [], meta, p.cvTekst) : []),
   ];
 }
 
@@ -298,6 +300,7 @@ function brevKjoringSeksjon(
   gap: GapAnalyse,
   sjekkliste: Sjekkliste,
   meta: Metadata,
+  cvTekst?: string,
 ): string[] {
   const linjer = [
     `#### Brev ${k.nr}`,
@@ -315,7 +318,7 @@ function brevKjoringSeksjon(
   const b = k.brev;
   if (!b) return [...linjer, ""];
 
-  const sjekk = sjekkBrev(b.tekst, gap);
+  const sjekk = sjekkBrev(b.tekst, gap, cvTekst);
   // Triage #14 fra 3.1: like belegg slås sammen i pipelinen uten å telles.
   const like =
     k.byggerPaaFraModellen === null
@@ -337,6 +340,13 @@ function brevKjoringSeksjon(
     `- **Tomme fraser fra listen:** ${liste(sjekk.tommeFraser)}`,
     `- **Stillingen nevnt:** ${jaNei(sjekk.stillingNevnt, gap.stilling)}`,
     `- **Arbeidsgiveren nevnt:** ${jaNei(sjekk.arbeidsgiverNevnt, gap.arbeidsgiver)}`,
+    `- **Kontaktopplysninger fra CV-en i brevet:** ${
+      sjekk.kontaktFraCv === null ? "ukjent (CV-teksten mangler)" : liste(sjekk.kontaktFraCv)
+    }`,
+    `- **Indikatorer for manuell vurdering (ikke bevis):** ${
+      sjekk.indikatorer.length === 0 ? "ingen" : sjekk.indikatorer.length
+    }`,
+    ...sjekk.indikatorer.map(({ frase, setning }) => `  - «${frase}»: «${celle(setning)}»`),
     `- **Belegg i Bygger på fra modellen:** ${tall(k.byggerPaaFraModellen)}, **vist:** ${b.byggerPaa.length}, **fjernet (fjernetBelegg):** ${b.fjernetBelegg}, **like som ble slått sammen:** ${like}`,
     "",
     "**Brevet**",
@@ -366,14 +376,25 @@ function brevSeksjon(p: ParResultat, sjekkliste: Sjekkliste, meta: Metadata): st
       ? "Alle brevene bygger på gap-analysen i kjøring 1 over, med grunnlaget fra `lagGapGrunnlag` og `kontrollerKrav` i pipelinen (B1). Den manuelle vurderingen gjøres med sjekklisten under hvert brev og de forbudte påstandene over."
       : "Gap-analysen feilet, så ingen brev ble skrevet for paret.",
     "",
-    ...(gap ? (p.brev ?? []).flatMap((k) => brevKjoringSeksjon(k, gap, sjekkliste, meta)) : []),
+    ...(gap
+      ? (p.brev ?? []).flatMap((k) => brevKjoringSeksjon(k, gap, sjekkliste, meta, p.cvTekst))
+      : []),
   ];
 }
 
-function brevOppsummering(brev: readonly BrevKjoring[], meta: Metadata): string[] {
+function brevOppsummering(
+  brev: readonly BrevKjoring[],
+  meta: Metadata,
+  cvTekst?: string,
+): string[] {
   const feil = brev.filter((k) => k.feilkode !== null);
   const output = brev.map((k) => k.outputTokens).filter((t): t is number => t !== null);
   const ord = brev.flatMap((k) => (k.brev ? [ordAntall(k.brev.tekst)] : []));
+  // Stilling og arbeidsgiver brukes ikke i tellingen under.
+  const sjekker = brev.flatMap((k) =>
+    k.brev ? [sjekkBrev(k.brev.tekst, { stilling: "", arbeidsgiver: "" }, cvTekst)] : [],
+  );
+  const medKontakt = sjekker.filter((s) => (s.kontaktFraCv?.length ?? 0) > 0).length;
 
   return [
     "### Oppsummering for brevet",
@@ -385,6 +406,12 @@ function brevOppsummering(brev: readonly BrevKjoring[], meta: Metadata): string[
     `- **Lengste varighet:** ${Math.max(0, ...brev.map((k) => k.varighetMs))} ms`,
     `- **Høyeste output-tokens:** ${output.length ? Math.max(...output) : "–"}`,
     `- **Ord per brev:** ${ord.length ? ord.join(", ") : "–"}`,
+    `- **Indikatorer per brev (ikke bevis):** ${
+      sjekker.length ? sjekker.map((s) => s.indikatorer.length).join(", ") : "–"
+    }`,
+    `- **Brev med kontaktopplysninger fra CV-en:** ${
+      cvTekst === undefined ? "ukjent" : `${medKontakt} av ${sjekker.length}`
+    }`,
     "",
   ];
 }

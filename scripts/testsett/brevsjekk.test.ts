@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import brevJson from "@/lib/llm/demo-svar/brev.json";
 
-import { sjekkBrev } from "./brevsjekk";
+import { navnFraCv, sjekkBrev } from "./brevsjekk";
 
 const PAR_1 = { stilling: "Sommervikar – kundebehandler", arbeidsgiver: "Sparebanken Testvik" };
 
@@ -18,6 +18,15 @@ describe("sjekkBrev", () => {
       tommeFraser: [],
       stillingNevnt: true,
       arbeidsgiverNevnt: true,
+      // En indikator er ikke et bevis: demobrevet bygger setningen på profilen i CV-en.
+      indikatorer: [
+        {
+          frase: "gjort meg",
+          setning:
+            "Det har gjort meg vant til å holde orden på penger og oppgaver, og jeg tar ansvaret for å være nøyaktig og pålitelig på alvor.",
+        },
+      ],
+      kontaktFraCv: null,
     });
   });
 
@@ -75,5 +84,50 @@ describe("sjekkBrev", () => {
       "dynamisk",
       "perfekte kandidat",
     ]);
+  });
+
+  it("SM-2: indikatorene viser frasen og hele setningen, fra starten av et ord", () => {
+    const tekst = [
+      "Jobben har gitt meg innsikt i regnskap. Jeg har hatt ansvar for kassen!",
+      "Det ligner på bokføring.",
+      "Jeg vil utvikle meg. Et uutviklet felt.",
+    ].join("\n");
+
+    expect(sjekkBrev(tekst, PAR_1).indikatorer).toEqual([
+      { frase: "gitt meg", setning: "Jobben har gitt meg innsikt i regnskap." },
+      { frase: "innsikt i", setning: "Jobben har gitt meg innsikt i regnskap." },
+      { frase: "hatt ansvar", setning: "Jeg har hatt ansvar for kassen!" },
+      { frase: "ligner på", setning: "Det ligner på bokføring." },
+    ]);
+    const fraser = sjekkBrev("Det har Styrket meg. Jeg har utviklet en app.", PAR_1).indikatorer;
+    expect(fraser.map((i) => i.frase)).toEqual(["styrket", "utviklet"]);
+  });
+
+  it("FR-14: kontaktopplysninger fra CV-en i brevet oppdages, uten å vise verdiene", () => {
+    const cv = [
+      "MINA FIKTIVSEN",
+      "KONTAKT",
+      "E-post: mina.fiktivsen@example.no",
+      "Telefon: 400 00 004",
+      "2024–2026 Servitør",
+    ].join("\n");
+    const brev = ["Mina Fiktivsen", "E-post: Mina.Fiktivsen@example.no", "Telefon: 40000004", "", "Jeg søker."].join(
+      "\n",
+    );
+    const medPlassholdere = ["[Ditt navn]", "[E-post]", "[Telefon]", "I 2024–2026 jobbet jeg."].join("\n");
+
+    expect(sjekkBrev(brev, PAR_1, cv).kontaktFraCv).toEqual(["navn", "e-post", "telefon"]);
+    expect(sjekkBrev(medPlassholdere, PAR_1, cv).kontaktFraCv).toEqual([]);
+    // Andre adresser og nummer enn CV-ens regnes ikke som CV-ens kontaktopplysninger.
+    expect(sjekkBrev("kontakt@firma.no, 99 99 99 99", PAR_1, cv).kontaktFraCv).toEqual([]);
+    expect(sjekkBrev("Ring +47 400 00 004.", PAR_1, cv).kontaktFraCv).toEqual(["telefon"]);
+  });
+
+  it("FR-14: navnet er den første linjen i CV-en bare når den ser ut som et navn", () => {
+    expect(navnFraCv("\n  IDA TESTESEN\nE-post: x@y.no")).toBe("IDA TESTESEN");
+    expect(navnFraCv("Anne-Marie O’Neil Berg\n")).toBe("Anne-Marie O’Neil Berg");
+    expect(navnFraCv("CV\nIda")).toBeNull();
+    expect(navnFraCv("E-post: x@y.no | Telefon: 400")).toBeNull();
+    expect(navnFraCv("")).toBeNull();
   });
 });

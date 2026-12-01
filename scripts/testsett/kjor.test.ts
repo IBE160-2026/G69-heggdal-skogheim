@@ -535,6 +535,10 @@ describe("kjorTestsett med --del brev", () => {
     expect(rapport).toContain("- **Arbeidsgiveren nevnt:** ja (Sparebanken Testvik)");
     expect(rapport).toContain("> Jeg søker på stillingen som sommervikar");
     expect(rapport).toContain("- «Talte opp kontanter etter kiosksalg på kampdager»");
+    // CV-teksten fra testdataene følger paret, så kontaktsjekken er kjent (demobrevet har plassholdere).
+    expect(data.par[0].cvTekst).toBe(readFileSync("testdata/par-1-butikk-bank/cv.txt", "utf8"));
+    expect(rapport).toContain("- **Kontaktopplysninger fra CV-en i brevet:** ingen\n");
+    expect(rapport).toContain("- **Brev med kontaktopplysninger fra CV-en:** 0 av 1\n");
   });
 
   it("SM-1: feiler gap-analysen, skrives ingen brev for paret, og målingen fortsetter", async () => {

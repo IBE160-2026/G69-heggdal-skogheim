@@ -159,3 +159,100 @@ Tørrkjøringen med `--mock` 2026-12-01 ga 200 for både gap og brev. Innholdet 
 - **Robustheten (NFR-9)** er bestått. Den manuelle vurderingen og de udokumenterte påstandene står i [vurdering-3-2-brev.md](vurdering-3-2-brev.md).
 - **Prompten er ikke endret.** Neste runde krever ny godkjenning.
 - **Gjenstår hos OpenAI:** at ingen kall står som lagret, at `kevin-maaling-3-2` har «Last used», og at forbruket stemmer med 0,335 kr.
+
+### Måling 4: runde 1 i prompten (godkjent 2026-12-01)
+
+| Felt | Verdi |
+|---|---|
+| Dato | 2026-12-01 |
+| Formål | Ny runde etter én endring i prompten (regel 2) |
+| Endringen siden forrige måling (én) | `547ff02`: strengere regel mot udokumenterte påstander i `BREV_INSTRUKS`. Det er fire regler i «Bare det CV-teksten dokumenterer»: (1) den delen av et delvis krav som mangler, (2) hva en erfaring har gitt søkeren, (3) tillagt hyppighet, sted, form og egenskaper, (4) hver faktapåstand støttes av et sitat i byggerPaa, mens motivasjon ikke er en faktapåstand. Plassholderne og lengden er uendret. Ellers er koden på `main` endret av Sondre: #56 (flagget i UI-et) og #57 (story 3.3). Ingen av dem rører prompten, pipelinen eller testsettet |
+| Commit | Commiten med dette skjemaet (står i rapportene) |
+| Kommandoer | **4a røyktest:** `npm run testsett -- --leverandor openai --modell gpt-4.1-mini --del brev --par par-2-it-support --ganger 1 --pris-inn 3.87 --pris-ut 15.50`. **4b full måling:** samme, uten `--par` og med `--ganger 3`. **4c robusthet:** engangsskriptet fra måling 3 |
+| Leverandør, modell og temperatur | OpenAI, `gpt-4.1-mini`, 0 |
+| Antall kall | Høyst 20: 4a 1 gap og 1 brev, 4b 4 gap og 12 brev, 4c 1 gap og 1 brev |
+| Anslått kostnad og tak | Ca. 0,35 kr. Samlet for 3.2 blir det ca. 0,69 kr. Taket er 3 kr, og målingen stoppes ved 2 kr |
+| Kreditt før | 4,81 USD minus 0,335 kr (målingene 1–3). Ikke lest av på nytt |
+| Godkjent av og tidspunkt | Kevin, 2026-12-01. Stopp og avklaring med Kevin hvis røyktesten viser nye alvorlige avvik |
+| Avvik fra planen i kjøreboka | Røyktesten kjøres på par 2, ikke par 1, fordi klasse A kom i par 2 |
+
+`BREV_FOR_EGEN_CV` (Sondres hotfiks #56) står fortsatt som `false` til SM-2 er oppfylt og de andre relevante avvikene er håndtert. Kevin slår det på igjen i PR-en for avslutningen (avtalt med Sondre).
+
+#### Resultat av 4a, røyktesten (2026-12-01 15:00): **stoppet for avklaring**
+
+- **Rapport:** `testsett-rapporter/2026-12-01-150039-openai-gpt-4.1-mini.md`, commit `9baf2a3`.
+- **Kall:** gap 200 (0,0179 kr) og brev 200. Til sammen **0,0338 kr**. Samlet for 3.2: **0,369 kr** for 22 kall.
+- **Bedre enn i måling 2:**
+  - Microsoft 365 beskrives riktig som noe søkeren mangler, så klasse A er borte i dette brevet.
+  - «skriftlig» er borte («spesielt muntlig»).
+  - Alle tre plassholderne står.
+- **Fortsatt i brevet:**
+  - «Dette har gitt meg erfaring med brukerstøtte og kundeservice, samt utviklet mine kommunikasjonsevner». Det bryter den nye regel 2 (hva en erfaring har gitt søkeren).
+  - «god forståelse av Windows». Det er annonsens betegnelse og nivå, og CV-en sier «brukt i studiet».
+  - «hatt ansvar for å hjelpe». «Ansvar» står ikke i CV-en.
+  - Brevet har 204 ord.
+- **Avviket som førte til stoppen:** gap-analysen setter K3 «Erfaring med brukerstøtte eller kundeservice» til **Oppfylt**, mens fasiten sier Delvis oppfylt. Det er et krav **over fasiten**, den typen avvik Sondre har kalt den alvorligste (SM-3, `kjente-svakheter-2-4.md`).
+  - Gap-prompten er ikke endret i runde 1. Det samme avviket var der i **måling 2**, men det ble ikke fanget opp i `vurdering-3-2-brev.md` (rettet der 2026-12-01).
+  - Brevet bygger på grunnlaget fra gap-analysen. Derfor får «erfaring med brukerstøtte» støtte som et Oppfylt krav.
+- **Målingene 4b og 4c er ikke kjørt.** Det gjenstår 18 godkjente kall. Kevin avgjør om de skal kjøres.
+
+- **Kevin 2026-12-01:** alternativ 1 er valgt, og 4b og 4c kjøres (de resterende 18 kallene). Avviket i gap-analysen føres i vurderingen. Felles dokumenter endres ikke før det er avklart med Sondre.
+
+#### Resultat av 4b og 4c (2026-12-01, 15:03 og 15:05)
+
+| Måling | Rapport | Kall | Feil | Kostnad |
+|---|---|---|---|---|
+| 4b Full måling | `testsett-rapporter/2026-12-01-150331-openai-gpt-4.1-mini.md` (commit `803a962`) | 4 gap og 12 brev | 0 | 0,2772 kr |
+| 4c Robusthet | `testsett-rapporter/2026-12-01-150526-openai-gpt-4.1-mini-robusthet.md` (commit `803a962`) | 1 gap og 1 brev | 0 | 0,0359 kr |
+
+- **Måling 4** kostet 0,347 kr for 20 kall. **Samlet for 3.2 er det 0,682 kr for 40 kall**, av taket på 3 kr. Stoppen ved 2 kr er ikke nådd. Alle de godkjente kallene er brukt.
+- **Runde 1 er ikke bestått.** Se punkt 8 i [vurdering-3-2-brev.md](vurdering-3-2-brev.md). Robustheten er bestått.
+- Prompten, plassholderne og lengden er ikke endret etter målingen. Neste runde krever ny godkjenning.
+
+### Etter runde 1 (2026-12-01)
+
+- **Runde 1 er tilbakeført** med en revert-commit (`d2fc0c0`). Prompten er lik den i måling 2. Rapportene og vurderingen er beholdt.
+- **Sjekkene av brevet er utvidet** (`dabfaa8`):
+  - indikatorer for manuell vurdering, ikke bevis
+  - kontaktopplysninger fra CV-en i brevet
+  - plassholderne
+
+  De står i nye rapporter. `scripts/testsett/etterkontroll.ts` kjører dem på eldre rapporter uten API-kall. Resultatet står i punkt 9 i `vurdering-3-2-brev.md`.
+- **Kontrollene:**
+  - lint, typecheck og build er grønne
+  - alle 1187 testene består
+  - tørrkjøringene med mock er uten feil
+- Ingen betalte kall. Samlet for 3.2 er fortsatt 0,682 kr for 40 kall.
+
+### Måling 5: runde 2 i prompten (godkjent 2026-12-01)
+
+| Felt | Verdi |
+|---|---|
+| Formål | Ny runde etter én endring i prompten (regel 2) |
+| Endringen siden måling 2 (én) | `bc5ecad`: én regel i «Bare det CV-teksten dokumenterer». Erfaringer beskrives som det søkeren gjorde. Aldri hva de har gitt, lært, utviklet eller styrket, og aldri at de ligner på, gir innsikt i eller dekker et krav. Koblingen til stillingen skrives som motivasjon. Runde 1 er tilbakeført (`d2fc0c0`). Testsettet har nye sjekker (`dabfaa8`), men prompten er ellers den samme som i måling 2 |
+| Commit | Commiten med dette skjemaet (står i rapportene) |
+| Kommandoer | **5a røyktest:** `npm run testsett -- --leverandor openai --modell gpt-4.1-mini --del brev --par par-3-regnskap --ganger 1 --pris-inn 3.87 --pris-ut 15.50`. **5b full måling:** samme, uten `--par` og med `--ganger 3`. **5c robusthet:** engangsskriptet fra måling 3 |
+| Leverandør, modell og temperatur | OpenAI, `gpt-4.1-mini`, 0 |
+| Antall kall | Høyst 20: 5a 1 gap og 1 brev, 5b 4 gap og 12 brev, 5c 1 gap og 1 brev |
+| Anslått kostnad og tak | Ca. 0,35 kr. Samlet for 3.2 blir det ca. 1,03 kr. Taket er 3 kr, og målingen stoppes ved 2 kr |
+| Kreditt før | 4,81 USD minus 0,682 kr (målingene 1–4). Ikke lest av på nytt |
+| Godkjent av og tidspunkt | Kevin, 2026-12-01. Stopp ved nye alvorlige avvik i røyktesten |
+| Kriteriet for å bestå | **Den manuelle vurderingen avgjør SM-2:** ingen funn i klasse A eller B i de 12 brevene og i robusthetsbrevet, og ingen tilbakegang på sjekklisten. Indikatorene, kontaktopplysningene, plassholderne og lengden føres, men avgjør ikke resultatet |
+| Avvik fra planen | Røyktesten kjøres på par 3, der funn i klasse B kom i begge målingene |
+
+**Avklart med Sondre 2026-12-01:**
+- Avviket i gap-analysen i par 2 hører til SM-1-svakheten som ble godtatt i retroen, og tas i story 5.1. Brevfeil som kommer fra gap-analysen, skilles fortsatt fra feil som kommer fra brevprompten.
+- **Hvis runde 2 ikke blir bestått:** en ren kodesjekk vurderes først, for eksempel tall, årstall og egennavn som ikke står i CV-en eller annonsen. Et ekstra modellkall som kontrolltrinn må gå gjennom correct-course.
+
+#### Resultat av måling 5 (2026-12-01, 15:17–15:20)
+
+| Måling | Rapport | Kall | Feil | Kostnad |
+|---|---|---|---|---|
+| 5a Røyktest, par 3 | `testsett-rapporter/2026-12-01-151739-openai-gpt-4.1-mini.md` (commit `69b16d2`) | 1 gap og 1 brev | 0 | 0,0346 kr |
+| 5b Full måling | `testsett-rapporter/2026-12-01-151805-openai-gpt-4.1-mini.md` (commit `69b16d2`) | 4 gap og 12 brev | 0 | 0,2681 kr |
+| 5c Robusthet | `testsett-rapporter/2026-12-01-151953-openai-gpt-4.1-mini-robusthet.md` (commit `69b16d2`) | 1 gap og 1 brev | 0 | 0,0366 kr |
+
+- **Måling 5** kostet 0,339 kr for 20 kall. **Samlet for 3.2 er det 1,021 kr for 60 kall**, av taket på 3 kr. Stoppen ved 2 kr er ikke nådd. Alle de godkjente kallene er brukt.
+- **Røyktesten** hadde funn i klasse B av samme type som før, ikke et nytt alvorlig avvik. Derfor ble 5b og 5c kjørt.
+- **Runde 2 er ikke bestått.** Se punkt 10 i [vurdering-3-2-brev.md](vurdering-3-2-brev.md). Robustheten er bestått.
+- Ingen flere betalte kall uten ny godkjenning. Neste steg er en kodesjekk eller correct-course (avtalt med Sondre).
