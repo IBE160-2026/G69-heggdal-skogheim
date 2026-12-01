@@ -7,6 +7,7 @@ import {
   maskerMedAntall,
 } from "@/lib/kjerne/masker";
 import { DEMO_ANNONSE, DEMO_CV } from "@/lib/kontrakt/demo";
+import type { AtsForslagListe } from "@/lib/kontrakt/ats";
 import type { Soknadsbrev } from "@/lib/kontrakt/brev";
 import type { CvForbedringer } from "@/lib/kontrakt/cv";
 import type { Feilkode } from "@/lib/kontrakt/feil";
@@ -71,18 +72,22 @@ export function visesRedigert<T>(del: ResultatdelTilstand<T> | null): boolean {
   return synligResultat(del) !== null && del?.redigert != null;
 }
 
-// Dataene for hver resultatdel som er bygget. ATS kommer i story 4.2.
+// Dataene for hver resultatdel.
 export type ResultatdelData = {
   gap: GapAnalyse;
   brev: Soknadsbrev;
   cv: CvForbedringer;
+  ats: AtsForslagListe;
 };
 export type GenerertResultatdel = keyof ResultatdelData;
 
 // Resultatdelene som bygger på gap-analysen. De bestilles når fanen åpnes første gang,
 // venter på gap-analysen og blir utdatert når den lages på nytt (FR-18–FR-20, UX-DR23).
-export const GAP_AVHENGIGE = ["brev", "cv"] as const;
+export const GAP_AVHENGIGE = ["brev", "cv", "ats"] as const;
 export type GapAvhengigDel = (typeof GAP_AVHENGIGE)[number];
+
+// Delene med forslagskort (`suggestion-card`), der «Forslag» og «Hvorfor» kan redigeres.
+export type ForslagDel = "cv" | "ats";
 
 // En resultatdel er `null` før den er bestilt. Gap bestilles av kjøringen, delene som
 // bygger på gap, når fanen åpnes første gang.
@@ -95,6 +100,7 @@ export const FANENAVN: Record<GenerertResultatdel, string> = {
   gap: "Gap-analyse og nøkkelord",
   brev: "Søknadsbrev",
   cv: "CV-forbedringer",
+  ats: "ATS-forslag",
 };
 
 // FR-3: hvilken side som vises. Den er ikke data, så den står utenfor `innhold`.
@@ -168,8 +174,14 @@ export type OktHandling =
     }
   // FR-18: brevteksten er redigert. *Bygger på* er låst.
   | { type: "brevRedigert"; tekst: string }
-  // FR-16, FR-18: «Forslag» eller «Hvorfor» i ett forslag er redigert. «Gjelder» er låst.
-  | { type: "forslagRedigert"; indeks: number; felt: ForslagFelt; verdi: string }
+  // FR-16–FR-18: «Forslag» eller «Hvorfor» i ett forslag er redigert. «Gjelder» er låst.
+  | {
+      type: "forslagRedigert";
+      resultatdel: ForslagDel;
+      indeks: number;
+      felt: ForslagFelt;
+      verdi: string;
+    }
   | { type: "kopiert" };
 
 // FR-18: feltene i et forslagskort som kan redigeres.
@@ -200,7 +212,7 @@ export const startTilstand: OktTilstand = {
     cvFil: null,
     demoVarsel: null,
     kjoring: null,
-    resultatdeler: { gap: null, brev: null, cv: null },
+    resultatdeler: { gap: null, brev: null, cv: null, ats: null },
     gapVersjon: 0,
     kjoringTeller: 0,
   },
@@ -213,13 +225,23 @@ export const BREV_KLART = "Søknadsbrevet er klart.";
 export const BREV_UTDATERT = "Søknadsbrevet er basert på forrige analyse.";
 export const CV_KLART = "CV-forbedringer er klare.";
 export const CV_UTDATERT = "CV-forbedringer er basert på forrige analyse.";
+export const ATS_KLART = "ATS-forslag er klare.";
+export const ATS_UTDATERT = "ATS-forslag er basert på forrige analyse.";
 
 // UX-DR23: live-meldingene for delene som bygger på gap.
-const KLAR: Record<GapAvhengigDel, string> = { brev: BREV_KLART, cv: CV_KLART };
-const UTDATERT: Record<GapAvhengigDel, string> = { brev: BREV_UTDATERT, cv: CV_UTDATERT };
+const KLAR: Record<GapAvhengigDel, string> = {
+  brev: BREV_KLART,
+  cv: CV_KLART,
+  ats: ATS_KLART,
+};
+const UTDATERT: Record<GapAvhengigDel, string> = {
+  brev: BREV_UTDATERT,
+  cv: CV_UTDATERT,
+  ats: ATS_UTDATERT,
+};
 
 // Den eneste sjekken av om en del bygger på gap. Alt annet bruker denne, så en ny del
-// (ATS i story 4.2) bare legges til i `GAP_AVHENGIGE`.
+// bare legges til i `GAP_AVHENGIGE`.
 export function erGapAvhengig(del: GenerertResultatdel): del is GapAvhengigDel {
   return (GAP_AVHENGIGE as readonly GenerertResultatdel[]).includes(del);
 }
@@ -298,7 +320,7 @@ function utenDemoVarsel(tilstand: OktTilstand): OktTilstand {
 }
 
 // AD-6: ny kjøring fra (maskert) tekst. Alle resultatdeler nullstilles, og gap venter
-// på at `startGenerering` sender den. Brevet og CV-forbedringene bestilles først når
+// på at `startGenerering` sender den. Delene som bygger på gap, bestilles først når
 // fanen åpnes.
 // Id-en kommer fra `kjoringTeller`, som øker for hver kjøring og aldri nullstilles (R7).
 function medKjoring(
@@ -331,6 +353,7 @@ function medKjoring(
         },
         brev: null,
         cv: null,
+        ats: null,
       },
     },
   };
@@ -442,23 +465,30 @@ function medBrevRedigering(tilstand: OktTilstand, tekst: string): OktTilstand {
   return medDel(tilstand, "brev", { ...brev, redigert: { ...synlig, tekst } }, null);
 }
 
-// FR-16, FR-18: «Forslag» eller «Hvorfor» i ett forslag redigeres. Første endring lager
-// `redigert` som en kopi av forslagene som vises. «Gjelder» og `fjernetForslag` er låst.
-// Under generering vises ingen forslag, og da avvises redigeringen.
-function medForslagRedigering(
+// FR-16–FR-18: «Forslag» eller «Hvorfor» i ett forslag i CV-forbedringene eller
+// ATS-forslagene redigeres. Første endring lager `redigert` som en kopi av forslagene som
+// vises. «Gjelder», typen, nøkkelordet og `fjernetForslag` er låst. Under generering vises
+// ingen forslag, og da avvises redigeringen. Andre deler endres ikke.
+function medForslagRedigering<R extends ForslagDel>(
   tilstand: OktTilstand,
-  { indeks, felt, verdi }: { indeks: number; felt: ForslagFelt; verdi: string },
+  {
+    resultatdel,
+    indeks,
+    felt,
+    verdi,
+  }: { resultatdel: R; indeks: number; felt: ForslagFelt; verdi: string },
 ): OktTilstand {
-  const cv = tilstand.innhold.resultatdeler.cv;
-  const synlig = synligResultat(cv);
+  const del: ResultatdelTilstand<ResultatdelData[R]> | null =
+    tilstand.innhold.resultatdeler[resultatdel];
+  const synlig = synligResultat(del);
   const forslag = synlig?.forslag[indeks];
-  if (!cv || !synlig || !forslag || forslag[felt] === verdi) return tilstand;
+  if (!del || !synlig || !forslag || forslag[felt] === verdi) return tilstand;
 
-  const redigert: CvForbedringer = {
+  const redigert = {
     ...synlig,
     forslag: synlig.forslag.map((f, nr) => (nr === indeks ? { ...f, [felt]: verdi } : f)),
-  };
-  return medDel(tilstand, "cv", { ...cv, redigert }, null);
+  } as ResultatdelData[R];
+  return medDel(tilstand, resultatdel, { ...del, redigert }, null);
 }
 
 // UX-DR21, UX-DR23: delen som vises, bygger på en eldre gap-analyse enn den som er

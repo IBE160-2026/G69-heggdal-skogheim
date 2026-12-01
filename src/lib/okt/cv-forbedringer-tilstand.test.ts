@@ -95,6 +95,7 @@ describe("CV-forbedringene i økt-tilstanden", () => {
 
     const neste = reducer(ferdig, {
       type: "forslagRedigert",
+      resultatdel: "cv",
       indeks: 1,
       felt: "hvorfor",
       verdi: "Ny begrunnelse.",
@@ -112,7 +113,12 @@ describe("CV-forbedringene i økt-tilstanden", () => {
 
   it("FR-18: samme verdi, et ukjent forslag eller under generering endrer ingenting", () => {
     const ferdig = cvFerdig();
-    const samme = { type: "forslagRedigert" as const, indeks: 0, felt: "forslag" as const };
+    const samme = {
+      type: "forslagRedigert" as const,
+      resultatdel: "cv" as const,
+      indeks: 0,
+      felt: "forslag" as const,
+    };
 
     expect(reducer(ferdig, { ...samme, verdi: cv.forslag[0].forslag })).toBe(ferdig);
     expect(reducer(ferdig, { ...samme, indeks: 99, verdi: "x" })).toBe(ferdig);
@@ -123,6 +129,7 @@ describe("CV-forbedringene i økt-tilstanden", () => {
   it("deferred 3.1: venterPaaGap setter CV-forbedringer som vises, til å vente, og beholder redigeringen", () => {
     const redigert = reducer(cvFerdig(), {
       type: "forslagRedigert",
+      resultatdel: "cv",
       indeks: 0,
       felt: "forslag",
       verdi: "Ny",

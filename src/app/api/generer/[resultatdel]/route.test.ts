@@ -1,9 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { atsForslagListe } from "@/lib/kontrakt/ats";
 import { soknadsbrev } from "@/lib/kontrakt/brev";
 import { cvForbedringer } from "@/lib/kontrakt/cv";
 import { DEMO_ANNONSE, DEMO_CV } from "@/lib/kontrakt/demo";
+import atsJson from "@/lib/llm/demo-svar/ats.json";
+import { lagGapGrunnlag } from "@/lib/okt/brev";
 import { generer } from "@/lib/pipeline/generer";
+import { demoSvar } from "@/testhjelp/gap";
 
 import { dynamic, maxDuration, POST } from "./route";
 
@@ -114,6 +118,50 @@ describe("POST /api/generer/[resultatdel]", () => {
 
     expect(svar.status).toBe(200);
     expect(cvForbedringer.safeParse(await svar.json()).success).toBe(true);
+  });
+
+  it("FR-17: ats med gap for demoeksempelet gir 200 og ATS-forslagene", async () => {
+    const svar = await post(
+      "ats",
+      JSON.stringify({
+        cvTekst: DEMO_CV,
+        annonse: DEMO_ANNONSE,
+        demo: true,
+        gap: lagGapGrunnlag(await demoSvar()),
+      }),
+    );
+
+    expect(svar.status).toBe(200);
+    expect(atsForslagListe.parse(await svar.json())).toEqual({
+      forslag: atsJson.forslag,
+      fjernetForslag: 0,
+    });
+  });
+
+  it("FR-17: ats med et tomt grunnlag fjerner nøkkelordene som ikke står i CV-en", async () => {
+    const svar = await post(
+      "ats",
+      JSON.stringify({
+        cvTekst: DEMO_CV,
+        annonse: DEMO_ANNONSE,
+        demo: true,
+        gap: { krav: [], nokkelord: [] },
+      }),
+    );
+
+    expect(svar.status).toBe(200);
+    const json = atsForslagListe.parse(await svar.json());
+    expect(json.fjernetForslag).toBe(2);
+    expect(json.forslag.every((f) => f.nokkelord === null)).toBe(true);
+  });
+
+  it("AD-5: ats uten gap gir 400 ugyldig_inndata", async () => {
+    const svar = await post("ats", JSON.stringify({ cvTekst: DEMO_CV, annonse: DEMO_ANNONSE }));
+
+    expect(svar.status).toBe(400);
+    await expect(svar.json()).resolves.toEqual({
+      feil: { kode: "ugyldig_inndata" },
+    });
   });
 
   it("AD-5: cv uten gap gir 400 ugyldig_inndata", async () => {

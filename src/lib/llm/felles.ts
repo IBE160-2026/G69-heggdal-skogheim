@@ -174,3 +174,10 @@ export function skrivSoknadsbrevMed(
 export async function foreslaCvForbedringerIkkeBygget(): Promise<LlmSvar> {
   throw new Error("CV-forbedringer med språkmodellen kommer i del B av story 4.1.");
 }
+
+// AD-3: prompten og kallet for ATS-forslagene kommer i del B av story 4.2. Til da kaster
+// den ekte adapteren. Pipelinen sender bare demoeksempelet videre for ATS-forslagene, og
+// det går til mock-adapteren, så denne nås ikke fra appen.
+export async function foreslaAtsIkkeBygget(): Promise<LlmSvar> {
+  throw new Error("ATS-forslag med språkmodellen kommer i del B av story 4.2.");
+}

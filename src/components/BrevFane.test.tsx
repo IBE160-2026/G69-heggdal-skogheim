@@ -22,7 +22,11 @@ import { Kunngjoring } from "./Kunngjoring";
 // Brevet for egen CV er skrudd av i `brevFlagg.ts` til målingen i story 3.2 er bestått.
 // Testene her slår det på, så flyten for egen CV er testet når det skrus på igjen.
 // CV-forbedringer for egen CV er av (del B av story 4.1), så bare brevfanen kommer i tillegg.
-const flagg = vi.hoisted(() => ({ BREV_FOR_EGEN_CV: true, CV_FOR_EGEN_CV: false }));
+const flagg = vi.hoisted(() => ({
+  BREV_FOR_EGEN_CV: true,
+  CV_FOR_EGEN_CV: false,
+  ATS_FOR_EGEN_CV: false,
+}));
 vi.mock("@/lib/okt/brevFlagg", () => flagg);
 
 let gap: GapAnalyse;

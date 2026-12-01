@@ -37,6 +37,7 @@ function vis(gap: Partial<ResultatdelTilstand<GapAnalyse>>) {
           resultatdeler: {
             brev: null,
             cv: null,
+            ats: null,
             gap: {
               status: "ferdig",
               feilkode: null,
