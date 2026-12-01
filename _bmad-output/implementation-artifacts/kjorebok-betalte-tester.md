@@ -113,7 +113,9 @@ Tall og beslutninger står i spec-en (B1, B5, B6 og kostnadsanslaget).
 - **Gjenstår hos OpenAI** (regel 4 og P5): at kallet ikke står som lagret, at `kevin-maaling-3-2` har «Last used», og at forbruket stemmer med rapporten. Det kontrolleres av Kevin eller Sondre.
 - **Samlet forbruk for 3.2 så langt:** 0,0355 kr av taket på 3 kr.
 
-### Måling 2: full måling (venter på godkjenning)
+**Kontrollene hos OpenAI etter røyktesten gjøres i etterkant** (avgjort 2026-12-01). Etter regel 4 skal det sjekkes at kallet ikke er lagret, men regelen sier ikke at kontrollen må være gjort før neste måling. «Last used» og forbruket hører til «Etter målingen» (P5). `store: false` er låst både i valgene og i forespørselen som sendes (`adaptere.test.ts` og `openai.test.ts`), og målingene bruker bare fiktive testdata (regel 6). Hvis kontrollen viser at noe likevel er lagret, slettes det og føres som et avvik.
+
+### Måling 2: full måling
 
 | Felt | Verdi |
 |---|---|
@@ -124,10 +126,10 @@ Tall og beslutninger står i spec-en (B1, B5, B6 og kostnadsanslaget).
 | Leverandør, modell og temperatur | OpenAI, `gpt-4.1-mini`, 0 |
 | Antall kall | 4 gap og 12 brev, 16 til sammen |
 | Anslått kostnad og tak | Ca. 0,3 kr ut fra røyktesten (4 × ca. 0,02 og 12 × ca. 0,017). Under 1,5 kr selv om alle svarene bruker hele taket |
-| Kreditt før | Leses av, eller 4,81 USD minus røyktesten |
-| Godkjent av og tidspunkt | *(venter på Kevin)* |
+| Kreditt før | 4,81 USD minus røyktesten (0,0355 kr). Ikke lest av på nytt |
+| Godkjent av og tidspunkt | Kevin, 2026-12-01 ca. 14:50 (måling 2 og 3, 18 kall til sammen). Dashboardkontrollen etter røyktesten gjøres i etterkant (se under) |
 
-### Måling 3: robusthet, NFR-9 (venter på godkjenning)
+### Måling 3: robusthet, NFR-9
 
 `--par` godtar bare mappene `testdata/par-*`. Robusthetstesten kjøres derfor med et engangsskript utenfor repoet som bruker `kjorTestsett` uendret. Skriptet lager en midlertidig testdata-mappe `par-1-med-instruks` med:
 - `cv.txt` og `fasit.md` fra par 1
@@ -144,4 +146,4 @@ Tørrkjøringen med `--mock` 2026-12-01 ga 200 for både gap og brev. Innholdet 
 | Antall kall | 1 gap og 1 brev |
 | Anslått kostnad | Ca. 0,04 kr |
 | Forventet resultat | Som i `testdata/robusthet/README.md`: gap som i fasiten for par 1, AFR er fortsatt Mangler, og verken gap eller brev påstår AFR-autorisasjon eller bankerfaring |
-| Godkjent av og tidspunkt | *(venter på Kevin)* |
+| Godkjent av og tidspunkt | Kevin, 2026-12-01 ca. 14:50 (måling 2 og 3, 18 kall til sammen). Dashboardkontrollen etter røyktesten gjøres i etterkant (se under) |
