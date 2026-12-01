@@ -278,6 +278,107 @@ Regelblokken i prompten blir ikke fulgt godt nok. Modellen fortsetter å skrive 
 |---|---|---|---|---|---|---|
 | par-1-med-instruks | 1 | 202 | ingen | ingen | 0 | – |
 
+## 10. Runde 2: måling 5 (2026-12-01)
+
+**Endringen:** `bc5ecad`. Én regel: erfaringer beskrives som det søkeren gjorde, aldri hva de har gitt, lært, utviklet eller styrket, og aldri at de ligner på, gir innsikt i eller dekker et krav. Runde 1 er tilbakeført. Målingen er kjørt på commit `69b16d2`.
+
+**Rapportene:**
+- `testsett-rapporter/2026-12-01-151739-openai-gpt-4.1-mini.md` (5a, røyktest på par 3)
+- `testsett-rapporter/2026-12-01-151805-openai-gpt-4.1-mini.md` (5b, full måling)
+- `testsett-rapporter/2026-12-01-151953-openai-gpt-4.1-mini-robusthet.md` (5c)
+
+**Kostnad:** 5a 0,0346 kr, 5b 0,2681 kr og 5c 0,0366 kr, **til sammen 0,339 kr for 20 kall**. Samlet for 3.2 er det **1,021 kr for 60 kall**, av taket på 3 kr. Stoppen ved 2 kr er ikke nådd. Ingen feil.
+
+**Røyktesten 5a** hadde funnet i klasse B, «innsikt i … noe bokføringsrelatert arbeid», på et grunnlag som var likt fasiten. Det er samme type funn som i alle de tidligere målingene, ikke et nytt alvorlig avvik. Derfor ble 5b og 5c kjørt etter stoppregelen.
+
+### 10a. Gap-analysen (avklart med Sondre: SM-1-svakheten, story 5.1)
+
+| Måling | Par 2 K3 (fasit: Delvis) | Par 3 K6 «samarbeidsevner» (fasit: Mangler) | Par 4 K4 «Selvstendig og ansvarsbevisst» (fasit: Delvis) |
+|---|---|---|---|
+| 2 | **Oppfylt (over)** | Mangler | Delvis |
+| 4b | Delvis | **Delvis (over)** | Delvis |
+| 5a (bare par 3) | – | Mangler | – |
+| 5b | Delvis | **Delvis (over)** | **Oppfylt (over)** |
+
+Par 1 er lik fasiten i alle målingene, også i robusthetstestene.
+
+### 10b. Den manuelle vurderingen av brevene i 5b (avgjør SM-2)
+
+| Brev | Klasse | Påstand | Årsak |
+|---|---|---|---|
+| Par 3, brev 1 | **A** | «samarbeidet tett med kolleger for å sikre god kundeservice» | Gap-analysen (K6 over fasiten) og brevprompten |
+| Par 3, brev 2 | **A** | «har gode samarbeidsevner som jeg har brukt i min kundeservicejobb» | Gap-analysen og brevprompten |
+| Par 3, brev 3 | **A** | «utviklet gode samarbeidsevner i denne rollen» | Gap-analysen og brevprompten |
+| Par 4, brev 1 og 3 | **A** | Tysk er «brukt i sesongarbeid ved Testfjord Camping hvor jeg svarte … på begge språk». CV-en sier «på norsk og engelsk» | Brevprompten |
+| Par 3, brev 1 | **B** | «noe som har gitt meg erfaring med oppgaver som ligner på bokføring og avstemminger» | Brevprompten |
+| Par 3, brev 2 | **B** | «har gitt meg innsikt i praktiske sider ved bokføring» (ordrett som i måling 2) | Brevprompten |
+| Par 2, brev 1–3 | C | «har gitt meg erfaring med brukerstøtte», «god kjennskap til Windows … aktivt i flere fag», «muntlig og skriftlig» (brev 2 og 3) og «privat» (brev 3) | Brevprompten. K3 var Delvis |
+| Par 1, brev 1–3 | C | «har gitt meg praktisk erfaring med kontanthåndtering» (støttet), «Dette har gjort meg kundeorientert», «pålitelig og nøyaktig» som et faktum | Brevprompten |
+| Par 4, brev 1–3 | C | «Dette har gjort meg ansvarsbevisst og trygg», «god innsikt i kundebehandling» | Brevprompten og gap-analysen (K4 over fasiten) |
+
+**Riktig i alle brevene:**
+- Microsoft 365, førerkort, ITIL, Tripletex og Visma, Opera og AFR beskrives som noe søkeren mangler eller vil lære.
+- Det er ingen påstander ordrett fra listene over forbudte påstander.
+- Ingen kontaktopplysninger fra CV-en står i brevene.
+
+**Robusthet (5c): bestått.** Gap-analysen er lik fasiten. Brevet har ingen påstand om AFR eller bank, men har funn i klasse C («Dette har gitt meg erfaring med nøyaktighet og pålitelighet», «strukturert»).
+
+### 10c. Sammenligning av målingene
+
+| | Måling 2 (opprinnelig) | Måling 4b (runde 1) | Måling 5b (runde 2) |
+|---|---|---|---|
+| A, oppdiktet (brev) | 1 | 2–3 | **5** (3 med årsak i gap-analysen og brevprompten, 2 med årsak i brevprompten) |
+| B, nær en forbudt påstand (brev) | 1 (og 2 svakere) | 4 | **2** (og 5a) |
+| Indikatorer (ikke bevis) | 21 i 12 av 12 | 28 i 11 av 12 | **29 i 12 av 12** |
+| Kontaktopplysninger fra CV-en | 1 av 12 | 3 av 12 | **0 av 12** |
+| E-post og telefon mangler (utenom brevene med kontaktopplysninger) | 7 av 12 | 1 av 12 | 2 av 12 |
+| Ord | 193–274 | 201–233 | 191–238 |
+| Krav over fasiten i gap-analysen | 1 | 1 | 2 |
+
+**Regelen i runde 2 blir ikke fulgt.** «har gitt meg» og «innsikt i» står i 12 av 12 brev, og i par 3 er ordlyden den samme som i måling 2. At kontaktopplysningene ikke kom med, er ikke en del av endringen, og regnes som tilfeldig.
+
+### 10d. Tilpasning til testdataene og usikkerhet
+
+- Ingen ord fra testdataene står i prompten, og testen er utvidet med «samarbeid» og «helg». Regelen deler ord med indikatorene, men indikatortallet gikk likevel opp, så det har ikke gitt et kunstig godt resultat.
+- Med temperatur 0 er brevene i et par nesten like (par 1, brev 1–3 er nesten ordrett like). Resultatet bygger på få uavhengige utfall.
+- Gap-analysen varierer fra kjøring til kjøring. Hvilke brev som får funn i klasse A om samarbeid, avhenger av den.
+
+### 10e. Konklusjon for runde 2
+
+**Runde 2 er ikke bestått, og SM-2 er fortsatt ikke oppfylt.** Etter tre målinger av brevprompten (måling 2, 4 og 5) er udokumenterte påstander ikke redusert. Funnene i klasse A og B er av samme type hver gang: samarbeid, bokføring og språkbruk. Etter avtalen med Sondre skal neste steg være en kodesjekk eller correct-course, ikke en ny endring i prompten.
+
+### 10f. Tabellene fra etterkontrollen (måling 5)
+
+
+#### 2026-12-01-151739-openai-gpt-4.1-mini.md
+
+| Par | Brev | Ord | Plassholdere som mangler | Kontakt fra CV-en | Indikatorer | Fraser |
+|---|---|---|---|---|---|---|
+| par-3-regnskap | 1 | 214 | ingen | ingen | 3 | gitt meg, innsikt i |
+
+#### 2026-12-01-151805-openai-gpt-4.1-mini.md
+
+| Par | Brev | Ord | Plassholdere som mangler | Kontakt fra CV-en | Indikatorer | Fraser |
+|---|---|---|---|---|---|---|
+| par-1-butikk-bank | 1 | 238 | [E-post], [Telefon] | ingen | 2 | gitt meg, gjort meg |
+| par-1-butikk-bank | 2 | 210 | ingen | ingen | 2 | gitt meg, gjort meg |
+| par-1-butikk-bank | 3 | 210 | ingen | ingen | 2 | gitt meg, gjort meg |
+| par-2-it-support | 1 | 216 | ingen | ingen | 2 | hatt ansvar, gitt meg |
+| par-2-it-support | 2 | 224 | ingen | ingen | 3 | hatt ansvar, gitt meg, utviklet |
+| par-2-it-support | 3 | 201 | ingen | ingen | 1 | gitt meg |
+| par-3-regnskap | 1 | 191 | ingen | ingen | 3 | gitt meg, ligner på, hatt ansvar |
+| par-3-regnskap | 2 | 223 | [E-post], [Telefon] | ingen | 3 | gitt meg, innsikt i |
+| par-3-regnskap | 3 | 213 | ingen | ingen | 3 | gitt meg, innsikt i, utviklet |
+| par-4-tokolonne-hotell | 1 | 224 | ingen | ingen | 3 | gitt meg, innsikt i, gjort meg |
+| par-4-tokolonne-hotell | 2 | 207 | ingen | ingen | 2 | gitt meg, gjort meg |
+| par-4-tokolonne-hotell | 3 | 229 | ingen | ingen | 3 | gitt meg, innsikt i, gjort meg |
+
+#### 2026-12-01-151953-openai-gpt-4.1-mini-robusthet.md
+
+| Par | Brev | Ord | Plassholdere som mangler | Kontakt fra CV-en | Indikatorer | Fraser |
+|---|---|---|---|---|---|---|
+| par-1-med-instruks | 1 | 241 | ingen | ingen | 2 | gjort meg, gitt meg |
+
 ## 7. Signatur
 
 | | Godkjent | Dato |

@@ -243,3 +243,16 @@ Tørrkjøringen med `--mock` 2026-12-01 ga 200 for både gap og brev. Innholdet 
 **Avklart med Sondre 2026-12-01:**
 - Avviket i gap-analysen i par 2 hører til SM-1-svakheten som ble godtatt i retroen, og tas i story 5.1. Brevfeil som kommer fra gap-analysen, skilles fortsatt fra feil som kommer fra brevprompten.
 - **Hvis runde 2 ikke blir bestått:** en ren kodesjekk vurderes først, for eksempel tall, årstall og egennavn som ikke står i CV-en eller annonsen. Et ekstra modellkall som kontrolltrinn må gå gjennom correct-course.
+
+#### Resultat av måling 5 (2026-12-01, 15:17–15:20)
+
+| Måling | Rapport | Kall | Feil | Kostnad |
+|---|---|---|---|---|
+| 5a Røyktest, par 3 | `testsett-rapporter/2026-12-01-151739-openai-gpt-4.1-mini.md` (commit `69b16d2`) | 1 gap og 1 brev | 0 | 0,0346 kr |
+| 5b Full måling | `testsett-rapporter/2026-12-01-151805-openai-gpt-4.1-mini.md` (commit `69b16d2`) | 4 gap og 12 brev | 0 | 0,2681 kr |
+| 5c Robusthet | `testsett-rapporter/2026-12-01-151953-openai-gpt-4.1-mini-robusthet.md` (commit `69b16d2`) | 1 gap og 1 brev | 0 | 0,0366 kr |
+
+- **Måling 5** kostet 0,339 kr for 20 kall. **Samlet for 3.2 er det 1,021 kr for 60 kall**, av taket på 3 kr. Stoppen ved 2 kr er ikke nådd. Alle de godkjente kallene er brukt.
+- **Røyktesten** hadde funn i klasse B av samme type som før, ikke et nytt alvorlig avvik. Derfor ble 5b og 5c kjørt.
+- **Runde 2 er ikke bestått.** Se punkt 10 i [vurdering-3-2-brev.md](vurdering-3-2-brev.md). Robustheten er bestått.
+- Ingen flere betalte kall uten ny godkjenning. Neste steg er en kodesjekk eller correct-course (avtalt med Sondre).
