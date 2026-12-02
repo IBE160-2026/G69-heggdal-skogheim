@@ -1,15 +1,18 @@
 import { generateText, NoObjectGeneratedError, NoOutputGeneratedError } from "ai";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { atsSvar, atsType } from "@/lib/kontrakt/ats";
 import { brevSvar } from "@/lib/kontrakt/brev";
 import { cvSvar } from "@/lib/kontrakt/cv";
 import { gapSvar } from "@/lib/kontrakt/gap";
 
 import {
+  atsModellSkjema,
   brevModellSkjema,
   cvModellSkjema,
   gapModellSkjema,
   MAKS_UTDATA_TOKENS,
+  MAKS_UTDATA_TOKENS_ATS,
   MAKS_UTDATA_TOKENS_BREV,
   MAKS_UTDATA_TOKENS_CV,
   TEMPERATUR,
@@ -17,6 +20,7 @@ import {
 import { lagEkteKlient } from "./klient";
 import { STANDARD_MODELL } from "./leverandor";
 import { RESONNERING_MODELLER, resonnering } from "./mistral";
+import { ATS_INSTRUKS, atsBrukermelding } from "./prompter/ats";
 import { BREV_INSTRUKS, brevBrukermelding } from "./prompter/brev";
 import { CV_INSTRUKS } from "./prompter/cv";
 import { GAP_INSTRUKS } from "./prompter/gap";
@@ -491,22 +495,142 @@ describe("adapterne for CV-forbedringer", () => {
   });
 });
 
-describe("adapterne for ATS-forslag", () => {
-  it.each([
-    ["Mistral", { MISTRAL_API_KEY: "x" }],
-    ["OpenAI", { LLM_LEVERANDOR: "openai", OPENAI_API_KEY: "x" }],
-  ])("AD-3: %s kaster til del B av story 4.2 og kaller ikke språkmodellen", async (_navn, env) => {
-    const klient = lagEkteKlient(env);
+const ATS_FORSLAG = {
+  forslag: [
+    {
+      type: "overskrift",
+      gjelder: "Jobber",
+      nokkelord: null,
+      forslag: "Endre overskriften «Jobber» til «Arbeidserfaring».",
+      hvorfor: "Annonsen ber om erfaring med kundeservice.",
+    },
+    {
+      type: "nokkelord",
+      gjelder: "kundeservice",
+      nokkelord: "kundeservice",
+      forslag: "Bruk ordet «kundeservice» om kassearbeidet.",
+      hvorfor: "Kundeservice er et krav i annonsen.",
+    },
+  ],
+};
 
-    expect(klient.foreslaAts).toBeTypeOf("function");
-    await expect(
-      klient.foreslaAts!({
-        cvTekst: "CV",
-        annonse: "Annonse",
-        gap: { krav: [], nokkelord: [] },
-        signal: new AbortController().signal,
-      }),
-    ).rejects.toThrow("del B av story 4.2");
-    expect(generer).not.toHaveBeenCalled();
+async function foreslaAts(env: Record<string, string>, signal = new AbortController().signal) {
+  return lagEkteKlient(env).foreslaAts({
+    cvTekst: "Jobber og Kassearbeid",
+    annonse: "Annonse",
+    gap: GRUNNLAG,
+    signal,
+  });
+}
+
+describe("adapterne for ATS-forslag", () => {
+  it("AD-3, NFR-1: OpenAI lager ATS-forslagene med ATS-prompten, store: false, strikt skjema, temperatur 0, taket 2000 og maxRetries 0", async () => {
+    svarMed(ATS_FORSLAG, "gpt-4.1-mini-2025-04-14");
+    const signal = new AbortController().signal;
+    const svar = await foreslaAts({ LLM_LEVERANDOR: "openai", OPENAI_API_KEY: "x" }, signal);
+
+    expect(generer).toHaveBeenCalledTimes(1);
+    const valg = generer.mock.calls[0][0];
+    expect(valg.model).toMatchObject({
+      provider: expect.stringContaining("openai"),
+      modelId: "gpt-4.1-mini",
+    });
+    expect(valg.instructions).toBe(ATS_INSTRUKS);
+    // Samme brukermelding som brevet: CV-teksten, annonsen og grunnlaget mellom avgrensere.
+    expect(valg.prompt).toBe(
+      brevBrukermelding({ cvTekst: "Jobber og Kassearbeid", annonse: "Annonse", gap: GRUNNLAG }),
+    );
+    expect(valg.output).toBeDefined();
+    expect(valg.providerOptions).toEqual({ openai: { strictJsonSchema: true, store: false } });
+    expect(valg.temperature).toBe(0);
+    expect(valg.maxOutputTokens).toBe(2000);
+    expect(valg.maxRetries).toBe(0);
+    expect(valg.abortSignal).toBe(signal);
+    expect(svar).toEqual({
+      svar: ATS_FORSLAG,
+      inputTokens: 1200,
+      outputTokens: 300,
+      modellversjon: "gpt-4.1-mini-2025-04-14",
+    });
+    expect(atsSvar.parse(svar.svar)).toEqual(ATS_FORSLAG);
+  });
+
+  it("AD-3: Mistral lager ATS-forslagene med strikt skjema og samme resonnering som gap", async () => {
+    svarMed(ATS_FORSLAG);
+    await foreslaAts({ MISTRAL_API_KEY: "x", LLM_MODELL: "mistral-large-4-0" });
+
+    const valg = generer.mock.calls[0][0];
+    expect(valg.model).toMatchObject({
+      provider: expect.stringContaining("mistral"),
+      modelId: "mistral-large-4-0",
+    });
+    expect(valg.instructions).toBe(ATS_INSTRUKS);
+    expect(valg.prompt).toBe(
+      atsBrukermelding({ cvTekst: "Jobber og Kassearbeid", annonse: "Annonse", gap: GRUNNLAG }),
+    );
+    expect(valg.providerOptions).toEqual({
+      mistral: { strictJsonSchema: true, reasoningEffort: "low" },
+    });
+    expect(valg.temperature).toBe(TEMPERATUR);
+    expect(valg.maxOutputTokens).toBe(MAKS_UTDATA_TOKENS_ATS);
+    expect(valg.maxRetries).toBe(0);
+  });
+
+  it("AD-3: del B av story 4.2: ATS-forslagene har taket 2000, og de andre delene beholder sine", () => {
+    expect(MAKS_UTDATA_TOKENS_ATS).toBe(2000);
+    expect(MAKS_UTDATA_TOKENS_CV).toBe(2000);
+    expect(MAKS_UTDATA_TOKENS_BREV).toBe(2000);
+    expect(MAKS_UTDATA_TOKENS).toBe(8000);
+  });
+
+  it("AD-3: skjemaet til modellen krever type, gjelder, nokkelord (nullable), forslag og hvorfor", () => {
+    const [forslag] = ATS_FORSLAG.forslag;
+    expect(atsModellSkjema.safeParse(ATS_FORSLAG).success).toBe(true);
+    expect(atsModellSkjema.safeParse({ forslag: [] }).success).toBe(true);
+    expect(atsModellSkjema.safeParse({}).success).toBe(false);
+    const utenNokkelord: Partial<typeof forslag> = { ...forslag };
+    delete utenNokkelord.nokkelord;
+    expect(atsModellSkjema.safeParse({ forslag: [utenNokkelord] }).success).toBe(false);
+    expect(atsModellSkjema.safeParse({ forslag: [{ ...forslag, type: "format" }] }).success).toBe(
+      false,
+    );
+  });
+
+  it("AD-4: skjemaet til modellen har de samme feltene som det rå svaret i kontrakten", () => {
+    expect(Object.keys(atsModellSkjema.shape.forslag.element.shape).sort()).toEqual(
+      Object.keys(atsSvar.shape.forslag.element.shape).sort(),
+    );
+    expect(atsModellSkjema.shape.forslag.element.shape.type.options).toEqual(atsType.options);
+  });
+
+  it("AD-4: ATS-svar utenfor skjemaet gir svar: undefined med tokenene og modellversjonen", async () => {
+    generer.mockRejectedValue(
+      new NoObjectGeneratedError({
+        message: "ugyldig",
+        text: "{}",
+        response: { id: "1", timestamp: new Date(), modelId: "m" },
+        usage: { inputTokens: 70, outputTokens: 2000 },
+        finishReason: "length",
+      } as unknown as ConstructorParameters<typeof NoObjectGeneratedError>[0]),
+    );
+
+    expect(await foreslaAts({ LLM_LEVERANDOR: "openai", OPENAI_API_KEY: "x" })).toEqual({
+      svar: undefined,
+      inputTokens: 70,
+      outputTokens: 2000,
+      modellversjon: "m",
+    });
+  });
+
+  it("AD-8: andre feil og avbrutte kall for ATS-forslagene kastes videre", async () => {
+    const feil = new DOMException("tidsavbrudd", "TimeoutError");
+    generer.mockRejectedValue(feil);
+    await expect(foreslaAts({ MISTRAL_API_KEY: "x" })).rejects.toBe(feil);
+
+    const ingenUtdata = new NoOutputGeneratedError();
+    generer.mockRejectedValue(ingenUtdata);
+    const kontroller = new AbortController();
+    kontroller.abort();
+    await expect(foreslaAts({ MISTRAL_API_KEY: "x" }, kontroller.signal)).rejects.toBe(ingenUtdata);
   });
 });

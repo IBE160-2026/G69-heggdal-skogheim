@@ -13,6 +13,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { RESULTAT_ID } from "@/components/resultatId";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useOkt } from "@/lib/okt/OktProvider";
@@ -63,8 +64,12 @@ export function ProvEksempelKnapp({ className }: { className?: string }) {
       </AlertDialogTrigger>
       <AlertDialogContent
         onCloseAutoFocus={(hendelse) => {
-          // Resultatet tar fokus når eksempelet er valgt.
-          if (valgt.current) hendelse.preventDefault();
+          if (!valgt.current) return;
+          // UX-DR24: «Resultat» får fokus når eksempelet er valgt. Fra forberedelsen gjør
+          // resultatsiden det selv når den vises. På resultatsiden (knappen i et
+          // feilvarsel) er den allerede vist, så fokus settes her (R3 i retro epic 2).
+          hendelse.preventDefault();
+          document.getElementById(RESULTAT_ID)?.focus();
         }}
       >
         <AlertDialogHeader>

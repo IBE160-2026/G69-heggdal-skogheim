@@ -321,6 +321,9 @@ describe("Resultat", () => {
     );
     fireEvent.click(screen.getByRole("button", { name: "Bruk eksempelet" }));
     expect(gapKall(mock)).toHaveLength(2);
+    // UX-DR24 (R3): resultatsiden er allerede vist, så «Resultat» får fokus her.
+    await vent();
+    expect(document.activeElement?.id).toBe("resultat-overskrift");
     await svar200();
 
     expect(screen.queryByRole("alert")).toBeNull();

@@ -68,7 +68,7 @@ function klienter(ekte: LlmKlient = klientMed(null)): Klienter {
       analyseGap: vi.fn(mockKlient.analyseGap),
       skrivSoknadsbrev: vi.fn(mockKlient.skrivSoknadsbrev),
       foreslaCvForbedringer: vi.fn(mockKlient.foreslaCvForbedringer),
-      foreslaAts: vi.fn(mockKlient.foreslaAts!),
+      foreslaAts: vi.fn(mockKlient.foreslaAts),
     },
     ekte,
   };
@@ -443,6 +443,7 @@ describe("signal og tidsavbrudd", () => {
     const ekte: LlmKlient = {
       skrivSoknadsbrev: vi.fn(),
       foreslaCvForbedringer: vi.fn(),
+      foreslaAts: vi.fn(),
       analyseGap: vi.fn<LlmKlient["analyseGap"]>(
         ({ signal }) =>
           new Promise((_, avvis) => {
@@ -476,6 +477,7 @@ describe("signal og tidsavbrudd", () => {
     const ekte: LlmKlient = {
       skrivSoknadsbrev: vi.fn(),
       foreslaCvForbedringer: vi.fn(),
+      foreslaAts: vi.fn(),
       analyseGap: vi.fn<LlmKlient["analyseGap"]>(
         ({ signal }) =>
           new Promise((_, avvis) => {
@@ -1255,7 +1257,7 @@ describe("generer for ats", () => {
 
     expect((await ats(gap, DEMO_ENV, k)).status).toBe(200);
 
-    const sendt = vi.mocked(k.mock.foreslaAts!).mock.calls[0][0];
+    const sendt = vi.mocked(k.mock.foreslaAts).mock.calls[0][0];
     expect(sendt.gap.krav[0]).toMatchObject({ kategori: "mangler", belegg: [] });
   });
 
@@ -1483,7 +1485,7 @@ describe("sperren for egen CV per forslagsdel (del B av story 4.1)", () => {
     expect(ekte.foreslaCvForbedringer).toHaveBeenCalledTimes(1);
   });
 
-  it("FR-17: ATS med egen CV gir alltid ugyldig_inndata, også med flagget for CV på og med testsettets overstyring (rad 4)", async () => {
+  it("FR-17: ATS med egen CV gir ugyldig_inndata med flagget for CV på og med overstyringen for cv", async () => {
     flagg.CV_FOR_EGEN_CV = true;
     const ekte = klientMed({ forslag: [] });
     const k = klienter(ekte);
@@ -1497,21 +1499,95 @@ describe("sperren for egen CV per forslagsdel (del B av story 4.1)", () => {
     expect(ekte.foreslaAts).not.toHaveBeenCalled();
   });
 
-  it("FR-17, AD-9: egenCvFor med ats slipper ikke egen CV gjennom for ats, og rate-limiten er urørt", async () => {
+  // Del B av story 4.2: testsettet med `--del ats` overstyrer sperren bare for ats.
+  const ATS_GYLDIG = {
+    forslag: [
+      {
+        type: "linje" as const,
+        gjelder: `- ${LINJE}`,
+        nokkelord: null,
+        forslag: "Forslag",
+        hvorfor: "Hvorfor",
+      },
+      {
+        type: "overskrift" as const,
+        gjelder: "Fem år i Sparebanken Testvik",
+        nokkelord: null,
+        forslag: "Forslag",
+        hvorfor: "Hvorfor",
+      },
+    ],
+  };
+
+  it("FR-17, AD-9, AD-14: egenCvFor: [\"ats\"] slipper egen CV gjennom for ats med flagget av, til den ekte adapteren, med kontroll og rate-limit (testsettet)", async () => {
     const env = { ...EKTE_ENV, GRENSE_PER_MINUTT: "1" };
-    const ekte = klientMed({ forslag: [] });
+    const ekte = klientMed(ATS_GYLDIG);
     const k = klienter(ekte);
 
-    const svar = await egen("ats", env, {
-      klienter: k,
-      egenCvFor: ["ats"] as unknown as readonly "cv"[],
-    });
+    const svar = await egen("ats", env, { klienter: k, egenCvFor: ["ats"] });
 
-    expect(svar).toEqual({ status: 400, json: { feil: { kode: "ugyldig_inndata" } } });
-    expect(ekte.foreslaAts).not.toHaveBeenCalled();
+    expect(svar.status).toBe(200);
+    expect(atsForslagListe.parse(svar.json)).toEqual({
+      forslag: [{ ...ATS_GYLDIG.forslag[0], gjelder: LINJE }],
+      fjernetForslag: 1,
+    });
+    expect(ekte.foreslaAts).toHaveBeenCalledTimes(1);
+    expect(k.mock.foreslaAts).not.toHaveBeenCalled();
+    const sendt = vi.mocked(ekte.foreslaAts).mock.calls[0][0];
+    expect(sendt.cvTekst).toBe(EGEN_CV);
+    expect(sendt.gap).toEqual(TOMT);
+    // Kallet tok plassen i rate-limiten.
+    expect(await egen("ats", env, { klienter: k, egenCvFor: ["ats"] })).toEqual({
+      status: 429,
+      json: { feil: { kode: "grense_naadd" } },
+    });
+    expect(ekte.foreslaAts).toHaveBeenCalledTimes(1);
+  });
+
+  it("FR-16, AD-9: egenCvFor: [\"ats\"] slipper ikke egen CV gjennom for cv, og rate-limiten er urørt", async () => {
+    const env = { ...EKTE_ENV, GRENSE_PER_MINUTT: "1" };
+    const ekte = klientMed(GYLDIG);
+    const k = klienter(ekte);
+
+    expect(await egen("cv", env, { klienter: k, egenCvFor: ["ats"] })).toEqual({
+      status: 400,
+      json: { feil: { kode: "ugyldig_inndata" } },
+    });
+    expect(ekte.foreslaCvForbedringer).not.toHaveBeenCalled();
     const gap = await generer("gap", { cvTekst: EGEN_CV, annonse: ANNONSE_2 }, env, { klienter: k });
     expect(gap.status).not.toBe(429);
     expect(ekte.analyseGap).toHaveBeenCalledTimes(1);
+  });
+
+  it("FR-24, FR-26: egenCvFor med ats i demomodus gir demo_krever_nokkel, og demo: true gir ugyldig_inndata", async () => {
+    const ekte = klientMed(ATS_GYLDIG);
+    const k = klienter(ekte);
+
+    expect((await egen("ats", DEMO_ENV, { klienter: k, egenCvFor: ["ats"] })).json).toEqual({
+      feil: { kode: "demo_krever_nokkel" },
+    });
+    const demo = await generer(
+      "ats",
+      { cvTekst: EGEN_CV, annonse: ANNONSE_2, gap: TOMT, demo: true },
+      EKTE_ENV,
+      { klienter: k, egenCvFor: ["ats"] },
+    );
+    expect(demo.json).toEqual({ feil: { kode: "ugyldig_inndata" } });
+    expect(ekte.foreslaAts).not.toHaveBeenCalled();
+  });
+
+  it("FR-17, AD-9: ATS for egen CV med flagget av og uten overstyring gir 400 ugyldig_inndata før rate-limit (produksjonen)", async () => {
+    const env = { ...EKTE_ENV, GRENSE_PER_MINUTT: "1" };
+    const ekte = klientMed(ATS_GYLDIG);
+    const k = klienter(ekte);
+
+    expect(await egen("ats", env, { klienter: k })).toEqual({
+      status: 400,
+      json: { feil: { kode: "ugyldig_inndata" } },
+    });
+    expect(ekte.foreslaAts).not.toHaveBeenCalled();
+    const gap = await generer("gap", { cvTekst: EGEN_CV, annonse: ANNONSE_2 }, env, { klienter: k });
+    expect(gap.status).not.toBe(429);
   });
 
   it("FR-24, FR-26: egenCvFor med cv i demomodus gir demo_krever_nokkel, og demo: true gir ugyldig_inndata", async () => {
@@ -1566,6 +1642,21 @@ describe("sperren for egen CV per forslagsdel (del B av story 4.1)", () => {
       expect(cvForbedringer.parse(svar.json).forslag).toEqual(cvJson.forslag);
       expect(k.mock.foreslaCvForbedringer).toHaveBeenCalledTimes(1);
       expect(k.ekte.foreslaCvForbedringer).not.toHaveBeenCalled();
+    }
+  });
+
+  it("FR-26: demoeksempelet for ats går til mocken i begge modi, også med overstyringen for ats", async () => {
+    for (const env of [DEMO_ENV, EKTE_ENV]) {
+      const k = klienter();
+      const svar = await generer(
+        "ats",
+        { cvTekst: DEMO_CV, annonse: DEMO_ANNONSE, demo: true, gap: TOMT },
+        env,
+        { klienter: k, egenCvFor: ["ats"] },
+      );
+      expect(svar.status).toBe(200);
+      expect(k.mock.foreslaAts).toHaveBeenCalledTimes(1);
+      expect(k.ekte.foreslaAts).not.toHaveBeenCalled();
     }
   });
 });

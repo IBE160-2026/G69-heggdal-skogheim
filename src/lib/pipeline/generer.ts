@@ -40,8 +40,9 @@ export type GenererValg = {
   // Tester injiserer klienter, så ingen nettverkskall skjer.
   klienter?: Klienter;
   // Overstyrer sperren for egen CV for de oppgitte forslagsdelene, også når flagget er av.
-  // Bare det lokale testsettet sender den (`--del cv` sender ["cv"]), for å måle før
-  // flagget slås på. API-ruten sender den aldri, og en test i `route.test.ts` låser det.
+  // Bare det lokale testsettet sender den (`--del cv` sender ["cv"], og `--del ats` sender
+  // ["ats"]), for å måle før flagget slås på. API-ruten sender den aldri, og en test i
+  // `route.test.ts` låser det.
   egenCvFor?: readonly ForslagDel[];
 };
 
@@ -378,9 +379,10 @@ function egenCvPaa(del: ForslagDel): boolean {
   return del === "cv" ? CV_FOR_EGEN_CV : ATS_FOR_EGEN_CV;
 }
 
-// Delene testsettet kan overstyre sperren for (`egenCvFor`). Bare `cv` nå. Del B av
-// story 4.2 legger til "ats". Til da er ATS for egen CV avvist overalt, også i testsettet.
-const OVERSTYRBARE: readonly ForslagDel[] = ["cv"];
+// Delene testsettet kan overstyre sperren for (`egenCvFor`): `cv` (del B av story 4.1) og
+// `ats` (del B av story 4.2). API-ruten sender aldri `egenCvFor`, så i produksjonen styres
+// sperren bare av flaggene.
+const OVERSTYRBARE: readonly ForslagDel[] = ["cv", "ats"];
 
 const METODE = {
   cv: "foreslaCvForbedringer",
@@ -415,13 +417,10 @@ async function forslagFraAdapter(
   // `kontrollerKrav` på grunnlaget før adapteren (NFR-9).
   const grunnlag = kontrollertGrunnlag(gap, kanonisk);
 
-  // 4. Adapteren. En klient uten metoden (ATS til del B av story 4.2) svarer som en
-  // adapter som kaster.
-  const foresla = klient[METODE[del]];
-  if (!foresla) throw new Error("Klienten lager ikke denne resultatdelen.");
+  // 4. Adapteren. Porten er påkrevd for begge delene.
+  const metode = METODE[del];
   const svar = await kallAdapter(
-    (signal) =>
-      foresla.call(klient, { cvTekst: kanonisk, annonse, gap: grunnlag, signal }),
+    (signal) => klient[metode]({ cvTekst: kanonisk, annonse, gap: grunnlag, signal }),
     kontekst,
   );
 

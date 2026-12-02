@@ -361,8 +361,8 @@ describe("klientene", () => {
       gap: { krav: [], nokkelord: [] },
       signal: new AbortController().signal,
     };
-    const forste = await mockKlient.foreslaAts!(inndata);
-    const andre = await mockKlient.foreslaAts!(inndata);
+    const forste = await mockKlient.foreslaAts(inndata);
+    const andre = await mockKlient.foreslaAts(inndata);
 
     expect(forste.svar).toEqual(atsJson);
     expect(forste.svar).not.toBe(andre.svar);

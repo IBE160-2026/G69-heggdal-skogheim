@@ -22,7 +22,7 @@ import { useOkt } from "@/lib/okt/OktProvider";
 import {
   analyserStarterKjoring,
   arsakerTilAnalyse,
-  erUendret,
+  kanGaaTilbake,
   redigerteFaner,
 } from "@/lib/okt/tilstand";
 
@@ -50,8 +50,9 @@ export function AnalyserKnapp() {
   const [apen, setApen] = useState(false);
   const varselNr = demoVarsel?.nr;
   const faner = redigerteFaner(tilstand);
-  // FR-3: tilbake uten ny kjøring, også under generering og etter en feil.
-  const kanGaaTilbake = erUendret(tilstand);
+  // FR-3: tilbake uten ny kjøring, også under generering og etter en feil, og med et
+  // tomt CV-felt (R6).
+  const visTilbake = kanGaaTilbake(tilstand);
 
   // Fokus flyttes til varselet for hvert trykk på *Analyser* (FR-26, UX-DR24).
   useEffect(() => {
@@ -95,7 +96,7 @@ export function AnalyserKnapp() {
         aria-describedby={
           [
             deaktivert ? ARSAKER_ID : null,
-            kjoring && !kanGaaTilbake ? ENDRET_ID : null,
+            kjoring && !visTilbake ? ENDRET_ID : null,
           ]
             .filter((id) => id !== null)
             .join(" ") || undefined
@@ -115,7 +116,7 @@ export function AnalyserKnapp() {
       >
         Analyser
       </Button>
-      {kjoring && kanGaaTilbake ? (
+      {kjoring && visTilbake ? (
         <Button
           type="button"
           variant="outline"
@@ -126,7 +127,7 @@ export function AnalyserKnapp() {
           Tilbake til resultatet
         </Button>
       ) : null}
-      {kjoring && !kanGaaTilbake ? (
+      {kjoring && !visTilbake ? (
         <p id={ENDRET_ID} className="text-sm lg:text-right">
           {ENDRET_TEKST}
         </p>
