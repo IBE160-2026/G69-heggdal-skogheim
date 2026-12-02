@@ -8,6 +8,7 @@ import {
   ANALYSERER,
   analyserStarterKjoring,
   erUendret,
+  kanGaaTilbake,
   reducer,
   startTilstand,
   type OktTilstand,
@@ -397,6 +398,52 @@ describe("tilbakeTilResultatet", () => {
     );
 
     expect(reducer(tilstand, { type: "tilbakeTilResultatet" })).toBe(tilstand);
+  });
+});
+
+describe("tilbakeTilResultatet med tomt CV-felt (R6)", () => {
+  type Handling = Parameters<typeof reducer>[1];
+  function tom(endring: Handling[]): OktTilstand {
+    return endring.reduce(reducer, reducer(ferdigAnalyse(), { type: "endreCvTrykket" }));
+  }
+
+  it.each<[string, Handling[]]>([
+    ["Bytt fil", [{ type: "cvFilByttet" }]],
+    ["en mislykket innlesing", [{ type: "cvFilLeses", navn: "cv.pdf" }, { type: "cvFilFeilet" }]],
+    ["et felt med bare mellomrom", [{ type: "cvEndret", cvTekst: "  " }]],
+  ])("FR-3: etter %s settes teksten fra kjøringen inn igjen og resultatet vises", (_navn, endring) => {
+    const tilstand = tom(endring);
+    expect(kanGaaTilbake(tilstand)).toBe(true);
+
+    const neste = reducer(tilstand, { type: "tilbakeTilResultatet" });
+
+    expect(neste.visning).toBe("resultat");
+    expect(neste.innhold.utkast).toEqual({ cvTekst: DEMO_CV, annonse: DEMO_ANNONSE });
+    expect(neste.innhold.cvFil).toBeNull();
+    expect(neste.innhold.demoVarsel).toBeNull();
+    expect(neste.innhold.kjoring).toBe(tilstand.innhold.kjoring);
+    expect(neste.innhold.resultatdeler).toBe(tilstand.innhold.resultatdeler);
+  });
+
+  it("FR-3: mens en fil leses, kan man ikke gå tilbake", () => {
+    const tilstand = tom([{ type: "cvFilByttet" }, { type: "cvFilLeses", navn: "cv.pdf" }]);
+
+    expect(kanGaaTilbake(tilstand)).toBe(false);
+    expect(reducer(tilstand, { type: "tilbakeTilResultatet" })).toBe(tilstand);
+  });
+
+  it("FR-3: med tomt CV-felt og endret annonse gjelder regelen fra 2.7", () => {
+    const tilstand = tom([
+      { type: "cvFilByttet" },
+      { type: "annonseEndret", annonse: "Ny annonse" },
+    ]);
+
+    expect(kanGaaTilbake(tilstand)).toBe(false);
+    expect(reducer(tilstand, { type: "tilbakeTilResultatet" })).toBe(tilstand);
+  });
+
+  it("FR-3: uten kjøring vises ikke knappen", () => {
+    expect(kanGaaTilbake(startTilstand)).toBe(false);
   });
 });
 

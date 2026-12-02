@@ -18,6 +18,7 @@ import {
   visVerktoylinje,
 } from "@/components/GapAvhengigFane";
 import { FANENAVN_GAP, GapVerktoylinje } from "@/components/GapVerktoylinje";
+import { RESULTAT_ID } from "@/components/resultatId";
 import { Verktoylinje } from "@/components/Verktoylinje";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
@@ -55,7 +56,7 @@ import {
   type GenerertResultatdel,
 } from "@/lib/okt/tilstand";
 
-export const RESULTAT_ID = "resultat-overskrift";
+
 
 const KNAPP = "h-11 px-4 lg:h-9";
 const MENYVALG = "min-h-11 px-3 text-base";

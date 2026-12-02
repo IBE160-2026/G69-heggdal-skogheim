@@ -669,10 +669,25 @@ export function reducer(
     case "endreCvTrykket":
       if (!tilstand.innhold.kjoring) return tilstand;
       return { ...tilstand, visning: "forberedelse" };
-    // FR-3: tilbake uten ny kjøring, bare når teksten er uendret.
-    case "tilbakeTilResultatet":
-      if (!erUendret(tilstand)) return tilstand;
-      return { ...tilstand, visning: "resultat" };
+    // FR-3: tilbake uten ny kjøring, når teksten er uendret. Er CV-feltet tomt (for
+    // eksempel etter *Bytt fil* eller en mislykket innlesing) og annonsen uendret, settes
+    // CV-teksten fra kjøringen inn igjen (R6 i retro epic 2, Sondre 2026-12-02).
+    case "tilbakeTilResultatet": {
+      if (erUendret(tilstand)) return { ...tilstand, visning: "resultat" };
+      const { kjoring } = tilstand.innhold;
+      if (!kjoring || !harTomtCvFelt(tilstand)) return tilstand;
+      // Filnavnet og demovarselet gjaldt teksten som ble fjernet.
+      return {
+        ...tilstand,
+        innhold: {
+          ...tilstand.innhold,
+          utkast: { ...tilstand.innhold.utkast, cvTekst: kjoring.cvTekst },
+          cvFil: null,
+          demoVarsel: null,
+        },
+        visning: "resultat",
+      };
+    }
     // FR-21, AD-6: alt innhold tømmes, og requesten som går, avbrytes av OktProvider.
     // Avkrysningen gjelder resten av økten. `gapVersjon` og `kjoringTeller` beholdes, så
     // versjonene og id-ene til kjøringene aldri gjentas (avvik fra AD-6, se
@@ -842,6 +857,24 @@ export function erUendret(tilstand: OktTilstand): boolean {
     utkast.annonse === kjoring.annonse &&
     !erLeser(tilstand)
   );
+}
+
+// R6: CV-feltet er tomt (for eksempel etter *Bytt fil* eller en mislykket innlesing),
+// ingen fil leses, og annonsen er den samme som i kjøringen.
+function harTomtCvFelt(tilstand: OktTilstand): boolean {
+  const { utkast, kjoring } = tilstand.innhold;
+  return (
+    kjoring !== null &&
+    utkast.cvTekst.trim() === "" &&
+    utkast.annonse === kjoring.annonse &&
+    !erLeser(tilstand)
+  );
+}
+
+// FR-3, R6: om *Tilbake til resultatet* vises. Uendret tekst, eller et tomt CV-felt med
+// uendret annonse. Annen endret tekst skjuler knappen (story 2.7).
+export function kanGaaTilbake(tilstand: OktTilstand): boolean {
+  return erUendret(tilstand) || harTomtCvFelt(tilstand);
 }
 
 // UX-DR18: fanene med redigeringer. En fane er redigert når `redigert !== null`, også
