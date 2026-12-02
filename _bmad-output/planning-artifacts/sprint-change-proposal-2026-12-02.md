@@ -2,7 +2,7 @@
 title: Sprint Change Proposal – CV-forbedringer for egen CV er av i v1 (kriteriet i 4.1 del B ikke bestått)
 date: 2026-12-02
 author: Kevin Heggdal (med Claude)
-status: forslag, venter på Kevins godkjenning og Sondres kontroll av vurderingen. Ingenting i punkt 4 er gjennomført
+status: godkjent av Kevin 2026-12-02, venter på Sondres kontroll av vurderingen, Logs og forbruket. Ingenting i punkt 4 er gjennomført
 trigger: Story 4.1 del B, måling 1–4 (vurdering-4-1-cv.md)
 mode: batch
 ---
@@ -256,4 +256,4 @@ En oppføring om correct-course i `.logs/kevin-heggdal/988-…-story-4-1-del-b.m
 
 - [ ] Sondre har kontrollert `vurdering-4-1-cv.md`.
 - [ ] Sondre har bekreftet *Logs* og forbruket for måling 4.
-- [ ] Kevin har godkjent endringsforslagene i punkt 4.
+- [x] Kevin har godkjent endringsforslagene i punkt 4, også at det ikke opprettes en ny story (2026-12-02). De gjennomføres først når de to punktene over er bekreftet.
