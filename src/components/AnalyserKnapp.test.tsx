@@ -388,6 +388,26 @@ describe("AnalyserKnapp etter Endre CV-tekst", () => {
     expect(screen.queryByText(ENDRET_TEKST)).toBeNull();
   });
 
+  it("FR-3 (R6): med tomt CV-felt vises Tilbake til resultatet, og teksten fra kjøringen settes inn igjen", async () => {
+    await apneEksempelet();
+    await gi(Response.json(svar));
+    endreCv();
+    const felt = screen.getByLabelText("CV-tekst") as HTMLTextAreaElement;
+    const original = felt.value;
+
+    fireEvent.change(felt, { target: { value: "" } });
+    expect(tilbake()).not.toBeNull();
+    expect(screen.queryByText(ENDRET_TEKST)).toBeNull();
+
+    fireEvent.click(tilbake()!);
+    expect(document.activeElement?.id).toBe("resultat-overskrift");
+
+    endreCv();
+    expect((screen.getByLabelText("CV-tekst") as HTMLTextAreaElement).value).toBe(
+      original,
+    );
+  });
+
   it("FR-3: endret annonse skjuler Tilbake til resultatet", async () => {
     await apneEksempelet();
     await gi(Response.json(svar));
