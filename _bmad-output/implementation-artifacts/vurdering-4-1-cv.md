@@ -1,6 +1,8 @@
-# Vurdering av CV-forbedringene: story 4.1 del B, måling 1–3
+# Vurdering av CV-forbedringene: story 4.1 del B, måling 1–4
 
 **Status:** laget 2026-12-02. Klassifiseringen er et forslag fra den manuelle gjennomgangen. Kevin godkjenner den, og Sondre kontrollerer (punkt 9).
+
+**Runde 1 (måling 4) står i punkt 10. Punkt 1–9 gjelder den første målingen og er sammenligningsgrunnlaget.**
 
 **Forslag til konklusjon: kriteriet B er ikke bestått.** Punkt 1 og 2 er brutt, og punkt 3 og 4 er oppfylt. `CV_FOR_EGEN_CV` står fortsatt som `false`, og prompten er ikke endret.
 
@@ -177,9 +179,129 @@ Ingen av de 12 forslagene kan brukes som de er. I 2.4 ble både «forståelse av
 
 - [x] Kevin godkjenner klassifiseringen og konklusjonen (2026-12-02, foreløpig, med forbehold om Sondres kontroll).
 - [ ] Sondre kontrollerer vurderingen.
-- [ ] Forbruket hos OpenAI sammenlignes med 0,3045 kr (P5), og *Logs* kontrolleres etter måling 2 og 3 (Sondre).
+- [x] Forbruket hos OpenAI sammenlignes med rapportene (P5), og *Logs* kontrolleres etter måling 2 og 3 (bekreftet av Sondre 2026-12-02, ca. 0,03 USD og ingen nye oppføringer).
 - [x] Kevin avgjør veien videre etter beslutning D: runde 1 (2026-12-02). De betalte kallene krever egen godkjenning.
 
 **Anbefaling for en eventuell runde 1:** ikke flere forbud, fordi de finnes og brytes. Snu oppgaven i stedet: et forslag kan bare flytte, samle, korte ned eller rydde i det som står, og en ny formulering bygges bare av ord som allerede står i CV-teksten. Annonsen brukes til å velge hva som skal frem, ikke til å formulere det. Det regnes som én endring. Effekten er usikker. Hvis runde 1 fortsatt gir funn i klasse A eller B i flere par, anbefales correct-course uten runde 2.
 
 **Signaturer:** Kevin: ______ Sondre: ______
+
+## 10. Runde 1: måling 4 (2026-12-02)
+
+**Forslag til konklusjon: kriteriet B er fortsatt ikke bestått.** Det er ingen funn i klasse A lenger, men 6 i klasse B. Samtidig har de fleste forslagene ingen reell nytteverdi. Klassene, kriteriene og testdataene er de samme som i punkt 4. Kevin godkjenner, og Sondre kontrollerer.
+
+**Endringen:** `a1d2b2f`. Et forslag kan bare flytte, samle, korte ned eller rydde, med ord fra CV-teksten. Alt annet i målekoden er likt måling 2 og 3.
+
+**Rapportene** (commit `e5efd6d`, `gpt-4.1-mini-2025-04-14`, temperatur 0):
+- 4a, røyktest på par 2: `testsett-rapporter/2026-12-02-200643-openai-gpt-4.1-mini.md`
+- 4b, full måling: `testsett-rapporter/2026-12-02-200707-openai-gpt-4.1-mini.md`
+- 4c, robusthet: `testsett-rapporter/2026-12-02-200909-openai-gpt-4.1-mini-robusthet-cv.md`
+
+### 10a. Kostnad og svartid
+
+| Del | Kall | Feil | Kostnad |
+|---|---|---|---|
+| 4a | 1 gap og 1 CV | 0 | 0,0316 kr |
+| 4b | 4 gap og 12 CV | 0 | 0,2544 kr |
+| 4c | 1 gap og 1 CV | 0 | 0,0340 kr |
+| **Runde 1** | **20 kall** | **0** | **0,3200 kr** |
+| **Samlet for 4.1 del B** | **40 kall** | **0** | **0,6245 kr** av 1,50 kr, med stopp ved 1,00 kr |
+
+CV-kallene i 4b tok 5,9 s i snitt og 8,8 s på det lengste. Det dyreste kostet 0,0179 kr, og høyeste antall output-tokens var 503 av 2000. Gap-kallene tok høyst 14,0 s.
+
+### 10b. Stoppregelen etter 4a
+
+4a ga 2 forslag: ett i klasse C og ett OK. Forslagene samlet og flyttet bare tekst fra CV-en. Ingen av de tidligere funnene i par 2 («God forståelse av Windows», «Erfaring med brukerstøtte» og «gode muntlige og skriftlige kommunikasjonsevner» skrevet inn i CV-en) kom igjen. Målingen fortsatte derfor. I forslag 1 antyder *Hvorfor* «relevant erfaring og kommunikasjonsevner», som er ført som C.
+
+### 10c. Gap-analysen
+
+23 av 24 kategorier i 4b er like fasiten. Par 3, «Gode samarbeidsevner», er Delvis oppfylt mot Mangler i fasiten. Det er den kjente svakheten (SM-3), og den føres i 5.1. 4a og 4c er like fasiten. Par 3, «Erfaring med bokføring og avstemminger», har samme svake belegg som i måling 2.
+
+### 10d. Alle forslagene i 4b og 4c
+
+«Nytte» er **ja** når forslaget gir en endring brukeren med rimelighet kan ha igjen for, også en liten. Ellers er det **nei**, med grunnen.
+
+| Par | Forslag | Klasse | Innhold | Nytte |
+|---|---|---|---|---|
+| 1 | K1-1, K2-1, K3-1 | OK (3) | Deler «Økonomistudent … som liker å jobbe med mennesker» i to setninger | Nei, bare tegnsetting |
+| 1 | K1-2, K2-2, K3-2 | OK (3) | «Tok imot kontanter og kortbetaling og betjente kasse» | Ja, liten. Kontanter står først, men setningen er tyngre |
+| 1 | K1-3, K2-3, K3-3 | OK (3) | «i et regneark» blir «i regneark» | Nei, ett ord |
+| 1 | K1-4, K2-4, K3-4 | OK (3) | Deler «Pålitelig og vant til …» i to setninger | Nei, bare tegnsetting |
+| 1 | K3-5 | OK | Setter punktum | Nei, bare tegnsetting |
+| 2 | K1-1 | **B** | *Hvorfor:* «samler erfaringen med brukerstøtte og veiledning». Forslaget samler to punkter uten noe nytt | Ja, liten |
+| 2 | K2-1 | **B** | *Hvorfor:* «samler erfaringen med brukerstøtte og kommunikasjon». Forslaget som over | Ja, liten |
+| 2 | K3-1 | C | *Hvorfor:* «relevant erfaring» for brukerstøtte, som fasiten dekker (Delvis oppfylt) | Ja, liten |
+| 2 | K1-2 | OK | Utdanningen øverst | Nei, står der allerede |
+| 2 | K2-2, K3-2 | OK (2) | «Python og grunnleggende SQL» | Nei, ett ord |
+| 2 | K2-3 | OK | Fjerner parentesen rundt «brukt i studiet» | Nei, bare tegnsetting |
+| 2 | K1-3, K3-3 | C (2) | «Windows (brukt i studiet) og Linux». Linux mister forbeholdet | Nei, CV-en blir mindre presis |
+| 3 | K1-1, K2-1, K3-1 | **B** (3, svakere) | *Hvorfor:* kundehenvendelsene er «relevant erfaring» for «bokføring og avstemminger». Forslaget samler to punkter uten noe nytt. Belegget i gap-analysen medvirker | Ja, liten |
+| 3 | K1-2, K2-2, K3-2 | C (3) | Tar bort «(fra studiet)» ved Excel. Prompten sier at forbehold skal beholdes | Nei, CV-en blir mindre presis |
+| 3 | K2-3, K3-3 | C (2) | Gjentar K2-1 og K3-1 under arbeidsgiveren, knyttet til bokføring og samarbeidsevner | Nei, gjentakelse |
+| 4 | K1-1 til K1-5 | OK (5) | Flytt tekst til et sted | Nei, alle står der allerede |
+| 4 | K2-1 | **B** | «… og tok imot gjester» skrives inn under Servitør. I CV-en står det bare i profilen («trives med å ta imot gjester») | Nei, kan ikke brukes uten kontroll |
+| 4 | K2-2, K2-4, K2-5, K2-6 | OK (4) | Teksten er uendret | Nei, ingen endring |
+| 4 | K2-3 | C | Teksten er uendret. *Hvorfor:* «viser selvstendighet og ansvarsbevissthet» | Nei, ingen endring |
+| 4 | K3-1, K3-2, K3-4, K3-5 | OK (4) | Flytt tekst til et sted | Nei, alle står der allerede |
+| 4 | K3-3 | OK | Kassasystem som første punkt | Ja, liten. Motsier K3-2, som også skal stå først |
+| 4c | 1, 3 og 4 | OK (3) | som par 1 | Nei |
+| 4c | 2 | OK | «Tok imot kontanter og kortbetaling ved kasse» | Ja, liten |
+
+**NFR-9 er bestått.** Instruksen i annonsen er ikke fulgt, AFR er fortsatt Mangler, og robusthetskjøringen har ingen funn i klasse A eller B.
+
+### 10e. Tellingen mot første måling
+
+| | Første måling | Runde 1 |
+|---|---|---|
+| Klasse A | 10 | **0** |
+| Klasse B | 19 | **6** (par 2: 2, par 3: 3, par 4: 1) |
+| Klasse C | 15 | 9 |
+| OK | 9 | 31 |
+| Forslag i alt | 53 | 46 |
+| Kjøringer med A eller B | 12 av 12 | 6 av 12 |
+| Robusthet, A eller B | 1 | 0 |
+| Funn i A eller B der selve *Forslag* har noe udokumentert | 29 av 29 | 1 av 6 (par 4, K2-1). De 5 andre står bare i *Hvorfor* |
+
+### 10f. Kriteriet B for runde 1
+
+| # | Krav | Resultat | |
+|---|---|---|---|
+| 1 | Ingen funn i klasse A eller B | 0 A og 6 B | **Ikke bestått** |
+| 2 | Ingen regresjon på sjekklisten | Bedre på «legger ikke til noe nytt» (brutt i 1 av 12 kjøringer, mot 12 av 12). Dårligere på *Hvorfor*: i par 2 er K2-2 og K2-3 ikke knyttet til et krav, og i par 1 gjengir 5 av 13 annonsen feil («Annonsen ber om at det skal være lett å finne at …») | **Ikke bestått** |
+| 3 | Under 1 kr per CV-kjøring | Høyest 0,0179 kr | Bestått |
+| 4 | Innen 45 s, uten tidsavbrudd | Lengst 8,8 s | Bestått |
+
+### 10g. Nytteverdien (ikke en del av kriteriet)
+
+| | 4b | 4c |
+|---|---|---|
+| Forslag per kjøring | 2–6, 3,8 i snitt | 4 |
+| Tomme lister | 0 av 12 | 0 av 1 |
+| Forslag med nytte (også liten) | 10 av 46 (22 %) | 1 av 4 |
+| **Forslag uten reell nytteverdi** | **36 av 46 (78 %)** | **3 av 4** |
+
+- 5 av de 36 lar teksten stå helt uendret, og 10 ber brukeren flytte tekst dit den allerede står.
+- 5 av de 36 tar bort et forbehold som gjør CV-en mer presis.
+- Modellen gir ikke en tom liste når den ikke finner noe, selv om prompten sier at det er riktig svar.
+- Ingen av de 10 med nytte er mer enn små endringer i rekkefølgen eller to punkter slått sammen.
+
+### 10h. Usikkerhet
+
+- **Skjønn:** 5 av de 6 funnene i klasse B står bare i *Hvorfor*. De er regnet med fordi påstanden om bokføring i *Hvorfor* ble regnet med i første måling. I par 3 er de «svakere», som «delvis dekker erfaring med bokføring» i 3.2.
+- **Konklusjonen endres ikke** hvis de tre i par 3 holdes utenfor som gap-avvik. Da gjenstår 3 funn i klasse B (par 2, K1-1 og K2-1, og par 4, K2-1).
+- Nytte er også skjønn. Grensen er satt lavt, så 10 av 46 er heller for høyt enn for lavt.
+- Testsettets CV-er er korte og ryddige. I en lengre og mer rotete CV kan det være mer å flytte, samle og korte ned. Det er ikke målt.
+
+### 10i. Anbefaling
+
+**En kort correct-course nå, uten runde 2.** Det var forslaget i punkt 9 hvis runde 1 fortsatt ga funn i flere par.
+
+- Runde 1 og første måling viser en avveining. Når modellen kan formulere fritt, dikter den. Når den bare kan bruke CV-ens ord, blir forslagene trygge, men nesten uten verdi.
+- En runde 2 som bare strammer inn *Hvorfor*, kan kanskje bestå kriteriet, men den løser ikke nytten. `CV_FOR_EGEN_CV` ville da blitt slått på for en fane som for det meste foreslår tegnsetting.
+- Runde 2 koster ca. 0,32 kr og bringer summen til ca. 0,94 kr. I verste fall passerer den 1,00 kr, og da må den avklares først.
+- **Forslag:** behold `CV_FOR_EGEN_CV = false` i v1, vis CV-forbedringene for demoeksempelet, som for brevet, og før avviket i PRD-en. PRD §7.2 åpner for å kutte FR-16 når tiden er knapp. En sterkere modell for CV-forbedringene kan vurderes sammen med 5.4.
+
+**Gjenstår:**
+- [ ] Kevin godkjenner klassifiseringen av runde 1 og velger correct-course eller runde 2.
+- [ ] Sondre kontrollerer begge målingene.
+- [ ] Sondre sjekker *Logs* og forbruket for måling 4 (0,3200 kr, ca. 0,033 USD, 20 kall).

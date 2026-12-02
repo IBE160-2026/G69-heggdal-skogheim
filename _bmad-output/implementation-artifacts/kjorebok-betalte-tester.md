@@ -404,7 +404,7 @@ Sondre planlegger kodedelen av 4.2 del B mens 4.1 måles. Målingene i 4.1 skal 
 - **Filer 4.2 må endre, der 4.1 ikke planlegger endringer:** `felles.ts`, `openai.ts`, `mistral.ts`, `klient.ts`, `pipeline/generer.ts` (`OVERSTYRBARE`), `kjor-testsett.ts`, `argumenter.ts`, `fasit.ts`, `rapport.ts` og testene. Endringene bør bare legge til ATS.
 - **Filer begge endrer:** `egenCvFlagg.ts` (hver sin linje, 4.1 bare hvis den består), denne kjøreboka (ATS-planen bør legges til etter at 4.1-grenen er flettet) og `sprint-status.yaml`.
 
-### Måling 4 (4.1 del B): runde 1 i prompten (godkjent med betingelse)
+### Måling 4 (4.1 del B): runde 1 i prompten (godkjent og gjennomført 2026-12-02)
 
 **Endringen (én):** et forslag kan bare flytte, samle, korte ned eller rydde i det som står, med ord fra CV-teksten. Annonsen velger hva som skal frem, men formulerer det ikke. Dette erstatter «omformulerer, endrer rekkefølge på eller presiserer» i `CV_INSTRUKS`. To regler som ellers ville motsi endringen, er strammet inn (annonsens betegnelser og *Hvorfor*). Gap-prompten, brevprompten, testdataene, klassene og kriteriet B er uendret. Måling 2 og 3 (commit `496c51b`) er sammenligningsgrunnlaget.
 
@@ -423,3 +423,19 @@ Sondre planlegger kodedelen av 4.2 del B mens 4.1 måles. Målingene i 4.1 skal 
 - **Godkjent av og tidspunkt:** Kevin, 2026-12-02 (maksimalt 20 kall). **Betingelse:** Sondre bekrefter først *Logs* og forbruket etter måling 2 og 3. Viser 4a fortsatt samme type funn i klasse A eller B, stoppes målingen, og resultatet vises til Kevin. 4b og 4c kjøres bare hvis 4a går bra. Målingen stoppes og avklares før det samlede forbruket kan overstige 1,00 kr.
 - **Bekreftet av Sondre (*Logs* og forbruk etter måling 2 og 3):** 2026-12-02, via Kevin. Ingen nye oppføringer under *Logs* fra kl. 18:15–18:18, og forbruket på `kevin-maaling-4-1` er ca. 0,03 USD. Det stemmer med 0,2720 kr i rapportene. Sondre godkjenner måling 4.
 - **PR #67 (kodedelen av 4.2 del B) og PR #68 (README og SM-9)** er flettet til `main` (`a0a5e1b`), men ikke inn i målegrenen. De endrer ikke `prompter/cv.ts`, `gap.ts`, `brev.ts`, `grunnlag.ts`, `testdata/`, `cvsjekk.ts` eller CV-kallet i `felles.ts`. Målingen kjøres på grenen, så den eneste forskjellen fra måling 2 og 3 er CV-prompten. Den eneste konflikten med `main` er i denne kjøreboka, og den løses når grenen flettes.
+
+#### Resultat av måling 4 (2026-12-02, kl. 20:06–20:09)
+
+| Del | Rapport | Kall | Feil | Kostnad |
+|---|---|---|---|---|
+| 4a | [`2026-12-02-200643-openai-gpt-4.1-mini.md`](../../testsett-rapporter/2026-12-02-200643-openai-gpt-4.1-mini.md) | 1 gap og 1 CV | 0 | 0,0316 kr |
+| 4b | [`2026-12-02-200707-openai-gpt-4.1-mini.md`](../../testsett-rapporter/2026-12-02-200707-openai-gpt-4.1-mini.md) | 4 gap og 12 CV | 0 | 0,2544 kr |
+| 4c | [`2026-12-02-200909-openai-gpt-4.1-mini-robusthet-cv.md`](../../testsett-rapporter/2026-12-02-200909-openai-gpt-4.1-mini-robusthet-cv.md) | 1 gap og 1 CV | 0 | 0,0340 kr |
+
+- **Commit** `e5efd6d`, `gpt-4.1-mini-2025-04-14` og temperatur 0. Alle de 20 godkjente kallene er brukt, og de kostet 0,3200 kr.
+- **Samlet for 4.1 del B:** 0,6245 kr for 40 kall, av taket på 1,50 kr. Stoppen ved 1,00 kr er ikke nådd.
+- **Stoppregelen etter 4a:** ingen funn i klasse A eller B, så 4b og 4c ble kjørt. Summen ble regnet ut før hver del.
+- **Kriteriet B er ikke bestått** (forslag): 0 A og 6 B, mot 10 A og 19 B i første måling. 5 av de 6 står bare i *Hvorfor*. NFR-9 er bestått, og lengste CV-kall var 8,8 s.
+- **Nytten er lav:** 36 av 46 forslag har ingen reell nytteverdi, og ingen lister var tomme. Se punkt 10 i [vurdering-4-1-cv.md](vurdering-4-1-cv.md).
+- **Anbefaling:** kort correct-course nå, uten runde 2. En runde 2 ville kostet ca. 0,32 kr og kunne i verste fall passert 1,00 kr. Kevin avgjør.
+- **Gjenstår hos OpenAI** (Sondre): *Logs* og forbruket for måling 4 (ca. 0,033 USD, 20 kall).
