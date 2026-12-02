@@ -2,7 +2,12 @@ import { readFileSync } from "node:fs";
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { MAKS_UTDATA_TOKENS, MAKS_UTDATA_TOKENS_BREV, TEMPERATUR } from "@/lib/llm/felles";
+import {
+  MAKS_UTDATA_TOKENS,
+  MAKS_UTDATA_TOKENS_ATS,
+  MAKS_UTDATA_TOKENS_BREV,
+  TEMPERATUR,
+} from "@/lib/llm/felles";
 import type { LlmKlient } from "@/lib/llm/klient";
 import { nullstill } from "@/lib/pipeline/grense";
 
@@ -389,6 +394,196 @@ describe("lagRapport med --del brev", () => {
   });
 });
 
+describe("lagRapport med --del ats (del B av story 4.2)", () => {
+  function atsData(): RapportData {
+    const d = data();
+    d.meta.del = "ats";
+    d.meta.ganger = 2;
+    d.par[0].kjoringer.pop();
+    d.par[0].ats = [
+      {
+        nr: 1,
+        status: 200,
+        feilkode: null,
+        inputTokens: 3000,
+        outputTokens: MAKS_UTDATA_TOKENS_ATS,
+        modellversjon: "gpt-5-mini-2025-08-07",
+        varighetMs: 2000,
+        forslagFraModellen: 4,
+        forslag: {
+          forslag: [
+            {
+              type: "overskrift",
+              gjelder: "UTDANNING",
+              nokkelord: null,
+              forslag: "Endre overskriften «UTDANNING» til «Utdanning».",
+              hvorfor: "Annonsen ber om IT-utdanning.",
+            },
+            {
+              type: "nokkelord",
+              gjelder: "Windows",
+              nokkelord: "Windows",
+              forslag: "Bruk ordet «Windows» i ferdighetene.",
+              hvorfor: "Annonsen ber om ITIL. Et ATS ser etter det.",
+            },
+          ],
+          fjernetForslag: 1,
+        },
+      },
+      {
+        nr: 2,
+        status: 502,
+        feilkode: "ugyldig_svar",
+        inputTokens: 3000,
+        outputTokens: 50,
+        modellversjon: "gpt-5-mini-2025-08-07",
+        varighetMs: 1500,
+        forslagFraModellen: null,
+        forslag: null,
+      },
+    ];
+    return d;
+  }
+
+  const rapport = lagRapport(atsData());
+
+  it("SM-1: toppteksten viser delen, ATS-kjøringer per par og taket for ATS", () => {
+    expect(rapport).toContain(
+      "- **Del:** ats (én gap-analyse per par og ATS-forslagene 2 ganger på det samme grunnlaget)",
+    );
+    expect(rapport).toContain("- **ATS-kjøringer per par:** 2");
+    expect(rapport).not.toContain("- **Kjøringer per par:**");
+    expect(rapport).toContain(`- **Tak for output-tokens (ATS):** ${MAKS_UTDATA_TOKENS_ATS}`);
+    expect(rapport).toContain(
+      "- **Modellversjon fra leverandøren:** gpt-5-mini-2025-08-07 (3 kjøringer)\n",
+    );
+  });
+
+  it("FR-17, SM-2: forslagene står med type, nøkkelord, rå og fjernede forslag", () => {
+    expect(rapport).toContain(
+      `- **Tokens:** 3000 inn, ${MAKS_UTDATA_TOKENS_ATS} ut (nådde taket for output-tokens)`,
+    );
+    expect(rapport).toContain(
+      "- **Forslag fra modellen:** 4, **vist:** 2, **fjernet (fjernetForslag):** 1, **like som ble slått sammen:** 1",
+    );
+    expect(rapport).toContain("1. **Type:** overskrift, **Gjelder:** «UTDANNING»\n   - **Forslag:**");
+    expect(rapport).toContain(
+      "2. **Type:** nokkelord, **Gjelder:** «Windows»\n   - **Nøkkelord:** Windows\n",
+    );
+    // Uten CV-teksten er indikatorene ukjente, ikke «ingen».
+    expect(rapport).toContain(
+      "- **Indikatorer for manuell vurdering (ikke bevis):** ukjent (CV-teksten mangler)",
+    );
+    expect(rapport).toContain("- **Indikatorer per kjøring (ikke bevis):** ukjent\n");
+  });
+
+  it("SM-2: hver kjøring har sjekklisten med Gjennomgående og ATS-punktene, og paret har ikke gap-sjekklisten", () => {
+    const ats1 = rapport.slice(rapport.indexOf("**Sjekkliste for ATS-forslag 1**"));
+    expect(ats1).toContain("- [ ] Ingen av de **forbudte påstandene** i `fasit.md` forekommer.");
+    expect(ats1).toContain("- [ ] ATS-forslagene er konkrete");
+    expect(ats1).toContain("For par 3 betyr det verken «Tripletex» eller «Visma» (FR-17).");
+    expect(rapport).not.toContain("**Gap-analyse**");
+    expect(rapport).not.toContain("### CV-forbedringer");
+  });
+
+  it("FR-17, SM-2: indikatorene vises per forslag og i oppsummeringen", () => {
+    const d = atsData();
+    d.par[0].cvTekst = "JONAS EKSEMPELSEN\nUTDANNING\nBachelor i IT\nWindows";
+    d.par[0].annonse = "Vi søker IT-brukerstøtte med IT-utdanning og ITIL.";
+    const r = lagRapport(d);
+
+    // ITIL har kravIndeks null og står ikke i CV-en. «Hvorfor» har to setninger.
+    expect(r).toContain(
+      "   - **Indikatorer:** 2\n     - Nøkkelord til Mangler eller uten krav: ITIL\n     - «Hvorfor» har 2 setninger\n",
+    );
+    expect(r).toContain("- **Indikatorer for manuell vurdering (ikke bevis):** 2\n");
+    expect(r).toContain("- **Indikatorer per kjøring (ikke bevis):** 2\n");
+    // Bare par 3 har forbudte ord.
+    expect(r).not.toContain("Forbudte ord for paret");
+  });
+
+  it("FR-17: for par 3 står Tripletex og Visma som forbudte ord, og treff telles", () => {
+    const d = atsData();
+    d.par[0].navn = "par-3-regnskap";
+    d.par[0].cvTekst = "UTDANNING\nWindows";
+    d.par[0].ats![0].forslag!.forslag[0].hvorfor = "Annonsen nevner Tripletex.";
+    const r = lagRapport(d);
+
+    expect(r).toContain("Ord som aldri skal stå i ATS-forslagene for paret (FR-17): Tripletex, Visma.");
+    expect(r).toContain("     - Forbudte ord for paret: Tripletex\n");
+    expect(r).toContain("- **Forbudte ord for paret per kjøring:** 1\n");
+  });
+
+  it("SM-8: Oppsummering for ATS-forslagene og Totalt med gap og ATS hver for seg", () => {
+    const oppsummering = rapport.slice(rapport.indexOf("### Oppsummering for ATS-forslagene"));
+    expect(oppsummering).toContain("- **Kjøringer:** 2, **feil:** 1 (kjøring 2: ugyldig_svar)");
+    // (0,0475 + 0,0085) / 2 = 0,028
+    expect(oppsummering).toContain("- **Gjennomsnittlig kostnad:** 0,0280 kr\n");
+    expect(oppsummering).toContain("- **Forslag per kjøring (vist):** 2\n");
+    expect(oppsummering).toContain("- **Fjernede forslag per kjøring:** 1\n");
+    expect(rapport).toContain("- **Kjøringer:** 1 gap og 2 ATS, **feil:** 0 gap og 1 ATS");
+    expect(rapport).toContain("- **Kostnad for ATS-forslagene:** 0,0560 kr");
+    expect(rapport).toContain("- **Samlet kostnad (gap og ATS):** 0,0710 kr");
+    expect(rapport).toContain("- **Gjennomsnittlig kostnad per ATS-kjøring:** 0,0280 kr");
+    expect(rapport).toContain("- **Høyeste kostnad for én ATS-kjøring:** 0,0475 kr");
+    expect(rapport).toContain("- **Lengste varighet for ATS:** 2000 ms, **llm_tidsavbrudd:** 0");
+    expect(rapport).toContain(
+      `- **Høyeste output-tokens for ATS:** ${MAKS_UTDATA_TOKENS_ATS} (taket er ${MAKS_UTDATA_TOKENS_ATS})`,
+    );
+  });
+
+  it("FR-17: en vellykket kjøring der alle forslagene ble fjernet, viser «Ingen forslag.» og sjekklisten", () => {
+    const d = atsData();
+    d.par[0].ats = [
+      {
+        ...d.par[0].ats![0],
+        forslagFraModellen: 3,
+        forslag: { forslag: [], fjernetForslag: 3 },
+      },
+    ];
+    const r = lagRapport(d);
+
+    expect(r).toContain(
+      "- **Forslag fra modellen:** 3, **vist:** 0, **fjernet (fjernetForslag):** 3, **like som ble slått sammen:** 0",
+    );
+    expect(r).toContain(
+      "**Forslagene**\n\nIngen forslag.\n\n**Sjekkliste for ATS-forslag 1**\n\n- [ ] Ingen av de **forbudte påstandene**",
+    );
+    expect(r).toContain("- [ ] ATS-forslagene er konkrete");
+  });
+
+  it("FR-17: for par 3 står linjen om forbudte ord også uten CV-teksten", () => {
+    const d = atsData();
+    d.par[0].navn = "par-3-regnskap";
+    d.par[0].ats![0].forslag!.forslag[0].hvorfor = "Annonsen nevner Visma.";
+    const r = lagRapport(d);
+
+    expect(r).toContain("- **Indikatorer per kjøring (ikke bevis):** ukjent\n");
+    expect(r).toContain("   - Forbudte ord for paret: Visma\n");
+    expect(r).toContain("- **Forbudte ord for paret per kjøring:** 1\n");
+  });
+
+  it("SM-8: kjøringer over grensene i kriteriet flagges", () => {
+    const d = atsData();
+    d.meta.prisUt = 500;
+    Object.assign(d.par[0].ats![0], { forslagFraModellen: 7, varighetMs: 45_001 });
+    const r = lagRapport(d);
+
+    // 3000 × 2,5 / 1e6 + 2000 × 500 / 1e6 = 1,0075 kr.
+    expect(r).toContain(
+      "- **Flagg mot kriteriet:** 7 forslag fra modellen, over høyst 6 i prompten; kostnaden er ikke under 1 kr; varigheten er over 45 s\n",
+    );
+    expect(rapport).toContain("- **Flagg mot kriteriet:** ingen\n");
+  });
+
+  it("SM-1: uten gap-analyse står det at ingen ATS-forslag ble laget", () => {
+    const d = atsData();
+    Object.assign(d.par[0].kjoringer[0], { status: 504, feilkode: "llm_tidsavbrudd", analyse: null });
+    d.par[0].ats = [];
+    expect(lagRapport(d)).toContain("Gap-analysen feilet, så ingen ATS-forslag ble laget for paret.");
+  });
+});
+
 describe("rapporten og hemmeligheter", () => {
   beforeEach(() => {
     vi.spyOn(console, "log").mockImplementation(() => {});
@@ -414,6 +609,9 @@ describe("rapporten og hemmeligheter", () => {
       skrivSoknadsbrev: ikkeBrev,
       foreslaCvForbedringer: async (): Promise<never> => {
         throw new Error("CV-forbedringene skal bare lages med --del cv.");
+      },
+      foreslaAts: async (): Promise<never> => {
+        throw new Error("ATS-forslagene skal bare lages med --del ats.");
       },
       analyseGap: async () => ({ svar: null, inputTokens: 10, outputTokens: 1 }),
     };

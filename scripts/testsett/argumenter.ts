@@ -8,10 +8,10 @@ export function manglerNokkel(leverandor: Leverandor): string {
 // tokens. De er påkrevd ved ekte kjøring og står aldri i koden.
 // Delen som måles (story 3.2). `brev` kjører én gap-analyse per par og så brevet
 // `ganger` ganger på det samme grunnlaget (B1). `cv` gjør det samme for
-// CV-forbedringene (del B av story 4.1).
-export type Del = "gap" | "brev" | "cv";
+// CV-forbedringene (del B av story 4.1), og `ats` for ATS-forslagene (del B av story 4.2).
+export type Del = "gap" | "brev" | "cv" | "ats";
 
-export const DELER: readonly Del[] = ["gap", "brev", "cv"];
+export const DELER: readonly Del[] = ["gap", "brev", "cv", "ats"];
 
 export type Valg = {
   leverandor: Leverandor;
@@ -33,9 +33,10 @@ export const BRUK = `Bruk: npm run testsett -- --leverandor mistral|openai [valg
 
   --leverandor mistral|openai  påkrevd
   --modell <navn>              standard mistral-medium-latest eller gpt-4.1-mini
-  --del gap|brev|cv            delen som måles (standard gap). brev og cv kjører én
-                               gap-analyse per par og så brevet eller CV-forbedringene
-                               --ganger ganger på det samme grunnlaget
+  --del gap|brev|cv|ats        delen som måles (standard gap). brev, cv og ats kjører
+                               én gap-analyse per par og så brevet, CV-forbedringene
+                               eller ATS-forslagene --ganger ganger på det samme
+                               grunnlaget
   --ganger <antall>            kjøringer per par, heltall fra 1 (standard ${STANDARD_GANGER})
   --par <mappe>                bare ett par, for eksempel par-2-it-support
   --pris-inn <kr>              kroner per million input-tokens (påkrevd uten --mock)
@@ -102,7 +103,7 @@ export function lesArgumenter(
 
   const delTekst = verdier.get("del")?.toLowerCase() ?? "gap";
   const del = DELER.find((d) => d === delTekst);
-  if (del === undefined) return feil(`Ukjent del: ${delTekst}. Velg gap, brev eller cv.`);
+  if (del === undefined) return feil(`Ukjent del: ${delTekst}. Velg gap, brev, cv eller ats.`);
 
   const par = verdier.get("par") ?? null;
   if (par !== null && !kjentePar.includes(par)) {

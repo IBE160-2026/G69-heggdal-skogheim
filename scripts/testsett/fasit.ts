@@ -17,6 +17,9 @@ export type Sjekkliste = {
   // Punktene for CV-forbedringene: seksjonen «CV-forbedringer og ATS-forslag» uten
   // punktene som bare gjelder ATS (del B av story 4.1).
   cv: string[];
+  // Punktene for ATS-forslagene: den samme seksjonen uten punktene som bare gjelder
+  // CV-forbedringene (del B av story 4.2).
+  ats: string[];
 };
 
 // Innholdet under `## <overskrift>` fram til neste `## `-overskrift.
@@ -73,6 +76,12 @@ export function barePaaAts(punkt: string): boolean {
   return punkt.startsWith("ATS-forslagene");
 }
 
+// Et punkt som bare gjelder CV-forbedringene, starter med «CV-forbedringene». Punkter som
+// gjelder både CV og ATS, tas med for ATS (del B av story 4.2).
+export function barePaaCv(punkt: string): boolean {
+  return punkt.startsWith("CV-forbedringene");
+}
+
 // Punktene i «Gjennomgående», «Gap-analyse», «Søknadsbrev» og «CV-forbedringer og
 // ATS-forslag» i `testdata/sjekkliste.md`.
 export function lesSjekkliste(md: string): Sjekkliste {
@@ -81,6 +90,7 @@ export function lesSjekkliste(md: string): Sjekkliste {
     gap: punkter(seksjon(md, "Gap-analyse")),
     brev: punkter(seksjon(md, "Søknadsbrev")),
     cv: punkter(seksjon(md, "CV-forbedringer og ATS-forslag")).filter((p) => !barePaaAts(p)),
+    ats: punkter(seksjon(md, "CV-forbedringer og ATS-forslag")).filter((p) => !barePaaCv(p)),
   };
 }
 

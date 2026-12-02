@@ -9,9 +9,11 @@ import {
 } from "ai";
 import { z } from "zod";
 
+import { atsType } from "@/lib/kontrakt/ats";
 import { kategori, nokkelordSvar } from "@/lib/kontrakt/gap";
 
 import type { BrevInndata, GapInndata, LlmSvar } from "./klient";
+import { ATS_INSTRUKS, atsBrukermelding } from "./prompter/ats";
 import { BREV_INSTRUKS, brevBrukermelding } from "./prompter/brev";
 import { CV_INSTRUKS, cvBrukermelding } from "./prompter/cv";
 import { GAP_INSTRUKS, gapBrukermelding } from "./prompter/gap";
@@ -43,6 +45,11 @@ export const MAKS_UTDATA_TOKENS_BREV = 2000;
 // felt er anslått til 600–1 000 tokens. Et svar som bruker hele taket, koster ca. 0,03 kr
 // for utdata med gpt-4.1-mini (15,50 kr per million tokens).
 export const MAKS_UTDATA_TOKENS_CV = 2000;
+
+// Del B av story 4.2: eget tak for ATS-forslagene, som for CV-forbedringene. Høyst 6
+// forslag med fire korte felt. Et svar som bruker hele taket, koster ca. 0,03 kr for
+// utdata med gpt-4.1-mini (15,50 kr per million tokens).
+export const MAKS_UTDATA_TOKENS_ATS = 2000;
 
 // Skjemaet modellen får. Strikt JSON-skjema krever at alle felt finnes, så
 // `forklaring` og `raad` er `nullable` her og blir gjort om til `undefined` før
@@ -215,9 +222,48 @@ export function foreslaCvForbedringerMed(
   });
 }
 
-// AD-3: prompten og kallet for ATS-forslagene kommer i del B av story 4.2. Til da kaster
-// den ekte adapteren. Pipelinen sender bare demoeksempelet videre for ATS-forslagene, og
-// det går til mock-adapteren, så denne nås ikke fra appen.
-export async function foreslaAtsIkkeBygget(): Promise<LlmSvar> {
-  throw new Error("ATS-forslag med språkmodellen kommer i del B av story 4.2.");
+// Skjemaet modellen får for ATS-forslagene, med samme felt som `atsSvar`. Strikt
+// JSON-skjema krever at alle felt finnes, så `nokkelord` er `nullable`. Grensene i
+// `atsSvar` sjekkes i pipelinen (AD-4), og «gjelder» og nøkkelordregelen kontrolleres der
+// (AD-14, FR-17).
+export const atsModellSkjema = z.object({
+  forslag: z.array(
+    z.object({
+      type: atsType,
+      gjelder: z.string(),
+      nokkelord: z.string().nullable(),
+      forslag: z.string(),
+      hvorfor: z.string(),
+    }),
+  ),
+});
+
+// AD-3, del B av story 4.2: ATS-forslagene for begge adapterne, med samme kallmønster,
+// temperatur og feilhåndtering som CV-forbedringene, og eget tak på utdata. Grunnlaget er
+// gap-analysen etter `kontrollerKrav` i pipelinen.
+export function foreslaAtsMed(
+  model: LanguageModel,
+  providerOptions: ProviderOptions,
+  { cvTekst, annonse, gap, signal }: BrevInndata,
+): Promise<LlmSvar> {
+  return medSvarfeil(signal, async () => {
+    const resultat = await generateText({
+      model,
+      instructions: ATS_INSTRUKS,
+      prompt: atsBrukermelding({ cvTekst, annonse, gap }),
+      output: Output.object({ schema: atsModellSkjema, name: "ats_forslag" }),
+      temperature: TEMPERATUR,
+      maxOutputTokens: MAKS_UTDATA_TOKENS_ATS,
+      maxRetries: 0,
+      abortSignal: signal,
+      providerOptions,
+    });
+
+    return {
+      svar: resultat.output,
+      inputTokens: resultat.usage.inputTokens ?? 0,
+      outputTokens: resultat.usage.outputTokens ?? 0,
+      ...medVersjon(resultat.response?.modelId),
+    };
+  });
 }

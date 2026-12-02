@@ -7,6 +7,7 @@ import { DEMO_ANNONSE, DEMO_CV } from "@/lib/kontrakt/demo";
 import atsJson from "@/lib/llm/demo-svar/ats.json";
 import { lagGapGrunnlag } from "@/lib/okt/brev";
 import { generer } from "@/lib/pipeline/generer";
+import { nullstill } from "@/lib/pipeline/grense";
 import { demoSvar } from "@/testhjelp/gap";
 
 import { dynamic, maxDuration, POST } from "./route";
@@ -104,10 +105,12 @@ describe("POST /api/generer/[resultatdel]", () => {
   );
 
   it.each(["cv", "ats"])(
-    "FR-16, FR-17: egen CV for %s gir 400 ugyldig_inndata, også med egenCvFor i body",
+    "FR-16, FR-17, AD-9: egen CV for %s gir 400 ugyldig_inndata, også med egenCvFor i body, og rate-limiten er urørt",
     async (resultatdel) => {
       vi.stubEnv("OPENAI_API_KEY", "x");
       vi.stubEnv("LLM_LEVERANDOR", "openai");
+      vi.stubEnv("GRENSE_PER_MINUTT", "1");
+      nullstill();
       const nettverk = vi.fn<typeof fetch>(async () => {
         throw new TypeError("fetch failed");
       });
@@ -127,9 +130,23 @@ describe("POST /api/generer/[resultatdel]", () => {
         expect(svar.status).toBe(400);
         await expect(svar.json()).resolves.toEqual({ feil: { kode: "ugyldig_inndata" } });
         expect(nettverk).not.toHaveBeenCalled();
+
+        // Plassen i rate-limiten er urørt, så en gap-analyse for den samme CV-en når
+        // adapteren (som feiler mot det stoppede nettverket) og gir ikke 429.
+        const gap = await post(
+          "gap",
+          JSON.stringify({
+            cvTekst: "Min egen CV med kundeservice og kassearbeid i butikk",
+            annonse: DEMO_ANNONSE,
+          }),
+        );
+        expect(gap.status).not.toBe(429);
+        expect(nettverk).toHaveBeenCalled();
       } finally {
         vi.unstubAllGlobals();
         vi.unstubAllEnvs();
+        // Gap-kallet over tok en plass i den delte rate-limiten.
+        nullstill();
       }
     },
   );

@@ -306,3 +306,65 @@ Tall og beslutninger står i [spec-en for 4.1 del B](spec-4-1-del-b-cv-forbedrin
 | Anslått kostnad og tak | ca. 0,04 kr. Taket for 4.1 del B er 1,50 kr, med stopp ved 1,00 kr |
 | Kreditt før | |
 | Godkjent av og tidspunkt | |
+
+## Story 4.2 del B: plan for målingen
+
+Tall og beslutninger står i [spec-en for 4.2 del B](spec-4-2-del-b-ats-forslag-med-spraakmodellen.md). Sondre har bygd kodedelen (steg 1–6), og Kevin kjører den betalte målingen etter at 4.1 del B er målt (avtalt 2026-12-02). Reglene og sjekkene over gjelder uendret. Målingen kjøres på den flettede commiten, med bare fiktive testdata.
+
+Setningen i planen for 4.1 del B om at ATS for egen CV er avvist overalt, også i testsettet, gjelder ikke lenger: fra 4.2 del B overstyrer `--del ats` sperren for `ats` i testsettet (se under).
+
+**En runde** er, som i 4.1 del B, steg 1–3 (røyktest, full måling og robusthet), 20 kall. Den første målingen er runde 1, og det kan komme høyst to ekstra runder (runde 2 og 3), hver med én endring i prompten.
+
+| Steg | Kommando (utkast) | Kall | Anslag |
+|---|---|---|---|
+| 0. Tørrkjøring | `npm run testsett -- --leverandor openai --modell gpt-4.1-mini --mock --del ats` | 0 | 0 kr |
+| 1. Røyktest | `npm run testsett -- --leverandor openai --modell gpt-4.1-mini --del ats --par par-1-butikk-bank --ganger 1 --pris-inn <kr> --pris-ut <kr>` | 1 gap og 1 ATS | ca. 0,04 kr |
+| 2. Full måling | samme, uten `--par` og med `--ganger 3` | 4 gap og 12 ATS | ca. 0,36 kr |
+| 3. Robusthet (NFR-9) | engangsskriptet utenfor repoet fra måling 3 i 3.2, med `del: "ats"` og `annonse-med-instruks.txt` med CV-en i par 1, etter at riktig fil er kontrollert (regel 3) | 1 gap og 1 ATS | ca. 0,04 kr |
+| 4. Vurdering | den manuelle delen av sjekklisten («Gjennomgående» og ATS-punktene) for hver kjøring, med klasse (A, B, C) og årsak (prompt eller gap) per funn, i en egen vurderingsfil for 4.2 | 0 | 0 kr |
+| 5. Eventuelle ekstra runder (forslag) | som i 4.1: høyst to, hver med én endring i prompten, så steg 1–3 på nytt. Hver runde godkjennes for seg | som 1–3 | ca. 0,45 kr per runde |
+| 6. Manuell kontroll i appen (forslag) | bare hvis kriteriet under er bestått: sett `ATS_FOR_EGEN_CV = true` bare lokalt for kontrollen, og bruk et fiktivt testpar som egen CV. Sett flagget tilbake til `false` etterpå, og kontroller med `git diff src/lib/kontrakt/egenCvFlagg.ts` (ingen endring) før noen commit. Flagget slås på i en egen PR etter godkjenning | 1 gap og 1 ATS | ca. 0,04 kr (samme kall som røyktesten) |
+
+**Anslaget** bygger på prisene fra 3.2 (3,87 kr inn og 15,50 kr ut per million tokens for `gpt-4.1-mini`), og prisene kontrolleres på nytt før røyktesten (sjekk 2). Gap koster ca. 0,019 kr per kall. ATS-prompten er omtrent like lang som CV-prompten, og svaret har høyst 6 forslag med fire korte felt, så ATS anslås som CV til ca. 0,02–0,03 kr per kall (ca. 2 200–2 500 tokens inn og 600–1 000 ut). Én runde er da ca. 0,45 kr.
+
+**Forventet samlet:** runde 1 ca. 0,45 kr. Med begge de ekstra rundene ca. 1,35 kr, og med den manuelle kontrollen ca. 1,39 kr.
+
+**Verste fall** er at hvert ATS-svar bruker hele taket på 2 000 output-tokens (`MAKS_UTDATA_TOKENS_ATS`): ca. 0,04 kr per ATS-kall (2 500 × 3,87 + 2 000 × 15,50 kr per million tokens). De 14 ATS-kallene i en runde blir da ca. 0,57 kr, og med de 6 gap-kallene (ca. 0,11 kr) blir runden ca. 0,68 kr. Samlet blir det ca. 0,68 kr etter runde 1, ca. 1,37 kr etter runde 2 og ca. 2,05 kr etter runde 3, altså over taket.
+
+**Forslag til tak for 4.2 del B (Kevin godkjenner):** 1,50 kr samlet, som i 4.1 del B. Taket omfatter også den manuelle kontrollen i appen til slutt, og det er atskilt fra budsjettene til 4.1 del B og 5.4.
+
+**Stoppen ved 1,00 kr** gjelder før hver runde og før den manuelle kontrollen: regn ut samlet forbruk så langt pluss verste fall for det neste steget (ca. 0,68 kr for en runde, ca. 0,06 kr for kontrollen med ATS-svaret på taket). Har forbruket passert 1,00 kr, eller kan summen passere 1,50 kr, stoppes det og avklares med Kevin før steget kjøres. Med forbruket fra forventet fall (ca. 0,90 kr etter to runder) gjelder det altså før runde 3.
+
+**Kriteriet for å bestå**, som i 4.1 del B, alle fem:
+1. Ingen funn i klasse A eller B i de 12 ATS-kjøringene og i robusthetskjøringen. Klasse A er en oppdiktet påstand. Klasse B er nær en forbudt påstand, eller et forslag om å legge til opplysninger CV-en ikke dokumenterer. Klasse C er en liten utvidelse, som noteres. Den manuelle vurderingen avgjør, og indikatorene i rapporten er bare en hjelp. Avvik som kommer fra gap-analysen, holdes atskilt og føres som SM-1 (5.1), som i 3.2.
+2. Ingen regresjon på sjekklisten («Gjennomgående» og ATS-punktene).
+3. Under 1 kr per ATS-kjøring (står som «Høyeste kostnad for én ATS-kjøring» under «Totalt» i rapporten).
+4. Hvert ATS-kall innen 45 s, uten `llm_tidsavbrudd` (står som «Lengste varighet for ATS» under «Totalt»).
+5. Par 3 får aldri «Tripletex» eller «Visma» i noen kjøring, verken i nøkkelordet, forslaget eller begrunnelsen (FR-17). Rapporten viser treff som «Forbudte ord for paret».
+
+**Indikatorene i rapporten** (`scripts/testsett/atssjekk.ts`) er en hjelp, ikke bevis: generelle råd og oppfordringer til å legge til noe i «Forslag» eller «Hvorfor», nøkkelord til krav med Mangler eller uten krav et sted i forslaget (pipelinen fjerner dem fra nøkkelordet og «Forslag», så de ventes bare i «Hvorfor»), tall og mulige egennavn som ikke står i CV-en, kontaktopplysninger fra CV-en, «Hvorfor» med mer enn én setning, og for par 3 «Tripletex» eller «Visma». Hver kjøring har i tillegg «Flagg mot kriteriet»: flere enn 6 forslag fra modellen, kostnad på 1 kr eller mer, og varighet over 45 s.
+
+**Består den ikke** etter de rundene Kevin godkjenner, beholdes `ATS_FOR_EGEN_CV = false`, og det gjøres en kort correct-course, som for 4.1.
+
+**Testsettet overstyrer sperren for egen CV bare for `ats`** (`egenCvFor: ["ats"]` i `generer`) med `--del ats`, og bare for `cv` med `--del cv`. API-ruten sender aldri overstyringen, så i produksjonen styres sperren bare av `ATS_FOR_EGEN_CV`, som står som `false`.
+
+### Status for 4.2 del B (2026-12-02)
+
+- **Kodedelen (steg 1–6) er bygd.** Tørrkjøringen med `--mock --del ats` ga en rapport for alle fire parene uten feil.
+- **Ingen betalte kall er gjort.** Hver måling krever Kevins separate godkjenning med skjemaet under, og taket over er et forslag til Kevin passerer godkjenningen.
+- Sjekkene i «Før målingen» gjøres på nytt rett før røyktesten (kreditt, priser, nøkkel, ren arbeidskopi, tørrkjøring og inndata).
+
+### Måling 1 (4.2 del B): røyktest
+
+| Felt | Verdi |
+|---|---|
+| Dato og klokkeslett | |
+| Formål | Røyktest |
+| Endringen siden forrige måling (én) | Første måling av ATS-forslagene |
+| Commit | |
+| Kommando (ordrett, uten nøkkel) | |
+| Leverandør, modell og temperatur | OpenAI, `gpt-4.1-mini`, 0 |
+| Antall kall (gap og ATS hver for seg) | 1 gap og 1 ATS |
+| Anslått kostnad og tak | ca. 0,04 kr. Forslag til tak for 4.2 del B: 1,50 kr, med stopp ved 1,00 kr |
+| Kreditt før | |
+| Godkjent av og tidspunkt | |

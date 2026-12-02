@@ -4,7 +4,7 @@ import { createMistral } from "@ai-sdk/mistral";
 
 import {
   analyseGapMed,
-  foreslaAtsIkkeBygget,
+  foreslaAtsMed,
   foreslaCvForbedringerMed,
   skrivSoknadsbrevMed,
 } from "./felles";
@@ -44,7 +44,8 @@ export function resonnering(modell: string): Resonnering | undefined {
 export function lagMistralKlient(apiKey: string, modell: string): LlmKlient {
   const mistral = createMistral({ apiKey });
   const innsats = resonnering(modell);
-  // De samme valgene for gap, søknadsbrevet (story 3.2) og CV-forbedringene (story 4.1).
+  // De samme valgene for gap, søknadsbrevet (story 3.2), CV-forbedringene (story 4.1) og
+  // ATS-forslagene (story 4.2).
   const valg = {
     mistral: {
       strictJsonSchema: true,
@@ -56,6 +57,6 @@ export function lagMistralKlient(apiKey: string, modell: string): LlmKlient {
     analyseGap: (inndata) => analyseGapMed(mistral(modell), valg, inndata),
     skrivSoknadsbrev: (inndata) => skrivSoknadsbrevMed(mistral(modell), valg, inndata),
     foreslaCvForbedringer: (inndata) => foreslaCvForbedringerMed(mistral(modell), valg, inndata),
-    foreslaAts: foreslaAtsIkkeBygget,
+    foreslaAts: (inndata) => foreslaAtsMed(mistral(modell), valg, inndata),
   };
 }
