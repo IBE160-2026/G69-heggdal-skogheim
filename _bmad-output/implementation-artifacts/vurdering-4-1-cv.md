@@ -4,6 +4,8 @@
 
 **Runde 1 (måling 4) står i punkt 10. Punkt 1–9 gjelder den første målingen og er sammenligningsgrunnlaget.**
 
+**Beslutning 2026-12-02 (Kevin):** Vurderingen av runde 1 er godkjent med forbehold om Sondres kontroll. Kriteriet B er ikke bestått i noen av målingene. Det blir en kort correct-course uten runde 2, og `CV_FOR_EGEN_CV` står som `false` i v1.
+
 **Forslag til konklusjon: kriteriet B er ikke bestått.** Punkt 1 og 2 er brutt, og punkt 3 og 4 er oppfylt. `CV_FOR_EGEN_CV` står fortsatt som `false`, og prompten er ikke endret.
 
 **Grunnlag:**
@@ -302,6 +304,6 @@ CV-kallene i 4b tok 5,9 s i snitt og 8,8 s på det lengste. Det dyreste kostet 0
 - **Forslag:** behold `CV_FOR_EGEN_CV = false` i v1, vis CV-forbedringene for demoeksempelet, som for brevet, og før avviket i PRD-en. PRD §7.2 åpner for å kutte FR-16 når tiden er knapp. En sterkere modell for CV-forbedringene kan vurderes sammen med 5.4.
 
 **Gjenstår:**
-- [ ] Kevin godkjenner klassifiseringen av runde 1 og velger correct-course eller runde 2.
+- [x] Kevin godkjenner klassifiseringen av runde 1 og velger correct-course uten runde 2 (2026-12-02, med forbehold om Sondres kontroll).
 - [ ] Sondre kontrollerer begge målingene.
 - [ ] Sondre sjekker *Logs* og forbruket for måling 4 (0,3200 kr, ca. 0,033 USD, 20 kall).
