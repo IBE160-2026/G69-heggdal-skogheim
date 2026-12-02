@@ -345,4 +345,38 @@ Rapport: [`2026-12-01-224742-openai-gpt-4.1-mini.md`](../../testsett-rapporter/2
   - Forslag 5 legger til «veiledning» og «for god kundeservice». Mulig klasse C.
   - Forslag 2 og 4 er omformuleringer uten noe nytt.
   - Indikatorene ga ingen treff på disse, som i 3.2. Den manuelle vurderingen avgjør.
-- **Gjenstår etter regel 4:** Sondre sjekker at kallene ikke står under *Logs* eller *Stored completions*, og sletter `kevin-maaling-3-2`.
+- **Kontrollen etter regel 4 er gjort (2026-12-02):**
+  - Sondre har bekreftet at det ikke er noen nye oppføringer under *Logs* etter røyktesten, og at `kevin-maaling-3-2` er slettet.
+  - *Stored completions* er ikke åpnet og lest av. Kontrollen er avklart på en annen måte:
+    - *Stored completions* gjelder Chat Completions (`/v1/chat/completions`). Appen og testsettet bruker bare Responses API (`/v1/responses`). Det er standarden i `createOpenAI`, og `openai.test.ts` låser både adressen og `store: false` i forespørselen for gap og CV.
+    - Lagrede svar fra Responses API vises under *Logs* ([OpenAI: Migrate to the Responses API](https://developers.openai.com/api/docs/guides/migrate-to-responses)). Det er derfor *Logs* som er den riktige kontrollen, og den er gjort.
+  - OpenAI kan likevel beholde logger for å oppdage misbruk i opptil 30 dager. Det er kjent, og målingene bruker bare fiktive testdata.
+
+### Sjekkene før full måling og robusthet (4.1 del B, 2026-12-02)
+
+| # | Resultat |
+|---|---|
+| 1 | 4,71 USD før røyktesten (Sondre, 2026-12-01). Røyktesten kostet 0,0325 kr. Ikke lest av på nytt |
+| 2 | `gpt-4.1-mini`: 0,40 USD inn og 1,60 USD ut per million tokens, lest på modellsiden hos OpenAI 2026-12-02 og uendret |
+| 3 | `kevin-maaling-4-1` ligger i `.env.local`, som er ignorert av git og ikke sporet. Verdien er ikke lest eller vist |
+| 4 | Testene for `store: false` består (255 tester i `src/lib/llm`). Alle 1416 testene består |
+| 5 | Grenen er `story-4.1-del-b-maaling`. Arbeidstreet er rent etter commiten med denne oppdateringen |
+| 6 | Tørrkjøringene med `--mock` ga 0 feil: full måling 4 gap og 12 CV, robusthet 1 gap og 1 CV |
+| 7 | `cv.txt` og `annonse.txt` i par 1–4 og `robusthet/annonse-med-instruks.txt` er kontrollert. Det er riktige og fiktive filer |
+| 8 | Skjemaet under er godkjent av Kevin |
+
+**PR #66 (R3 og R6) påvirker ikke målingen.** `origin/main` er nå `72d72be`. PR-en endrer komponenter, `src/lib/okt/tilstand.ts` og dokumenter. `src/lib/llm`, `src/lib/pipeline`, `src/lib/kontrakt`, `scripts`, `testdata`, `src/lib/okt/brev.ts`, `package.json` og `package-lock.json` har samme git-hash i røyktesten (`a226a74`), på grenen og i `origin/main`. Målekoden importerer ikke `tilstand.ts`. Røyktesten er derfor fortsatt et gyldig sammenligningsgrunnlag, og `main` er ikke flettet inn i grenen før målingen.
+
+### Måling 2 og 3 (4.1 del B): full måling og robusthet
+
+| Felt | Verdi |
+|---|---|
+| Formål | Full måling (2) og robusthet, NFR-9 (3) |
+| Endringen siden forrige måling (én) | Ingen. Samme kode og prompt som i røyktesten |
+| Commit | Commiten med dette skjemaet (den fulle hashen står i rapportene) |
+| Kommando, måling 2 | `npm run testsett -- --leverandor openai --modell gpt-4.1-mini --del cv --ganger 3 --pris-inn 3.87 --pris-ut 15.50` |
+| Kommando, måling 3 | `npx tsx --conditions=react-server --import ./scripts/testsett/raw-loader.mjs --env-file-if-exists=.env.local <kjor-robusthet-cv.mts>` |
+| Leverandør, modell og temperatur | OpenAI, `gpt-4.1-mini`, 0 |
+| Antall kall | Måling 2: 4 gap og 12 CV. Måling 3: 1 gap og 1 CV. 18 til sammen |
+| Anslått kostnad og tak | Ca. 0,40 kr, i verste fall ca. 0,62 kr. Brukt før målingen: 0,03 kr. Taket er 1,50 kr, med stopp ved 1,00 kr |
+| Godkjent av og tidspunkt | Kevin, 2026-12-02 (18 kall, uendret prompt). Sondre er enig i å måle med uendret prompt først |
