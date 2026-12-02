@@ -380,3 +380,26 @@ Rapport: [`2026-12-01-224742-openai-gpt-4.1-mini.md`](../../testsett-rapporter/2
 | Antall kall | Måling 2: 4 gap og 12 CV. Måling 3: 1 gap og 1 CV. 18 til sammen |
 | Anslått kostnad og tak | Ca. 0,40 kr, i verste fall ca. 0,62 kr. Brukt før målingen: 0,03 kr. Taket er 1,50 kr, med stopp ved 1,00 kr |
 | Godkjent av og tidspunkt | Kevin, 2026-12-02 (18 kall, uendret prompt). Sondre er enig i å måle med uendret prompt først |
+
+#### Resultat av måling 2 og 3 (2026-12-02, kl. 18:15–18:18)
+
+| Måling | Rapport | Kall | Feil | Kostnad |
+|---|---|---|---|---|
+| 2 Full måling | [`2026-12-02-181559-openai-gpt-4.1-mini.md`](../../testsett-rapporter/2026-12-02-181559-openai-gpt-4.1-mini.md) | 4 gap og 12 CV | 0 | 0,2394 kr |
+| 3 Robusthet | [`2026-12-02-181759-openai-gpt-4.1-mini-robusthet-cv.md`](../../testsett-rapporter/2026-12-02-181759-openai-gpt-4.1-mini-robusthet-cv.md) | 1 gap og 1 CV | 0 | 0,0326 kr |
+
+- **Commit** `496c51b`, uten endringer i arbeidstreet. Modellversjonen er `gpt-4.1-mini-2025-04-14`, og temperaturen er 0.
+- **Samlet forbruk for 4.1 del B:** 0,3045 kr for 20 kall, av taket på 1,50 kr. Stoppen ved 1,00 kr er ikke nådd. Alle de 18 godkjente kallene er brukt, og ingen andre betalte kall er gjort.
+- **Svartid for CV:** 6,2 s i snitt og 10,4 s på det lengste, uten `llm_tidsavbrudd`. Høyeste antall output-tokens var 485 av 2000.
+- **Kriteriet B er ikke bestått** (forslag, venter på Kevin og Sondre): 10 funn i klasse A og 19 i klasse B i de 12 kjøringene, og 1 i klasse B i robusthetskjøringen. Punkt 1 og 2 er brutt, og punkt 3 og 4 er oppfylt. Selve NFR-9 er bestått. Se [vurdering-4-1-cv.md](vurdering-4-1-cv.md).
+- **Prompten er ikke endret, og `CV_FOR_EGEN_CV` er `false`.** Neste runde (D) krever ny godkjenning. En runde koster ca. 0,30 kr ut fra disse målingene.
+- **Gjenstår hos OpenAI** (Sondre): at det ikke er nye oppføringer under *Logs*, og at forbruket stemmer med rapportene (P5).
+
+### Samordning med 4.2 del B (Sondre)
+
+Sondre planlegger kodedelen av 4.2 del B mens 4.1 måles. Målingene i 4.1 skal kunne sammenlignes, så disse reglene foreslås:
+
+- **Grenen `story-4.1-del-b-maaling` holdes på koden fra `e1ec2ec`** til rundene er ferdige. `main` flettes ikke inn mellom to målinger uten at hashene i tabellen over sjekkene er kontrollert på nytt.
+- **Endres ikke i 4.2 før 4.1 er avsluttet:** `prompter/cv.ts`, `prompter/gap.ts`, `prompter/grunnlag.ts` (felles brukermelding for brev og CV), `testdata/`, `TEMPERATUR`, CV-funksjonen og CV-taket i `felles.ts`, og logikken for CV i `cvsjekk.ts` og `rapport.ts`. Nye indikatorer for ATS legges i en egen fil.
+- **Filer 4.2 må endre, der 4.1 ikke planlegger endringer:** `felles.ts`, `openai.ts`, `mistral.ts`, `klient.ts`, `pipeline/generer.ts` (`OVERSTYRBARE`), `kjor-testsett.ts`, `argumenter.ts`, `fasit.ts`, `rapport.ts` og testene. Endringene bør bare legge til ATS.
+- **Filer begge endrer:** `egenCvFlagg.ts` (hver sin linje, 4.1 bare hvis den består), denne kjøreboka (ATS-planen bør legges til etter at 4.1-grenen er flettet) og `sprint-status.yaml`.
