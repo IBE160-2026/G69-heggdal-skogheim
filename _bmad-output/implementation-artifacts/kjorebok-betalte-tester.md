@@ -403,3 +403,22 @@ Sondre planlegger kodedelen av 4.2 del B mens 4.1 måles. Målingene i 4.1 skal 
 - **Endres ikke i 4.2 før 4.1 er avsluttet:** `prompter/cv.ts`, `prompter/gap.ts`, `prompter/grunnlag.ts` (felles brukermelding for brev og CV), `testdata/`, `TEMPERATUR`, CV-funksjonen og CV-taket i `felles.ts`, og logikken for CV i `cvsjekk.ts` og `rapport.ts`. Nye indikatorer for ATS legges i en egen fil.
 - **Filer 4.2 må endre, der 4.1 ikke planlegger endringer:** `felles.ts`, `openai.ts`, `mistral.ts`, `klient.ts`, `pipeline/generer.ts` (`OVERSTYRBARE`), `kjor-testsett.ts`, `argumenter.ts`, `fasit.ts`, `rapport.ts` og testene. Endringene bør bare legge til ATS.
 - **Filer begge endrer:** `egenCvFlagg.ts` (hver sin linje, 4.1 bare hvis den består), denne kjøreboka (ATS-planen bør legges til etter at 4.1-grenen er flettet) og `sprint-status.yaml`.
+
+### Måling 4 (4.1 del B): runde 1 i prompten (godkjent med betingelse)
+
+**Endringen (én):** et forslag kan bare flytte, samle, korte ned eller rydde i det som står, med ord fra CV-teksten. Annonsen velger hva som skal frem, men formulerer det ikke. Dette erstatter «omformulerer, endrer rekkefølge på eller presiserer» i `CV_INSTRUKS`. To regler som ellers ville motsi endringen, er strammet inn (annonsens betegnelser og *Hvorfor*). Gap-prompten, brevprompten, testdataene, klassene og kriteriet B er uendret. Måling 2 og 3 (commit `496c51b`) er sammenligningsgrunnlaget.
+
+| Del | Kommando | Kall | Anslag | Verste fall |
+|---|---|---|---|---|
+| 4a Røyktest | `npm run testsett -- --leverandor openai --modell gpt-4.1-mini --del cv --par par-2-it-support --ganger 1 --pris-inn 3.87 --pris-ut 15.50` | 1 gap og 1 CV | ca. 0,035 kr | ca. 0,06 kr |
+| 4b Full måling | `npm run testsett -- --leverandor openai --modell gpt-4.1-mini --del cv --ganger 3 --pris-inn 3.87 --pris-ut 15.50` | 4 gap og 12 CV | ca. 0,26 kr | ca. 0,58 kr |
+| 4c Robusthet | `npx tsx --conditions=react-server --import ./scripts/testsett/raw-loader.mjs --env-file-if-exists=.env.local <kjor-robusthet-cv.mts>` | 1 gap og 1 CV | ca. 0,035 kr | ca. 0,06 kr |
+| **Til sammen** | | **20 kall** | **ca. 0,33 kr** | **ca. 0,70 kr** |
+
+- **Samlet for 4.1 del B:** 0,3045 kr er brukt. Etter runden er det ca. 0,64 kr, og i verste fall ca. 1,01 kr. Verste fall er at alle CV-svarene bruker hele taket på 2000 tokens (det høyeste til nå er 485), med vanlig størrelse på gap-svarene. Kostnaden summeres etter 4a og 4b, og 4c kjøres ikke hvis den kan føre summen over 1,00 kr uten avklaring.
+- **Prompten er ca. 1 600 tegn lengre.** Det er anslått til ca. 500 tokens og 0,002 kr per CV-kall.
+- **4a bruker par 2,** fordi det hadde flest funn i klasse A og B i første måling. Den viser bare at svaret er teknisk riktig, og om endringen har noen virkning. Målingen stoppes for avklaring ved feil (regel 7), eller hvis svaret har de samme funnene som før.
+- **I tillegg til kriteriet B** føres antall forslag per kjøring, tomme lister og forslag uten verdi (for eksempel å flytte noe dit det allerede står). Kriteriet måler ikke nytte, så en tom liste ville ha bestått.
+- **Før 4a:** endringen er godkjent og committet, arbeidstreet er rent, og kreditt, priser og *Logs* er kontrollert. Tørrkjøringene med `--mock` 2026-12-02 ga 0 feil (2, 16 og 2 kjøringer), men mocken bruker ikke prompten.
+- **Godkjent av og tidspunkt:** Kevin, 2026-12-02 (maksimalt 20 kall). **Betingelse:** Sondre bekrefter først *Logs* og forbruket etter måling 2 og 3. Viser 4a fortsatt samme type funn i klasse A eller B, stoppes målingen, og resultatet vises til Kevin. 4b og 4c kjøres bare hvis 4a går bra. Målingen stoppes og avklares før det samlede forbruket kan overstige 1,00 kr.
+- **Bekreftet av Sondre (*Logs* og forbruk etter måling 2 og 3):** ______

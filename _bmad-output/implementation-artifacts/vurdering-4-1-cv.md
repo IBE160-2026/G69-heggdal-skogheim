@@ -175,10 +175,10 @@ Ingen av de 12 forslagene kan brukes som de er. I 2.4 ble både «forståelse av
 
 ## 9. Gjenstår
 
-- [ ] Kevin godkjenner klassifiseringen og konklusjonen.
+- [x] Kevin godkjenner klassifiseringen og konklusjonen (2026-12-02, foreløpig, med forbehold om Sondres kontroll).
 - [ ] Sondre kontrollerer vurderingen.
 - [ ] Forbruket hos OpenAI sammenlignes med 0,3045 kr (P5), og *Logs* kontrolleres etter måling 2 og 3 (Sondre).
-- [ ] Kevin avgjør veien videre etter beslutning D: runde 1 (én endring i prompten, ca. 0,30 kr, egen godkjenning) eller en kort correct-course.
+- [x] Kevin avgjør veien videre etter beslutning D: runde 1 (2026-12-02). De betalte kallene krever egen godkjenning.
 
 **Anbefaling for en eventuell runde 1:** ikke flere forbud, fordi de finnes og brytes. Snu oppgaven i stedet: et forslag kan bare flytte, samle, korte ned eller rydde i det som står, og en ny formulering bygges bare av ord som allerede står i CV-teksten. Annonsen brukes til å velge hva som skal frem, ikke til å formulere det. Det regnes som én endring. Effekten er usikker. Hvis runde 1 fortsatt gir funn i klasse A eller B i flere par, anbefales correct-course uten runde 2.
 

@@ -129,8 +129,15 @@ describe("prompten for CV-forbedringene", () => {
   });
 
   it.each([
-    ["FR-16: bare omformulere, endre rekkefølge eller presisere", /omformulerer, endrer rekkefølge på eller presiserer noe som allerede står i CV-teksten/],
-    ["FR-16: å presisere er aldri å finne på detaljer", /Det betyr aldri å finne på detaljer/],
+    ["FR-16: et forslag gjør bare fire ting med tekst som finnes", /én eller flere av disse fire tingene med tekst som allerede står i CV-teksten\. Ingenting annet\.\n  - Flytte: .*\n  - Samle: .*\n  - Korte ned: .*\n  - Rydde: /],
+    ["FR-27: en oppgave flyttes ikke til en annen arbeidsgiver", /En oppgave blir stående under den arbeidsgiveren, det vervet eller den utdanningen den hører til/],
+    ["FR-27: oppgaver fra ulike arbeidsgivere slås ikke sammen", /Slå aldri sammen oppgaver fra ulike arbeidsgivere eller verv/],
+    ["FR-27: nivåer, forbehold og at noe pågår beholdes", /Behold nivåer, forbehold og at noe pågår/],
+    ["FR-27: nye formuleringer har bare ord fra CV-teksten og småord", /bygges bare av ord som allerede står i CV-teksten.*heller ikke synonymer, rosende ord eller ord fra annonsen/],
+    ["FR-27: CV-en sier det samme om søkeren som før", /Etter forslaget skal CV-en si det samme om søkeren som før/],
+    ["FR-27: annonsen velger, men formulerer ikke", /Annonsen brukes bare til å velge hvilke deler av CV-teksten som bør bli lettere å finne, aldri til å formulere dem/],
+    ["FR-27: annonsens betegnelser brukes ikke, heller ikke når de ligner", /Bruk aldri annonsens betegnelse.*når betegnelsen ikke står i CV-teksten, heller ikke når den ligner/],
+    ["FR-27: hvorfor sier aldri at søkeren har kravet", /hvorfor:.*Si aldri at søkeren har, viser eller oppfyller kravet/],
     ["FR-16: få forslag, og en tom liste er lov", /Gi få forslag, høyst 6.*en tom liste riktig svar/],
     ["FR-27: legger aldri til kvalifikasjoner, verktøy, ansvar, nivå, utdanning, arbeidsgivere, årstall eller tall", /legger aldri til kvalifikasjoner, ferdigheter, verktøy, ansvar, nivå, utdanning, arbeidsgivere, årstall eller tall som ikke står i CV-teksten/],
     ["FR-27: ingen utvidelser med egenskaper, hyppighet eller sammenhenger", /aldri til egenskaper, hyppighet, sted, varighet, resultater eller sammenhenger/],
@@ -153,6 +160,10 @@ describe("prompten for CV-forbedringene", () => {
     expect(CV_INSTRUKS).toMatch(monster);
   });
 
+  it("FR-16: prompten ber ikke lenger om å omformulere eller presisere mot kravene", () => {
+    expect(CV_INSTRUKS).not.toMatch(/omformuler|presiser/i);
+  });
+
   it.each([
     "Sparebanken",
     "Testvik",
@@ -165,6 +176,16 @@ describe("prompten for CV-forbedringene", () => {
     "ITIL",
     "regnskap",
     "hotell",
+    // Ordene modellen la til i den første målingen (`vurdering-4-1-cv.md`). Står de i
+    // prompten, måler vi bare at den er tilpasset testsettet.
+    "nøyaktig",
+    "brukerstøtte",
+    "skriftlig",
+    "ansvarsbevisst",
+    "Windows",
+    "bokføring",
+    "avansert",
+    "kundeservice",
   ])("SM-1: systeminstruksen har ikke eksempelet %j fra testdataene", (tekst) => {
     expect(CV_INSTRUKS.toLowerCase()).not.toContain(tekst.toLowerCase());
   });

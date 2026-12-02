@@ -127,6 +127,8 @@ context:
 
 ## Spec Change Log
 
+- **2026-12-02, runde 1 (D, godkjent av Kevin):** den første målingen ga 10 funn i klasse A og 19 i klasse B (`vurdering-4-1-cv.md`). `CV_INSTRUKS` er endret, så et forslag bare kan flytte, samle, korte ned eller rydde, med ord fra CV-teksten. Det er en innsnevring innenfor den låste rammen (omformulere, endre rekkefølge, presisere). Alle de andre reglene, kriteriet B og testdataene er beholdt. **KEEP:** gap-prompten, brevprompten, `grunnlag.ts` og resultatene fra første måling. Gjennomgangen av endringen fant ett punkt, som er rettet: «Samle» kunne slå sammen oppgaver fra ulike arbeidsgivere.
+
 ## Review Triage Log
 
 | # | Kilde | Sted | Funn | Vurdering | Belegg | Rute |
