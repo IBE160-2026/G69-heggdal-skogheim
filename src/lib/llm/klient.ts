@@ -34,9 +34,9 @@ export interface LlmKlient {
   // FR-16: CV-forbedringene bygger på samme grunnlag som brevet. Påkrevd fra del B av
   // story 4.1. Mock-, Mistral- og OpenAI-adapteren har den alle.
   foreslaCvForbedringer(inndata: BrevInndata): Promise<LlmSvar>;
-  // FR-17: ATS-forslagene bygger på samme grunnlag. Valgfri til del B av story 4.2, så
-  // klientene i testsettskriptet (som ikke lager ATS-forslag ennå) ikke må endres.
-  foreslaAts?(inndata: BrevInndata): Promise<LlmSvar>;
+  // FR-17: ATS-forslagene bygger på samme grunnlag. Påkrevd fra del B av story 4.2.
+  // Mock-, Mistral- og OpenAI-adapteren har den alle.
+  foreslaAts(inndata: BrevInndata): Promise<LlmSvar>;
 }
 
 type Env = Record<string, string | undefined>;

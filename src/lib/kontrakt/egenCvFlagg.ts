@@ -8,6 +8,8 @@
 // `ugyldig_inndata` før rate-limit, og fanen er skjult.
 export const CV_FOR_EGEN_CV = false;
 
-// ATS-forslag for egen CV. Settes til `true` bare når del B av story 4.2 er målt og
-// bestått. Til da avviser pipelinen egen CV for ATS overalt, også i testsettet.
+// ATS-forslag for egen CV. Settes til `true` bare når målingen i del B av story 4.2 er
+// bestått. Når flagget er av, avviser pipelinen egen CV med `ugyldig_inndata` før
+// rate-limit, og fanen er skjult. Bare det lokale testsettet kan overstyre sperren
+// (`--del ats`), for å måle før flagget slås på.
 export const ATS_FOR_EGEN_CV = false;

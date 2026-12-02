@@ -113,6 +113,8 @@ describe("lesArgumenter", () => {
     [["--del", "gap"], "gap"],
     [["--del", "cv"], "cv"],
     [["--del=CV"], "cv"],
+    [["--del", "ats"], "ats"],
+    [["--del=ATS"], "ats"],
     [[], "gap"],
   ])("SM-1: %j gir delen %s, og standard er gap", (flagg, del) => {
     const tolket = les("--leverandor", "openai", "--mock", ...flagg);
@@ -120,8 +122,8 @@ describe("lesArgumenter", () => {
   });
 
   it("SM-1: ukjent eller tom --del gir melding om bruk før noe kall", () => {
-    expect(melding("--leverandor", "openai", "--mock", "--del", "ats")).toContain(
-      "Ukjent del: ats. Velg gap, brev eller cv.",
+    expect(melding("--leverandor", "openai", "--mock", "--del", "cover")).toContain(
+      "Ukjent del: cover. Velg gap, brev, cv eller ats.",
     );
     expect(melding("--leverandor", "openai", "--mock", "--del")).toContain("--del mangler en verdi");
     expect(melding("--leverandor", "openai", "--mock", "--del", "brev", "--del", "gap")).toContain(

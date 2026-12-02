@@ -2,7 +2,14 @@ import { readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
-import { barePaaAts, dekningTekst, lesFasit, lesSjekkliste, nokkelordDekning } from "./fasit";
+import {
+  barePaaAts,
+  barePaaCv,
+  dekningTekst,
+  lesFasit,
+  lesSjekkliste,
+  nokkelordDekning,
+} from "./fasit";
 
 const PAR = [
   ["par-1-butikk-bank", 9, 6],
@@ -61,6 +68,22 @@ describe("lesSjekkliste", () => {
       "Hvert CV- og ATS-forslag har én setning om hvorfor, knyttet til et krav eller nøkkelord i annonsen (FR-16, FR-17).",
     ]);
     expect(cv.some((p) => p.includes("Tripletex"))).toBe(false);
+  });
+
+  it("SM-2: ATS-punktene er seksjonen for CV og ATS uten punktene som bare gjelder CV (del B av story 4.2)", () => {
+    const { ats } = lesSjekkliste(les("sjekkliste.md"));
+
+    expect(ats).toHaveLength(5);
+    expect(ats[0]).toBe("Hvert forslag gjelder en konkret del av CV-en.");
+    expect(ats.some((p) => p.startsWith("ATS-forslagene er konkrete"))).toBe(true);
+    expect(ats.some((p) => p.includes("Tripletex") && p.includes("Visma"))).toBe(true);
+    expect(ats.some(barePaaCv)).toBe(false);
+  });
+
+  it("SM-2: bare punkter som starter med «CV-forbedringene», gjelder bare CV", () => {
+    expect(barePaaCv("CV-forbedringene omformulerer.")).toBe(true);
+    expect(barePaaCv("Hvert CV- og ATS-forslag har én setning om hvorfor.")).toBe(false);
+    expect(barePaaCv("ATS-forslagene er konkrete.")).toBe(false);
   });
 
   it("SM-2: bare punkter som starter med «ATS-forslagene», gjelder bare ATS", () => {

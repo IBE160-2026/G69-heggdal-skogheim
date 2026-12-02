@@ -6,6 +6,7 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import type { AtsForslagListe } from "@/lib/kontrakt/ats";
 import type { Soknadsbrev } from "@/lib/kontrakt/brev";
 import type { CvForbedringer } from "@/lib/kontrakt/cv";
 import type { GapAnalyse } from "@/lib/kontrakt/gap";
@@ -18,6 +19,7 @@ import { generer } from "@/lib/pipeline/generer";
 import { lesArgumenter, manglerNokkel, type Valg } from "./testsett/argumenter";
 import { lesFasit, lesSjekkliste } from "./testsett/fasit";
 import {
+  type AtsKjoring,
   type BrevKjoring,
   type CvKjoring,
   type Kjoring,
@@ -79,7 +81,8 @@ type Tokens = {
   modellversjon: string | null;
   // Antall belegg i *Bygger på* i det rå brevsvaret, før kontrollen i pipelinen.
   byggerPaa: number | null;
-  // Antall forslag i det rå svaret for CV-forbedringene, før kontrollen i pipelinen.
+  // Antall forslag i det rå svaret for CV-forbedringene eller ATS-forslagene, før
+  // kontrollen i pipelinen.
   forslag: number | null;
 };
 
@@ -91,8 +94,8 @@ function antallI(svar: unknown, felt: "byggerPaa" | "forslag"): number | null {
 }
 
 // Lagrer tokens og modellversjonen for siste kall, siden svaret fra `generer`
-// ikke har dem (NFR-10). Gjelder gap, søknadsbrevet (story 3.2) og CV-forbedringene
-// (story 4.1).
+// ikke har dem (NFR-10). Gjelder gap, søknadsbrevet (story 3.2), CV-forbedringene
+// (story 4.1) og ATS-forslagene (story 4.2).
 function medTokens(klient: LlmKlient) {
   let siste: Tokens | null = null;
   const husk = (svar: LlmSvar): LlmSvar => {
@@ -112,6 +115,7 @@ function medTokens(klient: LlmKlient) {
       skrivSoknadsbrev: async (inndata) => husk(await klient.skrivSoknadsbrev(inndata)),
       foreslaCvForbedringer: async (inndata) =>
         husk(await klient.foreslaCvForbedringer(inndata)),
+      foreslaAts: async (inndata) => husk(await klient.foreslaAts(inndata)),
     } satisfies LlmKlient,
     taSiste(): Tokens | null {
       const tokens = siste;
@@ -160,6 +164,8 @@ const MAKS_LOPENUMMER = 1000;
 // fra den (B1 i story 3.2). Feiler gap-analysen, skrives ingen brev for paret. `--del cv`
 // gjør det samme for CV-forbedringene (del B av story 4.1), og bare de får overstyre
 // sperren for egen CV (`egenCvFor: ["cv"]`), så par 2–4 når adapteren før flagget er på.
+// `--del ats` gjør det samme for ATS-forslagene (del B av story 4.2), med overstyring bare
+// for ats (`egenCvFor: ["ats"]`).
 export async function kjorTestsett(
   valg: Valg,
   klient: LlmKlient,
@@ -186,12 +192,13 @@ export async function kjorTestsett(
   }
 
   // Én generering gjennom pipelinen med tokens, versjon og varighet.
-  async function kjorEn(resultatdel: "gap" | "brev" | "cv", body: object) {
+  async function kjorEn(resultatdel: "gap" | "brev" | "cv" | "ats", body: object) {
     maaler.taSiste();
     const start = performance.now();
     const svar = await generer(resultatdel, body, env, {
       klienter,
       ...(resultatdel === "cv" && { egenCvFor: ["cv"] as const }),
+      ...(resultatdel === "ats" && { egenCvFor: ["ats"] as const }),
     });
     const varighetMs = Math.round(performance.now() - start);
     const tokens = maaler.taSiste();
@@ -215,7 +222,7 @@ export async function kjorTestsett(
 
   const status = (s: { status: number; feilkode: string | null }) =>
     `${s.status}${s.feilkode ? ` ${s.feilkode}` : ""}`;
-  // Med `--del brev` og `--del cv` kjøres gap-analysen én gang per par.
+  // Med `--del brev`, `--del cv` og `--del ats` kjøres gap-analysen én gang per par.
   const avhengig = valg.del !== "gap";
   const gapGanger = avhengig ? 1 : valg.ganger;
 
@@ -260,6 +267,29 @@ export async function kjorTestsett(
         console.log(`${navn}: gap-analysen feilet, så ingen CV-forbedringer ble laget.`);
       }
       par.push({ navn, fasit, kjoringer, cv, cvTekst: body.cvTekst, annonse: body.annonse });
+      continue;
+    }
+
+    if (valg.del === "ats") {
+      const ats: AtsKjoring[] = [];
+      if (analyse) {
+        // Grunnlaget bygges som i appen, fra den uredigerte gap-analysen.
+        const atsBody = { ...body, gap: lagGapGrunnlag(analyse) };
+        for (let nr = 1; nr <= valg.ganger; nr++) {
+          const { json, felles, forslag } = await kjorEn("ats", atsBody);
+          const ok = felles.feilkode === null;
+          ats.push({
+            nr,
+            ...felles,
+            forslagFraModellen: ok ? forslag : null,
+            forslag: ok ? (json as AtsForslagListe) : null,
+          });
+          console.log(`${navn} ats ${nr}/${valg.ganger}: ${status(felles)}`);
+        }
+      } else {
+        console.log(`${navn}: gap-analysen feilet, så ingen ATS-forslag ble laget.`);
+      }
+      par.push({ navn, fasit, kjoringer, ats, cvTekst: body.cvTekst, annonse: body.annonse });
       continue;
     }
 
@@ -344,7 +374,12 @@ export async function main(
   mkdirSync(rapportmappe, { recursive: true });
   const fil = skrivNyRapport(rapportmappe, rapportNavn(valg, dato), rapport);
 
-  const alle = data.par.flatMap((p) => [...p.kjoringer, ...(p.brev ?? []), ...(p.cv ?? [])]);
+  const alle = data.par.flatMap((p) => [
+    ...p.kjoringer,
+    ...(p.brev ?? []),
+    ...(p.cv ?? []),
+    ...(p.ats ?? []),
+  ]);
   const feil = alle.filter((k) => k.feilkode !== null).length;
   console.log(`Rapporten er skrevet til ${fil} (${alle.length} kjøringer, ${feil} feil).`);
 
