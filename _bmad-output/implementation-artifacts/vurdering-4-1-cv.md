@@ -305,5 +305,5 @@ CV-kallene i 4b tok 5,9 s i snitt og 8,8 s på det lengste. Det dyreste kostet 0
 
 **Gjenstår:**
 - [x] Kevin godkjenner klassifiseringen av runde 1 og velger correct-course uten runde 2 (2026-12-02, med forbehold om Sondres kontroll).
-- [ ] Sondre kontrollerer begge målingene.
-- [ ] Sondre sjekker *Logs* og forbruket for måling 4 (0,3200 kr, ca. 0,033 USD, 20 kall).
+- [ ] Sondre kontrollerer begge målingene. *Status 2026-12-02:* Sondre er enig i utviklingen fra 10 A og 19 B til 0 A og 6 B, i at det ikke blir en ny promptrunde, og i correct-course som for 3.2. Kevin har bedt om en uttrykkelig bekreftelse av de seks funnene i klasse B (10d), og den gjenstår. I `verifisering-sm-9.md` (PR #69) står vurderingen som kontrollert av Sondre 2026-12-02.
+- [x] Sondre sjekker *Logs* og forbruket for måling 4 (0,3200 kr, 20 kall). Bekreftet 2026-12-02: ingen nye oppføringer kl. 20:06–20:09, og ca. 0,033 USD på `kevin-maaling-4-1`.
