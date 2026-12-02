@@ -2,7 +2,7 @@
 
 Gruppe G69 (Kevin Heggdal og Sondre Skogheim) i **IBE160 Programmering med KI** ved Høgskolen i Molde, høsten 2026.
 
-Appen er for studenter og nyutdannede som søker jobb. Brukeren laster opp CV-en og limer inn en stillingsannonse. Appen viser krav for krav om CV-en dekker kravet (**Oppfylt**, **Delvis oppfylt** eller **Mangler**), siterer ordrett fra CV-en som belegg og gir ærlige råd der noe mangler. Belegget kontrolleres i kode, så appen dikter ikke opp erfaring brukeren ikke har. Søknadsbrev og CV-forbedringer kommer i epic 3 og 4.
+Appen er for studenter og nyutdannede som søker jobb. Brukeren laster opp CV-en og limer inn en stillingsannonse. Appen viser krav for krav om CV-en dekker kravet (**Oppfylt**, **Delvis oppfylt** eller **Mangler**), siterer ordrett fra CV-en som belegg og gir ærlige råd der noe mangler. Belegget kontrolleres i kode, så et sitat som ikke står i CV-en, blir fjernet. Kjente svakheter står i [`kjente-svakheter-2-4.md`](_bmad-output/implementation-artifacts/kjente-svakheter-2-4.md). Appen har også et søknadsbrev, CV-forbedringer og ATS-forslag. De vises foreløpig bare for eksempelet, se under.
 
 | Forside | Resultat (*Prøv med eksempel*) |
 |---|---|
@@ -12,15 +12,19 @@ Appen er for studenter og nyutdannede som søker jobb. Brukeren laster opp CV-en
 
 **Publisert:** https://g69-cv-assistent.vercel.app
 
-- Trykk **Prøv med eksempel** øverst til høyre for å se en ferdig gap-analyse med en fiktiv CV og annonse. Det koster ingenting og sender ingenting til språkmodellen.
+- Trykk **Prøv med eksempel** øverst til høyre for å se alle fire fanene med en fiktiv CV og annonse: gap-analysen, søknadsbrevet, CV-forbedringene og ATS-forslagene. Det koster ingenting og sender ingenting til språkmodellen.
 - Med egen CV: last opp en PDF, DOCX eller TXT, eller lim inn teksten, kontroller teksten, lim inn annonsen, kryss av for personvern og trykk **Analyser**. Fødselsnumre fjernes automatisk.
-- Analysen kan redigeres, kopieres som ren tekst og genereres på nytt.
+- Hver fane kan redigeres, kopieres som ren tekst og genereres på nytt.
+
+**Hva egen CV får i v1:** gap-analysen. Søknadsbrevet er av for egen CV, fordi målingene viste at språkmodellen fortsatt kan dikte opp påstander (SM-2, se [beslutningsgrunnlaget](_bmad-output/implementation-artifacts/beslutningsgrunnlag-3-2-sm-2.md) og story 5.4). CV-forbedringene og ATS-forslagene er også av. Den første målingen av CV-forbedringene fant udokumenterte påstander, og de slås bare på hvis en ny måling består (story 4.1 og 4.2). Flaggene står i [`src/lib/kontrakt/egenCvFlagg.ts`](src/lib/kontrakt/egenCvFlagg.ts) og [`src/lib/okt/brevFlagg.ts`](src/lib/okt/brevFlagg.ts).
 
 Den publiserte appen bruker OpenAI `gpt-4.1-mini`. CV-teksten sendes til OpenAI og lagres ikke av appen. Bruk gjerne testdataene i [`testdata/`](testdata/) i stedet for en ekte CV.
 
 ## Kjøre appen lokalt
 
 **Krav:** Node.js 24 (`"engines": { "node": "24.x" }`) og npm.
+
+Tre kommandoer, `git clone`, `npm ci` og `npm run dev`, med `cd` inn i mappen etter kloningen:
 
 ```bash
 git clone https://github.com/IBE160-2026/G69-heggdal-skogheim.git
@@ -29,7 +33,7 @@ npm ci
 npm run dev
 ```
 
-Åpne http://localhost:3000. Uten API-nøkkel kjører appen i **demomodus**: et banner sier fra, og **Prøv med eksempel** virker fullt ut. Du trenger ingen `.env`-fil for å prøve appen.
+Åpne http://localhost:3000. Uten API-nøkkel kjører appen i **demomodus**: et banner sier fra, og **Prøv med eksempel** virker fullt ut med alle fire fanene. Med egen CV i demomodus virker kontrollsteget, men analysen krever en nøkkel. Du trenger ingen `.env`-fil for å prøve appen.
 
 Får du feilen «running scripts is disabled on this system» i PowerShell på Windows, bruk `npm.cmd` i stedet for `npm` (`npm.cmd ci` og `npm.cmd run dev`).
 
@@ -49,7 +53,7 @@ Nøkkelen leses bare på serveren og sendes aldri til nettleseren.
 ## Tester og kvalitetssjekker
 
 ```bash
-npm test            # Vitest: enhets- og komponenttester (ca. 900)
+npm test            # Vitest: enhets- og komponenttester (ca. 1500)
 npm run lint        # ESLint, også regler for lag og forbudte klasser
 npm run typecheck   # TypeScript
 npm run build       # produksjonsbygg
@@ -59,9 +63,9 @@ De samme fire kjøres i GitHub Actions på hver PR ([`.github/workflows/ci.yml`]
 
 Kvaliteten på svarene fra språkmodellen måles med testsettet under, mot fasitene i [`testdata/`](testdata/) og sjekklisten i [`testdata/sjekkliste.md`](testdata/sjekkliste.md).
 
-### Testsettet (leverandørvalg)
+### Testsettet (måling av språkmodellen)
 
-`npm run testsett` kjører gap-analysen for alle fire testparene i `testdata/` tre ganger gjennom den samme pipelinen som appen, og skriver en rapport til [`testsett-rapporter/`](testsett-rapporter/) med kategorier, belegg, nøkkelord, treffprosent, tokens, varighet og kostnad. Skriptet kjøres ikke i CI.
+`npm run testsett` kjører alle fire testparene i `testdata/` tre ganger gjennom den samme pipelinen som appen, og skriver en rapport til [`testsett-rapporter/`](testsett-rapporter/). Standard er gap-analysen, med kategorier, belegg, nøkkelord, treffprosent, tokens, varighet og kostnad. Med `--del brev`, `--del cv` eller `--del ats` lages gap-analysen én gang per par, og så måles den valgte delen med sjekklisten og indikatorer for mulige udokumenterte påstander. Skriptet kjøres ikke i CI. Betalte målinger følger [kjøreboka](_bmad-output/implementation-artifacts/kjorebok-betalte-tester.md).
 
 ```bash
 # Tørrkjøring uten nøkkel og uten nettverk (demosvaret for alle parene)
@@ -73,7 +77,7 @@ npm run testsett -- --leverandor openai --pris-inn <kr> --pris-ut <kr>
 
 - `--leverandor mistral|openai` er påkrevd.
 - `--pris-inn` og `--pris-ut` er kroner per million input- og output-tokens. De er påkrevd ved ekte kjøring og står ikke i koden.
-- `--modell <navn>`, `--ganger <antall>` (standard 3) og `--par <mappe>` (for eksempel `par-2-it-support`) er valgfrie.
+- `--modell <navn>`, `--ganger <antall>` (standard 3), `--par <mappe>` (for eksempel `par-2-it-support`) og `--del gap|brev|cv|ats` (standard `gap`) er valgfrie.
 
 Rapporter fra ekte målinger committes. Tørrkjøringer får `-mock` i filnavnet og ignoreres av git. Fremgangsmåten og leverandørvalget står i kjørebøkene for story 2.4 ([del B](_bmad-output/implementation-artifacts/kjorebok-2-4-del-b.md), [del C](_bmad-output/implementation-artifacts/kjorebok-2-4-del-c.md)) og i [vurderingen av leverandørvalget](_bmad-output/implementation-artifacts/vurdering-2-4-leverandorvalg.md).
 
@@ -115,12 +119,14 @@ Vi bruker [BMAD](https://github.com/bmad-code-org/BMAD-METHOD) med Claude Code. 
 | [Arkitektur](_bmad-output/planning-artifacts/architecture/architecture-G69-heggdal-skogheim-2026-11-03/ARCHITECTURE-SPINE.md) ([oversikt](_bmad-output/planning-artifacts/architecture/architecture-G69-heggdal-skogheim-2026-11-03/ARKITEKTUR-OVERSIKT.md)) | Arkitekturbeslutninger (AD-1 til AD-15) med begrunnelse |
 | [Epics og stories](_bmad-output/planning-artifacts/epics.md) | Stories med akseptansekriterier, sporet til FR, NFR, AD og UX-DR |
 | [Endringsforslag 2026-11-18](_bmad-output/planning-artifacts/sprint-change-proposal-2026-11-18.md) | Planen endret etter tilbakemelding fra faglærer |
+| [Endringsforslag 2026-12-01](_bmad-output/planning-artifacts/sprint-change-proposal-2026-12-01.md) | Søknadsbrevet for egen CV tatt ut av v1 (SM-2), ny story 5.4 |
 
 **Gjennomføring** ([`_bmad-output/implementation-artifacts/`](_bmad-output/implementation-artifacts/)):
 
 - [`sprint-status.yaml`](_bmad-output/implementation-artifacts/sprint-status.yaml) viser status for hver story.
 - Hver story har en **spec** (`spec-*.md`). Spec-en er godkjent av en av oss før koden skrives, og den er instruksen KI-agenten implementerer fra. Seksjonen **Review Triage Log** viser hvert funn fra kodegjennomgangen og hva vi gjorde med det: rettet, utsatt eller avvist med begrunnelse. Se for eksempel [story 2.6](_bmad-output/implementation-artifacts/spec-2-6-redigere-kopiere-og-generere-gap-analysen-paa-nytt.md).
 - [`deferred-work.md`](_bmad-output/implementation-artifacts/deferred-work.md) samler funn vi har valgt å utsette.
+- [`verifisering-sm-9.md`](_bmad-output/implementation-artifacts/verifisering-sm-9.md) viser hvordan hvert krav (FR-1 til FR-27, NFR-1 til NFR-10) er verifisert, og status (SM-9).
 
 **KI-bruken og beslutningene:**
 
