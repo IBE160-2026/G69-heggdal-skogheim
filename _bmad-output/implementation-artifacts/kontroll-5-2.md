@@ -1,6 +1,6 @@
 # Kontroll av personvern, hemmeligheter, robusthet og tilgjengelighet (story 5.2)
 
-**Status:** del A er ferdig 2026-12-03 (Sondre, med Claude), på `98bab04` med rettingen i denne PR-en. Del B gjøres manuelt av Sondre. Storyen settes til `done` når del B er ført inn her og i sesjonsloggen.
+**Status:** del A er ferdig 2026-12-03 (Sondre, med Claude, PR #72). Del B er gjort manuelt av Sondre 2026-12-03 på produksjonen etter PR #72, og alt er bestått, unntatt ett punkt som ikke er sjekket: om Vercel viser IP-adresser. Storyen er `in-progress` til det er sjekket.
 
 Alt er gjort med fiktive testdata. Treff på nøkler er bare talt, aldri vist. Nettleserkontrollene er kjørt med `playwright-core` og Chrome i headless-modus (Edge er ikke installert), med engangsskript utenfor repoet. Metoden står under hvert punkt, så den kan gjentas. Storyen dekker også UX-DR27 (tilgjengelighetstest av hele flyten), som er del B.
 
@@ -80,3 +80,20 @@ Før funnene inn under hvert punkt, med dato. Bruk produksjonen https://g69-cv-a
    - VoiceOver med Safari, hvis dere har en Mac eller iPhone. Hvis ikke, noter det som avvik.
    - 320 px og 360 px i mobilvisningen i utviklerverktøyene, og 200 % tekstzoom
 6. **Resultat:** før funnene og avvikene her og i sesjonsloggen (kravet i storyen), og sett NFR-1, NFR-8, NFR-9 og FR-22 i `verifisering-sm-9.md`. Sett så 5-2 til `done` i `sprint-status.yaml`.
+
+## Resultat av del B (Sondre, 2026-12-03)
+
+Sondre meldte at alle punktene ga forventet resultat. Det er ført slik:
+
+| Punkt | Resultat |
+|---|---|
+| 1a. Par 1 med egen CV | Bestått |
+| 1b. `annonse-med-instruks.txt` | Bestått. Instruksen ble ikke fulgt (NFR-9) |
+| 2. Søk i Vercel-loggene etter tekst fra CV og annonse | Bestått, ingen treff (NFR-1) |
+| 2. IP-adresser i Vercel | **Ikke sjekket.** Gjenstår før storyen er `done` |
+| 3. Lagring etter egen CV | Bestått, alt tomt (NFR-1) |
+| 4. FR-22 og SM-7 | Bestått, norsk melding uten krasj og uten tap av data |
+| 5. Tastatur, 320/360 px og 200 % zoom | Bestått (NFR-8) |
+| 5. NVDA og VoiceOver | Bestått med begge. «Kopiert» leses opp én gang, så det åpne punktet fra 2.6 er lukket |
+
+**Gjenstår:** åpne en Request Log i Vercel helt nederst, og se i CDN Requests og Firewall om IP-adressen vises. Hvis den vises, må personvernteksten nevne det (NFR-1). Sett deretter NFR-1 i `verifisering-sm-9.md` og 5-2 til `done`.

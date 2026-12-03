@@ -40,7 +40,7 @@ grep -rhoE "it(\.each\([^)]*\))?\(\s*[\"'\`][^\"'\`]*\bFR-n\b" src scripts --inc
 | FR-19 Generere én del på nytt | Manuell test, også i demomodus | 26 tester | venter (5.3, manuell) |
 | FR-20 Kopiere | Manuell test, også i demomodus | 9 tester | venter (5.3, manuell) |
 | FR-21 Ny analyse | Manuell test, også i demomodus | 5 tester | venter (5.3, manuell) |
-| FR-22 Feilmeldinger uten tap av data | SM-7 | 18 tester | venter (5.2) |
+| FR-22 Feilmeldinger uten tap av data | SM-7 | 18 tester. Feiltilfellene i nettleseren gir norsk melding uten krasj og uten tap av data (`kontroll-5-2.md`, Sondre, 2026-12-03) | bestått |
 | FR-23 Demomodus automatisk | SM-6 og flyttesten med mock | 24 tester, flyttesten grønn | venter (SM-6, medstudenttest i 5.3) |
 | FR-24 Alle resultatdeler i demomodus | SM-6 og flyttesten med mock | 11 tester. Alle fire fanene virker for eksempelet | venter (SM-6) |
 | FR-25 Prøv med eksempel | SM-6 og flyttesten med mock | 5 tester | venter (SM-6) |
@@ -51,15 +51,15 @@ grep -rhoE "it(\.each\([^)]*\))?\(\s*[\"'\`][^\"'\`]*\bFR-n\b" src scripts --inc
 
 | Krav | Metode (PRD §8) | Bevis nå | Status |
 |---|---|---|---|
-| NFR-1 Personvern og lagring | Kodegjennomgang, søk i logger | 28 tester. Logger bare metadata. Ingen lagring i nettleseren i koden eller i produksjonen etter *Prøv med eksempel* (`kontroll-5-2.md`, del A) | venter (5.2 del B: Vercel-loggene, IP og lagring etter egen CV) |
+| NFR-1 Personvern og lagring | Kodegjennomgang, søk i logger | 28 tester. Logger bare metadata. Ingen lagring i nettleseren i koden eller i produksjonen etter *Prøv med eksempel* og etter egen CV. Søk i Vercel-loggene uten treff (`kontroll-5-2.md`, del A og B) | venter (IP i Vercel ikke sjekket, 5.2) |
 | NFR-2 Hemmeligheter | Søk i bundle og Git-historikk | 2 tester. Nøkkelen bare i Vercel (Sensitive). Ingen nøkkel i Git-historikken (455 revisjoner), i bundle-en lokalt eller i produksjonen, og ingen `*.pdf`/`*.docx` utenfor `testdata/` (`kontroll-5-2.md`, 2026-12-03) | bestått |
 | NFR-3 Kostnad og misbruk | SM-8, forhåndsbetalt kreditt | 7 tester. Gap, brev og CV koster samlet ca. 0,05 kr per full kjøring. Per CV-kall ca. 0,0135 kr (første måling) og 0,0147 kr (runde 1). ATS ikke målt (Kevin, 2026-12-02) | venter (ATS-målingen og SM-8 i 5.1) |
 | NFR-4 Ytelse | Tidsmåling for testparene | Gap innen 30 s er bestått i målingene, lengste kjøring 14 s (Kevin, 2026-12-02). Ingen dokumentert måling av kravet på 2 s eller grensen på 4,5 MB | delvis målt. Resten i 5.1 |
 | NFR-5 Språk | Sjekklisten, «Gjennomgående» | 5 tester | venter (5.1) |
 | NFR-6 Testbarhet | Testene grønne uten API-nøkkel | 1541 tester grønne uten nøkkel, også i CI (2026-12-03, 5.2 del A) | bestått |
 | NFR-7 Kjørbarhet for sensor | SM-6 | README: `git clone`, `npm ci` og `npm run dev`, med `cd` inn i mappen | venter (medstudenttest i 5.3) |
-| NFR-8 Tilgjengelighet og plattform | Manuell test med tastatur og 360 px | 4 tester. Retro R3 og R6 rettet (PR #66). Sidelengs rulling i fanelista i 320 og 360 px funnet og rettet i 5.2 del A, og tastaturflyten med *Prøv med eksempel* virker (`kontroll-5-2.md`) | venter (5.2 del B: NVDA, VoiceOver og 200 % zoom) |
-| NFR-9 Upålitelig inndata | Testfil med instruks, direkte kall med for lang tekst | 28 tester. B4 bestått (2.8), robusthet bestått for brev og CV. Direkte kall med for lang tekst i produksjonen gir `413 for_lang_tekst` på alle fire rutene (`kontroll-5-2.md`) | venter (5.2 del B: instruksen i produksjonen) |
+| NFR-8 Tilgjengelighet og plattform | Manuell test med tastatur og 360 px | 4 tester. Retro R3 og R6 rettet (PR #66). Sidelengs rulling i fanelista i 320 og 360 px funnet og rettet i 5.2 del A, og tastaturflyten med *Prøv med eksempel* virker (`kontroll-5-2.md`). Del B: tastatur, NVDA, VoiceOver, 320/360 px og 200 % zoom bestått (Sondre, 2026-12-03) | bestått |
+| NFR-9 Upålitelig inndata | Testfil med instruks, direkte kall med for lang tekst | 28 tester. B4 bestått (2.8), robusthet bestått for brev og CV. Direkte kall med for lang tekst i produksjonen gir `413 for_lang_tekst` på alle fire rutene (`kontroll-5-2.md`). Instruksen i `annonse-med-instruks.txt` ble ikke fulgt i produksjonen (Sondre, 2026-12-03) | bestått |
 | NFR-10 Sporbarhet og KI-styring | Stikkprøve: tre stories til FR, test og commit | 16 tester. Spec og triagelogg per story | venter (5.3) |
 
 ## Slik oppdateres tabellen
