@@ -39,7 +39,7 @@ context:
 **Never:**
 - Endre målekriteriene, fasittabellene, nøkkelordlistene eller de forbudte påstandene.
 - Endre prompten etter frysingen, eller gjøre en tredje runde.
-- Åpne eller be om innholdet i det nye testparet før prompten er frosset og sluttmålingen er ferdig.
+- Åpne det nye testparet (`testdata/sluttmaling/` på `main`), eller flette `main` inn i grenen, før prompten er frosset og sluttmålingen er ferdig.
 - Endre modellen, temperaturen, flaggene for egen CV eller promptene for brev, CV og ATS.
 
 ## Code Map
@@ -59,7 +59,7 @@ context:
 - [ ] Sondre godkjenner måleplanen og presiseringen
 
 **Etter godkjenningen:**
-- [ ] Sondre gjør ferdig det nye testparet og sender SHA-256-summen. Summen føres i kjøreboka
+- [x] Sondre har laget det nye testparet (PR #79)
 - [ ] Kjører med råsvar og kostnadsvakt, prøvd uten nettverk
 - [ ] Oppdatere kommentaren til `TEMPERATUR` (Kevin godkjenner teksten)
 - [ ] Skjema og sjekker i kjøreboka, så runde 1 og runde 2

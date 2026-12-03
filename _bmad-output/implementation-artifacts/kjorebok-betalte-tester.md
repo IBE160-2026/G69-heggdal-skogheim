@@ -609,5 +609,5 @@ Planen, grensene og kostnadene står i [`maaleplan-5-1-gap.md`](maaleplan-5-1-ga
 - **Omfang:** bare gap-analysen. Anslaget er 56 kall og ca. 1,18 kr.
 - **Tak:** 2,00 kr, med stopp og avklaring før 1,50 kr (godkjent av Kevin og Sondre 2026-12-03).
 - **Saldo og nøkkel:** 4,61 USD, og `kevin-maaling-4-1` er aktiv uten ukjent bruk (Sondre, 2026-12-03). Leses av på nytt før første måling.
-- **SHA-256 for det nye testparet:** føres her før runde 1.
+- **Det nye testparet** ligger i `testdata/sluttmaling/par-5-hjemmetjeneste/` på `main` (PR #79), med git-summen `aecad201348b5d969ad178979bf48e4750f99bd4`. Det åpnes ikke før sluttmålingen er ferdig.
 - **Skjema per måling** fylles ut og godkjennes av Kevin før hver måling.

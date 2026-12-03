@@ -156,17 +156,14 @@ Betingelsen er Sondres: prompten må være minst like god som dagens på SM-1, S
 
 Formålet er å se om prompten virker på et par den ikke er utviklet mot.
 
-**Sondre lager** en fiktiv CV, en fiktiv annonse og en fasit, med disse kravene:
-- Filene heter `cv.txt`, `annonse.txt` og `fasit.md`. Fasiten har de samme overskriftene som de andre parene, ellers kan ikke testsettet lese den.
-- Paret gjelder et annet yrke enn par 1–4, og annonsen har både arbeidsoppgaver og kvalifikasjoner.
-- Fasiten følger FR-8 og FR-11, som de andre.
-- Paret er ferdig **før runde 1**, så det ikke påvirkes av resultatene eller den nye prompten.
+**Paret er laget av Sondre** og flettet til `main` 2026-12-03 (PR #79, `9e5fffd`), før runde 1. Det ligger i `testdata/sluttmaling/par-5-hjemmetjeneste/`, så vanlige kjøringer av testsettet tar det ikke med.
 
-**Paret holdes skjult til prompten er frosset:**
-1. Sondre lagrer filene utenfor repoet. De pushes ikke til noen gren og beskrives ikke i logger, PR-er eller meldinger.
-2. Sondre pakker dem i en zip-fil og sender bare SHA-256-summen før runde 1. Summen føres i kjøreboka.
-3. Når sluttmålingen er ferdig, leverer Sondre zip-filen. Summen kontrolleres, så vi kan vise at paret ikke er endret underveis.
-4. Filene legges i `testdata/kontrollpar/par-5-<navn>/`. Der blir de ikke med i vanlige kjøringer av testsettet.
+**Innholdet brukes ikke før prompten er frosset og sluttmålingen er ferdig:**
+1. Filene er tilgjengelige på `main`. Skillet bygger derfor på denne avtalen, og ikke på at filene er skjult.
+2. Kevin og Claude åpner verken filene, endringen av `testdata/README.md` i PR #79 eller Sondres logg om paret. Claude har bare sett filnavnene, og vet dermed at yrket er hjemmetjeneste.
+3. `main` flettes ikke inn i målegrenen før sluttmålingen er ferdig, så filene finnes ikke i arbeidstreet under promptrundene.
+4. Før paret kjøres, kontrolleres det at mappen er uendret. Git-summen for den er `aecad201348b5d969ad178979bf48e4750f99bd4`.
+5. Sondre ser på promptendringene, men foreslår ikke ordlyd ut fra det nye paret.
 
 **Resultatet føres for seg** med samme sjekkliste, og teller verken i SM-1 til SM-4 eller i avsnitt 7. Forekommer en forbudt påstand eller et krav over fasiten, legges det fram for Kevin og Sondre før prompten går i produksjon.
 
@@ -174,7 +171,7 @@ Formålet er å se om prompten virker på et par den ikke er utviklet mot.
 
 | Steg | Innhold | Kall | Anslag | Høyt anslag |
 |---|---|---|---|---|
-| 0 | Gratis kontroller, tørrkjøring og summen for det nye paret | 0 | 0 kr | 0 kr |
+| 0 | Gratis kontroller og tørrkjøring | 0 | 0 kr | 0 kr |
 | 1 | Runde 1: røyktest (par 1) og par 1–4 × 3 | 13 | 0,27 kr | 0,32 kr |
 | 2 | Runde 2: samme | 13 | 0,27 kr | 0,32 kr |
 | 3 | Frysing: commit med prompten noteres i kjøreboka | 0 | 0 kr | 0 kr |
@@ -213,7 +210,7 @@ Allerede godkjent (2026-12-03): høyst to runder med én endring i hver, en egen
 | 3 | Dagens nivå for nøkkelord er 63, 67, 68 og 92 %, ikke de eldre tallene | 2 | |
 | 4 | Presiseringene av skrivemåter og feil i kjøringer | 4 | |
 | 5 | Presiseringen om «fakturaer» i `testdata/par-3-regnskap/fasit.md` | 4 | |
-| 6 | Det nye testparet: tre kjøringer, skjult til prompten er frosset, og 56 kall til sammen | 8 og 9 | |
+| 6 | Det nye testparet: tre kjøringer, ikke åpnet av Kevin og Claude før sluttmålingen er ferdig, og 56 kall til sammen | 8 og 9 | |
 | 7 | Hva vi gjør hvis den nye prompten ikke kan gå i produksjon, og avviket fra akseptansekriteriet | 9 | |
 
 **Godkjent av Kevin:** ______ **Dato:** ______
