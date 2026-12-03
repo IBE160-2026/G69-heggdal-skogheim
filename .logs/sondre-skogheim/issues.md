@@ -11,7 +11,7 @@
 - [ ] 2026-11-19 [personvernboks-misbrukslogger](970-2026-11-24-12-32-42-personvernboks-misbrukslogger.md) — Kildesjekk at Mistral beholder API-trafikk i 30 dager for misbruk (deferred-work.md)
 - [ ] 2026-11-30 [brukertest-2-8](972-2026-11-20-20-38-53-brukertest-2-8.md) — Gå gjennom resultatene og SM-10 (2 av 3 ja, forbehold om T4, 7 analyser mot maks 6) før story 2.8 avsluttes
 - [ ] 2026-11-19 [brukertest-2-8](972-2026-11-20-20-38-53-brukertest-2-8.md) — Refleksjonsrapporten: SM-10 2 av 3 akkurat på grensen, og T3s innvending om ChatGPT
-- [ ] 2026-12-01 [epic-4-del-a-og-sm-2-beslutning](962-2026-12-01-16-08-03-epic-4-del-a-og-sm-2-beslutning.md) — Del B for 4.1 og 4.2 (Kevin): ekte prompt, adaptere og måling; gjør avvisningen av egen CV per fane
+- [ ] 2026-12-01 [epic-4-del-a-og-sm-2-beslutning](962-2026-12-01-16-08-03-epic-4-del-a-og-sm-2-beslutning.md) — Del B for 4.2 (Kevin): målingen av ATS-forslagene (4.1 del B er ferdig, CV-forbedringene for egen CV er av i v1, PR #70)
 - [ ] 2026-12-02 [epic-4-del-a-og-sm-2-beslutning](962-2026-12-01-16-08-03-epic-4-del-a-og-sm-2-beslutning.md) — Slett kevin-maaling-4-1 hos OpenAI og DM-en med den etter målingene i epic 4 og story 5.4
 - [ ] 2026-12-02 [story-4-2-del-b-kode](960-2026-12-02-18-38-44-story-4-2-del-b-kode.md) — 5.3: ta nye skjermbilder til README-en på den endelige versjonen (alle fire fanene for eksempelet), og fyll ut verifisering-sm-9.md
 
