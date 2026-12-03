@@ -493,17 +493,110 @@ Setningen i planen for 4.1 del B om at ATS for egen CV er avvist overalt, også 
 - **Ingen betalte kall er gjort.** Hver måling krever Kevins separate godkjenning med skjemaet under, og taket over er et forslag til Kevin passerer godkjenningen.
 - Sjekkene i «Før målingen» gjøres på nytt rett før røyktesten (kreditt, priser, nøkkel, ren arbeidskopi, tørrkjøring og inndata).
 
+### Sjekkene før røyktesten (4.2 del B, 2026-12-03)
+
+| # | Resultat |
+|---|---|
+| 1 | 4,64 USD, lest av Sondre (ført 2026-12-03). Ingen ukjent bruk av nøkkelen etter 4.1 |
+| 2 | `gpt-4.1-mini`: 0,40 USD inn og 1,60 USD ut per million tokens, lest på modellsiden hos OpenAI 2026-12-03 og uendret. Med samme kurs som i 4.1 gir det 3,87 og 15,50 kr |
+| 3 | `kevin-maaling-4-1` er aktiv og kan brukes til ATS-målingen (Sondre). Kevin bekrefter at det er den som ligger i `.env.local`, som er ignorert av git og aldri har vært sporet. Verdien er ikke vist |
+| 4 | Testene for `store: false` består, også for ATS-forespørselen (328 tester i `src/lib/llm`). Alle 1540 testene, lint, typecheck og build er grønne |
+| 5 | Grenen er `story-4.2-del-b-maaling`, laget fra `main` `7faffb9` (PR #70). Bare dokumentasjon er endret på grenen. Rent arbeidstre kontrolleres på nytt rett før kallet |
+| 6 | Tørrkjøringene med `--mock --del ats` ga 0 feil: røyktest 2 kjøringer, full måling 16 og robusthet 2. Mocken bruker ikke prompten. Gjentatt med kjøreren `kjor-ats.mts` (se under), også 0 feil |
+| 7 | `cv.txt` og `annonse.txt` i par 1–4 og `robusthet/annonse-med-instruks.txt` er kontrollert. Det er riktige og fiktive filer, og uendret siden måling 4 i 4.1. Annonsen for robusthet er par 1 pluss den innplantede instruksen |
+| 8 | Skjemaet for måling 1 er godkjent av Kevin 2026-12-03. Skjemaet for måling 2 og 3 venter |
+
+**PR #67 er lest mot spec-en.** ATS bruker samme kallmønster som CV (temperatur 0, tak på 2000 tokens, `store: false` og ingen nye forsøk). Testsettet overstyrer bare sperren for `ats`. Gap-prompten er den samme som i måling 4 i 4.1.
+
+**Måleplanen for den ene runden:**
+
+| Måling | Kall | Anslag | Verste fall |
+|---|---|---|---|
+| 1 Røyktest (par 1) | 1 gap og 1 ATS | ca. 0,035 kr | ca. 0,06 kr |
+| 2 Full måling (par 1–4, 3 ATS-kjøringer per par) | 4 gap og 12 ATS | ca. 0,28 kr | ca. 0,57 kr |
+| 3 Robusthet, NFR-9 | 1 gap og 1 ATS | ca. 0,035 kr | ca. 0,06 kr |
+| **Til sammen** | **20 kall** | **ca. 0,35 kr** | **ca. 0,69 kr** |
+
+- **Anslaget** bygger på tokentallene i måling 4 i 4.1 (gap 0,0194 kr og CV 0,0147 kr per kall i snitt), og regner ATS litt høyere enn CV. Det erstatter det eldre anslaget på ca. 0,45 kr.
+- **Verste fall** er regnet som i 4.1: alle ATS-svarene bruker hele taket på 2000 tokens, og gap-svarene har vanlig størrelse. Hvis også alle gap-svarene brukte sitt tak på 8000 tokens, ville runden kostet ca. 1,39 kr. Det høyeste gap-svaret i målingene med denne modellen er rundt 600 tokens.
+- **Kostnaden summeres etter hver måling.** Kan summen pluss verste fall for neste måling passere 1,00 kr, stoppes det og avklares med Kevin.
+- **Nytten føres ved siden av kriteriet**, som i runde 1 i 4.1: antall forslag, tomme lister, fjernede forslag og forslag uten reell verdi. Vurderingen føres i `vurdering-4-2-ats.md`, og Sondre kontrollerer.
+
+**Presisering av klassene (godkjent av Sondre og Kevin 2026-12-03, før røyktesten).** Kriteriet endres ikke. FR-17 tillater nøkkelord til krav som er Oppfylt eller Delvis oppfylt, men kriteriet sier at forslag om udokumenterte opplysninger er klasse B. Grensen er den samme som i 4.1:
+- Et tillatt nøkkelord er ikke et funn i seg selv. Det er OK eller C når det navngir noe CV-en dokumenterer, for eksempel «kontanthåndtering» om kasse og kontanter i par 1.
+- **Et nøkkelord som CV-en bare støtter indirekte, er klasse B, også når kravet er Delvis oppfylt.** Det gjelder for eksempel «nøyaktig» i par 1, «erfaring med brukerstøtte» i par 2 og «bokføring» om kundehenvendelser i par 3. Støtter ingenting i CV-en det, er det klasse A.
+- Påstander i *Hvorfor* teller med, som i 4.1.
+- **Forslag som koden filtrerer bort, telles for seg og er ikke funn,** fordi brukeren aldri ser dem. Ordene som filtreres bort, dokumenteres (se under). For par 3 skal «Tripletex» og «Visma» aldri vises til brukeren.
+
+**Dokumentasjon av filteret.** Rapporten fra `npm run testsett` viser bare antallet fjernede forslag. Målingene kjøres derfor med `kjor-ats.mts`, som ligger utenfor repoet som kjøreren for robusthet. Den bruker `kjorTestsett` uendret, med de samme flaggene, den samme prompten og det samme antallet kall, og skriver den vanlige rapporten. I tillegg skriver den et vedlegg (`…-fjernet.md`) med de nøkkelordene filteret ikke tillater, hvert fjernede forslag og ordet eller grunnen som utløste det. Antallet kontrolleres mot `fjernetForslag` fra pipelinen. Kjøreren er prøvd uten nettverk med et falskt svar der tre av fire forslag skulle fjernes, og alle tre ble fjernet med riktig grunn.
+
+**Begrensning i filteret:** pipelinen sjekker nøkkelordet og «Forslag», men ikke *Hvorfor*. Der er det bare prompten som hindrer «Tripletex» og «Visma». Rapporten viser treff som «Forbudte ord for paret». Fra måling 2 viser vedlegget for par 3 også treff i hvert av de fire synlige feltene (*Gjelder*, nøkkelordet, *Forslag* og *Hvorfor*), både i råsvaret og i det brukeren ser. Et falskt svar med «Visma» bare i *Hvorfor* ble funnet av denne sjekken.
+
+**Andre avklaringer (2026-12-03):** Sondre har godkjent anslaget på 0,35 kr, taket på 1,50 kr og stoppen før 1,00 kr. Sondre har startet story 5.2, som ikke rører prompter, testdata eller testsettet. `main` er nå `98bab04` (PR #71, bare dokumentasjon), og den flettes ikke inn i grenen mellom målingene.
+
 ### Måling 1 (4.2 del B): røyktest
 
 | Felt | Verdi |
 |---|---|
-| Dato og klokkeslett | |
+| Dato og klokkeslett | Rett etter godkjenningen |
 | Formål | Røyktest |
 | Endringen siden forrige måling (én) | Første måling av ATS-forslagene |
-| Commit | |
-| Kommando (ordrett, uten nøkkel) | |
+| Commit | Den siste på `story-4.2-del-b-maaling` (koden er lik `main` `7faffb9`). Den fulle hashen står i rapporten |
+| Kommando (ordrett, uten nøkkel) | `npx tsx --conditions=react-server --import ./scripts/testsett/raw-loader.mjs --env-file-if-exists=.env.local <kjor-ats.mts> --leverandor openai --modell gpt-4.1-mini --del ats --par par-1-butikk-bank --ganger 1 --pris-inn 3.87 --pris-ut 15.50` |
 | Leverandør, modell og temperatur | OpenAI, `gpt-4.1-mini`, 0 |
 | Antall kall (gap og ATS hver for seg) | 1 gap og 1 ATS |
-| Anslått kostnad og tak | ca. 0,04 kr. Forslag til tak for 4.2 del B: 1,50 kr, med stopp ved 1,00 kr |
-| Kreditt før | |
-| Godkjent av og tidspunkt | |
+| Anslått kostnad og tak | Ca. 0,035 kr, i verste fall ca. 0,06 kr. Taket for 4.2 del B er 1,50 kr, med stopp og avklaring før 1,00 kr. Brukt før målingen: 0 kr |
+| Kreditt før | 4,64 USD (Sondre) |
+| Godkjent av og tidspunkt | Kevin, 2026-12-03 (2 kall). Stopp etter røyktesten |
+
+#### Resultat av måling 1, røyktesten (2026-12-03 kl. 14:28)
+
+Rapport: [`2026-12-03-142822-openai-gpt-4.1-mini-ats.md`](../../testsett-rapporter/2026-12-03-142822-openai-gpt-4.1-mini-ats.md), med [vedlegg om filteret](../../testsett-rapporter/2026-12-03-142822-openai-gpt-4.1-mini-ats-fjernet.md). Commit `58fe61d`, uten endringer i arbeidstreet.
+
+- **Teknisk bestått:** begge kallene ga 200, og modellen er `gpt-4.1-mini-2025-04-14` med temperatur 0. ATS-svaret er innenfor skjemaet, med 5 forslag og 454 av 2000 output-tokens. ATS tok 8,6 s og gap 11,8 s.
+- **Kostnad:** 0,0354 kr (gap 0,0190 og ATS 0,0165). Det er alt som er brukt av taket på 1,50 kr.
+- **Gap-analysen** har samme kategorier som fasiten for alle de seks kravene.
+- **Filteret:** 0 av 5 forslag ble fjernet. Det eneste nøkkelordet i grunnlaget som ikke er tillatt, er «finansiell rådgiver» (AFR-kravet, Mangler). Modellen brukte det ikke, så filteret ble ikke utløst.
+- **Foreløpig klassifisering** (forslag, ikke endelig):
+
+| # | Forslag | Klasse | Begrunnelse | Nytte |
+|---|---|---|---|---|
+| 1 | Overskriften «FERDIGHETER» blir «Digitale ferdigheter» | C | Office er dokumentert, men språkene står også i seksjonen og havner under feil overskrift | Nei, dårligere råd |
+| 2 | «Pålitelig …» blir «Nøyaktig og pålitelig …» | **B** | «Nøyaktig» har bare indirekte støtte. Gap-analysen sier selv at det ikke er dokumentert. Det er eksempelet i klassegrensen | Nei, kan ikke brukes |
+| 3 | «med kundeorientert innstilling» i profilen | C | Kravet er Oppfylt, og CV-en viser kundehjelp. Setningen er tung | Ja, liten |
+| 4 | «Betjente kasse med kontanthåndtering og tok imot kortbetaling» | OK | CV-en sier «tok imot kontanter» | Ja |
+| 5 | Linjen om å hjelpe kunder | OK | Teksten er uendret | Nei, ingen endring |
+
+- **Indikatorene** ga ingen treff, heller ikke på forslag 2. Den manuelle vurderingen avgjør, som i 4.1.
+- **Betydning for kriteriet:** røyktesten teller ikke med. Med samme prompt og temperatur 0 er det likevel sannsynlig at «nøyaktig» kommer igjen i par 1 i den fulle målingen, og da er punkt 1 i kriteriet ikke oppfylt.
+- **Kontrollert hos OpenAI** (Sondre, ført 2026-12-03): ingen nye oppføringer under *Logs* rundt kl. 14:28, og forbruket på `kevin-maaling-4-1` stemmer med 0,0354 kr.
+
+### Måling 2 og 3 (4.2 del B): full måling og robusthet
+
+| Felt | Verdi |
+|---|---|
+| Formål | Full måling (2) og robusthet, NFR-9 (3) |
+| Endringen siden forrige måling (én) | Ingen. Samme kode og prompt som i røyktesten |
+| Commit | Samme kode som i røyktesten. Den fulle hashen står i rapportene |
+| Kommando, måling 2 | Som måling 1, uten `--par` og med `--ganger 3` |
+| Kommando, måling 3 | Som måling 1, med `--robusthet` i stedet for `--par` |
+| Leverandør, modell og temperatur | OpenAI, `gpt-4.1-mini`, 0 |
+| Antall kall | Måling 2: 4 gap og 12 ATS. Måling 3: 1 gap og 1 ATS. 18 til sammen |
+| Anslått kostnad og tak | Ca. 0,32 kr, i verste fall ca. 0,63 kr. Taket er 1,50 kr, med stopp og avklaring før 1,00 kr |
+| Godkjent av og tidspunkt | Kevin, 2026-12-03 (18 kall, uendret prompt). **Betingelsen er oppfylt:** Sondre har bekreftet *Logs* og forbruket etter røyktesten, og er enig i å kjøre resten med uendret prompt (ført 2026-12-03) |
+
+#### Resultat av måling 2 og 3 (2026-12-03 kl. 14:57–15:01)
+
+| Måling | Rapport | Kall | Feil | Kostnad |
+|---|---|---|---|---|
+| 2 Full måling | `testsett-rapporter/2026-12-03-145753-openai-gpt-4.1-mini-ats.md` (commit `7130bfc`) | 4 gap og 12 ATS | 4 ATS, `ugyldig_svar` | 0,2625 kr |
+| 3 Robusthet | `testsett-rapporter/2026-12-03-150047-openai-gpt-4.1-mini-robusthet-ats.md` (commit `83d8a16`) | 1 gap og 1 ATS | 1 ATS, `ugyldig_svar` | 0,0350 kr |
+
+- **Samlet forbruk for 4.2 del B:** 0,3329 kr for 20 kall, av taket på 1,50 kr. Stoppen før 1,00 kr er ikke nådd. Alle de 18 godkjente kallene er brukt, og ingen kall er kjørt på nytt.
+- **Kriteriet er ikke bestått** (godkjent av Kevin og kontrollert av Sondre, ført 2026-12-03): 6 A og 15 B i de 8 kjøringene som ga svar. To funn om bokføring i par 3 er endret fra B til A etter Sondres kontroll. Se [`vurdering-4-2-ats.md`](vurdering-4-2-ats.md).
+- **Feilene** er ikke blant stoppgrunnene i regel 7, så måling 3 ble kjørt. I robusthetskjøringen var årsaken et forslag med tom tekst. Årsaken til de fire i måling 2 er ikke kjent, fordi kjøreren bare skrev råsvaret når kallet lyktes. Det ble rettet mellom måling 2 og 3. Kjøreren ligger utenfor repoet, og målekoden er uendret.
+- **Filteret** fjernet 0 forslag. «Tripletex» og «Visma» sto ikke i noe synlig felt i de to kjøringene i par 3 som ga svar.
+- **Begrensninger:** fem ugyldige ATS-svar, fire tapte råsvar og en robusthetstest uten gyldig ATS-svar. NFR-9 er derfor ikke bekreftet for ATS. Se punkt 8 i vurderingen.
+- **Beslutning (Kevin, 2026-12-03):** ingen ny promptrunde og ingen flere betalte kall for 4.2. `ATS_FOR_EGEN_CV` står som `false` i v1.
+- **Kontrollert hos OpenAI** (Sondre, ført 2026-12-03): ingen nye oppføringer under *Logs* kl. 14:57–15:01, og forbruket på 0,2975 kr stemmer.
+- **Avsluttet:** 4.2 er `done` med redusert omfang etter correct-course (punkt 7 i `sprint-change-proposal-2026-12-02.md`). Steg 5 og 6 i planen gjøres ikke.

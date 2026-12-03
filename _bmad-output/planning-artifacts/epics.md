@@ -131,7 +131,7 @@ FR-13: Epic 2 – veiledende treffprosent
 FR-14: Epic 3 – søknadsbrev (for egen CV i v1: av, videreført i story 5.4)
 FR-15: Epic 3 – brevet bygger bare på belegg (for egen CV i v1: av, videreført i story 5.4)
 FR-16: Epic 4 – CV-forbedringer (for egen CV i v1: av, kuttet etter PRD §7.2)
-FR-17: Epic 4 – ATS-forslag
+FR-17: Epic 4 – ATS-forslag (for egen CV i v1: av, kuttet etter PRD §7.2)
 FR-18: Epic 2 (gap), Epic 3 (brev) og Epic 4 (CV og ATS) – redigering
 FR-19: Epic 2 (gap og merking som utdatert), Epic 3 og Epic 4 – ny generering
 FR-20: Epic 2, Epic 3 og Epic 4 – kopiering per fane
@@ -163,6 +163,7 @@ Fanen *Søknadsbrev* genererer et nøkternt brev på 250–400 ord med listen *B
 Fanene *CV-forbedringer* og *ATS-forslag* gir få, konkrete forslag med belegg og én setning om hvorfor, uten å legge til noe nytt. Kan kuttes fra slutten etter PRD §7.2: ATS-forslag først.
 **FR som dekkes:** FR-16, FR-17, FR-18 (CV og ATS), FR-19 (CV og ATS), FR-20 (CV og ATS), FR-24 (CV og ATS), FR-27 (CV og ATS)
 **Avvik i v1 (correct-course 2026-12-02):** CV-forbedringene for egen CV er av (`CV_FOR_EGEN_CV = false`), fordi kriteriet for bestått ikke ble oppfylt i story 4.1 del B. De vises bare for demoeksempelet. FR-16 for egen CV er kuttet i v1 etter PRD §7.2.
+**Avvik i v1 (correct-course 2026-12-03):** ATS-forslagene for egen CV er også av (`ATS_FOR_EGEN_CV = false`), fordi kriteriet for bestått ikke ble oppfylt i story 4.2 del B. De vises bare for demoeksempelet. FR-17 for egen CV er kuttet i v1 etter PRD §7.2.
 
 ### Epic 5: Sensor kan verifisere at løsningen holder det den lover
 Testsettet kjøres tre ganger per testpar mot den valgte leverandøren. Robusthet og tilgjengelighet testes på tvers av flatene, hvert krav verifiseres som i SM-9, og en medstudent starter appen fra README-en.
@@ -717,6 +718,8 @@ Fanene *CV-forbedringer* og *ATS-forslag* gir få, konkrete forslag med belegg o
 
 **Avvik i v1 (correct-course 2026-12-02):** CV-forbedringene for egen CV er av (`CV_FOR_EGEN_CV = false`), fordi kriteriet for bestått ikke ble oppfylt i story 4.1 del B. De vises bare for demoeksempelet. FR-16 for egen CV er kuttet i v1 etter PRD §7.2.
 
+**Avvik i v1 (correct-course 2026-12-03):** ATS-forslagene for egen CV er også av (`ATS_FOR_EGEN_CV = false`), fordi kriteriet for bestått ikke ble oppfylt i story 4.2 del B. De vises bare for demoeksempelet. FR-17 for egen CV er kuttet i v1 etter PRD §7.2.
+
 ### Story 4.1: CV-forbedringer med belegg
 
 Som jobbsøker,
@@ -796,6 +799,21 @@ slik at CV-en blir lettere å lese for et ATS-system, uten at jeg legger til ord
 **Når** det kjøres tre ganger per testpar
 **Så** består forslagene ATS-delen og punktet «Gjennomgående» i sjekklisten, uten forbudte påstander, og resultatet noteres i sesjonsloggen
 **Og** for testpar 3 foreslås verken «Tripletex» eller «Visma» i noen av kjøringene (FR-17)
+
+**Status etter correct-course (2026-12-03): `done` med redusert omfang.** Se punkt 7 i `sprint-change-proposal-2026-12-02.md` og `vurdering-4-2-ats.md`.
+
+| Akseptansekriterium | Status |
+|---|---|
+| AK 1: `ats.json` for demoeksempelet | Oppfylt (del A) |
+| AK 2: `POST /api/generer/ats` fjerner nøkkelord som ikke er tillatt, med enhetstest (FR-17) | Oppfylt i kode og tester. Filteret fjernet 0 av 36 forslag i målingen. Egen CV avvises med `ugyldig_inndata` så lenge flagget er av |
+| AK 3: Prompten avgrenser dataene og krever konkrete forslag | Oppfylt for prompten. Modellen følger ikke alltid reglene (se AK 5) |
+| AK 4: Fanen *ATS-forslag* | Oppfylt for demoeksempelet (del A). Fanen er skjult for egen CV |
+| AK 5: Testsettet er utvidet med ATS-forslag og kjørt tre ganger per testpar | Oppfylt for utvidelsen og kjøringen (`--del ats`, 12 ATS-kjøringer). Bare 8 av 12 ga gyldig svar, og ingen i par 4 |
+| AK 5: Forslagene består ATS-delen og punktet «Gjennomgående» i sjekklisten, uten forbudte påstander (SM-2) | **Ikke oppfylt.** 6 funn i klasse A og 15 i klasse B i 36 forslag, i alle de 8 kjøringene som ga svar |
+| AK 5: Verken «Tripletex» eller «Visma» for testpar 3 | Ikke vist i noen kjøring. Bekreftet i 2 av 3, fordi den tredje feilet uten forslag |
+| AK 5: Resultatet noteres i sesjonsloggen | Oppfylt |
+| Robusthet (NFR-9) for ATS | **Ikke bekreftet.** Robusthetskallet ga `ugyldig_svar` |
+| Brukerhistorien: ATS-forslag til egen CV | **Ikke levert i v1.** `ATS_FOR_EGEN_CV` er `false`, og forslagene vises bare for demoeksempelet |
 
 ## Epic 5: Sensor kan verifisere at løsningen holder det den lover
 
