@@ -5,7 +5,6 @@
 **Før dere skriver:** kravene til rapporten fra emnet (lengde, faste overskrifter, om KI-bruk skal beskrives) ligger ikke i repoet. Sjekk dem i oppgaveteksten, og flytt punktene under inn i den strukturen som kreves. Rekkefølgen her er bare et forslag.
 
 **Venter på:**
-- Resultatet av ATS-målingen (4.2 del B).
 - Story 5.1, som gir de endelige tallene for SM-1 til SM-4 og SM-8.
 - Story 5.3, som gir medstudenttesten og den endelige verifiseringstabellen.
 
@@ -14,7 +13,7 @@ Tallene under er de som gjelder 2026-12-03.
 ## 1. Hva vi lovet, og hva vi leverte
 
 - **Målet:** fra product brief og PRD §1, en CV-assistent som sammenligner CV-en med en annonse uten å dikte opp.
-- **Det som ble levert for egen CV i v1:** gap-analysen og nøkkelordene. Brevet og CV-forbedringene er slått av for egen CV. ATS-forslagene avgjøres av målingen.
+- **Det som ble levert for egen CV i v1:** gap-analysen og nøkkelordene. Brevet, CV-forbedringene og ATS-forslagene er slått av for egen CV.
   - Kilder: `README.md` («Hva egen CV får i v1»), `sprint-change-proposal-2026-12-01.md` (brevet), `sprint-change-proposal-2026-12-02.md` (CV-forbedringene).
 - **Demoeksempelet:** har alle fire fanene.
 - **Verifiseringen:** status per krav står i `verifisering-sm-9.md`. Ta med andelen bestått, ikke bestått og kuttet når 5.3 er ferdig.
@@ -41,7 +40,12 @@ Hvert punkt bør si hva målet var, hva vi målte, hvorfor det er godtatt, og hv
   - 36 av 46 forslag var uten reell nytte.
   - CV-forbedringene ble slått av for egen CV (correct-course 2026-12-02).
   - Kilde: `vurdering-4-1-cv.md`.
-- **ATS:** fylles inn etter 4.2 del B. Røyktesten ga 0 A og 1 B («nøyaktig»).
+- **SM-2 for ATS-forslagene:**
+  - Én målerunde ga 6 A og 15 B i 36 forslag, og alle 8 kjøringene med svar hadde funn. Bare 8 av 36 forslag hadde nytte.
+  - Det typiske funnet var at annonsens ord ble skrevet inn i den nærmeste CV-linjen, for eksempel «Windows og Linux» som ble «Windows og Microsoft 365».
+  - 5 av 13 kall ga `ugyldig_svar`, og NFR-9 er ikke bekreftet for ATS.
+  - ATS ble slått av for egen CV (correct-course 2026-12-03).
+  - Kilde: `vurdering-4-2-ats.md` og punkt 7 i `sprint-change-proposal-2026-12-02.md`.
 - **SM-10 (brukertesten):**
   - 2 av 3 svarte ja, akkurat på grensen, og T4 hadde et forbehold.
   - Det ble 7 analyser mot maks 6.

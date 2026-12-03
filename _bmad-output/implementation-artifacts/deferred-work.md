@@ -177,3 +177,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-5-2-del-a-personvern-hemmeligheter-robusthet-tilgjengelighet.md`
   summary: The job title in the result page heading breaks mid-word at 320 px («kundebehandle | r»); consider `hyphens-auto` with `lang="nb"` or a smaller heading below 360 px.
   evidence: Screenshot from headless Chrome at 320 px during 5.2 part A. Cosmetic; no horizontal scroll.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-2-del-b-ats-forslag-med-spraakmodellen.md`
+  summary: One ATS suggestion with an empty «Forslag» or «Hvorfor» makes `atsSvar` reject the whole answer as `ugyldig_svar`; drop empty suggestions (and report them like filtered ones) instead of failing the tab.
+  evidence: 5 of 13 ATS calls in 4.2 part B gave `ugyldig_svar` (`vurdering-4-2-ats.md` §3). Confirmed cause only in the robustness call (suggestion 1 had empty text in both fields); unknown in par 3 run 1 and par 4 runs 1–3 because the raw answers were not kept (the runner now keeps them). No user impact in v1 (`ATS_FOR_EGEN_CV = false`; the demo uses stored answers). Fix before ATS is ever switched on again.
