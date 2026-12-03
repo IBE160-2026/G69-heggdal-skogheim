@@ -348,4 +348,4 @@ NYTT: `Det samme gjelder ATS-forslagene (story 4.2, se [vurderingen](_bmad-outpu
 
 - [x] Sondre har kontrollert `vurdering-4-2-ats.md`, *Logs* og forbruket (ført 2026-12-03, se punkt 10 i vurderingen).
 - [x] Kevin har godkjent at correct-course gjennomføres med dette omfanget (2026-12-03).
-- [ ] Kevin godkjenner endringene og PR-teksten før push.
+- [x] Kevin har godkjent endringene og PR-teksten før push (2026-12-03).
