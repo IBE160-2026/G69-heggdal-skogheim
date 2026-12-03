@@ -38,7 +38,7 @@
 - [ ] 2026-11-30 [story-2-8-brukertest](990-2026-11-24-18-25-17-story-2-8-brukertest.md) — Retro epic 2, tiltak 7 (eiere Kevin og Sondre): refleksjonsrapporten skal ta med at SM-1–SM-3 ikke er bestått (godtatt avvik), at SM-10 er 2 av 3 på grensen, og prosesslærdommene P1–P7. Se `epic-2-retro-2026-11-30.md`
 - [ ] 2026-12-03 [story-5-1-planlegging](986-2026-12-03-15-54-57-story-5-1-planlegging.md) — Story 5.1: ikke åpne `testdata/sluttmaling/` (det nye testparet, PR #79), og ikke flett `main` inn i målegrenen, før sluttmålingen er ferdig
 - [ ] 2026-12-03 [story-5-1-planlegging](986-2026-12-03-15-54-57-story-5-1-planlegging.md) — Kort, felles retro for epic 3 og 4 etter 5.1 (Kevin og Sondre er enige)
-- [ ] 2026-12-03 [story-5-1-planlegging](986-2026-12-03-15-54-57-story-5-1-planlegging.md) — Story 5.1: Sondre kontrollerer *Logs* og forbruket etter røyktesten (måling 1, kl. 16:34, 0,0194 kr). Deretter godkjenner Kevin eventuelt måling 2 (12 kall)
+- [ ] 2026-12-03 [story-5-1-planlegging](986-2026-12-03-15-54-57-story-5-1-planlegging.md) — Story 5.1: Sondre kontrollerer *Logs* og forbruket etter røyktesten (måling 1, kl. 16:34, 0,0194 kr). Deretter godkjenner Kevin eventuelt måling 2 (12 kall) (oppdatert 2026-12-03: *Logs* og forbruket er bekreftet av Sondre. Gjenstår: Sondre kontrollerer promptendringen for runde 1 (`d22951d`), og så godkjenner Kevin eventuelt måling 2)
 - [ ] 2026-12-03 [story-5-1-planlegging](986-2026-12-03-15-54-57-story-5-1-planlegging.md) — Story 5.1: Sondre fører NFR-4 og SM-5 i `verifisering-sm-9.md`, og FR-11 etter sluttmålingen
 
 ## Løst
