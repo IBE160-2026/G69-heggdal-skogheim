@@ -2,6 +2,7 @@
 
 ## Åpne
 
+- [ ] 2026-12-03 [story-5-2-del-a](958-2026-12-03-14-28-03-story-5-2-del-a.md) — 5.2 del B (Sondre): to betalte kall med par 1 og annonse-med-instruks.txt, Vercel-loggene og IP, lagring etter egen CV, FR-22, NVDA/VoiceOver og 200 % zoom (kontroll-5-2.md)
 - [ ] 2026-10-29 [prd-finalize](995-2026-10-29-15-15-11-prd-finalize.md) — Valgfritt: full språkvask med bmad-review (structure, prose) på prd.md og addendum.md
 - [ ] 2026-11-19 [story-2-6-redigere-kopiere](980-2026-11-19-16-14-16-story-2-6-redigere-kopiere.md) — Story 5.2: sjekk med NVDA/VoiceOver om vellykket kopiering leses opp to ganger (toast «Kopiert» og live-regionen «Kopiert.»)
 - [ ] 2026-11-19 [manuelle-tester-1-6](978-2026-11-19-21-53-41-manuelle-tester-1-6.md) — 1.6 i Safari: fødselsnummer med to trykk (krever Mac eller iPhone)
