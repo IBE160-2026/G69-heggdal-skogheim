@@ -125,13 +125,14 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-personvernboks-misbrukslogger.md`
   summary: The box says Mistral AI may keep the text for 30 days for abuse monitoring; this is not sourced.
   evidence: Unverified (would be medium if wrong). Settle by checking Mistral's terms or DPA. Production uses OpenAI.
+  status: Fixed 2026-12-03. Mistral's DPA (https://legal.mistral.ai/terms/data-processing-addendum, section 2.3) allows «abuse monitoring on our APIs» but gives no period; the only 30 days (section 10.1) is after termination. The box now says «Mistral AI kan likevel behandle teksten for å oppdage misbruk» without a period; OpenAI keeps «i opptil 30 dager». PRD §6, FR-5 in `epics.md` and EXPERIENCE.md updated.
 
 ## Deferred from: planning of story 2.7 (2026-11-24)
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-7-endre-cv-tekst-gaa-tilbake-og-starte-paa-nytt.md`
   summary: AD-6 says *Ny analyse* clears all of `innhold`, including `gapVersjon`, but story 2.7 keeps `gapVersjon` on purpose; agree with Sondre whether AD-6 should say so (together with the open AD-6 point about a failed generation keeping `generert` and `redigert`, PR #41).
   evidence: `kjoring.id` is `gapVersjon + 1` (`medKjoring` in `src/lib/okt/tilstand.ts`), so resetting it would reuse ids and let a late answer match a new run. Kevin decided 2026-11-24 to record the deviation here and not edit ARCHITECTURE-SPINE.md now.
-  status: R7 lukket i story 3.3. `kjoring.id` kommer nå fra `innhold.kjoringTeller`, adskilt fra `gapVersjon`, og hver request har et eget nummer (`foresporsel`) som `gjelder` sjekker. Begge tellerne beholdes ved *Ny analyse*; spørsmålet om AD-6 skal si det, står fortsatt åpent.
+  status: R7 lukket i story 3.3. `kjoring.id` kommer nå fra `innhold.kjoringTeller`, adskilt fra `gapVersjon`, og hver request har et eget nummer (`foresporsel`) som `gjelder` sjekker. Begge tellerne beholdes ved *Ny analyse*; spørsmålet om AD-6 skal si det, står fortsatt åpent. Lukket 2026-12-03: AD-6 i `ARCHITECTURE-SPINE.md` sier nå at `gapVersjon` og `kjoringTeller` beholdes ved *Ny analyse*, og at en generering som feiler, beholder `generert` og `redigert`.
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-7-endre-cv-tekst-gaa-tilbake-og-starte-paa-nytt.md`
   summary: EXPERIENCE.md says *Tilbake til resultatet* shows "bare når det finnes resultater", but Kevin chose (2026-11-24, alternative A) to show it whenever a run exists and the text is unchanged, also while generating and after a failure; agree with Sondre whether EXPERIENCE.md (the component table and the state "Tilbake fra *Endre CV-tekst*") should be updated.
   evidence: Without it, a user who presses *Endre CV-tekst* during a generation or after a failure has no way back to the result except a new run (a new paid call in real mode). Kevin decided to record the deviation here and not edit EXPERIENCE.md now.

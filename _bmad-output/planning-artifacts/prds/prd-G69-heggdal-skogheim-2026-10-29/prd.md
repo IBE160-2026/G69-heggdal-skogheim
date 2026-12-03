@@ -142,7 +142,7 @@ Brukeren kan lime inn annonsen i et tekstfelt.
 #### FR-5: Informasjon om personvern og bekreftelse
 Over feltene står en kort tekst som forklarer tre ting:
 - CV-teksten sendes til en ekstern språkmodell (leverandør og land oppgis).
-- Appen lagrer ingenting, og alt er borte når fanen lukkes. Leverandøren kan likevel beholde teksten i opptil 30 dager for å oppdage misbruk (endret 2026-11-24, spørsmål 9 i `_bmad-output/implementation-artifacts/beslutningsark-2-4-sondre.md`).
+- Appen lagrer ingenting, og alt er borte når fanen lukkes. Leverandøren kan likevel behandle teksten for å oppdage misbruk, og oppgir leverandøren en periode, nevnes den (OpenAI: opptil 30 dager) (endret 2026-11-24, spørsmål 9 i `_bmad-output/implementation-artifacts/beslutningsark-2-4-sondre.md`, og 2026-12-03, fordi Mistral AI ikke oppgir noen periode).
 - Brukeren bør fjerne fødselsnummer, adresse, bilde og helseopplysninger.
 
 Brukeren må krysse av for at informasjonen er forstått før den første analysen i økten.
