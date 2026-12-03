@@ -39,7 +39,7 @@
 - [ ] 2026-11-30 [story-2-8-brukertest](990-2026-11-24-18-25-17-story-2-8-brukertest.md) — Retro epic 2, tiltak 5 (eier Kevin, prosess): kjørebok for betalte tester. Kontroller inndataene (filnavn og første linjer) før kallet, og gjør én endring i prompten per måling (P1, P2). Bør være klar før målingen i 3.2. Se `epic-2-retro-2026-11-30.md`
 - [ ] 2026-11-30 [story-2-8-brukertest](990-2026-11-24-18-25-17-story-2-8-brukertest.md) — Retro epic 2, tiltak 7 (eiere Kevin og Sondre): refleksjonsrapporten skal ta med at SM-1–SM-3 ikke er bestått (godtatt avvik), at SM-10 er 2 av 3 på grensen, og prosesslærdommene P1–P7. Se `epic-2-retro-2026-11-30.md`
 - [ ] 2026-12-03 [story-5-1-planlegging](986-2026-12-03-15-54-57-story-5-1-planlegging.md) — Story 5.1: Sondre godkjenner `maaleplan-5-1-gap.md` (avsnitt 10) og presiseringen om «fakturaer» i fasiten for par 3. Ingen promptendringer eller betalte kall før det
-- [ ] 2026-12-03 [story-5-1-planlegging](986-2026-12-03-15-54-57-story-5-1-planlegging.md) — Story 5.1: Sondre lager det nye testparet utenfor repoet og sender bare SHA-256-summen før runde 1. Innholdet leveres etter sluttmålingen
+- [ ] 2026-12-03 [story-5-1-planlegging](986-2026-12-03-15-54-57-story-5-1-planlegging.md) — Story 5.1: ikke åpne `testdata/sluttmaling/` (det nye testparet, PR #79), og ikke flett `main` inn i målegrenen, før sluttmålingen er ferdig
 - [ ] 2026-12-03 [story-5-1-planlegging](986-2026-12-03-15-54-57-story-5-1-planlegging.md) — Story 5.1, NFR-4: mål i nettleseren at aktiviteten vises innen 2 s, med *Prøv med eksempel* (gratis)
 - [ ] 2026-12-03 [story-5-1-planlegging](986-2026-12-03-15-54-57-story-5-1-planlegging.md) — Kort, felles retro for epic 3 og 4 etter 5.1 (Kevin og Sondre er enige)
 
