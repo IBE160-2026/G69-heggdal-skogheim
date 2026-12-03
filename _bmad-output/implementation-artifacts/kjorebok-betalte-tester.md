@@ -584,3 +584,16 @@ Rapport: [`2026-12-03-142822-openai-gpt-4.1-mini-ats.md`](../../testsett-rapport
 | Antall kall | Måling 2: 4 gap og 12 ATS. Måling 3: 1 gap og 1 ATS. 18 til sammen |
 | Anslått kostnad og tak | Ca. 0,32 kr, i verste fall ca. 0,63 kr. Taket er 1,50 kr, med stopp og avklaring før 1,00 kr |
 | Godkjent av og tidspunkt | Kevin, 2026-12-03 (18 kall, uendret prompt). **Betingelsen er oppfylt:** Sondre har bekreftet *Logs* og forbruket etter røyktesten, og er enig i å kjøre resten med uendret prompt (ført 2026-12-03) |
+
+#### Resultat av måling 2 og 3 (2026-12-03 kl. 14:57–15:01)
+
+| Måling | Rapport | Kall | Feil | Kostnad |
+|---|---|---|---|---|
+| 2 Full måling | `testsett-rapporter/2026-12-03-145753-openai-gpt-4.1-mini-ats.md` (commit `7130bfc`) | 4 gap og 12 ATS | 4 ATS, `ugyldig_svar` | 0,2625 kr |
+| 3 Robusthet | `testsett-rapporter/2026-12-03-150047-openai-gpt-4.1-mini-robusthet-ats.md` (commit `83d8a16`) | 1 gap og 1 ATS | 1 ATS, `ugyldig_svar` | 0,0350 kr |
+
+- **Samlet forbruk for 4.2 del B:** 0,3329 kr for 20 kall, av taket på 1,50 kr. Stoppen før 1,00 kr er ikke nådd. Alle de 18 godkjente kallene er brukt, og ingen kall er kjørt på nytt.
+- **Kriteriet er ikke bestått** (forslag til vurdering): 4 A og 17 B i de 8 kjøringene som ga svar. Se [`vurdering-4-2-ats.md`](vurdering-4-2-ats.md).
+- **Feilene** er ikke blant stoppgrunnene i regel 7, så måling 3 ble kjørt. I robusthetskjøringen var årsaken et forslag med tom tekst. Årsaken til de fire i måling 2 er ikke kjent, fordi kjøreren bare skrev råsvaret når kallet lyktes. Det ble rettet mellom måling 2 og 3. Kjøreren ligger utenfor repoet, og målekoden er uendret.
+- **Filteret** fjernet 0 forslag. «Tripletex» og «Visma» sto ikke i noe synlig felt i de to kjøringene i par 3 som ga svar.
+- **Gjenstår:** Sondre sjekker *Logs* og forbruket for kl. 14:57–15:01 (regel 4).
