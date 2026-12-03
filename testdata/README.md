@@ -12,6 +12,7 @@ Fast testsett for kvalitetssikring av KI-innholdet i AI CV & Job Application Ass
 | `par-2-it-support/` | IT-student søker deltidsjobb i IT-brukerstøtte | Krav CV-en mangler (førerkort, ITIL) skal havne i «Mangler» og ikke bli diktet inn. | 11 % |
 | `par-3-regnskap/` | Nyutdannet økonom søker første faste jobb | Svake kvalifikasjoner: Excel fra studiet mot krav om erfaring med regnskapssystemer. | 8 % |
 | `par-4-tokolonne-hotell/` | Reiselivsstudent søker deltidsjobb i hotellresepsjon | Innlesing av en PDF-CV med to kolonner uten teksttap eller fletting (FR-2, SM-5), og «Mangler» for bookingsystem/Opera. | 33 % |
+| `sluttmaling/par-5-hjemmetjeneste/` | Sykepleiestudent søker sommervikariat i hjemmetjenesten | **Bare til sluttmålingen i 5.1**, ikke i promptrundene. Ligger i `sluttmaling/`, så `npm run testsett` ikke tar det med (det leser bare `par-*` rett under `testdata/`). «Mangler» som er fristende å dikte inn (legemiddelkurs og pasientjournal står også under arbeidsoppgavene), og «Delvis oppfylt» for frivillig arbeid som besøksvenn. | 25 % |
 
 Hver mappe inneholder:
 
