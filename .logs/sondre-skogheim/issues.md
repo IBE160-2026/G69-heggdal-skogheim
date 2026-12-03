@@ -2,7 +2,7 @@
 
 ## Åpne
 
-- [ ] 2026-12-03 [story-5-2-del-a](958-2026-12-03-14-28-03-story-5-2-del-a.md) — 5.2: sjekk om Vercel viser IP-adressen (Request Log nederst, CDN Requests, Firewall); hvis ja, nevn det i personvernteksten. Resten av del B er bestått
+- [x] 2026-12-03 [story-5-2-del-a](958-2026-12-03-14-28-03-story-5-2-del-a.md) — 5.2: sjekk om Vercel viser IP-adressen (Request Log nederst, CDN Requests, Firewall); hvis ja, nevn det i personvernteksten. Resten av del B er bestått (løst 2026-12-03: ingen IP i detaljpanelet eller Firewall-delen, 5.2 done)
 - [ ] 2026-10-29 [prd-finalize](995-2026-10-29-15-15-11-prd-finalize.md) — Valgfritt: full språkvask med bmad-review (structure, prose) på prd.md og addendum.md
 - [x] 2026-11-19 [story-2-6-redigere-kopiere](980-2026-11-19-16-14-16-story-2-6-redigere-kopiere.md) — Story 5.2: sjekk med NVDA/VoiceOver om vellykket kopiering leses opp to ganger (toast «Kopiert» og live-regionen «Kopiert.») (løst 2026-12-03: leses opp én gang, 5.2 del B)
 - [ ] 2026-11-19 [manuelle-tester-1-6](978-2026-11-19-21-53-41-manuelle-tester-1-6.md) — 1.6 i Safari: fødselsnummer med to trykk (krever Mac eller iPhone)

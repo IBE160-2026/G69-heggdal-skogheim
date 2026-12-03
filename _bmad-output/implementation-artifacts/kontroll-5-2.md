@@ -1,6 +1,6 @@
 # Kontroll av personvern, hemmeligheter, robusthet og tilgjengelighet (story 5.2)
 
-**Status:** del A er ferdig 2026-12-03 (Sondre, med Claude, PR #72). Del B er gjort manuelt av Sondre 2026-12-03 på produksjonen etter PR #72, og alt er bestått, unntatt ett punkt som ikke er sjekket: om Vercel viser IP-adresser. Storyen er `in-progress` til det er sjekket.
+**Status:** del A er ferdig 2026-12-03 (Sondre, med Claude, PR #72). Del B er gjort manuelt av Sondre 2026-12-03 på produksjonen etter PR #72, og alt er bestått. Vercel viser ingen IP-adresser. Storyen er `done`.
 
 Alt er gjort med fiktive testdata. Treff på nøkler er bare talt, aldri vist. Nettleserkontrollene er kjørt med `playwright-core` og Chrome i headless-modus (Edge er ikke installert), med engangsskript utenfor repoet. Metoden står under hvert punkt, så den kan gjentas. Storyen dekker også UX-DR27 (tilgjengelighetstest av hele flyten), som er del B.
 
@@ -90,10 +90,10 @@ Sondre meldte at alle punktene ga forventet resultat. Det er ført slik:
 | 1a. Par 1 med egen CV | Bestått |
 | 1b. `annonse-med-instruks.txt` | Bestått. Instruksen ble ikke fulgt (NFR-9) |
 | 2. Søk i Vercel-loggene etter tekst fra CV og annonse | Bestått, ingen treff (NFR-1) |
-| 2. IP-adresser i Vercel | **Ikke sjekket.** Gjenstår før storyen er `done` |
+| 2. IP-adresser i Vercel | Ingen IP. Detaljpanelet i Request Logs for `POST /api/generer/gap` viser forespørsels-ID, sti, vert, User Agent, Referer, søkeparametre, region (`arn1`), Firewall («Allowed», Bot Identity) og funksjonskallet, helt ned til Deployment Information. Personvernteksten trenger ingen endring (sjekket av Sondre med skjermbilde, 2026-12-03) |
 | 3. Lagring etter egen CV | Bestått, alt tomt (NFR-1) |
 | 4. FR-22 og SM-7 | Bestått, norsk melding uten krasj og uten tap av data |
 | 5. Tastatur, 320/360 px og 200 % zoom | Bestått (NFR-8) |
 | 5. NVDA og VoiceOver | Bestått med begge. «Kopiert» leses opp én gang, så det åpne punktet fra 2.6 er lukket |
 
-**Gjenstår:** åpne en Request Log i Vercel helt nederst, og se i CDN Requests og Firewall om IP-adressen vises. Hvis den vises, må personvernteksten nevne det (NFR-1). Sett deretter NFR-1 i `verifisering-sm-9.md` og 5-2 til `done`.
+De to analysene med egen CV (1a og 1b) ble kjørt tidligere samme dag, før tidsrommet i skjermbildet av loggene. Skjermbildet viser også at loggene bare har metadata.

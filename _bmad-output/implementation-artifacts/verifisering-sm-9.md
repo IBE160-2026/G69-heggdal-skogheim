@@ -51,7 +51,7 @@ grep -rhoE "it(\.each\([^)]*\))?\(\s*[\"'\`][^\"'\`]*\bFR-n\b" src scripts --inc
 
 | Krav | Metode (PRD §8) | Bevis nå | Status |
 |---|---|---|---|
-| NFR-1 Personvern og lagring | Kodegjennomgang, søk i logger | 28 tester. Logger bare metadata. Ingen lagring i nettleseren i koden eller i produksjonen etter *Prøv med eksempel* og etter egen CV. Søk i Vercel-loggene uten treff (`kontroll-5-2.md`, del A og B) | venter (IP i Vercel ikke sjekket, 5.2) |
+| NFR-1 Personvern og lagring | Kodegjennomgang, søk i logger | 28 tester. Logger bare metadata. Ingen lagring i nettleseren i koden eller i produksjonen etter *Prøv med eksempel* og etter egen CV. Søk i Vercel-loggene uten treff, og Vercel viser ingen IP-adresse (`kontroll-5-2.md`, del A og B, 2026-12-03) | bestått |
 | NFR-2 Hemmeligheter | Søk i bundle og Git-historikk | 2 tester. Nøkkelen bare i Vercel (Sensitive). Ingen nøkkel i Git-historikken (455 revisjoner), i bundle-en lokalt eller i produksjonen, og ingen `*.pdf`/`*.docx` utenfor `testdata/` (`kontroll-5-2.md`, 2026-12-03) | bestått |
 | NFR-3 Kostnad og misbruk | SM-8, forhåndsbetalt kreditt | 7 tester. Gap, brev og CV koster samlet ca. 0,05 kr per full kjøring. Per CV-kall ca. 0,0135 kr (første måling) og 0,0147 kr (runde 1). ATS ikke målt (Kevin, 2026-12-02) | venter (ATS-målingen og SM-8 i 5.1) |
 | NFR-4 Ytelse | Tidsmåling for testparene | Gap innen 30 s er bestått i målingene, lengste kjøring 14 s (Kevin, 2026-12-02). Ingen dokumentert måling av kravet på 2 s eller grensen på 4,5 MB | delvis målt. Resten i 5.1 |
