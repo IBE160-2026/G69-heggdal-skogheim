@@ -10,8 +10,16 @@ export function overforingstekst(leverandor: LeverandorInfo | null): string {
     : sendes;
 }
 
+// Bare OpenAI oppgir en periode for logger mot misbruk (opptil 30 dager). Mistral AI sier
+// i databehandleravtalen at API-data kan behandles for å oppdage misbruk, men oppgir ingen
+// periode (https://legal.mistral.ai/terms/data-processing-addendum, kontrollert 2026-12-03).
+// Uten kjent periode nevnes ingen.
+const LAGRINGSPERIODE: Record<string, string> = { OpenAI: "i opptil 30 dager " };
+
 export function lagringstekst(leverandor: LeverandorInfo | null): string {
   const hvem = leverandor ? leverandor.navn : "Språkmodellen";
+  const periode = leverandor ? (LAGRINGSPERIODE[leverandor.navn] ?? "") : "";
+  const verb = periode ? "beholde" : "behandle";
 
-  return `Appen lagrer ingenting, og alt er borte når du lukker fanen. ${hvem} kan likevel beholde teksten i opptil 30 dager for å oppdage misbruk.`;
+  return `Appen lagrer ingenting, og alt er borte når du lukker fanen. ${hvem} kan likevel ${verb} teksten ${periode}for å oppdage misbruk.`;
 }

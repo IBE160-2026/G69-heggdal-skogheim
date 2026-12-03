@@ -68,9 +68,9 @@ development_status:
   4-2-ats-forslag-som-ikke-oppfordrer-til-nokkelordstapping: in-progress
   epic-4-retrospective: optional
 
-  epic-5: backlog
+  epic-5: in-progress
   5-1-testsettet-paa-den-endelige-versjonen: backlog
-  5-2-personvern-hemmeligheter-robusthet-og-tilgjengelighet-er-kon: backlog
+  5-2-personvern-hemmeligheter-robusthet-og-tilgjengelighet-er-kon: done
   5-3-medstudenttest-og-verifiseringstabellen: backlog
   5-4-soknadsbrev-for-egen-cv-sterkere-modell-eller-kontrollkall: backlog
   epic-5-retrospective: optional

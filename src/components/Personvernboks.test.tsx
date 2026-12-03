@@ -31,7 +31,7 @@ describe("Personvernboks", () => {
     expect(html.match(/<li>/g)).toHaveLength(3);
     expect(html).toContain("<li>CV-teksten sendes til Mistral AI i Frankrike.</li>");
     expect(html).toContain(
-      "<li>Appen lagrer ingenting, og alt er borte når du lukker fanen. Mistral AI kan likevel beholde teksten i opptil 30 dager for å oppdage misbruk.</li>",
+      "<li>Appen lagrer ingenting, og alt er borte når du lukker fanen. Mistral AI kan likevel behandle teksten for å oppdage misbruk.</li>",
     );
     expect(html).toContain(
       "<li>Du bør fjerne fødselsnummer, adresse, bilde og helseopplysninger før du analyserer.</li>",
@@ -57,7 +57,7 @@ describe("Personvernboks", () => {
       "<li>CV-teksten sendes til en ekstern språkmodell.</li>",
     );
     expect(html).toContain(
-      "<li>Appen lagrer ingenting, og alt er borte når du lukker fanen. Språkmodellen kan likevel beholde teksten i opptil 30 dager for å oppdage misbruk.</li>",
+      "<li>Appen lagrer ingenting, og alt er borte når du lukker fanen. Språkmodellen kan likevel behandle teksten for å oppdage misbruk.</li>",
     );
   });
 

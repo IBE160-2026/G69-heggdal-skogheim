@@ -138,13 +138,14 @@ flowchart LR
   - `utkast: { cvTekst, annonse }`, det brukeren redigerer i forberedelsen
   - `kjoring: { id, cvTekst, annonse, erEksempel }`, satt av *Analyser* fra `utkast`. `cvTekst` er maskert.
   - `resultatdeler`: per `resultatdel` `{ status: 'venter' | 'genererer' | 'feil' | 'ferdig', feilkode, generert, redigert, gapVersjon }`. `redigert` er `null` eller har samme form som `generert`. En resultatdel er redigert når `redigert !== null`, og visning og kopiering bruker `redigert ?? generert`.
-  - `gapVersjon`, som øker for hver gap-generering
+  - `gapVersjon`, som øker for hver gap-generering. Den beholdes ved *Ny analyse* (story 2.7), sammen med `kjoringTeller`, som gir `kjoring.id` (story 3.3). Ellers kunne et sent svar fra en tidligere kjøring passe til en ny.
   - `demoVarsel: { nr } | null`, varselet fra FR-26. *Analyser* setter det i demomodus (også når `modus` er ukjent) med egen CV, og `nr` øker for hvert trykk, så fokus flyttes til varselet igjen. Det fjernes når CV-teksten, annonsen eller filen endres, og når statusen sier `ekte`. Innført i story 1.6, før `kjoring` finnes.
 
   **Genereringer:**
   - Bare `startGenerering(resultatdel)` i `lib/okt` sender requester. Den har en vakt mot dobbeltstart og en egen `AbortController`. Fanekomponenter starter aldri en fetch selv.
   - Requester bygges bare fra `kjoring` og fra `generert` for gap. Brev, CV og ATS starter når fanen åpnes og gap er `ferdig`.
   - Svar fra en `kjoring.id` eller `gapVersjon` som ikke lenger gjelder, forkastes.
+  - En generering som feiler, beholder `generert` og `redigert`, så forrige resultat står til et nytt lykkes (PR #41, `spec-generer-paa-nytt-beholder-forrige.md`).
   - *Analyser* nullstiller alle resultatdeler. En resultatdel med lavere `gapVersjon` enn gjeldende vises som «basert på forrige analyse».
   - Er `modus === 'demo'` og `erEksempel` usann, blir brukeren i forberedelsen med varselet fra FR-26.
 
