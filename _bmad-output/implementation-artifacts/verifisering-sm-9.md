@@ -35,7 +35,7 @@ grep -rhoE "it(\.each\([^)]*\))?\(\s*[\"'\`][^\"'\`]*\bFR-n\b" src scripts --inc
 | FR-14 Generere søknadsbrev | SM-1, SM-2 | 20 tester. Brevet virker for demoeksempelet | kuttet for egen CV i v1 (correct-course 2026-12-01, PR #64). Demoeksempelet verifiseres under FR-24. Story 5.4 kan slå det på |
 | FR-15 Brevet bygger bare på belegg | SM-2 | 7 tester. SM-2 ikke oppfylt etter tre promptversjoner (`vurdering-3-2-brev.md`) | kuttet for egen CV i v1, som FR-14 |
 | FR-16 CV-forbedringer | SM-1, SM-2 | 25 tester. To målerunder i 4.1 del B (`vurdering-4-1-cv.md`): første måling 10 A og 19 B, runde 1 0 A og 6 B, og 36 av 46 forslag uten reell nytte. Kontrollert av Sondre 2026-12-02 | kuttet for egen CV i v1 (correct-course 2026-12-02, `sprint-change-proposal-2026-12-02.md`, PR #70). SM-2 ikke oppfylt etter to målte versjoner av prompten. `CV_FOR_EGEN_CV = false`. Demoeksempelet verifiseres under FR-24 |
-| FR-17 ATS-forslag | SM-1, SM-2 | 60 tester, også nøkkelordregelen i kode, og tørrkjøring med `--mock --del ats`. Ikke målt med språkmodellen | venter (målingen i 4.2 del B, Kevin; tak 1,50 kr). `ATS_FOR_EGEN_CV = false` |
+| FR-17 ATS-forslag | SM-1, SM-2 | 60 tester, også nøkkelordregelen i kode. Én målerunde i 4.2 del B (`vurdering-4-2-ats.md`): 6 A og 15 B i 36 forslag, alle 8 kjøringer med svar har funn, 8 av 36 forslag med nytte, og 5 av 13 kall ga `ugyldig_svar`. Kontrollert av Sondre 2026-12-03 | kuttet for egen CV i v1 (correct-course 2026-12-03, punkt 7 i `sprint-change-proposal-2026-12-02.md`, PR #77). `ATS_FOR_EGEN_CV = false`. Demoeksempelet verifiseres under FR-24 |
 | FR-18 Redigere alt | Manuell test, også i demomodus | 20 tester | venter (5.3, manuell) |
 | FR-19 Generere én del på nytt | Manuell test, også i demomodus | 26 tester | venter (5.3, manuell) |
 | FR-20 Kopiere | Manuell test, også i demomodus | 9 tester | venter (5.3, manuell) |
@@ -45,7 +45,7 @@ grep -rhoE "it(\.each\([^)]*\))?\(\s*[\"'\`][^\"'\`]*\bFR-n\b" src scripts --inc
 | FR-24 Alle resultatdeler i demomodus | SM-6 og flyttesten med mock | 11 tester. Alle fire fanene virker for eksempelet | venter (SM-6) |
 | FR-25 Prøv med eksempel | SM-6 og flyttesten med mock | 5 tester | venter (SM-6) |
 | FR-26 Egen CV i demomodus | SM-6 og flyttesten med mock | 31 tester | venter (SM-6) |
-| FR-27 Ingen oppdiktning | SM-2 | 8 tester. Gap: 11 av 12 (2026-11-23). Brev: ikke oppfylt (3.2). CV: ikke bestått etter to runder (4.1, PR #70). ATS: ikke målt | ikke bestått (gap: godtatt avvik, måles på nytt i 5.1; brev og CV: kuttet for egen CV, correct-course 2026-12-01 og 2026-12-02; ATS: se FR-17) |
+| FR-27 Ingen oppdiktning | SM-2 | 8 tester. Gap: 11 av 12 (2026-11-23). Brev: ikke oppfylt (3.2). CV: ikke bestått etter to runder (4.1, PR #70). ATS: ikke bestått, 6 A og 15 B (4.2, PR #77) | ikke bestått (gap: godtatt avvik, måles på nytt i 5.1; brev, CV og ATS: kuttet for egen CV, correct-course 2026-12-01, 2026-12-02 og 2026-12-03) |
 
 ## Ikke-funksjonelle krav
 
@@ -53,7 +53,7 @@ grep -rhoE "it(\.each\([^)]*\))?\(\s*[\"'\`][^\"'\`]*\bFR-n\b" src scripts --inc
 |---|---|---|---|
 | NFR-1 Personvern og lagring | Kodegjennomgang, søk i logger | 28 tester. Logger bare metadata. Ingen lagring i nettleseren i koden eller i produksjonen etter *Prøv med eksempel* og etter egen CV. Søk i Vercel-loggene uten treff, og Vercel viser ingen IP-adresse (`kontroll-5-2.md`, del A og B, 2026-12-03) | bestått |
 | NFR-2 Hemmeligheter | Søk i bundle og Git-historikk | 2 tester. Nøkkelen bare i Vercel (Sensitive). Ingen nøkkel i Git-historikken (455 revisjoner), i bundle-en lokalt eller i produksjonen, og ingen `*.pdf`/`*.docx` utenfor `testdata/` (`kontroll-5-2.md`, 2026-12-03) | bestått |
-| NFR-3 Kostnad og misbruk | SM-8, forhåndsbetalt kreditt | 7 tester. Gap, brev og CV koster samlet ca. 0,05 kr per full kjøring. Per CV-kall ca. 0,0135 kr (første måling) og 0,0147 kr (runde 1). ATS ikke målt (Kevin, 2026-12-02) | venter (ATS-målingen og SM-8 i 5.1) |
+| NFR-3 Kostnad og misbruk | SM-8, forhåndsbetalt kreditt | 7 tester. Gap, brev og CV koster samlet ca. 0,05 kr per full kjøring. Per CV-kall ca. 0,0135 kr (første måling) og 0,0147 kr (runde 1). Per ATS-kjøring høyst 0,0166 kr, og hele 4.2 del B kostet 0,3329 kr for 20 kall (Kevin, 2026-12-02 og 2026-12-03). I v1 er en full kjøring med egen CV bare gap-analysen | venter (SM-8 i 5.1) |
 | NFR-4 Ytelse | Tidsmåling for testparene | Gap innen 30 s er bestått i målingene, lengste kjøring 14 s (Kevin, 2026-12-02). Ingen dokumentert måling av kravet på 2 s eller grensen på 4,5 MB | delvis målt. Resten i 5.1 |
 | NFR-5 Språk | Sjekklisten, «Gjennomgående» | 5 tester | venter (5.1) |
 | NFR-6 Testbarhet | Testene grønne uten API-nøkkel | 1541 tester grønne uten nøkkel, også i CI (2026-12-03, 5.2 del A) | bestått |
