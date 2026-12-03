@@ -96,6 +96,22 @@ describe("lesArgumenter", () => {
     expect(tolket.ok).toBe(true);
   });
 
+  it("5.1: --testdata velger mappen parene leses fra, og en mappe uten testpar gir melding", () => {
+    const finnPar = (mappe?: string) => (mappe === "egen/mappe" ? ["par-9-egen"] : mappe === undefined ? PAR : []);
+    const tolk = (...argv: string[]) => lesArgumenter(["--leverandor", "openai", "--mock", ...argv], finnPar);
+
+    expect(tolk("--testdata", "egen/mappe", "--par", "par-9-egen")).toMatchObject({
+      ok: true,
+      valg: { testdata: "egen/mappe", par: "par-9-egen" },
+    });
+    expect(tolk("--testdata", "egen/mappe", "--par", PAR[0])).toMatchObject({ ok: false });
+    expect(tolk("--testdata", "tom")).toMatchObject({
+      ok: false,
+      melding: expect.stringContaining("Fant ingen testpar i mappen tom."),
+    });
+    expect(tolk("--par", "par-9-egen")).toMatchObject({ ok: false });
+  });
+
   it("AD-11: ukjent par, ukjent flagg og dobbelt flagg gir melding", () => {
     expect(melding("--leverandor", "mistral", "--mock", "--par", "par-9")).toContain(
       "Ukjent par: par-9. Kjente par: par-1-butikk-bank, par-2-it-support.",

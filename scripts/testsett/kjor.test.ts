@@ -296,6 +296,37 @@ describe("main", () => {
     expect(nettverk).not.toHaveBeenCalled();
   });
 
+  it("5.1: --testdata kjører bare parene i mappen, med den felles sjekklisten og mappen i rapporten", async () => {
+    const testdata = mkdtempSync(path.join(tmpdir(), "testdata-"));
+    try {
+      mkdirSync(path.join(testdata, "par-9-egen"));
+      for (const fil of ["cv.txt", "annonse.txt", "fasit.md"]) {
+        writeFileSync(path.join(testdata, "par-9-egen", fil), readFileSync(`testdata/par-1-butikk-bank/${fil}`, "utf8"));
+      }
+      const argv = ["--leverandor", "openai", "--mock", "--testdata", testdata];
+      expect(await main(argv, {}, { rapportmappe: mappe })).toBe(0);
+
+      const [fil] = readdirSync(mappe);
+      const tekst = readFileSync(path.join(mappe, fil), "utf8");
+      expect(tekst.match(/^## par-.*$/gm)).toEqual(["## par-9-egen"]);
+      expect(tekst).toContain("- **Kjøringer:** 3, **feil:** 0");
+      expect(tekst).toContain("- **Testdata:** ");
+      expect(tekst).toContain(testdata);
+      expect(nettverk).not.toHaveBeenCalled();
+    } finally {
+      rmSync(testdata, { recursive: true, force: true });
+    }
+  });
+
+  it("5.1: en mappe i --testdata som ikke finnes, stopper før noe kall", async () => {
+    const feil = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    const argv = ["--leverandor", "openai", "--mock", "--testdata", path.join(mappe, "finnes-ikke")];
+    expect(await main(argv, {}, { rapportmappe: mappe })).toBe(1);
+    expect(feil).toHaveBeenCalledWith(expect.stringContaining("Fant ingen testpar"));
+    expect(readdirSync(mappe)).toEqual([]);
+  });
+
   it("regresjon: to kjøringer som starter i samme sekund, gir to rapporter, og den første er uendret", async () => {
     const dato = new Date(2026, 10, 19, 22, 20, 3);
     const valg = ["--leverandor", "mistral", "--mock", "--par", "par-2-it-support", "--ganger", "1"];

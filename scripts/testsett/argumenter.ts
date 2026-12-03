@@ -23,6 +23,8 @@ export type Valg = {
   prisInn: number;
   prisUt: number;
   del: Del;
+  // Mappen med testparene (story 5.1). Uten flagget brukes `testdata`.
+  testdata?: string;
 };
 
 export type Tolket = { ok: true; valg: Valg } | { ok: false; melding: string };
@@ -39,11 +41,13 @@ export const BRUK = `Bruk: npm run testsett -- --leverandor mistral|openai [valg
                                grunnlaget
   --ganger <antall>            kjøringer per par, heltall fra 1 (standard ${STANDARD_GANGER})
   --par <mappe>                bare ett par, for eksempel par-2-it-support
+  --testdata <mappe>           mappen med testparene, for eksempel testdata/sluttmaling
+                               (standard testdata). Bare parene i mappen kjøres
   --pris-inn <kr>              kroner per million input-tokens (påkrevd uten --mock)
   --pris-ut <kr>               kroner per million output-tokens (påkrevd uten --mock)
   --mock                       tørrkjøring med demosvaret, uten nøkkel og nettverk`;
 
-const MED_VERDI = new Set(["leverandor", "modell", "ganger", "par", "pris-inn", "pris-ut", "del"]);
+const MED_VERDI = new Set(["leverandor", "modell", "ganger", "par", "pris-inn", "pris-ut", "del", "testdata"]);
 
 function feil(melding: string): Tolket {
   return { ok: false, melding: `${melding}\n\n${BRUK}` };
@@ -58,7 +62,7 @@ function pris(tekst: string): number | null {
 // nøkkelmeldingen og ikke meldingen om priser.
 export function lesArgumenter(
   argv: readonly string[],
-  kjentePar: readonly string[],
+  finnPar: readonly string[] | ((testdata?: string) => readonly string[]),
   harNokkel?: (leverandor: Leverandor) => boolean,
 ): Tolket {
   const verdier = new Map<string, string>();
@@ -105,6 +109,12 @@ export function lesArgumenter(
   const del = DELER.find((d) => d === delTekst);
   if (del === undefined) return feil(`Ukjent del: ${delTekst}. Velg gap, brev, cv eller ats.`);
 
+  const testdata = verdier.get("testdata");
+  const kjentePar = typeof finnPar === "function" ? finnPar(testdata) : finnPar;
+  if (testdata !== undefined && kjentePar.length === 0) {
+    return feil(`Fant ingen testpar i mappen ${testdata}.`);
+  }
+
   const par = verdier.get("par") ?? null;
   if (par !== null && !kjentePar.includes(par)) {
     return feil(`Ukjent par: ${par}. Kjente par: ${kjentePar.join(", ")}.`);
@@ -137,6 +147,7 @@ export function lesArgumenter(
       prisInn: priser["pris-inn"],
       prisUt: priser["pris-ut"],
       del,
+      ...(testdata !== undefined && { testdata }),
     },
   };
 }
