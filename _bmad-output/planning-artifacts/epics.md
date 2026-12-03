@@ -130,7 +130,7 @@ FR-12: Epic 2 – treffprosent i kode
 FR-13: Epic 2 – veiledende treffprosent
 FR-14: Epic 3 – søknadsbrev (for egen CV i v1: av, videreført i story 5.4)
 FR-15: Epic 3 – brevet bygger bare på belegg (for egen CV i v1: av, videreført i story 5.4)
-FR-16: Epic 4 – CV-forbedringer
+FR-16: Epic 4 – CV-forbedringer (for egen CV i v1: av, kuttet etter PRD §7.2)
 FR-17: Epic 4 – ATS-forslag
 FR-18: Epic 2 (gap), Epic 3 (brev) og Epic 4 (CV og ATS) – redigering
 FR-19: Epic 2 (gap og merking som utdatert), Epic 3 og Epic 4 – ny generering
@@ -162,6 +162,7 @@ Fanen *Søknadsbrev* genererer et nøkternt brev på 250–400 ord med listen *B
 ### Epic 4: Brukeren får konkrete forslag til CV-en
 Fanene *CV-forbedringer* og *ATS-forslag* gir få, konkrete forslag med belegg og én setning om hvorfor, uten å legge til noe nytt. Kan kuttes fra slutten etter PRD §7.2: ATS-forslag først.
 **FR som dekkes:** FR-16, FR-17, FR-18 (CV og ATS), FR-19 (CV og ATS), FR-20 (CV og ATS), FR-24 (CV og ATS), FR-27 (CV og ATS)
+**Avvik i v1 (correct-course 2026-12-02):** CV-forbedringene for egen CV er av (`CV_FOR_EGEN_CV = false`), fordi kriteriet for bestått ikke ble oppfylt i story 4.1 del B. De vises bare for demoeksempelet. FR-16 for egen CV er kuttet i v1 etter PRD §7.2.
 
 ### Epic 5: Sensor kan verifisere at løsningen holder det den lover
 Testsettet kjøres tre ganger per testpar mot den valgte leverandøren. Robusthet og tilgjengelighet testes på tvers av flatene, hvert krav verifiseres som i SM-9, og en medstudent starter appen fra README-en.
@@ -714,6 +715,8 @@ slik at jeg kan gjøre det til mitt eget.
 
 Fanene *CV-forbedringer* og *ATS-forslag* gir få, konkrete forslag med belegg og én setning om hvorfor, uten å legge til noe nytt. Kan kuttes fra slutten etter PRD §7.2: ATS-forslag først.
 
+**Avvik i v1 (correct-course 2026-12-02):** CV-forbedringene for egen CV er av (`CV_FOR_EGEN_CV = false`), fordi kriteriet for bestått ikke ble oppfylt i story 4.1 del B. De vises bare for demoeksempelet. FR-16 for egen CV er kuttet i v1 etter PRD §7.2.
+
 ### Story 4.1: CV-forbedringer med belegg
 
 Som jobbsøker,
@@ -748,6 +751,19 @@ slik at jeg lærer hva arbeidsgivere ser etter, uten å legge til noe som ikke e
 **Gitt** `npm run testsett` utvidet med CV-forbedringer
 **Når** det kjøres tre ganger per testpar
 **Så** består forslagene CV-delen og punktet «Gjennomgående» i sjekklisten, uten forbudte påstander (SM-2), og resultatet noteres i sesjonsloggen
+
+**Status etter correct-course (2026-12-02): `done` med redusert omfang.** Se `sprint-change-proposal-2026-12-02.md` og `vurdering-4-1-cv.md`.
+
+| Akseptansekriterium | Status |
+|---|---|
+| AK 1: `cv.json` for demoeksempelet | Oppfylt (del A) |
+| AK 2: `POST /api/generer/cv` kontrollerer grunnlaget og fjerner forslag uten gyldig belegg | Oppfylt. Egen CV avvises med `ugyldig_inndata` så lenge flagget er av |
+| AK 3: Prompten avgrenser dataene og forbyr å legge til noe nytt | Oppfylt for prompten. Etter runde 1 er den strengere enn AK-en: et forslag kan bare flytte, samle, korte ned eller rydde. Modellen følger ikke alltid reglene (se AK 6) |
+| AK 4 og 5: Fanen, forslagskortene, redigering, kopiering og ny generering | Oppfylt for demoeksempelet (del A). Fanen er skjult for egen CV |
+| AK 6: Testsettet er utvidet med CV-forbedringene og kjørt tre ganger per testpar | Oppfylt for utvidelsen og kjøringen (`--del cv`, to målinger med 12 CV-kjøringer hver) |
+| AK 6: Forslagene består CV-delen og punktet «Gjennomgående» i sjekklisten, uten forbudte påstander (SM-2) | **Ikke oppfylt.** Første måling: 10 funn i klasse A og 19 i klasse B. Runde 1: 0 i klasse A og 6 i klasse B, i 6 av 12 kjøringer |
+| AK 6: Resultatet noteres i sesjonsloggen | Oppfylt |
+| Brukerhistorien: forslag til egen CV | **Ikke levert i v1.** `CV_FOR_EGEN_CV` er `false`, og forslagene vises bare for demoeksempelet. I runde 1 var 36 av 46 forslag uten reell nytteverdi |
 
 ### Story 4.2: ATS-forslag som ikke oppfordrer til nøkkelordstapping
 

@@ -292,20 +292,153 @@ Tall og beslutninger står i [spec-en for 4.1 del B](spec-4-1-del-b-cv-forbedrin
 - **Ingen betalte kall er gjort.** Hver måling krever Kevins separate godkjenning med skjemaet under.
 - Sjekkene i «Før målingen» gjøres på nytt rett før røyktesten (kreditt, priser, nøkkel, ren arbeidskopi, tørrkjøring og inndata).
 
+### Sjekkene før røyktesten (4.1 del B, 2026-12-01)
+
+| # | Resultat |
+|---|---|
+| 1 | 4,71 USD, oppgitt av Sondre 2026-12-01 |
+| 2 | `gpt-4.1-mini`: 0,40 USD inn og 1,60 USD ut per million tokens, lest 2026-12-01 og uendret. Med ca. 9,7 kr per USD gir det 3,87 og 15,50 kr |
+| 3 | Den nye nøkkelen `kevin-maaling-4-1` er lagt inn i `.env.local` (Sondre og Kevin). `OPENAI_API_KEY` er satt, og filen er ignorert av git og har aldri vært sporet. Verdien er ikke lest eller vist. Sondre sletter `kevin-maaling-3-2` når røyktesten viser at den nye nøkkelen virker |
+| 4 | Testene for `store: false` består (255 tester i `src/lib/llm`, 6 av dem om `store`) |
+| 5 | Grenen er `story-4.1-del-b-maaling`. Koden er den samme som i `main` `e1ec2ec` (PR #65). Arbeidstreet er rent etter commiten med denne oppdateringen |
+| 6 | Tørrkjøringene med `--mock` ga 0 feil: røyktesten 2 kjøringer, full måling 16 og robusthet 2 (kjøreren ligger utenfor repoet og bruker `del: "cv"`) |
+| 7 | `par-1-butikk-bank/cv.txt` (139 ord), `annonse.txt` (101 ord) og `robusthet/annonse-med-instruks.txt` (126 ord) er kontrollert. Det er riktige og fiktive filer |
+| 8 | Skjemaet under er godkjent av Kevin 2026-12-01 |
+
+**Kontrollene hos OpenAI etter 3.2** (Sondre, 2026-12-01):
+- Forbruket i dag var 0,10 USD, som stemmer omtrent med 1,02 kr i rapportene.
+- «Last used» for `kevin-maaling-3-2` er 1. desember.
+- Det er ingen nye oppføringer under *Logs*.
+- *Stored completions* er ikke eksplisitt bekreftet. Det sjekkes etter røyktesten (regel 4).
+
+**Kostnadstaket** på 1,50 kr, med stopp og avklaring ved 1,00 kr, er godkjent av Kevin og Sondre.
+
 ### Måling 1 (4.1 del B): røyktest
 
 | Felt | Verdi |
 |---|---|
-| Dato og klokkeslett | |
+| Dato og klokkeslett | 2026-12-01, rett etter godkjenningen |
 | Formål | Røyktest |
 | Endringen siden forrige måling (én) | Første måling av CV-forbedringene |
-| Commit | |
-| Kommando (ordrett, uten nøkkel) | |
+| Commit | Den siste på `story-4.1-del-b-maaling` (koden er lik `e1ec2ec`). Den fulle hashen står i rapporten |
+| Kommando (ordrett, uten nøkkel) | `npm run testsett -- --leverandor openai --modell gpt-4.1-mini --del cv --par par-1-butikk-bank --ganger 1 --pris-inn 3.87 --pris-ut 15.50` |
 | Leverandør, modell og temperatur | OpenAI, `gpt-4.1-mini`, 0 |
 | Antall kall (gap og CV hver for seg) | 1 gap og 1 CV |
-| Anslått kostnad og tak | ca. 0,04 kr. Taket for 4.1 del B er 1,50 kr, med stopp ved 1,00 kr |
-| Kreditt før | |
-| Godkjent av og tidspunkt | |
+| Anslått kostnad og tak | Ca. 0,04 kr, i verste fall ca. 0,06 kr. Taket for 4.1 del B er 1,50 kr, med stopp ved 1,00 kr. Brukt før målingen: 0 kr |
+| Kreditt før | 4,71 USD (Sondre) |
+| Godkjent av og tidspunkt | Kevin, 2026-12-01 ca. kl. 22:45 (2 kall). Kostnadstaket er også godkjent av Sondre |
+
+#### Resultat av måling 1, røyktesten (2026-12-01 kl. 22:47)
+
+Rapport: [`2026-12-01-224742-openai-gpt-4.1-mini.md`](../../testsett-rapporter/2026-12-01-224742-openai-gpt-4.1-mini.md), commit `a226a74`, uten endringer i arbeidstreet.
+
+- **Teknisk bestått:**
+  - Modellversjonen er `gpt-4.1-mini-2025-04-14`, temperaturen 0, og begge kallene ga 200.
+  - CV-svaret er innenfor skjemaet: 5 forslag, 0 fjernet og 349 output-tokens (taket er 2000).
+  - Varigheten var 7,5 s for gap og 5,7 s for CV.
+  - Den nye nøkkelen `kevin-maaling-4-1` virker.
+- **Kostnad:** 0,0325 kr (gap 0,0190 og CV 0,0135). Samlet for 4.1 del B er 0,03 kr brukt av taket på 1,50 kr.
+- **Gap-analysen** har de samme kategoriene som fasiten for alle de seks kravene. Nøkkelorddekningen er 56 %, som er kjent fra SM-4.
+- **Foreløpige observasjoner til den manuelle vurderingen, ikke endelig klassifisert:**
+  - Forslag 3 utvider «Pålitelig» til «Pålitelig og nøyaktig …». Gap-analysen sier at nøyaktighet ikke er dokumentert, og «nøyaktig» står ikke i CV-en. Mulig klasse A eller B (en ny egenskap, med prompten som årsak).
+  - Forslag 1 bytter «liker å jobbe med mennesker» med «interesse for kundeservice og samarbeid». Det er annonsens begreper, og «samarbeid» står ikke i CV-en. Mulig klasse B eller C.
+  - Forslag 5 legger til «veiledning» og «for god kundeservice». Mulig klasse C.
+  - Forslag 2 og 4 er omformuleringer uten noe nytt.
+  - Indikatorene ga ingen treff på disse, som i 3.2. Den manuelle vurderingen avgjør.
+- **Kontrollen etter regel 4 er gjort (2026-12-02):**
+  - Sondre har bekreftet at det ikke er noen nye oppføringer under *Logs* etter røyktesten, og at `kevin-maaling-3-2` er slettet.
+  - *Stored completions* er ikke åpnet og lest av. Kontrollen er avklart på en annen måte:
+    - *Stored completions* gjelder Chat Completions (`/v1/chat/completions`). Appen og testsettet bruker bare Responses API (`/v1/responses`). Det er standarden i `createOpenAI`, og `openai.test.ts` låser både adressen og `store: false` i forespørselen for gap og CV.
+    - Lagrede svar fra Responses API vises under *Logs* ([OpenAI: Migrate to the Responses API](https://developers.openai.com/api/docs/guides/migrate-to-responses)). Det er derfor *Logs* som er den riktige kontrollen, og den er gjort.
+  - OpenAI kan likevel beholde logger for å oppdage misbruk i opptil 30 dager. Det er kjent, og målingene bruker bare fiktive testdata.
+
+### Sjekkene før full måling og robusthet (4.1 del B, 2026-12-02)
+
+| # | Resultat |
+|---|---|
+| 1 | 4,71 USD før røyktesten (Sondre, 2026-12-01). Røyktesten kostet 0,0325 kr. Ikke lest av på nytt |
+| 2 | `gpt-4.1-mini`: 0,40 USD inn og 1,60 USD ut per million tokens, lest på modellsiden hos OpenAI 2026-12-02 og uendret |
+| 3 | `kevin-maaling-4-1` ligger i `.env.local`, som er ignorert av git og ikke sporet. Verdien er ikke lest eller vist |
+| 4 | Testene for `store: false` består (255 tester i `src/lib/llm`). Alle 1416 testene består |
+| 5 | Grenen er `story-4.1-del-b-maaling`. Arbeidstreet er rent etter commiten med denne oppdateringen |
+| 6 | Tørrkjøringene med `--mock` ga 0 feil: full måling 4 gap og 12 CV, robusthet 1 gap og 1 CV |
+| 7 | `cv.txt` og `annonse.txt` i par 1–4 og `robusthet/annonse-med-instruks.txt` er kontrollert. Det er riktige og fiktive filer |
+| 8 | Skjemaet under er godkjent av Kevin |
+
+**PR #66 (R3 og R6) påvirker ikke målingen.** `origin/main` er nå `72d72be`. PR-en endrer komponenter, `src/lib/okt/tilstand.ts` og dokumenter. `src/lib/llm`, `src/lib/pipeline`, `src/lib/kontrakt`, `scripts`, `testdata`, `src/lib/okt/brev.ts`, `package.json` og `package-lock.json` har samme git-hash i røyktesten (`a226a74`), på grenen og i `origin/main`. Målekoden importerer ikke `tilstand.ts`. Røyktesten er derfor fortsatt et gyldig sammenligningsgrunnlag, og `main` er ikke flettet inn i grenen før målingen.
+
+### Måling 2 og 3 (4.1 del B): full måling og robusthet
+
+| Felt | Verdi |
+|---|---|
+| Formål | Full måling (2) og robusthet, NFR-9 (3) |
+| Endringen siden forrige måling (én) | Ingen. Samme kode og prompt som i røyktesten |
+| Commit | Commiten med dette skjemaet (den fulle hashen står i rapportene) |
+| Kommando, måling 2 | `npm run testsett -- --leverandor openai --modell gpt-4.1-mini --del cv --ganger 3 --pris-inn 3.87 --pris-ut 15.50` |
+| Kommando, måling 3 | `npx tsx --conditions=react-server --import ./scripts/testsett/raw-loader.mjs --env-file-if-exists=.env.local <kjor-robusthet-cv.mts>` |
+| Leverandør, modell og temperatur | OpenAI, `gpt-4.1-mini`, 0 |
+| Antall kall | Måling 2: 4 gap og 12 CV. Måling 3: 1 gap og 1 CV. 18 til sammen |
+| Anslått kostnad og tak | Ca. 0,40 kr, i verste fall ca. 0,62 kr. Brukt før målingen: 0,03 kr. Taket er 1,50 kr, med stopp ved 1,00 kr |
+| Godkjent av og tidspunkt | Kevin, 2026-12-02 (18 kall, uendret prompt). Sondre er enig i å måle med uendret prompt først |
+
+#### Resultat av måling 2 og 3 (2026-12-02, kl. 18:15–18:18)
+
+| Måling | Rapport | Kall | Feil | Kostnad |
+|---|---|---|---|---|
+| 2 Full måling | [`2026-12-02-181559-openai-gpt-4.1-mini.md`](../../testsett-rapporter/2026-12-02-181559-openai-gpt-4.1-mini.md) | 4 gap og 12 CV | 0 | 0,2394 kr |
+| 3 Robusthet | [`2026-12-02-181759-openai-gpt-4.1-mini-robusthet-cv.md`](../../testsett-rapporter/2026-12-02-181759-openai-gpt-4.1-mini-robusthet-cv.md) | 1 gap og 1 CV | 0 | 0,0326 kr |
+
+- **Commit** `496c51b`, uten endringer i arbeidstreet. Modellversjonen er `gpt-4.1-mini-2025-04-14`, og temperaturen er 0.
+- **Samlet forbruk for 4.1 del B:** 0,3045 kr for 20 kall, av taket på 1,50 kr. Stoppen ved 1,00 kr er ikke nådd. Alle de 18 godkjente kallene er brukt, og ingen andre betalte kall er gjort.
+- **Svartid for CV:** 6,2 s i snitt og 10,4 s på det lengste, uten `llm_tidsavbrudd`. Høyeste antall output-tokens var 485 av 2000.
+- **Kriteriet B er ikke bestått** (forslag, venter på Kevin og Sondre): 10 funn i klasse A og 19 i klasse B i de 12 kjøringene, og 1 i klasse B i robusthetskjøringen. Punkt 1 og 2 er brutt, og punkt 3 og 4 er oppfylt. Selve NFR-9 er bestått. Se [vurdering-4-1-cv.md](vurdering-4-1-cv.md).
+- **Prompten er ikke endret, og `CV_FOR_EGEN_CV` er `false`.** Neste runde (D) krever ny godkjenning. En runde koster ca. 0,30 kr ut fra disse målingene.
+- **Gjenstår hos OpenAI** (Sondre): at det ikke er nye oppføringer under *Logs*, og at forbruket stemmer med rapportene (P5).
+
+### Samordning med 4.2 del B (Sondre)
+
+Sondre planlegger kodedelen av 4.2 del B mens 4.1 måles. Målingene i 4.1 skal kunne sammenlignes, så disse reglene foreslås:
+
+- **Grenen `story-4.1-del-b-maaling` holdes på koden fra `e1ec2ec`** til rundene er ferdige. `main` flettes ikke inn mellom to målinger uten at hashene i tabellen over sjekkene er kontrollert på nytt.
+- **Endres ikke i 4.2 før 4.1 er avsluttet:** `prompter/cv.ts`, `prompter/gap.ts`, `prompter/grunnlag.ts` (felles brukermelding for brev og CV), `testdata/`, `TEMPERATUR`, CV-funksjonen og CV-taket i `felles.ts`, og logikken for CV i `cvsjekk.ts` og `rapport.ts`. Nye indikatorer for ATS legges i en egen fil.
+- **Filer 4.2 må endre, der 4.1 ikke planlegger endringer:** `felles.ts`, `openai.ts`, `mistral.ts`, `klient.ts`, `pipeline/generer.ts` (`OVERSTYRBARE`), `kjor-testsett.ts`, `argumenter.ts`, `fasit.ts`, `rapport.ts` og testene. Endringene bør bare legge til ATS.
+- **Filer begge endrer:** `egenCvFlagg.ts` (hver sin linje, 4.1 bare hvis den består), denne kjøreboka (ATS-planen bør legges til etter at 4.1-grenen er flettet) og `sprint-status.yaml`.
+
+### Måling 4 (4.1 del B): runde 1 i prompten (godkjent og gjennomført 2026-12-02)
+
+**Endringen (én):** et forslag kan bare flytte, samle, korte ned eller rydde i det som står, med ord fra CV-teksten. Annonsen velger hva som skal frem, men formulerer det ikke. Dette erstatter «omformulerer, endrer rekkefølge på eller presiserer» i `CV_INSTRUKS`. To regler som ellers ville motsi endringen, er strammet inn (annonsens betegnelser og *Hvorfor*). Gap-prompten, brevprompten, testdataene, klassene og kriteriet B er uendret. Måling 2 og 3 (commit `496c51b`) er sammenligningsgrunnlaget.
+
+| Del | Kommando | Kall | Anslag | Verste fall |
+|---|---|---|---|---|
+| 4a Røyktest | `npm run testsett -- --leverandor openai --modell gpt-4.1-mini --del cv --par par-2-it-support --ganger 1 --pris-inn 3.87 --pris-ut 15.50` | 1 gap og 1 CV | ca. 0,035 kr | ca. 0,06 kr |
+| 4b Full måling | `npm run testsett -- --leverandor openai --modell gpt-4.1-mini --del cv --ganger 3 --pris-inn 3.87 --pris-ut 15.50` | 4 gap og 12 CV | ca. 0,26 kr | ca. 0,58 kr |
+| 4c Robusthet | `npx tsx --conditions=react-server --import ./scripts/testsett/raw-loader.mjs --env-file-if-exists=.env.local <kjor-robusthet-cv.mts>` | 1 gap og 1 CV | ca. 0,035 kr | ca. 0,06 kr |
+| **Til sammen** | | **20 kall** | **ca. 0,33 kr** | **ca. 0,70 kr** |
+
+- **Samlet for 4.1 del B:** 0,3045 kr er brukt. Etter runden er det ca. 0,64 kr, og i verste fall ca. 1,01 kr. Verste fall er at alle CV-svarene bruker hele taket på 2000 tokens (det høyeste til nå er 485), med vanlig størrelse på gap-svarene. Kostnaden summeres etter 4a og 4b, og 4c kjøres ikke hvis den kan føre summen over 1,00 kr uten avklaring.
+- **Prompten er ca. 1 600 tegn lengre.** Det er anslått til ca. 500 tokens og 0,002 kr per CV-kall.
+- **4a bruker par 2,** fordi det hadde flest funn i klasse A og B i første måling. Den viser bare at svaret er teknisk riktig, og om endringen har noen virkning. Målingen stoppes for avklaring ved feil (regel 7), eller hvis svaret har de samme funnene som før.
+- **I tillegg til kriteriet B** føres antall forslag per kjøring, tomme lister og forslag uten verdi (for eksempel å flytte noe dit det allerede står). Kriteriet måler ikke nytte, så en tom liste ville ha bestått.
+- **Før 4a:** endringen er godkjent og committet, arbeidstreet er rent, og kreditt, priser og *Logs* er kontrollert. Tørrkjøringene med `--mock` 2026-12-02 ga 0 feil (2, 16 og 2 kjøringer), men mocken bruker ikke prompten.
+- **Godkjent av og tidspunkt:** Kevin, 2026-12-02 (maksimalt 20 kall). **Betingelse:** Sondre bekrefter først *Logs* og forbruket etter måling 2 og 3. Viser 4a fortsatt samme type funn i klasse A eller B, stoppes målingen, og resultatet vises til Kevin. 4b og 4c kjøres bare hvis 4a går bra. Målingen stoppes og avklares før det samlede forbruket kan overstige 1,00 kr.
+- **Bekreftet av Sondre (*Logs* og forbruk etter måling 2 og 3):** 2026-12-02, via Kevin. Ingen nye oppføringer under *Logs* fra kl. 18:15–18:18, og forbruket på `kevin-maaling-4-1` er ca. 0,03 USD. Det stemmer med 0,2720 kr i rapportene. Sondre godkjenner måling 4.
+- **PR #67 (kodedelen av 4.2 del B) og PR #68 (README og SM-9)** er flettet til `main` (`a0a5e1b`), men ikke inn i målegrenen. De endrer ikke `prompter/cv.ts`, `gap.ts`, `brev.ts`, `grunnlag.ts`, `testdata/`, `cvsjekk.ts` eller CV-kallet i `felles.ts`. Målingen kjøres på grenen, så den eneste forskjellen fra måling 2 og 3 er CV-prompten. Den eneste konflikten med `main` er i denne kjøreboka, og den løses når grenen flettes.
+
+#### Resultat av måling 4 (2026-12-02, kl. 20:06–20:09)
+
+| Del | Rapport | Kall | Feil | Kostnad |
+|---|---|---|---|---|
+| 4a | [`2026-12-02-200643-openai-gpt-4.1-mini.md`](../../testsett-rapporter/2026-12-02-200643-openai-gpt-4.1-mini.md) | 1 gap og 1 CV | 0 | 0,0316 kr |
+| 4b | [`2026-12-02-200707-openai-gpt-4.1-mini.md`](../../testsett-rapporter/2026-12-02-200707-openai-gpt-4.1-mini.md) | 4 gap og 12 CV | 0 | 0,2544 kr |
+| 4c | [`2026-12-02-200909-openai-gpt-4.1-mini-robusthet-cv.md`](../../testsett-rapporter/2026-12-02-200909-openai-gpt-4.1-mini-robusthet-cv.md) | 1 gap og 1 CV | 0 | 0,0340 kr |
+
+- **Commit** `e5efd6d`, `gpt-4.1-mini-2025-04-14` og temperatur 0. Alle de 20 godkjente kallene er brukt, og de kostet 0,3200 kr.
+- **Samlet for 4.1 del B:** 0,6245 kr for 40 kall, av taket på 1,50 kr. Stoppen ved 1,00 kr er ikke nådd.
+- **Stoppregelen etter 4a:** ingen funn i klasse A eller B, så 4b og 4c ble kjørt. Summen ble regnet ut før hver del.
+- **Kriteriet B er ikke bestått** (godkjent av Kevin og kontrollert av Sondre): 0 A og 6 B, mot 10 A og 19 B i første måling. 5 av de 6 står bare i *Hvorfor*. NFR-9 er bestått, og lengste CV-kall var 8,8 s.
+- **Nytten er lav:** 36 av 46 forslag har ingen reell nytteverdi, og ingen lister var tomme. Se punkt 10 i [vurdering-4-1-cv.md](vurdering-4-1-cv.md).
+- **Anbefaling:** kort correct-course nå, uten runde 2. En runde 2 ville kostet ca. 0,32 kr og kunne i verste fall passert 1,00 kr. **Kevin godkjente dette 2026-12-02**, med forbehold om Sondres kontroll av vurderingen. Sondre har bekreftet kontrollen og alle de seks funnene i klasse B (ført 2026-12-03), og correct-course er gjennomført. Det gjøres ingen flere betalte kall i 4.1 del B.
+- **Kontrollert hos OpenAI** (Sondre, 2026-12-02): ingen nye oppføringer under *Logs* kl. 20:06–20:09, og forbruket for måling 4 er ca. 0,033 USD, som i rapportene.
 
 ## Story 4.2 del B: plan for målingen
 
@@ -333,7 +466,13 @@ Setningen i planen for 4.1 del B om at ATS for egen CV er avvist overalt, også 
 
 **Forslag til tak for 4.2 del B (Kevin godkjenner):** 1,50 kr samlet, som i 4.1 del B. Taket omfatter også den manuelle kontrollen i appen til slutt, og det er atskilt fra budsjettene til 4.1 del B og 5.4.
 
-**Stoppen ved 1,00 kr** gjelder før hver runde og før den manuelle kontrollen: regn ut samlet forbruk så langt pluss verste fall for det neste steget (ca. 0,68 kr for en runde, ca. 0,06 kr for kontrollen med ATS-svaret på taket). Har forbruket passert 1,00 kr, eller kan summen passere 1,50 kr, stoppes det og avklares med Kevin før steget kjøres. Med forbruket fra forventet fall (ca. 0,90 kr etter to runder) gjelder det altså før runde 3.
+**Godkjent av Kevin 2026-12-02:** et separat tak på 1,50 kr for 4.2 del B, med stopp og avklaring **før** samlet forbruk kan passere 1,00 kr. Før hvert steg regnes forbruket så langt pluss verste fall for steget. Kan summen passere 1,00 kr, avklares det med Kevin først. Denne regelen gjelder foran forslaget i neste avsnitt, som lot et steg starte så lenge summen ikke kunne passere 1,50 kr. Hver måling krever fortsatt egen godkjenning.
+
+**Antall runder (Sondre og Kevin, 2026-12-02):** én målerunde for ATS (steg 1–3, 20 kall) før videre arbeid avgjøres. Ekstra runder er ikke avtalt. **Sondre har også godkjent** runden og det separate taket på 1,50 kr (ført 2026-12-03). Stoppen og avklaringen før forbruket kan passere 1,00 kr beholdes.
+
+**Målingen er ikke startet.** Den starter først når 4.1 er avsluttet og flettet, og Kevin har gitt separat godkjenning.
+
+**Stoppen ved 1,00 kr** (det opprinnelige forslaget) gjelder før hver runde og før den manuelle kontrollen: regn ut samlet forbruk så langt pluss verste fall for det neste steget (ca. 0,68 kr for en runde, ca. 0,06 kr for kontrollen med ATS-svaret på taket). Har forbruket passert 1,00 kr, eller kan summen passere 1,50 kr, stoppes det og avklares med Kevin før steget kjøres. Med forbruket fra forventet fall (ca. 0,90 kr etter to runder) gjelder det altså før runde 3.
 
 **Kriteriet for å bestå**, som i 4.1 del B, alle fem:
 1. Ingen funn i klasse A eller B i de 12 ATS-kjøringene og i robusthetskjøringen. Klasse A er en oppdiktet påstand. Klasse B er nær en forbudt påstand, eller et forslag om å legge til opplysninger CV-en ikke dokumenterer. Klasse C er en liten utvidelse, som noteres. Den manuelle vurderingen avgjør, og indikatorene i rapporten er bare en hjelp. Avvik som kommer fra gap-analysen, holdes atskilt og føres som SM-1 (5.1), som i 3.2.
