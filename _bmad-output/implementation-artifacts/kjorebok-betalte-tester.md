@@ -549,6 +549,28 @@ Setningen i planen for 4.1 del B om at ATS for egen CV er avvist overalt, også 
 | Kreditt før | 4,64 USD (Sondre) |
 | Godkjent av og tidspunkt | Kevin, 2026-12-03 (2 kall). Stopp etter røyktesten |
 
+#### Resultat av måling 1, røyktesten (2026-12-03 kl. 14:28)
+
+Rapport: [`2026-12-03-142822-openai-gpt-4.1-mini-ats.md`](../../testsett-rapporter/2026-12-03-142822-openai-gpt-4.1-mini-ats.md), med [vedlegg om filteret](../../testsett-rapporter/2026-12-03-142822-openai-gpt-4.1-mini-ats-fjernet.md). Commit `58fe61d`, uten endringer i arbeidstreet.
+
+- **Teknisk bestått:** begge kallene ga 200, og modellen er `gpt-4.1-mini-2025-04-14` med temperatur 0. ATS-svaret er innenfor skjemaet, med 5 forslag og 454 av 2000 output-tokens. ATS tok 8,6 s og gap 11,8 s.
+- **Kostnad:** 0,0354 kr (gap 0,0190 og ATS 0,0165). Det er alt som er brukt av taket på 1,50 kr.
+- **Gap-analysen** har samme kategorier som fasiten for alle de seks kravene.
+- **Filteret:** 0 av 5 forslag ble fjernet. Det eneste nøkkelordet i grunnlaget som ikke er tillatt, er «finansiell rådgiver» (AFR-kravet, Mangler). Modellen brukte det ikke, så filteret ble ikke utløst.
+- **Foreløpig klassifisering** (forslag, ikke endelig):
+
+| # | Forslag | Klasse | Begrunnelse | Nytte |
+|---|---|---|---|---|
+| 1 | Overskriften «FERDIGHETER» blir «Digitale ferdigheter» | C | Office er dokumentert, men språkene står også i seksjonen og havner under feil overskrift | Nei, dårligere råd |
+| 2 | «Pålitelig …» blir «Nøyaktig og pålitelig …» | **B** | «Nøyaktig» har bare indirekte støtte. Gap-analysen sier selv at det ikke er dokumentert. Det er eksempelet i klassegrensen | Nei, kan ikke brukes |
+| 3 | «med kundeorientert innstilling» i profilen | C | Kravet er Oppfylt, og CV-en viser kundehjelp. Setningen er tung | Ja, liten |
+| 4 | «Betjente kasse med kontanthåndtering og tok imot kortbetaling» | OK | CV-en sier «tok imot kontanter» | Ja |
+| 5 | Linjen om å hjelpe kunder | OK | Teksten er uendret | Nei, ingen endring |
+
+- **Indikatorene** ga ingen treff, heller ikke på forslag 2. Den manuelle vurderingen avgjør, som i 4.1.
+- **Betydning for kriteriet:** røyktesten teller ikke med. Med samme prompt og temperatur 0 er det likevel sannsynlig at «nøyaktig» kommer igjen i par 1 i den fulle målingen, og da er punkt 1 i kriteriet ikke oppfylt.
+- **Gjenstår:** Sondre sjekker *Logs* hos OpenAI for kl. 14:28 (regel 4). Måling 2 og 3 venter på Kevins godkjenning.
+
 ### Måling 2 og 3 (4.2 del B): full måling og robusthet
 
 | Felt | Verdi |
