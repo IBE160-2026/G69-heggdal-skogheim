@@ -12,7 +12,7 @@ grep -rhoE "it(\.each\([^)]*\))?\(\s*[\"'\`][^\"'\`]*\bFR-n\b" src scripts --inc
 
 - **bestått:** metoden er gjennomført og kravet holder.
 - **ikke bestått:** metoden er gjennomført og kravet holder ikke. Avviket står i merknaden.
-- **kuttet:** kravet er tatt ut av v1 etter PRD §7.2, eller ved en correct-course som har endret PRD-en (se `sprint-change-proposal-2026-12-01.md`). Er bare en del kuttet, står det hvilken.
+- **kuttet:** kravet er tatt ut av v1 etter PRD §7.2, eller ved en correct-course som har endret PRD-en (se `sprint-change-proposal-2026-12-01.md` og `sprint-change-proposal-2026-12-02.md`). Er bare en del kuttet, står det hvilken.
 - **venter:** metoden krever den endelige versjonen eller en manuell test. Hvem og hvor står i parentes.
 
 ## Funksjonelle krav
@@ -34,7 +34,7 @@ grep -rhoE "it(\.each\([^)]*\))?\(\s*[\"'\`][^\"'\`]*\bFR-n\b" src scripts --inc
 | FR-13 Treffprosent som veiledende | Sjekklisten (SM-1) | 2 tester | venter (5.1) |
 | FR-14 Generere søknadsbrev | SM-1, SM-2 | 20 tester. Brevet virker for demoeksempelet | kuttet for egen CV i v1 (correct-course 2026-12-01, PR #64). Demoeksempelet verifiseres under FR-24. Story 5.4 kan slå det på |
 | FR-15 Brevet bygger bare på belegg | SM-2 | 7 tester. SM-2 ikke oppfylt etter tre promptversjoner (`vurdering-3-2-brev.md`) | kuttet for egen CV i v1, som FR-14 |
-| FR-16 CV-forbedringer | SM-1, SM-2 | 25 tester. To målerunder i 4.1 del B (`vurdering-4-1-cv.md`): første måling 10 A og 19 B, runde 1 0 A og 6 B, og 36 av 46 forslag uten reell nytte. Kontrollert av Sondre 2026-12-02 | ikke bestått etter to runder. Blir «kuttet for egen CV» når correct-course for 4.1 er godkjent. `CV_FOR_EGEN_CV = false`, demoeksempelet beholdes |
+| FR-16 CV-forbedringer | SM-1, SM-2 | 25 tester. To målerunder i 4.1 del B (`vurdering-4-1-cv.md`): første måling 10 A og 19 B, runde 1 0 A og 6 B, og 36 av 46 forslag uten reell nytte. Kontrollert av Sondre 2026-12-02 | kuttet for egen CV i v1 (correct-course 2026-12-02, `sprint-change-proposal-2026-12-02.md`, PR #70). SM-2 ikke oppfylt etter to målte versjoner av prompten. `CV_FOR_EGEN_CV = false`. Demoeksempelet verifiseres under FR-24 |
 | FR-17 ATS-forslag | SM-1, SM-2 | 60 tester, også nøkkelordregelen i kode, og tørrkjøring med `--mock --del ats`. Ikke målt med språkmodellen | venter (målingen i 4.2 del B, Kevin; tak 1,50 kr). `ATS_FOR_EGEN_CV = false` |
 | FR-18 Redigere alt | Manuell test, også i demomodus | 20 tester | venter (5.3, manuell) |
 | FR-19 Generere én del på nytt | Manuell test, også i demomodus | 26 tester | venter (5.3, manuell) |
@@ -45,7 +45,7 @@ grep -rhoE "it(\.each\([^)]*\))?\(\s*[\"'\`][^\"'\`]*\bFR-n\b" src scripts --inc
 | FR-24 Alle resultatdeler i demomodus | SM-6 og flyttesten med mock | 11 tester. Alle fire fanene virker for eksempelet | venter (SM-6) |
 | FR-25 Prøv med eksempel | SM-6 og flyttesten med mock | 5 tester | venter (SM-6) |
 | FR-26 Egen CV i demomodus | SM-6 og flyttesten med mock | 31 tester | venter (SM-6) |
-| FR-27 Ingen oppdiktning | SM-2 | 8 tester. Gap: 11 av 12 (2026-11-23). Brev: ikke oppfylt (3.2). CV: ikke bestått etter to runder (4.1). ATS: ikke målt | ikke bestått (gap: godtatt avvik, måles på nytt i 5.1; brev og CV: kuttet for egen CV; ATS: se FR-17) |
+| FR-27 Ingen oppdiktning | SM-2 | 8 tester. Gap: 11 av 12 (2026-11-23). Brev: ikke oppfylt (3.2). CV: ikke bestått etter to runder (4.1, PR #70). ATS: ikke målt | ikke bestått (gap: godtatt avvik, måles på nytt i 5.1; brev og CV: kuttet for egen CV, correct-course 2026-12-01 og 2026-12-02; ATS: se FR-17) |
 
 ## Ikke-funksjonelle krav
 
