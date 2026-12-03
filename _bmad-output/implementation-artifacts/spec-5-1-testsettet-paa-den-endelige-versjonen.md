@@ -63,7 +63,7 @@ context:
 - [x] Kjører med råsvar og kostnadsvakt, prøvd uten nettverk
 - [x] `--testdata` i testsettet, så det nye testparet kan kjøres fra sin egen mappe
 - [x] Kontroll av prompt, modell og temperatur mot de 42 tidligere kjøringene
-- [ ] Oppdatere kommentaren til `TEMPERATUR` (Kevin godkjenner teksten)
+- [x] Oppdatere kommentaren til `TEMPERATUR` (godkjent av Kevin 2026-12-03)
 - [ ] Skjema og sjekker i kjøreboka, så runde 1 og runde 2
 - [ ] Fryse prompten og notere commiten
 - [ ] Sluttmåling, robusthet og det nye testparet

@@ -605,7 +605,7 @@ Rapport: [`2026-12-03-142822-openai-gpt-4.1-mini-ats.md`](../../testsett-rapport
 
 Planen, grensene og kostnadene står i [`maaleplan-5-1-gap.md`](maaleplan-5-1-gap.md). Reglene og sjekkene øverst i kjøreboka gjelder uendret.
 
-- **Status 2026-12-03:** måleplanen og presiseringen i fasiten for par 3 er godkjent av Kevin og Sondre. Ingen betalte kall er gjort. Runde 1 venter på Kevins godkjenning av promptendringen og skjemaet under.
+- **Status 2026-12-03:** måleplanen og presiseringen i fasiten for par 3 er godkjent av Kevin og Sondre. Ingen betalte kall er gjort. Promptendringen for runde 1 og måling 1 er godkjent av Kevin.
 - **Omfang:** bare gap-analysen. Anslaget er 56 kall og ca. 1,18 kr.
 - **Tak:** 2,00 kr, med stopp og avklaring før 1,50 kr (godkjent av Kevin og Sondre 2026-12-03).
 - **Saldo og nøkkel:** 4,61 USD, og `kevin-maaling-4-1` er aktiv uten ukjent bruk (Sondre, 2026-12-03). Leses av på nytt før første måling.
@@ -614,7 +614,7 @@ Planen, grensene og kostnadene står i [`maaleplan-5-1-gap.md`](maaleplan-5-1-ga
 
 ### Runde 1 (SM-3): promptendringen
 
-**Forslag, ikke lagt inn i koden ennå.** Ett nytt punkt i `GAP_INSTRUKS`, under «Vurder kravet slik det står i annonsen», rett etter punktet «Disse to reglene gjør ikke beslektet erfaring til dokumentasjon …». Ingen annen tekst endres:
+**Godkjent av Kevin 2026-12-03 og lagt inn i koden før måling 1.** Ett nytt punkt i `GAP_INSTRUKS`, under «Vurder kravet slik det står i annonsen», rett etter punktet «Disse to reglene gjør ikke beslektet erfaring til dokumentasjon …». Ingen annen tekst endres:
 
 > - Bygg kategorien på det som faktisk står i CV-teksten, ikke på hva en stilling eller en bransje vanligvis innebærer. En stillingstittel i seg selv viser ingen egenskap, og den er heller ikke beslektet erfaring for en egenskap. Ber kravet om flere egenskaper, må CV-teksten vise hver av dem for at kravet skal være "oppfylt".
 
@@ -638,7 +638,7 @@ Planen, grensene og kostnadene står i [`maaleplan-5-1-gap.md`](maaleplan-5-1-ga
 | 5 | Kontrolleres rett før kallet. Kjøreren nekter å starte hvis arbeidstreet ikke er rent |
 | 6 | Tørrkjøringen av gap ga 12 kjøringer og 0 feil. Kjøreren er prøvd med falske svar: gyldig svar, ugyldig svar, 429 og for høyt forbruk |
 | 7 | CV-ene og annonsene i par 1–4 og `annonse-med-instruks.txt` er uendret siden kontrollen i 4.2 |
-| 8 | Skjemaene under venter på Kevin |
+| 8 | Skjemaet for måling 1 er godkjent av Kevin 2026-12-03. Skjemaet for måling 2 venter |
 
 **Kjøreren** `kjor-gap.mts` ligger utenfor repoet, som i 4.2, og bruker `kjorTestsett` og den ekte adapteren uendret. I tillegg lagrer den råsvaret fra hvert kall, også når det er ugyldig. Den sender ingen nye kall etter 401, 429, en annen HTTP-feil eller nettverksfeil, eller når forbruket i målingen har nådd `--stopp-kr`.
 
@@ -654,7 +654,7 @@ Planen, grensene og kostnadene står i [`maaleplan-5-1-gap.md`](maaleplan-5-1-ga
 | Antall kall | 1 gap |
 | Anslått kostnad og tak | Ca. 0,02 kr. Taket for 5.1 er 2,00 kr, med stopp og avklaring før 1,50 kr. Brukt før målingen: 0 kr |
 | Kreditt før | 4,61 USD (Sondre) |
-| Godkjent av og tidspunkt | |
+| Godkjent av og tidspunkt | Kevin, 2026-12-03 (1 kall). Stopp etter røyktesten |
 
 ### Måling 2 (5.1): full måling i runde 1
 
