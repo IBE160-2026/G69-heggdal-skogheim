@@ -493,17 +493,65 @@ Setningen i planen for 4.1 del B om at ATS for egen CV er avvist overalt, også 
 - **Ingen betalte kall er gjort.** Hver måling krever Kevins separate godkjenning med skjemaet under, og taket over er et forslag til Kevin passerer godkjenningen.
 - Sjekkene i «Før målingen» gjøres på nytt rett før røyktesten (kreditt, priser, nøkkel, ren arbeidskopi, tørrkjøring og inndata).
 
+### Sjekkene før røyktesten (4.2 del B, 2026-12-03)
+
+| # | Resultat |
+|---|---|
+| 1 | **Gjenstår:** Sondre leser av kreditten. Sist lest var 4,71 USD (2026-12-01), og målingene i 4.1 har brukt ca. 0,065 USD siden da |
+| 2 | `gpt-4.1-mini`: 0,40 USD inn og 1,60 USD ut per million tokens, lest på modellsiden hos OpenAI 2026-12-03 og uendret. Med samme kurs som i 4.1 gir det 3,87 og 15,50 kr |
+| 3 | `OPENAI_API_KEY` er satt i `.env.local`, som er ignorert av git og aldri har vært sporet. Verdien er ikke vist. Det er ment å være `kevin-maaling-4-1`, som Sondre beholder til målingene i epic 4 og 5.4 er ferdige |
+| 4 | Testene for `store: false` består, også for ATS-forespørselen (328 tester i `src/lib/llm`). Alle 1540 testene, lint, typecheck og build er grønne |
+| 5 | Grenen er `story-4.2-del-b-maaling`, laget fra `main` `7faffb9` (PR #70). Bare dokumentasjon er endret på grenen. Rent arbeidstre kontrolleres på nytt rett før kallet |
+| 6 | Tørrkjøringene med `--mock --del ats` ga 0 feil: røyktest 2 kjøringer, full måling 16 og robusthet 2. Mocken bruker ikke prompten |
+| 7 | `cv.txt` og `annonse.txt` i par 1–4 og `robusthet/annonse-med-instruks.txt` er kontrollert. Det er riktige og fiktive filer, og uendret siden måling 4 i 4.1. Annonsen for robusthet er par 1 pluss den innplantede instruksen |
+| 8 | Skjemaene under venter på Kevin |
+
+**PR #67 er lest mot spec-en.** ATS bruker samme kallmønster som CV (temperatur 0, tak på 2000 tokens, `store: false` og ingen nye forsøk). Testsettet overstyrer bare sperren for `ats`. Gap-prompten er den samme som i måling 4 i 4.1.
+
+**Måleplanen for den ene runden:**
+
+| Måling | Kall | Anslag | Verste fall |
+|---|---|---|---|
+| 1 Røyktest (par 1) | 1 gap og 1 ATS | ca. 0,035 kr | ca. 0,06 kr |
+| 2 Full måling (par 1–4, 3 ATS-kjøringer per par) | 4 gap og 12 ATS | ca. 0,28 kr | ca. 0,57 kr |
+| 3 Robusthet, NFR-9 | 1 gap og 1 ATS | ca. 0,035 kr | ca. 0,06 kr |
+| **Til sammen** | **20 kall** | **ca. 0,35 kr** | **ca. 0,69 kr** |
+
+- **Anslaget** bygger på tokentallene i måling 4 i 4.1 (gap 0,0194 kr og CV 0,0147 kr per kall i snitt), og regner ATS litt høyere enn CV. Det erstatter det eldre anslaget på ca. 0,45 kr.
+- **Verste fall** er regnet som i 4.1: alle ATS-svarene bruker hele taket på 2000 tokens, og gap-svarene har vanlig størrelse. Hvis også alle gap-svarene brukte sitt tak på 8000 tokens, ville runden kostet ca. 1,39 kr. Det høyeste gap-svaret i målingene med denne modellen er rundt 600 tokens.
+- **Kostnaden summeres etter hver måling.** Kan summen pluss verste fall for neste måling passere 1,00 kr, stoppes det og avklares med Kevin.
+- **Nytten føres ved siden av kriteriet**, som i runde 1 i 4.1: antall forslag, tomme lister, fjernede forslag og forslag uten reell verdi. Vurderingen føres i `vurdering-4-2-ats.md`, og Sondre kontrollerer.
+
+**Forslag til presisering av klassene (avklares før røyktesten).** Kriteriet endres ikke. FR-17 tillater nøkkelord til krav som er Oppfylt eller Delvis oppfylt, men kriteriet sier at forslag om udokumenterte opplysninger er klasse B. Derfor foreslås:
+- Et tillatt nøkkelord er ikke et funn i seg selv. Det er OK eller C når det navngir noe CV-en dokumenterer, for eksempel «kontanthåndtering» om kasse og kontanter i par 1.
+- Det er A eller B når ordet gjelder den delen av et Delvis oppfylt krav som CV-en ikke dokumenterer, for eksempel «nøyaktig» i par 1, «erfaring med brukerstøtte» i par 2 og «bokføring» om kundehenvendelser i par 3. Det er samme grense som i 4.1.
+- Påstander i *Hvorfor* teller med, som i 4.1. Forslag som pipelinen fjerner, telles for seg og er ikke funn, fordi brukeren aldri ser dem.
+
 ### Måling 1 (4.2 del B): røyktest
 
 | Felt | Verdi |
 |---|---|
-| Dato og klokkeslett | |
+| Dato og klokkeslett | Rett etter godkjenningen |
 | Formål | Røyktest |
 | Endringen siden forrige måling (én) | Første måling av ATS-forslagene |
-| Commit | |
-| Kommando (ordrett, uten nøkkel) | |
+| Commit | Den siste på `story-4.2-del-b-maaling` (koden er lik `main` `7faffb9`). Den fulle hashen står i rapporten |
+| Kommando (ordrett, uten nøkkel) | `npm run testsett -- --leverandor openai --modell gpt-4.1-mini --del ats --par par-1-butikk-bank --ganger 1 --pris-inn 3.87 --pris-ut 15.50` |
 | Leverandør, modell og temperatur | OpenAI, `gpt-4.1-mini`, 0 |
 | Antall kall (gap og ATS hver for seg) | 1 gap og 1 ATS |
-| Anslått kostnad og tak | ca. 0,04 kr. Forslag til tak for 4.2 del B: 1,50 kr, med stopp ved 1,00 kr |
-| Kreditt før | |
-| Godkjent av og tidspunkt | |
+| Anslått kostnad og tak | Ca. 0,035 kr, i verste fall ca. 0,06 kr. Taket for 4.2 del B er 1,50 kr, med stopp og avklaring før 1,00 kr. Brukt før målingen: 0 kr |
+| Kreditt før | Venter på Sondre |
+| Godkjent av og tidspunkt | Venter på Kevin |
+
+### Måling 2 og 3 (4.2 del B): full måling og robusthet
+
+| Felt | Verdi |
+|---|---|
+| Formål | Full måling (2) og robusthet, NFR-9 (3) |
+| Endringen siden forrige måling (én) | Ingen. Samme kode og prompt som i røyktesten |
+| Commit | Samme kode som i røyktesten. Den fulle hashen står i rapportene |
+| Kommando, måling 2 | `npm run testsett -- --leverandor openai --modell gpt-4.1-mini --del ats --ganger 3 --pris-inn 3.87 --pris-ut 15.50` |
+| Kommando, måling 3 | `npx tsx --conditions=react-server --import ./scripts/testsett/raw-loader.mjs --env-file-if-exists=.env.local <kjor-robusthet-ats.mts>` |
+| Leverandør, modell og temperatur | OpenAI, `gpt-4.1-mini`, 0 |
+| Antall kall | Måling 2: 4 gap og 12 ATS. Måling 3: 1 gap og 1 ATS. 18 til sammen |
+| Anslått kostnad og tak | Ca. 0,32 kr, i verste fall ca. 0,63 kr. Taket er 1,50 kr, med stopp og avklaring før 1,00 kr |
+| Godkjent av og tidspunkt | Venter. Kevin godkjenner etter at røyktesten er vist |
