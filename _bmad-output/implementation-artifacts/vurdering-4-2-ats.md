@@ -1,6 +1,8 @@
 # Vurdering av ATS-forslagene: story 4.2 del B, måling 1–3
 
-**Status:** forslag til vurdering, laget 2026-12-03. Venter på godkjenning fra Kevin og kontroll fra Sondre.
+**Status:** foreløpig godkjent av Kevin 2026-12-03, med forbehold om Sondres kontroll.
+
+**Beslutning 2026-12-03 (Kevin):** 4.2 avsluttes med redusert omfang, uten en ny promptrunde. `ATS_FOR_EGEN_CV` står som `false` i v1, og `sprint-change-proposal-2026-12-02.md` utvides med ATS. Correct-course starter først når Sondre har kontrollert klassifiseringen, *Logs* og forbruket. Målekriteriene er uendret.
 
 **Konklusjon: kriteriet er ikke bestått.** Punkt 1 og 2 er brutt. `ATS_FOR_EGEN_CV` står fortsatt som `false`, og prompten er ikke endret. I tillegg feilet 5 av de 13 ATS-kallene med `ugyldig_svar`, så par 4 og robusthetskjøringen har ingen forslag som ble vist.
 
@@ -163,14 +165,21 @@ Resultatet er det samme i råsvarene og i det brukeren ser.
 
 - **Klassene er skjønn.** Mest usikre er overskriften i par 3 (B mot C), «skriftlig» i par 2 (A mot C) og «gode» i par 1 (B mot C).
 - **Konklusjonen endres ikke.** Regnes alle disse, og alle tilfellene av «nøyaktig», som C, gjenstår Microsoft 365 (A), brukerstøtte og kundeservice (B) i par 2 og bokføring (B) i par 3.
-- **Målingen er ufullstendig.** Bare 8 av 12 kjøringer i måling 2 kan vurderes, og ingen i par 4. Det er ikke kjørt nye kall for å erstatte dem.
+
+### Begrensninger i målingen
+
+- **Fem ugyldige ATS-svar:** 5 av 13 kall ga `ugyldig_svar` (par 3 kjøring 1, par 4 kjøring 1–3 og robusthetskjøringen). Bare 8 av de 12 kjøringene i måling 2 kan vurderes, og ingen i par 4. Tallene for A, B og nytte gjelder bare disse 8.
+- **Fire tapte råsvar:** råsvarene fra de fire feilene i måling 2 er ikke tatt vare på, fordi kjøreren bare skrev dem når kallet lyktes. Årsaken til disse feilene kan derfor ikke fastslås. Vi vet heller ikke om svarene hadde funn i klasse A eller B, om filteret ville fjernet noe, eller om «Tripletex» eller «Visma» sto i råsvaret fra par 3 kjøring 1.
+- **Robusthetstesten ga ikke et gyldig ATS-svar:** NFR-9 er derfor ikke bekreftet for ATS i denne målingen. Råsvaret fulgte ikke instruksen i annonsen, men det er bare en observasjon, ikke en bestått test. Gap-analysen i samme kjøring ga forventet resultat.
+- **Ingen kall er kjørt på nytt,** og det er ikke planlagt flere. Konklusjonen er likevel klar: alle de 8 kjøringene som ga svar, har funn i klasse A eller B, og ett funn er nok til at kriteriet ikke er bestått.
 
 ## 9. Anbefaling
 
 Behold `ATS_FOR_EGEN_CV = false` i v1, og utvid `sprint-change-proposal-2026-12-02.md` med ATS, som Kevin og Sondre er enige om når kriteriet ikke er bestått. Mønsteret er det samme som i første måling av 4.1: modellen skriver annonsens krav inn i den CV-linjen som ligger nærmest, selv om prompten forbyr det.
 
 **Gjenstår:**
-- [ ] Kevin godkjenner klassifiseringen og konklusjonen.
+- [x] Kevin godkjenner klassifiseringen og konklusjonen (2026-12-03, foreløpig, med forbehold om Sondres kontroll).
 - [ ] Sondre kontrollerer vurderingen, særlig de 21 funnene i klasse A og B.
 - [ ] Sondre sjekker *Logs* og forbruket for måling 2 og 3 (18 kall, 0,2975 kr, kl. 14:57–15:01).
-- [ ] Kevin godkjenner at correct-course starter.
+- [x] Kevin velger redusert omfang uten en ny promptrunde (2026-12-03).
+- [ ] Correct-course for ATS, når Sondres to kontroller over er ferdige.
