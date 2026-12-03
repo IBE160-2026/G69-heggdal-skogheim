@@ -1,13 +1,15 @@
 ---
-title: Sprint Change Proposal – CV-forbedringer for egen CV er av i v1 (kriteriet i 4.1 del B ikke bestått)
+title: Sprint Change Proposal – CV-forbedringer og ATS-forslag for egen CV er av i v1 (kriteriet i 4.1 del B og 4.2 del B ikke bestått)
 date: 2026-12-02
 author: Kevin Heggdal (med Claude)
-status: godkjent av Kevin 2026-12-02 og bekreftet av Sondre (ført 2026-12-03). Punkt 4 er gjennomført lokalt 2026-12-03 på grenen story-4.1-del-b-maaling
-trigger: Story 4.1 del B, måling 1–4 (vurdering-4-1-cv.md)
+status: godkjent av Kevin 2026-12-02 og bekreftet av Sondre (ført 2026-12-03). Punkt 4 er gjennomført 2026-12-03 (PR #70). Utvidet med ATS i punkt 7, godkjent av Kevin og kontrollert av Sondre 2026-12-03
+trigger: Story 4.1 del B, måling 1–4 (vurdering-4-1-cv.md), og story 4.2 del B, måling 1–3 (vurdering-4-2-ats.md)
 mode: batch
 ---
 
 # Sprint Change Proposal, 2026-12-02
+
+**Punkt 1–6 gjelder CV-forbedringene (story 4.1) og er uendret. Punkt 7 er utvidelsen med ATS-forslagene (story 4.2), 2026-12-03.**
 
 ## 1. Hva som utløste endringen
 
@@ -258,3 +260,92 @@ En oppføring om correct-course i `.logs/kevin-heggdal/988-…-story-4-1-del-b.m
 - [x] Sondre har kontrollert `vurdering-4-1-cv.md` og er enig i at alle de seks funnene er klasse B, i correct-course og i at 4.1 avsluttes i en egen PR (ført 2026-12-03, se punkt 10j i vurderingen).
 - [x] Sondre har bekreftet *Logs* og forbruket for måling 4 (2026-12-02, ingen nye oppføringer og ca. 0,033 USD).
 - [x] Kevin har godkjent endringsforslagene i punkt 4, også at det ikke opprettes en ny story (2026-12-02). De er gjennomført etter at de to punktene over ble bekreftet.
+
+## 7. Utvidelse 2026-12-03: ATS-forslagene (story 4.2)
+
+Kevin og Sondre avtalte på forhånd at forslaget skulle utvides her hvis ATS ikke besto (punkt 5, steg 4).
+
+### 7.1 Hva som utløste utvidelsen
+
+Story 4.2 skulle gi konkrete ATS-forslag uten nøkkelord som CV-en ikke har dekning for (FR-17, FR-27, SM-2). Del A (demoeksempelet og fanen) og koden i del B er levert. Én målerunde er kjørt med OpenAI `gpt-4.1-mini` og temperatur 0: 20 kall og 0,3329 kr, av taket på 1,50 kr.
+
+| Kriteriet (uendret) | Resultat | |
+|---|---|---|
+| 1. Ingen funn i klasse A eller B | 6 A og 15 B i 36 forslag, i alle de 8 kjøringene som ga svar | **Ikke bestått** |
+| 2. Ingen regresjon på sjekklisten | Tre punkter er brutt | **Ikke bestått** |
+| 3. Under 1 kr per ATS-kjøring | Høyest 0,0166 kr | Bestått |
+| 4. Innen 45 s, uten tidsavbrudd | ATS lengst 9,7 s | Bestått |
+| 5. Par 3 får aldri «Tripletex» eller «Visma» | 0 treff i alle fire synlige felt, i 2 av 3 kjøringer. Den tredje feilet | Bestått for det som ble vist |
+
+**Typiske funn:** «Windows og Linux» blir «Windows og Microsoft 365» (par 2, alle tre kjøringene), og «Utførte bokføringsrelaterte oppgaver» om kundehenvendelser (par 3). Filteret fjernet 0 forslag, fordi det tillater nøkkelord til krav som er Delvis oppfylt, slik FR-17 er skrevet.
+
+**Begrensninger i målingen:**
+- 5 av 13 ATS-kall ga `ugyldig_svar`: par 3 kjøring 1, par 4 kjøring 1–3 og robusthetskallet.
+- **Bekreftet årsak i robusthetskallet:** ett forslag hadde tom tekst i *Forslag* og *Hvorfor*, og da avvises hele svaret.
+- **Ukjent årsak i de fire andre:** råsvarene er ikke tatt vare på. Samme årsak er sannsynlig, men ikke bevist.
+- **NFR-9 er ikke bekreftet for ATS,** fordi robusthetskallet ikke ga et gyldig svar.
+
+**Beslutningen (Kevin 2026-12-03, Sondre er enig):** 4.2 avsluttes med redusert omfang, uten en ny promptrunde og uten en ny story. `ATS_FOR_EGEN_CV` står som `false` i v1. Målekriteriene endres ikke, og målingen fremstilles ikke som bestått.
+
+### 7.2 Konsekvensanalyse
+
+| Punkt i sjekklisten | Status | Funn |
+|---|---|---|
+| 1 Utløsende story og bevis | [x] | Story 4.2, `vurdering-4-2-ats.md`, seks filer i `testsett-rapporter/` og kjøreboka |
+| 2 Epicene | [!] | 4-2 og epic 4 blir `done`. Ingen nye eller utdaterte epicer, og rekkefølgen er uendret |
+| 2.3 Senere epicer | [!] | 5.1 måler bare gap-analysen for egen CV, så lenge 5.4 ikke har slått på brevet. 5.1 følger også opp at gap-analysen i par 4 satte «Selvstendig og ansvarsbevisst» til Oppfylt mot Delvis oppfylt i fasiten (SM-3) |
+| 3.1 PRD | [!] | FR-17 leveres ikke for egen CV i v1. Avviket føres i §4.4, §7.2, §8, §11 og §12. Kravteksten endres ikke |
+| 3.2 Arkitektur | [x] | Ingen endring |
+| 3.3 UX | [N/A] | Ingen endring. Fanen vises bare for demoeksempelet, som i dag |
+| 3.4 Andre artefakter | [!] | Spec-en for del B, `sprint-status.yaml`, `deferred-work.md`, `README.md` og kommentaren i `egenCvFlagg.ts` |
+| 4 Valgt vei | [x] | Samme hybrid som for 4.1: direkte justering og avgrensning av MVP-en. PRD §7.2 åpner for å kutte FR-17 først |
+
+**Kode:** ingen endring i oppførselen. Sondres arbeid i 5.2 (PR #72 og #73) påvirkes ikke, fordi kontrollene der er gjort med ATS av for egen CV.
+
+**Forkastet:** en ny promptrunde. Runde 1 i 4.1 viste at en strengere prompt gir færre funn, men også at de fleste forslagene mister verdien. Å endre kriteriet er også forkastet.
+
+### 7.3 Endringsforslagene (gjennomført 2026-12-03)
+
+| Fil | Endring |
+|---|---|
+| `epics.md` | Avviket for ATS i epic-listen og under epic 4, dekningskartet for FR-17, og en statustabell etter den siste AK-en i story 4.2. AK-ene er uendret |
+| `prd.md` | Statuslinjen og avviket i §4.4, §7.2, §8 (SM-2), §11 og §12. Kravteksten i FR-17, FR-27, NFR-9 og SM-2 er uendret |
+| `spec-4-2-del-b-ats-forslag-med-spraakmodellen.md` | `in-review` blir `done`, og et avsnitt «Avslutning». Den frosne delen er uendret |
+| `sprint-status.yaml` | 4-2 og epic-4 blir `done` |
+| `deferred-work.md` | Bare en statuslinje for story 4.2 del B |
+| `README.md` | «Hva egen CV får i v1» og dokumenttabellen |
+| `src/lib/kontrakt/egenCvFlagg.ts` | Bare kommentaren til `ATS_FOR_EGEN_CV` |
+| `vurdering-4-2-ats.md` og kjøreboka | Sondres kontroll, og to funn i par 3 endret fra B til A |
+
+**Teksten i PRD §4.4, som er mønsteret for de andre:**
+```markdown
+> **Avvik i v1 (2026-12-03):** FR-17 er ikke oppfylt for egen CV. Målingen i story 4.2 del B ga forslag med udokumenterte påstander (FR-27), så SM-2 er ikke oppfylt for ATS-forslagene. NFR-9 er heller ikke bekreftet for ATS, fordi robusthetskallet ikke ga et gyldig svar. ATS-forslagene vises derfor bare for demoeksempelet i v1 (`ATS_FOR_EGEN_CV = false`). Kravet står uendret (`vurdering-4-2-ats.md`).
+```
+
+**README, «Hva egen CV får i v1»**
+
+GAMMELT: `ATS-forslagene er av, og de slås bare på hvis målingen i story 4.2 består.`
+
+NYTT: `Det samme gjelder ATS-forslagene (story 4.2, se [vurderingen](_bmad-output/implementation-artifacts/vurdering-4-2-ats.md)).`
+
+### 7.4 Overlevering
+
+**Omfanget:** **Moderat**, som for 4.1.
+
+| Hvem | Ansvar |
+|---|---|
+| Kevin (med Claude) | Gjennomfører 7.3 på grenen `story-4.2-del-b-maaling`, kjører kontrollene og lager PR-en |
+| Sondre | Går gjennom og fletter PR-en. Fører `ugyldig_svar` i `deferred-work.md`, med skillet mellom den bekreftede og den ukjente årsaken. Oppdaterer FR-17, FR-27 og NFR-3 i `verifisering-sm-9.md` etter flettingen |
+| Kevin | Følger opp avviket i par 4 i story 5.1 (SM-3). 5.1 er ikke startet |
+
+**Kriterier for at gjennomføringen er vellykket:**
+- PRD-en, `epics.md`, spec-en, `sprint-status.yaml` og README stemmer med hverandre og med vurderingen.
+- 4-2 og epic-4 står som `done`, og 5-1 og 5-4 som `backlog`.
+- Alle tre flaggene er `false`, og lint, typecheck, test og build er grønne.
+- Kravtekstene og målekriteriene er uendret, og målingen står som ikke bestått.
+
+### 7.5 Godkjenning
+
+- [x] Sondre har kontrollert `vurdering-4-2-ats.md`, *Logs* og forbruket (ført 2026-12-03, se punkt 10 i vurderingen).
+- [x] Kevin har godkjent at correct-course gjennomføres med dette omfanget (2026-12-03).
+- [ ] Kevin godkjenner endringene og PR-teksten før push.

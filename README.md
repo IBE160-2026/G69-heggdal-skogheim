@@ -16,7 +16,7 @@ Appen er for studenter og nyutdannede som søker jobb. Brukeren laster opp CV-en
 - Med egen CV: last opp en PDF, DOCX eller TXT, eller lim inn teksten, kontroller teksten, lim inn annonsen, kryss av for personvern og trykk **Analyser**. Fødselsnumre fjernes automatisk.
 - Hver fane kan redigeres, kopieres som ren tekst og genereres på nytt.
 
-**Hva egen CV får i v1:** gap-analysen. Søknadsbrevet er av for egen CV, fordi målingene viste at språkmodellen fortsatt kan dikte opp påstander (SM-2, se [beslutningsgrunnlaget](_bmad-output/implementation-artifacts/beslutningsgrunnlag-3-2-sm-2.md) og story 5.4). CV-forbedringene er også av for egen CV, fordi to målinger fant udokumenterte påstander (story 4.1, se [vurderingen](_bmad-output/implementation-artifacts/vurdering-4-1-cv.md)). ATS-forslagene er av, og de slås bare på hvis målingen i story 4.2 består. Flaggene står i [`src/lib/kontrakt/egenCvFlagg.ts`](src/lib/kontrakt/egenCvFlagg.ts) og [`src/lib/okt/brevFlagg.ts`](src/lib/okt/brevFlagg.ts).
+**Hva egen CV får i v1:** gap-analysen. Søknadsbrevet er av for egen CV, fordi målingene viste at språkmodellen fortsatt kan dikte opp påstander (SM-2, se [beslutningsgrunnlaget](_bmad-output/implementation-artifacts/beslutningsgrunnlag-3-2-sm-2.md) og story 5.4). CV-forbedringene er også av for egen CV, fordi to målinger fant udokumenterte påstander (story 4.1, se [vurderingen](_bmad-output/implementation-artifacts/vurdering-4-1-cv.md)). Det samme gjelder ATS-forslagene (story 4.2, se [vurderingen](_bmad-output/implementation-artifacts/vurdering-4-2-ats.md)). Flaggene står i [`src/lib/kontrakt/egenCvFlagg.ts`](src/lib/kontrakt/egenCvFlagg.ts) og [`src/lib/okt/brevFlagg.ts`](src/lib/okt/brevFlagg.ts).
 
 Den publiserte appen bruker OpenAI `gpt-4.1-mini`. CV-teksten sendes til OpenAI og lagres ikke av appen. Bruk gjerne testdataene i [`testdata/`](testdata/) i stedet for en ekte CV.
 
@@ -120,7 +120,7 @@ Vi bruker [BMAD](https://github.com/bmad-code-org/BMAD-METHOD) med Claude Code. 
 | [Epics og stories](_bmad-output/planning-artifacts/epics.md) | Stories med akseptansekriterier, sporet til FR, NFR, AD og UX-DR |
 | [Endringsforslag 2026-11-18](_bmad-output/planning-artifacts/sprint-change-proposal-2026-11-18.md) | Planen endret etter tilbakemelding fra faglærer |
 | [Endringsforslag 2026-12-01](_bmad-output/planning-artifacts/sprint-change-proposal-2026-12-01.md) | Søknadsbrevet for egen CV tatt ut av v1 (SM-2), ny story 5.4 |
-| [Endringsforslag 2026-12-02](_bmad-output/planning-artifacts/sprint-change-proposal-2026-12-02.md) | CV-forbedringene for egen CV tatt ut av v1 (SM-2) |
+| [Endringsforslag 2026-12-02](_bmad-output/planning-artifacts/sprint-change-proposal-2026-12-02.md) | CV-forbedringene og ATS-forslagene for egen CV tatt ut av v1 (SM-2) |
 
 **Gjennomføring** ([`_bmad-output/implementation-artifacts/`](_bmad-output/implementation-artifacts/)):
 

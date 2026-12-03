@@ -168,6 +168,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-2-ats-forslag-demo.md`
   summary: Story 4.2 part B — real ATS suggestions: prompt in `lib/llm/prompter/` (concrete suggestions, never «Optimaliser for ATS»), `foreslaAts` in the Mistral and OpenAI adapters (make the port method required), remove the own-CV rejection for ATS (shared with CV in `forslagFraAdapter`, `src/lib/pipeline/generer.ts`, so make it per part), extend `npm run testsett` and `scripts/testsett/*` with the ATS part, run three times per test pair (SM-1, SM-2 for ATS; par 3 never gets «Tripletex» or «Visma»), then turn on `ATS_FOR_EGEN_CV`.
   evidence: Split from story 4.2 by Sondre on 2026-12-01, like story 4.1. Part B needs paid measurement under the kjørebok.
+  status: Closed 2026-12-03 with reduced scope. The code was built and measured once, but the pass criterion was not met (`vurdering-4-2-ats.md`). ATS suggestions stay off for own CV in v1 (section 7 in `sprint-change-proposal-2026-12-02.md`).
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-2-del-b-ats-forslag-med-spraakmodellen.md`
   summary: Merge the duplicated CV and ATS report code in `scripts/testsett/rapport.ts` (`AtsKjoring`/`CvKjoring`, `atsOppsummering`/`cvOppsummering`, `totaltAts`/`totaltCv`) into a shared suggestion-run type and helpers.

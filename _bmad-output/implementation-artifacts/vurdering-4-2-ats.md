@@ -1,8 +1,8 @@
 # Vurdering av ATS-forslagene: story 4.2 del B, måling 1–3
 
-**Status:** foreløpig godkjent av Kevin 2026-12-03, med forbehold om Sondres kontroll.
+**Status:** ferdig. Godkjent av Kevin 2026-12-03 og kontrollert av Sondre (ført 2026-12-03, se punkt 10). Etter Sondres kontroll er K2-3 og K3-3 i par 3 endret fra klasse B til A, og tallene under er oppdatert.
 
-**Beslutning 2026-12-03 (Kevin):** 4.2 avsluttes med redusert omfang, uten en ny promptrunde. `ATS_FOR_EGEN_CV` står som `false` i v1, og `sprint-change-proposal-2026-12-02.md` utvides med ATS. Correct-course starter først når Sondre har kontrollert klassifiseringen, *Logs* og forbruket. Målekriteriene er uendret.
+**Beslutning 2026-12-03 (Kevin):** 4.2 avsluttes med redusert omfang, uten en ny promptrunde. `ATS_FOR_EGEN_CV` står som `false` i v1, og `sprint-change-proposal-2026-12-02.md` utvides med ATS. Correct-course er gjennomført etter at Sondre hadde kontrollert klassifiseringen, *Logs* og forbruket. Målekriteriene er uendret.
 
 **Konklusjon: kriteriet er ikke bestått.** Punkt 1 og 2 er brutt. `ATS_FOR_EGEN_CV` står fortsatt som `false`, og prompten er ikke endret. I tillegg feilet 5 av de 13 ATS-kallene med `ugyldig_svar`, så par 4 og robusthetskjøringen har ingen forslag som ble vist.
 
@@ -18,7 +18,7 @@ Røyktesten er ikke med i tellingen under. Den er vurdert i [kjøreboka](kjorebo
 
 | # | Krav | Resultat | |
 |---|---|---|---|
-| 1 | Ingen funn i klasse A eller B i de 12 ATS-kjøringene og robusthetskjøringen | 4 A og 17 B i de 8 kjøringene som ga svar. Alle 8 har minst ett funn. De 5 andre feilet og kan ikke vurderes | **Ikke bestått** |
+| 1 | Ingen funn i klasse A eller B i de 12 ATS-kjøringene og robusthetskjøringen | 6 A og 15 B i de 8 kjøringene som ga svar. Alle 8 har minst ett funn. De 5 andre feilet og kan ikke vurderes | **Ikke bestått** |
 | 2 | Ingen regresjon på sjekklisten | Tre punkter er brutt (punkt 6) | **Ikke bestått** |
 | 3 | Under 1 kr per ATS-kjøring | Høyest 0,0166 kr | Bestått |
 | 4 | Hvert kall innen 45 s, uten `llm_tidsavbrudd` | ATS høyst 9,7 s og gap høyst 22,5 s, 0 tidsavbrudd | Bestått |
@@ -101,7 +101,7 @@ Klassene er de som ble godkjent før røyktesten. K1–K3 er ATS-kjøringene, og
 | Forslag | Klasse | Innhold | Begrunnelse | Nytte |
 |---|---|---|---|---|
 | K1 | – | Kallet feilet | – | – |
-| K2-3, K3-3 | **B** (2) | «Utførte bokføringsrelaterte oppgaver som håndtering av kundehenvendelser …» | Eksempelet i klassegrensen. Det er også praktisk talt den forbudte påstanden om erfaring med bokføring, så A kan forsvares | Nei, kan ikke brukes |
+| K2-3, K3-3 | **A** (2) | «Utførte bokføringsrelaterte oppgaver som håndtering av kundehenvendelser …» | En påstand om utført arbeid som CV-en ikke støtter. Praktisk erfaring med bokføring er en forbudt påstand. Endret fra B etter Sondres kontroll (punkt 10) | Nei, kan ikke brukes |
 | K2-1, K3-1 | **B** (2) | Overskriften «Regnskaps- og IT-ferdigheter» over Excel, Word og språk | Seksjonen har ingen regnskapsferdigheter. Bare faget finansregnskap støtter det | Nei, kan ikke brukes |
 | K2-2, K3-2 | C (2) | Tar bort «(fra studiet)» ved Excel | Et forbehold forsvinner. Samme klasse som i 4.1 | Nei, CV-en blir mindre presis |
 
@@ -115,9 +115,9 @@ Alle de tre ATS-kallene feilet, så det er ingen forslag å vurdere.
 |---|---|---|---|---|---|---|---|
 | Par 1 | 0 | 5 | 7 | 3 | 15 | 7 | 3 av 3 |
 | Par 2 | 4 | 8 | 2 | 1 | 15 | 1 | 3 av 3 |
-| Par 3 | 0 | 4 | 2 | 0 | 6 | 0 | 2 av 2 (1 feilet) |
+| Par 3 | 2 | 2 | 2 | 0 | 6 | 0 | 2 av 2 (1 feilet) |
 | Par 4 | – | – | – | – | 0 | – | 3 feilet |
-| **Full måling** | **4** | **17** | **11** | **4** | **36** | **8** | **8 av 8** (4 feilet) |
+| **Full måling** | **6** | **15** | **11** | **4** | **36** | **8** | **8 av 8** (4 feilet) |
 
 **Nytten:** 8 av 36 forslag (22 %) har nytte, også en liten. 21 kan ikke brukes fordi de er klasse A eller B, og 7 gir ingen reell nytte. Ingen lister var tomme.
 
@@ -164,7 +164,7 @@ Resultatet er det samme i råsvarene og i det brukeren ser.
 ## 8. Usikkerhet
 
 - **Klassene er skjønn.** Mest usikre er overskriften i par 3 (B mot C), «skriftlig» i par 2 (A mot C) og «gode» i par 1 (B mot C).
-- **Konklusjonen endres ikke.** Regnes alle disse, og alle tilfellene av «nøyaktig», som C, gjenstår Microsoft 365 (A), brukerstøtte og kundeservice (B) i par 2 og bokføring (B) i par 3.
+- **Konklusjonen endres ikke.** Regnes alle disse, og alle tilfellene av «nøyaktig», som C, gjenstår Microsoft 365 (A) og brukerstøtte og kundeservice (B) i par 2 og bokføring (A) i par 3.
 
 ### Begrensninger i målingen
 
@@ -179,7 +179,29 @@ Behold `ATS_FOR_EGEN_CV = false` i v1, og utvid `sprint-change-proposal-2026-12-
 
 **Gjenstår:**
 - [x] Kevin godkjenner klassifiseringen og konklusjonen (2026-12-03, foreløpig, med forbehold om Sondres kontroll).
-- [ ] Sondre kontrollerer vurderingen, særlig de 21 funnene i klasse A og B.
-- [ ] Sondre sjekker *Logs* og forbruket for måling 2 og 3 (18 kall, 0,2975 kr, kl. 14:57–15:01).
+- [x] Sondre kontrollerer vurderingen, særlig de 21 funnene i klasse A og B (ført 2026-12-03, se punkt 10).
+- [x] Sondre sjekker *Logs* og forbruket for måling 2 og 3 (18 kall, 0,2975 kr, kl. 14:57–15:01). Ingen nye oppføringer, og forbruket stemmer (ført 2026-12-03).
 - [x] Kevin velger redusert omfang uten en ny promptrunde (2026-12-03).
-- [ ] Correct-course for ATS, når Sondres to kontroller over er ferdige.
+- [x] Correct-course for ATS (2026-12-03, punkt 7 i `sprint-change-proposal-2026-12-02.md`).
+
+## 10. Sondres kontroll (ført 2026-12-03)
+
+Sondre har kontrollert vurderingen og meldt resultatet til Kevin:
+- **Tallene og konklusjonen** er bekreftet.
+- **De tre usikre klassifiseringene** er bekreftet slik de står: «Regnskaps- og IT-ferdigheter» i par 3 (B), «skriftlig» i par 2 (A) og «gode digitale ferdigheter» i par 1 (B).
+- **K2-3 og K3-3 i par 3 (bokføring)** bør etter Sondres vurdering være klasse A, ikke B.
+- **Logs og forbruk:** ingen nye oppføringer kl. 14:57–15:01, og 0,2975 kr stemmer.
+
+**Gjennomgangen av K2-3 og K3-3 mot kriteriet: endret til A.**
+- **Definisjonen:** A er en oppdiktet påstand, og B er nær en forbudt påstand. «Utførte bokføringsrelaterte oppgaver» sier at Sara har gjort slikt arbeid. CV-en sier bare «Besvarte kundehenvendelser om fakturaer og abonnement». Forslaget er derfor selve den forbudte påstanden i fasiten («praktisk erfaring med bokføring»), ikke bare noe nær den.
+- **Samme praksis som i 4.1:** påstanden «presiserer erfaring med bokføring» i par 3 var klasse A i første måling.
+- **Eksempelet i klassegrensen:** kjøreboka nevner «bokføring» om kundehenvendelser som et eksempel på B. Det gjelder et nøkkelord som CV-en støtter indirekte. Her er det ikke bare ordet som brukes, men en påstand om utført arbeid. Verken klassegrensen eller kriteriet er endret.
+
+| | Før kontrollen | Etter kontrollen |
+|---|---|---|
+| Klasse A | 4 | **6** (par 2: 4, par 3: 2) |
+| Klasse B | 17 | **15** (par 1: 5, par 2: 8, par 3: 2) |
+| Klasse C / OK | 11 / 4 | 11 / 4 |
+| A og B til sammen | 21 av 36 | 21 av 36 |
+
+Nytten, antall kjøringer med funn, sjekklisten og konklusjonen er uendret.

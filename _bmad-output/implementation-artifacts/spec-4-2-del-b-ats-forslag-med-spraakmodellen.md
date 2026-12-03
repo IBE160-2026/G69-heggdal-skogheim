@@ -2,7 +2,7 @@
 title: 'Story 4.2 del B: ATS-forslag med språkmodellen (kodedelen, steg 1–6)'
 type: 'feature'
 created: '2026-12-02'
-status: 'in-review'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '6e14be47f65d5e98f84dc66b7a521c242ed29b0a'
@@ -115,3 +115,24 @@ context:
 **Commands:**
 - `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` -- expected: all green
 - `npm run testsett -- --leverandor openai --modell gpt-4.1-mini --mock --del ats` -- expected: report for all pairs without errors, no network calls
+
+## Avslutning (2026-12-03, redusert omfang)
+
+Story 4.2 er `done` med redusert omfang etter correct-course (punkt 7 i [sprint-change-proposal-2026-12-02.md](../planning-artifacts/sprint-change-proposal-2026-12-02.md)). Kriteriet er **ikke bestått**, og målekriteriene er uendret. Vurderingen er godkjent av Kevin og kontrollert av Sondre ([vurdering-4-2-ats.md](vurdering-4-2-ats.md)).
+
+**Steg 7–9 (Kevin):** målingen er kjørt (måling 1–3), det gjøres ingen ny promptrunde, og flagget står som `false`. Den manuelle kontrollen med egen CV er ikke gjort, fordi den bare gjelder hvis kriteriet er bestått.
+
+| Akseptansekriterium | Status |
+|---|---|
+| AK 1: `ats.json` for demoeksempelet | Oppfylt (del A) |
+| AK 2: `POST /api/generer/ats` fjerner nøkkelord som ikke er tillatt, med enhetstest (FR-17) | Oppfylt i kode og tester. Filteret fjernet 0 av 36 forslag i målingen. Egen CV avvises med `ugyldig_inndata` så lenge flagget er av |
+| AK 3: Prompten avgrenser dataene og krever konkrete forslag | Oppfylt for prompten. Modellen følger ikke alltid reglene (se AK 5) |
+| AK 4: Fanen *ATS-forslag* | Oppfylt for demoeksempelet (del A). Fanen er skjult for egen CV |
+| AK 5: Testsettet er utvidet med ATS-forslag og kjørt tre ganger per testpar | Oppfylt for utvidelsen og kjøringen (`--del ats`, 12 ATS-kjøringer). Bare 8 av 12 ga gyldig svar, og ingen i par 4 |
+| AK 5: Forslagene består ATS-delen og punktet «Gjennomgående» i sjekklisten, uten forbudte påstander (SM-2) | **Ikke oppfylt.** 6 funn i klasse A og 15 i klasse B i 36 forslag, i alle de 8 kjøringene som ga svar |
+| AK 5: Verken «Tripletex» eller «Visma» for testpar 3 | Ikke vist i noen kjøring. Bekreftet i 2 av 3, fordi den tredje feilet uten forslag |
+| AK 5: Resultatet noteres i sesjonsloggen | Oppfylt |
+| Robusthet (NFR-9) for ATS | **Ikke bekreftet.** Robusthetskallet ga `ugyldig_svar` |
+| Brukerhistorien: ATS-forslag til egen CV | **Ikke levert i v1.** `ATS_FOR_EGEN_CV` er `false`, og forslagene vises bare for demoeksempelet |
+
+**Samlet forbruk:** 0,3329 kr for 20 kall, av taket på 1,50 kr.
