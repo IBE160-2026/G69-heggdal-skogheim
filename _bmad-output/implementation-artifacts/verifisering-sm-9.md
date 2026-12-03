@@ -25,17 +25,17 @@ grep -rhoE "it(\.each\([^)]*\))?\(\s*[\"'\`][^\"'\`]*\bFR-n\b" src scripts --inc
 | FR-4 Legge inn annonse | Manuell test i nettleseren | 47 tester | venter (5.3, manuell) |
 | FR-5 Personvern og bekreftelse | Manuell test i nettleseren | 18 tester | venter (5.3, manuell) |
 | FR-6 Maskere fødselsnummer | Enhetstester | 36 tester, grønne | bestått |
-| FR-7 Hente ut alle annonsekrav | Sjekklisten (SM-1) | Måling 2026-11-23: SM-1 8 av 12 | ikke bestått, godtatt avvik (`beslutningsark-2-4-sondre.md`). Måles på nytt i 5.1 |
-| FR-8 Kategori med belegg | SM-1, SM-3 | Måling 2026-11-23: SM-3 9 av 12 | ikke bestått, godtatt avvik. Måles på nytt i 5.1 |
+| FR-7 Hente ut alle annonsekrav | Sjekklisten (SM-1) | Alle 42 gap-kjøringer i målingene for 3.2 og 4.1 har med 6 av 6 krav (Kevin, 2026-12-02) | bestått i målingene. Bekreftes i 5.1 |
+| FR-8 Kategori med belegg | SM-1, SM-3 | 9 av 42 gap-kjøringer har ett krav over fasiten (Kevin, 2026-12-02). Kjent svakhet, `kjente-svakheter-2-4.md` | ikke bestått, godtatt avvik. Måles på nytt i 5.1 |
 | FR-9 Kontrollere belegg i kode | Enhetstester | 28 tester, grønne | bestått |
 | FR-10 Ærlige råd ved Mangler | Sjekklisten (SM-1) | 1 test. Forklaringen under Mangler (PR #49) | venter (5.1) |
-| FR-11 Hente ut nøkkelord | SM-4 | 1 test. SM-4 utsatt (par 2: 25 % mot 11 %) | venter (5.1) |
+| FR-11 Hente ut nøkkelord | SM-4 | 1 test. Siste manuelle vurdering av dekningen: 67, 67, 69 og 92 % mot kravet på 80 % (Kevin, 2026-12-02). Avviket i treffprosent for par 2 (25 % mot 11 %) gjelder FR-12/SM-C1, ikke dekningen | ikke bestått. Måles på nytt i 5.1 |
 | FR-12 Treffprosent i kode | Enhetstester | 9 tester, grønne | bestått |
 | FR-13 Treffprosent som veiledende | Sjekklisten (SM-1) | 2 tester | venter (5.1) |
 | FR-14 Generere søknadsbrev | SM-1, SM-2 | 20 tester. Brevet virker for demoeksempelet | kuttet for egen CV i v1 (correct-course 2026-12-01, PR #64). Demoeksempelet verifiseres under FR-24. Story 5.4 kan slå det på |
 | FR-15 Brevet bygger bare på belegg | SM-2 | 7 tester. SM-2 ikke oppfylt etter tre promptversjoner (`vurdering-3-2-brev.md`) | kuttet for egen CV i v1, som FR-14 |
-| FR-16 CV-forbedringer | SM-1, SM-2 | 25 tester. Første måling i 4.1 del B (Kevin, 2026-12-02, sesjonslogg 960): 13 av 13 kjøringer med funn i klasse A eller B. Vurderingen kommer i `vurdering-4-1-cv.md` | ikke bestått i første runde. Ny runde pågår (Kevin). `CV_FOR_EGEN_CV = false` |
-| FR-17 ATS-forslag | SM-1, SM-2 | 60 tester, også nøkkelordregelen i kode | venter (4.2 del B, Kevin). `ATS_FOR_EGEN_CV = false` |
+| FR-16 CV-forbedringer | SM-1, SM-2 | 25 tester. To målerunder i 4.1 del B (`vurdering-4-1-cv.md`): første måling 10 A og 19 B, runde 1 0 A og 6 B, og 36 av 46 forslag uten reell nytte. Kontrollert av Sondre 2026-12-02 | ikke bestått etter to runder. Blir «kuttet for egen CV» når correct-course for 4.1 er godkjent. `CV_FOR_EGEN_CV = false`, demoeksempelet beholdes |
+| FR-17 ATS-forslag | SM-1, SM-2 | 60 tester, også nøkkelordregelen i kode, og tørrkjøring med `--mock --del ats`. Ikke målt med språkmodellen | venter (målingen i 4.2 del B, Kevin; tak 1,50 kr). `ATS_FOR_EGEN_CV = false` |
 | FR-18 Redigere alt | Manuell test, også i demomodus | 20 tester | venter (5.3, manuell) |
 | FR-19 Generere én del på nytt | Manuell test, også i demomodus | 26 tester | venter (5.3, manuell) |
 | FR-20 Kopiere | Manuell test, også i demomodus | 9 tester | venter (5.3, manuell) |
@@ -45,7 +45,7 @@ grep -rhoE "it(\.each\([^)]*\))?\(\s*[\"'\`][^\"'\`]*\bFR-n\b" src scripts --inc
 | FR-24 Alle resultatdeler i demomodus | SM-6 og flyttesten med mock | 11 tester. Alle fire fanene virker for eksempelet | venter (SM-6) |
 | FR-25 Prøv med eksempel | SM-6 og flyttesten med mock | 5 tester | venter (SM-6) |
 | FR-26 Egen CV i demomodus | SM-6 og flyttesten med mock | 31 tester | venter (SM-6) |
-| FR-27 Ingen oppdiktning | SM-2 | 8 tester. Gap 2026-11-23: SM-2 11 av 12. Brevet: ikke oppfylt (3.2). CV: ikke bestått i første runde | ikke bestått (gap: godtatt avvik, måles på nytt i 5.1; brev: kuttet for egen CV; CV og ATS: se FR-16 og FR-17) |
+| FR-27 Ingen oppdiktning | SM-2 | 8 tester. Gap: 11 av 12 (2026-11-23). Brev: ikke oppfylt (3.2). CV: ikke bestått etter to runder (4.1). ATS: ikke målt | ikke bestått (gap: godtatt avvik, måles på nytt i 5.1; brev og CV: kuttet for egen CV; ATS: se FR-17) |
 
 ## Ikke-funksjonelle krav
 
@@ -53,8 +53,8 @@ grep -rhoE "it(\.each\([^)]*\))?\(\s*[\"'\`][^\"'\`]*\bFR-n\b" src scripts --inc
 |---|---|---|---|
 | NFR-1 Personvern og lagring | Kodegjennomgang, søk i logger | 28 tester. Logger bare metadata | venter (5.2) |
 | NFR-2 Hemmeligheter | Søk i bundle og Git-historikk | 2 tester. Nøkkelen bare i Vercel (Sensitive) | venter (5.2) |
-| NFR-3 Kostnad og misbruk | SM-8, forhåndsbetalt kreditt | 7 tester. Brev ca. 0,016 kr per kjøring (3.2). CV ca. 0,023 kr per kjøring (0,3045 kr for 13 kjøringer, 4.1 del B) | venter (SM-8 i 5.1) |
-| NFR-4 Ytelse | Tidsmåling for testparene | Varighet står i testsett-rapportene | venter (5.1) |
+| NFR-3 Kostnad og misbruk | SM-8, forhåndsbetalt kreditt | 7 tester. Gap, brev og CV koster samlet ca. 0,05 kr per full kjøring. Per CV-kall ca. 0,0135 kr (første måling) og 0,0147 kr (runde 1). ATS ikke målt (Kevin, 2026-12-02) | venter (ATS-målingen og SM-8 i 5.1) |
+| NFR-4 Ytelse | Tidsmåling for testparene | Gap innen 30 s er bestått i målingene, lengste kjøring 14 s (Kevin, 2026-12-02). Ingen dokumentert måling av kravet på 2 s eller grensen på 4,5 MB | delvis målt. Resten i 5.1 |
 | NFR-5 Språk | Sjekklisten, «Gjennomgående» | 5 tester | venter (5.1) |
 | NFR-6 Testbarhet | Testene grønne uten API-nøkkel | 1524 tester grønne uten nøkkel, også i CI | bestått |
 | NFR-7 Kjørbarhet for sensor | SM-6 | README: `git clone`, `npm ci` og `npm run dev`, med `cd` inn i mappen | venter (medstudenttest i 5.3) |
