@@ -273,7 +273,15 @@ export function Resultat() {
           onValueChange={(verdi) => setValgtFane(verdi as GenerertResultatdel)}
           activationMode="manual"
         >
-          <TabsList variant="line" className="h-auto w-full justify-start border-b">
+          {/* UX-DR10 og NFR-8: under 640 px brytes fanene over flere linjer, så alle fire er
+              synlige og ingenting gir sidelengs rulling. I 320 px blir det tre linjer, fordi
+              «Gap-analyse og nøkkelord» alene tar det meste av bredden. Den faste høyden i
+              shadcn-varianten (`group-data-horizontal/tabs:h-8`) overstyres, ellers legger
+              neste linje seg over panelet. */}
+          <TabsList
+            variant="line"
+            className="w-full flex-wrap justify-start border-b group-data-horizontal/tabs:h-auto"
+          >
             <TabsTrigger
               ref={gapFane}
               value="gap"
