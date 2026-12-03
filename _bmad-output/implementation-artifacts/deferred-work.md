@@ -171,3 +171,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-2-del-b-ats-forslag-med-spraakmodellen.md`
   summary: Merge the duplicated CV and ATS report code in `scripts/testsett/rapport.ts` (`AtsKjoring`/`CvKjoring`, `atsOppsummering`/`cvOppsummering`, `totaltAts`/`totaltCv`) into a shared suggestion-run type and helpers.
   evidence: Kept separate on purpose in 4.2 part B so it would not conflict with Kevin's ongoing 4.1 part B measurement; about 200 duplicated lines. Do it when both measurements are done.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-5-2-del-a-personvern-hemmeligheter-robusthet-tilgjengelighet.md`
+  summary: The job title in the result page heading breaks mid-word at 320 px («kundebehandle | r»); consider `hyphens-auto` with `lang="nb"` or a smaller heading below 360 px.
+  evidence: Screenshot from headless Chrome at 320 px during 5.2 part A. Cosmetic; no horizontal scroll.

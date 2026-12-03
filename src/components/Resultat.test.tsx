@@ -127,6 +127,15 @@ describe("Resultat", () => {
     expect(screen.getByRole("tablist")).toBeTruthy();
   });
 
+  it("UX-DR10, NFR-8: tablisten har flex-wrap og overstyrer den faste høyden fra shadcn, så fanene kan brytes over flere linjer", async () => {
+    await apneEksempelet();
+
+    const klasser = screen.getByRole("tablist").className.split(/\s+/);
+    expect(klasser).toContain("flex-wrap");
+    expect(klasser).toContain("group-data-horizontal/tabs:h-auto");
+    expect(klasser).not.toContain("group-data-horizontal/tabs:h-8");
+  });
+
   it("UX-DR19: under lasting er panelet aria-busy, fanen har «, genereres» og live-regionen melder start", async () => {
     await apneEksempelet();
 
