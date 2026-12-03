@@ -656,6 +656,20 @@ Planen, grensene og kostnadene står i [`maaleplan-5-1-gap.md`](maaleplan-5-1-ga
 | Kreditt før | 4,61 USD (Sondre) |
 | Godkjent av og tidspunkt | Kevin, 2026-12-03 (1 kall). Stopp etter røyktesten |
 
+#### Resultat av måling 1, røyktesten (2026-12-03 kl. 16:34)
+
+Rapport: [`2026-12-03-163444-openai-gpt-4.1-mini-gap.md`](../../testsett-rapporter/2026-12-03-163444-openai-gpt-4.1-mini-gap.md), med [råsvaret](../../testsett-rapporter/2026-12-03-163444-openai-gpt-4.1-mini-gap-raasvar.json). Commit `fcc2cac`, med rent arbeidstre.
+
+- **Teknisk bestått:** 1 kall, HTTP 200 og 0 feil. Modellen er `gpt-4.1-mini-2025-04-14`. Råsvaret fra OpenAI viser `temperature: 0` og `store: false`.
+- **Kostnad:** 0,0194 kr (2913 tokens inn og 522 ut), under stoppgrensen på 0,03 kr. Det er alt som er brukt av taket på 2,00 kr. Den nye regelen gir 89 flere tokens inn per kall enn før (2824).
+- **Varighet:** 11,9 s (NFR-4 krever under 30 s).
+- **Kategoriene** er like fasiten for alle de seks kravene. Ingen belegg er fjernet, og ingen krav er nedgradert. Det ble ingen tegn til at regelen er for streng i par 1, men par 1 hadde heller ingen feil før.
+- **Nøkkelord:** 5 av 9 automatisk, og 6 av 9 (67 %) med den manuelle regelen. Det er innenfor det dagens prompt gir. SM-4 er ikke forsøkt forbedret i denne runden.
+- **Påstander:** ingen forbudte påstander.
+- **Avvik:** ingen i målingen. Én språklig svakhet: «det er ikke dokumentert gode digitale ferdigheter som kreves». Samme type setning er notert før (2026-11-23).
+- **Teller ikke** i runden eller i sluttmålingen.
+- **Venter på Sondre:** *Logs* rundt kl. 16:34 og forbruket på `kevin-maaling-4-1` (ca. 0,002 USD). Måling 2 kjøres ikke før det er kontrollert og Kevin har godkjent den.
+
 ### Måling 2 (5.1): full måling i runde 1
 
 | Felt | Verdi |
