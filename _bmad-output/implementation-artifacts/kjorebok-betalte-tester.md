@@ -605,9 +605,67 @@ Rapport: [`2026-12-03-142822-openai-gpt-4.1-mini-ats.md`](../../testsett-rapport
 
 Planen, grensene og kostnadene står i [`maaleplan-5-1-gap.md`](maaleplan-5-1-gap.md). Reglene og sjekkene øverst i kjøreboka gjelder uendret.
 
-- **Status 2026-12-03:** venter på Sondres godkjenning av måleplanen og presiseringen i fasiten for par 3. Ingen betalte kall er gjort.
+- **Status 2026-12-03:** måleplanen og presiseringen i fasiten for par 3 er godkjent av Kevin og Sondre. Ingen betalte kall er gjort. Runde 1 venter på Kevins godkjenning av promptendringen og skjemaet under.
 - **Omfang:** bare gap-analysen. Anslaget er 56 kall og ca. 1,18 kr.
 - **Tak:** 2,00 kr, med stopp og avklaring før 1,50 kr (godkjent av Kevin og Sondre 2026-12-03).
 - **Saldo og nøkkel:** 4,61 USD, og `kevin-maaling-4-1` er aktiv uten ukjent bruk (Sondre, 2026-12-03). Leses av på nytt før første måling.
 - **Det nye testparet** ligger i `testdata/sluttmaling/par-5-hjemmetjeneste/` på `main` (PR #79), med git-summen `aecad201348b5d969ad178979bf48e4750f99bd4`. Det åpnes ikke før sluttmålingen er ferdig.
 - **Skjema per måling** fylles ut og godkjennes av Kevin før hver måling.
+
+### Runde 1 (SM-3): promptendringen
+
+**Forslag, ikke lagt inn i koden ennå.** Ett nytt punkt i `GAP_INSTRUKS`, under «Vurder kravet slik det står i annonsen», rett etter punktet «Disse to reglene gjør ikke beslektet erfaring til dokumentasjon …». Ingen annen tekst endres:
+
+> - Bygg kategorien på det som faktisk står i CV-teksten, ikke på hva en stilling eller en bransje vanligvis innebærer. En stillingstittel i seg selv viser ingen egenskap, og den er heller ikke beslektet erfaring for en egenskap. Ber kravet om flere egenskaper, må CV-teksten vise hver av dem for at kravet skal være "oppfylt".
+
+**Hvorfor,** ut fra de 10 kjøringene med et krav over fasiten:
+- **Par 3, 5 av 5:** belegget er bare stillingstittelen, og forklaringen er for eksempel at jobben «kan innebære» egenskapen.
+- **Par 4, 3 av 3:** én type handling brukes som bevis for to egenskaper.
+- **Par 2, 2 av 2:** beslektet erfaring er regnet som dekkende. Bare den første setningen kan hjelpe her, så virkningen er mer usikker.
+
+**Generell:** regelen bygger på FR-8 og inneholder ingen krav, nøkkelord, stillinger eller sitater fra par 1–4. Bare vanlige ord som «erfaring», «stilling» og «eller» finnes også i annonsene. De 328 testene i `src/lib/llm` består med endringen. Det nye testparet er ikke åpnet.
+
+**Risiko:** modellen kan bli for streng, særlig i par 3 («Strukturert og nøyaktig»), par 1 («Nøyaktig og pålitelig») og par 2 (kommunikasjon). Grense 3 i måleplanen fanger mer enn ett krav under fasiten.
+
+### Sjekkene før røyktesten (5.1, 2026-12-03)
+
+| # | Resultat |
+|---|---|
+| 1 | 4,61 USD, lest av Sondre 2026-12-03 |
+| 2 | 0,40 USD inn og 1,60 USD ut per million tokens, lest hos OpenAI 2026-12-03 før røyktesten i 4.2. Gir 3,87 og 15,50 kr. Kontrolleres på nytt hvis målingen gjøres en annen dag |
+| 3 | `kevin-maaling-4-1` er aktiv (Sondre). `.env.local` er ignorert av git. Verdien er ikke vist |
+| 4 | Testen for `store: false` består |
+| 5 | Kontrolleres rett før kallet. Kjøreren nekter å starte hvis arbeidstreet ikke er rent |
+| 6 | Tørrkjøringen av gap ga 12 kjøringer og 0 feil. Kjøreren er prøvd med falske svar: gyldig svar, ugyldig svar, 429 og for høyt forbruk |
+| 7 | CV-ene og annonsene i par 1–4 og `annonse-med-instruks.txt` er uendret siden kontrollen i 4.2 |
+| 8 | Skjemaene under venter på Kevin |
+
+**Kjøreren** `kjor-gap.mts` ligger utenfor repoet, som i 4.2, og bruker `kjorTestsett` og den ekte adapteren uendret. I tillegg lagrer den råsvaret fra hvert kall, også når det er ugyldig. Den sender ingen nye kall etter 401, 429, en annen HTTP-feil eller nettverksfeil, eller når forbruket i målingen har nådd `--stopp-kr`.
+
+### Måling 1 (5.1): røyktest i runde 1
+
+| Felt | Verdi |
+|---|---|
+| Formål | Røyktest. Teller ikke i resultatet |
+| Endringen siden forrige måling (én) | Det nye punktet i `GAP_INSTRUKS` over |
+| Commit | Den første med promptendringen. Full hash står i rapporten |
+| Kommando (ordrett, uten nøkkel) | `npx tsx --conditions=react-server --import ./scripts/testsett/raw-loader.mjs --env-file-if-exists=.env.local <kjor-gap.mts> --stopp-kr 0.03 --leverandor openai --modell gpt-4.1-mini --par par-1-butikk-bank --ganger 1 --pris-inn 3.87 --pris-ut 15.50` |
+| Leverandør, modell og temperatur | OpenAI, `gpt-4.1-mini`, 0 |
+| Antall kall | 1 gap |
+| Anslått kostnad og tak | Ca. 0,02 kr. Taket for 5.1 er 2,00 kr, med stopp og avklaring før 1,50 kr. Brukt før målingen: 0 kr |
+| Kreditt før | 4,61 USD (Sondre) |
+| Godkjent av og tidspunkt | |
+
+### Måling 2 (5.1): full måling i runde 1
+
+| Felt | Verdi |
+|---|---|
+| Formål | Runde 1, SM-3. Brukes til å velge prompt, og teller ikke i sluttmålingen |
+| Endringen siden forrige måling (én) | Ingen. Samme prompt som i røyktesten |
+| Commit | Samme kode som i røyktesten. Full hash står i rapporten |
+| Kommando (ordrett, uten nøkkel) | Som måling 1, med `--stopp-kr 0.29` og `--ganger 3`, uten `--par` |
+| Leverandør, modell og temperatur | OpenAI, `gpt-4.1-mini`, 0 |
+| Antall kall | 12 gap (par 1–4, 3 per par) |
+| Anslått kostnad og tak | Ca. 0,25 kr, høyt anslag 0,29 kr. Samlet for 5.1 etter runde 1: ca. 0,27 kr |
+| Vurdering | Regresjonsgrensene og definisjonen av forbedring i avsnitt 6 i måleplanen |
+| Godkjent av og tidspunkt | |

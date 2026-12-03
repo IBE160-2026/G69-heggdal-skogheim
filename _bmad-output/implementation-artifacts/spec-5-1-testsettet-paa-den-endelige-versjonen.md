@@ -2,7 +2,7 @@
 title: 'Story 5.1: Testsettet på den endelige versjonen'
 type: 'feature'
 created: '2026-12-03'
-status: 'draft'
+status: 'in-progress'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: 'e4cb450'
@@ -13,7 +13,7 @@ context:
   - '{project-root}/_bmad-output/implementation-artifacts/kjente-svakheter-2-4.md'
 ---
 
-> **Utkast.** Blir låst når Kevin og Sondre har godkjent måleplanen. Da settes `status` til `ready-for-dev`, her og i `sprint-status.yaml`.
+> **Låst 2026-12-03.** Kevin og Sondre har godkjent måleplanen.
 
 ## Intent
 
@@ -46,7 +46,7 @@ context:
 
 - `src/lib/llm/prompter/gap.ts`: `GAP_INSTRUKS`, det eneste som endres i rundene
 - `src/lib/llm/felles.ts`: kommentaren til `TEMPERATUR` er utdatert (verdien endres ikke)
-- `scripts/kjor-testsett.ts`: målingen. `kjorTestsett` tar `testdata` som valg og kan brukes for robusthet og det nye paret uten endringer
+- `scripts/kjor-testsett.ts`: målingen. `--testdata <mappe>` velger mappen med testparene. Uten flagget er målingen som før
 - `testdata/par-3-regnskap/fasit.md`: presiseringen om «fakturaer»
 - Kjøreren for målingene ligger utenfor repoet, som i 4.2. Den bruker `kjorTestsett` uendret og legger til råsvar og kostnadsvakt
 
@@ -56,11 +56,13 @@ context:
 - [x] Måleplan med dagens nivå, regresjonsgrenser, produksjonskrav og kostnad
 - [x] Presiseringen om «fakturaer» i fasiten for par 3
 - [x] Gratis kontroller (se under)
-- [ ] Sondre godkjenner måleplanen og presiseringen
+- [x] Sondre har godkjent måleplanen og presiseringen (2026-12-03)
 
 **Etter godkjenningen:**
 - [x] Sondre har laget det nye testparet (PR #79)
-- [ ] Kjører med råsvar og kostnadsvakt, prøvd uten nettverk
+- [x] Kjører med råsvar og kostnadsvakt, prøvd uten nettverk
+- [x] `--testdata` i testsettet, så det nye testparet kan kjøres fra sin egen mappe
+- [x] Kontroll av prompt, modell og temperatur mot de 42 tidligere kjøringene
 - [ ] Oppdatere kommentaren til `TEMPERATUR` (Kevin godkjenner teksten)
 - [ ] Skjema og sjekker i kjøreboka, så runde 1 og runde 2
 - [ ] Fryse prompten og notere commiten
@@ -87,9 +89,9 @@ Består ikke sluttmålingen, føres den som ikke bestått. Et eventuelt godtatt 
 
 | Kontroll | Resultat |
 |---|---|
-| `npm test`, `npm run typecheck` og `npm run lint` | Grønne, 1542 tester |
+| `npm test`, `npm run typecheck` og `npm run lint` | Grønne, 1545 tester (3 nye for `--testdata`). `npm run build` er også grønn |
 | SM-5: `par-4-tokolonne-hotell/cv.pdf` med to kolonner | Bestått i den automatiske testen i `src/lib/innlesing/innlesing.test.ts`. Ikke prøvd i en nettleser i denne kontrollen |
 | SM-4, treffprosent | `treffprosent.test.ts` er grønn |
 | NFR-4, forespørsler under 4,5 MB | Bestått etter beregning: appen sender tekst og aldri filen. CV-teksten er høyst 15 000 tegn og annonsen høyst 8 000. Det er høyst ca. 0,14 MB, også hvis hvert tegn tar 6 byte i JSON |
-| NFR-4, synlig aktivitet innen 2 s | **Ikke målt.** En komponenttest viser at lasteteksten vises mens analysen kjører, men tiden er ikke målt. Gjøres i nettleseren med *Prøv med eksempel*, som ikke kaller språkmodellen |
+| NFR-4, synlig aktivitet innen 2 s | Bestått: lasteteksten vises 11 ms etter klikket på *Prøv med eksempel*. Målt i Chrome på Windows, på produksjonsbygget lokalt i demomodus, med svaret forsinket 3 s. Én måling. *Analyser* med egen CV er ikke målt, men viser den samme lasteteksten |
 | Tørrkjøring: `npm run testsett -- --leverandor openai --modell gpt-4.1-mini --mock` | 12 kjøringer, 0 feil. Mocken bruker ikke prompten |

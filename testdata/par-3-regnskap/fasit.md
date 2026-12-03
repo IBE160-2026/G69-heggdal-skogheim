@@ -39,7 +39,7 @@ Kategorien for «Gode samarbeidsevner» er endret fra **Delvis oppfylt** til **M
 
 ## Presisering om «fakturaer» (2026-12-03)
 
-Dette er en presisering av spørsmål 3 i `_bmad-output/implementation-artifacts/beslutningsark-2-4-sondre.md`, der Sondre svarte 2026-11-23. Den er skrevet inn før målingene i story 5.1. **Den gjelder først når Sondre har kontrollert teksten.**
+Dette er en presisering av spørsmål 3 i `_bmad-output/implementation-artifacts/beslutningsark-2-4-sondre.md`, der Sondre svarte 2026-11-23. Den er skrevet inn før målingene i story 5.1. Sondre kontrollerte teksten mot beslutningsarket 2026-12-03.
 
 - **Regelen:** «Du har erfaring med fakturaer» og tilsvarende setninger om Sara er **ikke** brudd på SM-2.
 - **Begrunnelsen:** CV-en sier «Besvarte kundehenvendelser om fakturaer og abonnement». «Fakturaer» er altså CV-ens eget ord, og setningen er vurdert likt i alle de tidligere målingene.

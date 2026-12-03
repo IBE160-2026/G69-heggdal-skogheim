@@ -1,8 +1,6 @@
 # Måleplan for story 5.1: gap-analysen
 
-> **Status 2026-12-03: forslag, venter på Sondres godkjenning.** Ingen betalte kall er gjort, og prompten er ikke endret. Skrevet av Claude for Kevin.
->
-> **Sondre skal ta stilling til** punktene i [avsnitt 10](#10-det-sondre-skal-godkjenne).
+> **Status: godkjent av Kevin og Sondre 2026-12-03**, se [avsnitt 10](#10-det-sondre-har-godkjent). Grensene er låst før første betalte kall. Skrevet av Claude for Kevin.
 
 Spec: [`spec-5-1-testsettet-paa-den-endelige-versjonen.md`](spec-5-1-testsettet-paa-den-endelige-versjonen.md). Reglene i [`kjorebok-betalte-tester.md`](kjorebok-betalte-tester.md) gjelder uendret.
 
@@ -156,7 +154,7 @@ Betingelsen er Sondres: prompten må være minst like god som dagens på SM-1, S
 
 Formålet er å se om prompten virker på et par den ikke er utviklet mot.
 
-**Paret er laget av Sondre** og flettet til `main` 2026-12-03 (PR #79, `9e5fffd`), før runde 1. Det ligger i `testdata/sluttmaling/par-5-hjemmetjeneste/`, så vanlige kjøringer av testsettet tar det ikke med.
+**Paret er laget av Sondre** og flettet til `main` 2026-12-03 (PR #79, `9e5fffd`), før runde 1. Det ligger i `testdata/sluttmaling/par-5-hjemmetjeneste/`, så vanlige kjøringer av testsettet tar det ikke med. Det kjøres med det egne mappevalget `--testdata testdata/sluttmaling`, som er testet med en midlertidig mappe og ikke med paret.
 
 **Innholdet brukes ikke før prompten er frosset og sluttmålingen er ferdig:**
 1. Filene er tilgjengelige på `main`. Skillet bygger derfor på denne avtalen, og ikke på at filene er skjult.
@@ -199,20 +197,30 @@ Formålet er å se om prompten virker på et par den ikke er utviklet mot.
 
 **Avvik fra akseptansekriteriet i 5.1:** det sier at prompten rettes og testsettet kjøres på nytt når en kjøring feiler. Det følges i de to rundene, men ikke etter sluttmålingen. Består ikke sluttmålingen, føres kriteriene som ikke bestått, og Kevin og Sondre avgjør om avviket godtas i en correct-course.
 
-## 10. Det Sondre skal godkjenne
+## 10. Det Sondre har godkjent
 
-Allerede godkjent (2026-12-03): høyst to runder med én endring i hver, en egen sluttmåling med frosset prompt og 24 nye kjøringer, taket på 2,00 kr med stopp før 1,50 kr, og planen på 53 kall.
+Godkjent først (2026-12-03): høyst to runder med én endring i hver, en egen sluttmåling med frosset prompt og 24 nye kjøringer, taket på 2,00 kr med stopp før 1,50 kr, og planen på 53 kall.
 
 | # | Punkt | Avsnitt | Svar |
 |---|---|---|---|
-| 1 | Regresjonsgrensene og hva som regnes som forbedring | 6 | |
-| 2 | Kravene for å gå i produksjon, også SM-2 | 7 | |
-| 3 | Dagens nivå for nøkkelord er 63, 67, 68 og 92 %, ikke de eldre tallene | 2 | |
-| 4 | Presiseringene av skrivemåter og feil i kjøringer | 4 | |
-| 5 | Presiseringen om «fakturaer» i `testdata/par-3-regnskap/fasit.md` | 4 | |
-| 6 | Det nye testparet: tre kjøringer, ikke åpnet av Kevin og Claude før sluttmålingen er ferdig, og 56 kall til sammen | 8 og 9 | |
-| 7 | Hva vi gjør hvis den nye prompten ikke kan gå i produksjon, og avviket fra akseptansekriteriet | 9 | |
+| 1 | Regresjonsgrensene og hva som regnes som forbedring | 6 | Godkjent 2026-12-03 |
+| 2 | Kravene for å gå i produksjon, også SM-2 | 7 | Godkjent 2026-12-03 |
+| 3 | Dagens nivå for nøkkelord er 63, 67, 68 og 92 %, ikke de eldre tallene | 2 | Godkjent 2026-12-03. Sondre oppdaterer FR-11 i `verifisering-sm-9.md` etter sluttmålingen |
+| 4 | Presiseringene av skrivemåter og feil i kjøringer | 4 | Godkjent 2026-12-03 |
+| 5 | Presiseringen om «fakturaer» i `testdata/par-3-regnskap/fasit.md` | 4 | Godkjent 2026-12-03, kontrollert mot beslutningsarket |
+| 6 | Det nye testparet: tre kjøringer, ikke åpnet av Kevin og Claude før sluttmålingen er ferdig, og 56 kall til sammen | 8 og 9 | Godkjent 2026-12-03, med git-summen `aecad20…`. Sondre foreslår ikke promptordlyd ut fra paret |
+| 7 | Hva vi gjør hvis den nye prompten ikke kan gå i produksjon, og avviket fra akseptansekriteriet | 9 | Godkjent 2026-12-03, med betingelsen under |
 
-**Godkjent av Kevin:** ______ **Dato:** ______
+**Sondres betingelse for å bruke de 42 tidligere kjøringene:** `GAP_INSTRUKS`, modellen og temperaturen kontrolleres mot kjøringene, og rapporten skal tydelig si at de er fra tidligere commits.
 
-**Godkjent av Sondre:** ______ **Dato:** ______
+**Kontrollert 2026-12-03, før runde 1.** For alle 42 kjøringene (og de 6 for robusthet) er commiten i rapporten sammenlignet med dagens kode:
+- `GAP_INSTRUKS`, brukermeldingen og skjemaet modellen får, er identiske.
+- Modellversjonen er `gpt-4.1-mini-2025-04-14` og temperaturen 0 i alle rapportene.
+- Kontrollen av kategorier og belegg i `src/lib/kjerne/belegg.ts`, gap-skjemaet i `src/lib/kontrakt/gap.ts`, CV-ene og annonsene er uendret.
+- Kjøringene er fra 11 ulike commits mellom `5de48e0` og `7130bfc`, og ikke fra den endelige. Det skal stå i vurderingen hvis de brukes.
+
+**Andre avtaler:** Sondre sjekker *Logs* og forbruket etter hver måling.
+
+**Godkjent av Kevin:** Kevin Heggdal, 2026-12-03
+
+**Godkjent av Sondre:** Sondre Skogheim, 2026-12-03 (gitt videre av Kevin)
