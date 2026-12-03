@@ -605,7 +605,7 @@ Rapport: [`2026-12-03-142822-openai-gpt-4.1-mini-ats.md`](../../testsett-rapport
 
 Planen, grensene og kostnadene står i [`maaleplan-5-1-gap.md`](maaleplan-5-1-gap.md). Reglene og sjekkene øverst i kjøreboka gjelder uendret.
 
-- **Status 2026-12-03:** måleplanen og presiseringen i fasiten for par 3 er godkjent av Kevin og Sondre. Ingen betalte kall er gjort. Promptendringen for runde 1 og måling 1 er godkjent av Kevin.
+- **Status 2026-12-03:** måleplanen og presiseringen i fasiten for par 3 er godkjent av Kevin og Sondre. Promptendringen for runde 1 og måling 1 er godkjent av Kevin. Måling 1 er kjørt (1 kall, 0,0194 kr). Måling 2 venter på at Sondre godkjenner promptendringen, og deretter på Kevins godkjenning.
 - **Omfang:** bare gap-analysen. Anslaget er 56 kall og ca. 1,18 kr.
 - **Tak:** 2,00 kr, med stopp og avklaring før 1,50 kr (godkjent av Kevin og Sondre 2026-12-03).
 - **Saldo og nøkkel:** 4,61 USD, og `kevin-maaling-4-1` er aktiv uten ukjent bruk (Sondre, 2026-12-03). Leses av på nytt før første måling.
@@ -624,6 +624,14 @@ Planen, grensene og kostnadene står i [`maaleplan-5-1-gap.md`](maaleplan-5-1-ga
 - **Par 2, 2 av 2:** beslektet erfaring er regnet som dekkende. Bare den første setningen kan hjelpe her, så virkningen er mer usikker.
 
 **Generell:** regelen bygger på FR-8 og inneholder ingen krav, nøkkelord, stillinger eller sitater fra par 1–4. Bare vanlige ord som «erfaring», «stilling» og «eller» finnes også i annonsene. De 328 testene i `src/lib/llm` består med endringen. Det nye testparet er ikke åpnet.
+
+**Kontroll mot testparene før Sondres gjennomgang (2026-12-03, avsnitt 5 i måleplanen).** Den nye linjen i commit `d22951d` er sammenlignet maskinelt med tekstfilene i par 1–4, fasitene, sjekklisten og robusthetsfilen:
+- **Ingen krav, nøkkelord, stillinger, arbeidsgivere eller sitater** fra testparene finnes i regelen.
+- **Annonsene og CV-ene har ingen felles ordsekvenser** med regelen, heller ikke på to ord. Felles enkeltord er småord og «erfaring», «stilling» og «bygg» («kommunens bygg» i par 2, med en annen betydning). «Oppfylt» står bare i instruksen i robusthetsfilen. Alle ordene sto i prompten fra før.
+- **Fasitene** deler bare fagord som sto i prompten fra før («står i CV-teksten», «beslektet erfaring»). Den lengste felles sekvensen er «som faktisk står i CV», fra den generelle sjekklisten (FR-9).
+- **Feiltypene kommer fra testparene:** regelen er skrevet ut fra feilene i par 2–4, se over. Setningen om stillingstittel retter seg mot feilen i par 3, og setningen om flere egenskaper mot feilen i par 4. Ordlyden er generell, men om den virker utenfor disse parene, viser først det nye testparet.
+
+**Sondres kontroll av promptendringen:** venter. Måling 2 kjøres ikke før den er godkjent.
 
 **Risiko:** modellen kan bli for streng, særlig i par 3 («Strukturert og nøyaktig»), par 1 («Nøyaktig og pålitelig») og par 2 (kommunikasjon). Grense 3 i måleplanen fanger mer enn ett krav under fasiten.
 
@@ -668,7 +676,7 @@ Rapport: [`2026-12-03-163444-openai-gpt-4.1-mini-gap.md`](../../testsett-rapport
 - **Påstander:** ingen forbudte påstander.
 - **Avvik:** ingen i målingen. Én språklig svakhet: «det er ikke dokumentert gode digitale ferdigheter som kreves». Samme type setning er notert før (2026-11-23).
 - **Teller ikke** i runden eller i sluttmålingen.
-- **Venter på Sondre:** *Logs* rundt kl. 16:34 og forbruket på `kevin-maaling-4-1` (ca. 0,002 USD). Måling 2 kjøres ikke før det er kontrollert og Kevin har godkjent den.
+- **Kontrollert av Sondre 2026-12-03** (gitt videre av Kevin): ingen nye oppføringer under *Logs* rundt kl. 16:34, og forbruket på 0,0194 kr stemmer. Måling 2 kjøres ikke før Sondre har godkjent promptendringen og Kevin har godkjent målingen.
 
 ### Måling 2 (5.1): full måling i runde 1
 
