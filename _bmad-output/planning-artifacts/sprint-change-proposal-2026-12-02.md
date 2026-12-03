@@ -2,7 +2,7 @@
 title: Sprint Change Proposal – CV-forbedringer for egen CV er av i v1 (kriteriet i 4.1 del B ikke bestått)
 date: 2026-12-02
 author: Kevin Heggdal (med Claude)
-status: godkjent av Kevin 2026-12-02, Sondre er enig og har bekreftet Logs og forbruket. Venter på Sondres bekreftelse av de seks B-funnene. Ingenting i punkt 4 er gjennomført
+status: godkjent av Kevin 2026-12-02 og bekreftet av Sondre (ført 2026-12-03). Punkt 4 er gjennomført lokalt 2026-12-03 på grenen story-4.1-del-b-maaling
 trigger: Story 4.1 del B, måling 1–4 (vurdering-4-1-cv.md)
 mode: batch
 ---
@@ -44,7 +44,7 @@ Robustheten (NFR-9) er bestått i begge målingene. Samlet kostnad er 0,6245 kr 
 
 **Type:** en tilnærming som ikke virket. Når modellen kan formulere fritt, dikter den. Når den bare kan bruke ordene i CV-en, dikter den sjelden, men de fleste forslagene er uten verdi. Nytteverdien er ikke en del av kriteriet, men den er grunnen til at runde 2 ikke er verdt å prøve.
 
-**Beslutningen (Kevin, 2026-12-02, med forbehold om Sondres kontroll):** en kort correct-course uten runde 2. `CV_FOR_EGEN_CV` står som `false` i v1, og demoeksempelet er som før. Målekriteriene endres ikke, og målingen fremstilles ikke som bestått.
+**Beslutningen (Kevin, 2026-12-02, med forbehold om Sondres kontroll, som nå er bekreftet):** en kort correct-course uten runde 2. `CV_FOR_EGEN_CV` står som `false` i v1, og demoeksempelet er som før. Målekriteriene endres ikke, og målingen fremstilles ikke som bestått.
 
 ## 2. Konsekvensanalyse
 
@@ -96,7 +96,7 @@ Ingen endring i oppførselen. `CV_FOR_EGEN_CV` forblir `false`. Prompten fra run
 
 ## 4. Endringsforslagene
 
-Ingen av disse er gjennomført.
+**Gjennomført 2026-12-03** (4.1–4.8 og 4.10). Teksten er som godkjent, med ett unntak: datoene for selve gjennomføringen er 2026-12-03, ikke 2026-12-02. Det gjelder `updated` og «Sist oppdatert» i PRD-en, «Closed» i `deferred-work.md` og overskriften «Avslutning» i spec-en. Beslutningsdatoen er fortsatt 2026-12-02. Sondres kontroll er også ført i `vurdering-4-1-cv.md` og kjøreboka.
 
 ### 4.1 Story 4.1 i `epics.md`: status etter correct-course
 
@@ -225,7 +225,7 @@ Bare CV-kommentaren endres. ATS-kommentaren og flaggene står som før.
 
 ### 4.9 `verifisering-sm-9.md` (Sondre)
 
-Filen endres ikke her. Sondre får tilbakemelding på alle de åtte radene i en egen melding.
+Filen endres ikke her. Sondre har tatt inn tilbakemeldingene på alle de åtte radene i PR #69, som er flettet inn i grenen. Når PR-en for 4.1 er flettet, setter Sondre FR-16 til «kuttet for egen CV».
 
 ### 4.10 Sesjonsloggen
 
@@ -245,6 +245,7 @@ En oppføring om correct-course i `.logs/kevin-heggdal/988-…-story-4-1-del-b.m
 1. Sondre kontrollerer vurderingen, og Kevin godkjenner forslaget.
 2. Punkt 4 gjennomføres på den samme grenen, så målingen og konsekvensen kommer i én PR.
 3. Sondre fletter. Endrer kontrollen klassifiseringen, rettes tallene i forslaget først. Finner Sondre at kriteriet likevel er bestått, tas beslutningen opp på nytt.
+4. Deretter måles ATS i story 4.2, etter egen godkjenning fra Kevin. Består ikke ATS, utvides dette forslaget med ATS i PR-en for 4.2 (Sondre er enig, ført 2026-12-03).
 
 **Kriterier for at gjennomføringen er vellykket:**
 - PRD-en, `epics.md`, spec-en, `sprint-status.yaml` og README stemmer med hverandre og med vurderingen.
@@ -254,6 +255,6 @@ En oppføring om correct-course i `.logs/kevin-heggdal/988-…-story-4-1-del-b.m
 
 ## 6. Godkjenning
 
-- [ ] Sondre har kontrollert `vurdering-4-1-cv.md`. *Status 2026-12-02:* enig i correct-course og i at det ikke blir en ny runde. Vurderingen står som kontrollert av Sondre i PR #69. En uttrykkelig bekreftelse av de seks funnene i klasse B gjenstår.
+- [x] Sondre har kontrollert `vurdering-4-1-cv.md` og er enig i at alle de seks funnene er klasse B, i correct-course og i at 4.1 avsluttes i en egen PR (ført 2026-12-03, se punkt 10j i vurderingen).
 - [x] Sondre har bekreftet *Logs* og forbruket for måling 4 (2026-12-02, ingen nye oppføringer og ca. 0,033 USD).
-- [x] Kevin har godkjent endringsforslagene i punkt 4, også at det ikke opprettes en ny story (2026-12-02). De gjennomføres først når de to punktene over er bekreftet.
+- [x] Kevin har godkjent endringsforslagene i punkt 4, også at det ikke opprettes en ny story (2026-12-02). De er gjennomført etter at de to punktene over ble bekreftet.

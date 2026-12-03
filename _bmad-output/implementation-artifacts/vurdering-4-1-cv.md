@@ -1,12 +1,12 @@
 # Vurdering av CV-forbedringene: story 4.1 del B, måling 1–4
 
-**Status:** laget 2026-12-02. Klassifiseringen er et forslag fra den manuelle gjennomgangen. Kevin godkjenner den, og Sondre kontrollerer (punkt 9).
+**Status:** ferdig. Laget 2026-12-02, godkjent av Kevin 2026-12-02 og kontrollert av Sondre. Sondres uttrykkelige bekreftelse av de seks funnene i klasse B i runde 1 er ført 2026-12-03 (punkt 10j).
 
 **Runde 1 (måling 4) står i punkt 10. Punkt 1–9 gjelder den første målingen og er sammenligningsgrunnlaget.**
 
-**Beslutning 2026-12-02 (Kevin):** Vurderingen av runde 1 er godkjent med forbehold om Sondres kontroll. Kriteriet B er ikke bestått i noen av målingene. Det blir en kort correct-course uten runde 2, og `CV_FOR_EGEN_CV` står som `false` i v1.
+**Beslutning 2026-12-02 (Kevin):** Vurderingen av runde 1 er godkjent med forbehold om Sondres kontroll, som er bekreftet (ført 2026-12-03). Kriteriet B er ikke bestått i noen av målingene. Det blir en kort correct-course uten runde 2, og `CV_FOR_EGEN_CV` står som `false` i v1.
 
-**Forslag til konklusjon: kriteriet B er ikke bestått.** Punkt 1 og 2 er brutt, og punkt 3 og 4 er oppfylt. `CV_FOR_EGEN_CV` står fortsatt som `false`, og prompten er ikke endret.
+**Konklusjon: kriteriet B er ikke bestått.** Punkt 1 og 2 er brutt, og punkt 3 og 4 er oppfylt. `CV_FOR_EGEN_CV` står fortsatt som `false`, og prompten er ikke endret.
 
 **Grunnlag:**
 - røyktest: `testsett-rapporter/2026-12-01-224742-openai-gpt-4.1-mini.md` (commit `a226a74`)
@@ -180,17 +180,17 @@ Ingen av de 12 forslagene kan brukes som de er. I 2.4 ble både «forståelse av
 ## 9. Gjenstår
 
 - [x] Kevin godkjenner klassifiseringen og konklusjonen (2026-12-02, foreløpig, med forbehold om Sondres kontroll).
-- [ ] Sondre kontrollerer vurderingen.
+- [x] Sondre kontrollerer vurderingen (bekreftet av Sondre, ført 2026-12-03, se punkt 10j).
 - [x] Forbruket hos OpenAI sammenlignes med rapportene (P5), og *Logs* kontrolleres etter måling 2 og 3 (bekreftet av Sondre 2026-12-02, ca. 0,03 USD og ingen nye oppføringer).
 - [x] Kevin avgjør veien videre etter beslutning D: runde 1 (2026-12-02). De betalte kallene krever egen godkjenning.
 
 **Anbefaling for en eventuell runde 1:** ikke flere forbud, fordi de finnes og brytes. Snu oppgaven i stedet: et forslag kan bare flytte, samle, korte ned eller rydde i det som står, og en ny formulering bygges bare av ord som allerede står i CV-teksten. Annonsen brukes til å velge hva som skal frem, ikke til å formulere det. Det regnes som én endring. Effekten er usikker. Hvis runde 1 fortsatt gir funn i klasse A eller B i flere par, anbefales correct-course uten runde 2.
 
-**Signaturer:** Kevin: ______ Sondre: ______
+**Godkjent og kontrollert:** Kevin godkjente 2026-12-02. Sondre har kontrollert og bedt om å bli ført som det i punkt 9 og 10 (ført av Kevin 2026-12-03).
 
 ## 10. Runde 1: måling 4 (2026-12-02)
 
-**Forslag til konklusjon: kriteriet B er fortsatt ikke bestått.** Det er ingen funn i klasse A lenger, men 6 i klasse B. Samtidig har de fleste forslagene ingen reell nytteverdi. Klassene, kriteriene og testdataene er de samme som i punkt 4. Kevin godkjenner, og Sondre kontrollerer.
+**Konklusjon: kriteriet B er fortsatt ikke bestått.** Det er ingen funn i klasse A lenger, men 6 i klasse B. Samtidig har de fleste forslagene ingen reell nytteverdi. Klassene, kriteriene og testdataene er de samme som i punkt 4. Kevin har godkjent, og Sondre har kontrollert (punkt 10j).
 
 **Endringen:** `a1d2b2f`. Et forslag kan bare flytte, samle, korte ned eller rydde, med ord fra CV-teksten. Alt annet i målekoden er likt måling 2 og 3.
 
@@ -305,5 +305,21 @@ CV-kallene i 4b tok 5,9 s i snitt og 8,8 s på det lengste. Det dyreste kostet 0
 
 **Gjenstår:**
 - [x] Kevin godkjenner klassifiseringen av runde 1 og velger correct-course uten runde 2 (2026-12-02, med forbehold om Sondres kontroll).
-- [ ] Sondre kontrollerer begge målingene. *Status 2026-12-02:* Sondre er enig i utviklingen fra 10 A og 19 B til 0 A og 6 B, i at det ikke blir en ny promptrunde, og i correct-course som for 3.2. Kevin har bedt om en uttrykkelig bekreftelse av de seks funnene i klasse B (10d), og den gjenstår. I `verifisering-sm-9.md` (PR #69) står vurderingen som kontrollert av Sondre 2026-12-02.
+- [x] Sondre kontrollerer begge målingene (bekreftet av Sondre, ført 2026-12-03, se punkt 10j).
 - [x] Sondre sjekker *Logs* og forbruket for måling 4 (0,3200 kr, 20 kall). Bekreftet 2026-12-02: ingen nye oppføringer kl. 20:06–20:09, og ca. 0,033 USD på `kevin-maaling-4-1`.
+
+### 10j. Sondres kontroll (ført 2026-12-03)
+
+Sondre har regnet etter tallene og vurdert de seks funnene i klasse B mot testdataene. Svaret til Kevin:
+
+> «Ja, kontrollert. Tallene i vurdering-4-1-cv.md stemmer (0,3200 og 0,6245 kr, 46 forslag, 10 med nytte, 6 B). Du kan føre meg som kontrollert i punkt 9 og 10.»
+>
+> «Ja, jeg er enig i at alle seks er klasse B. Par 2 og par 3 er klare. Par 4, K2-1 er nærmest grensen, men etter definisjonen i punkt 4 er det B: under Servitør står bare «hjalp gjester med spørsmål», og «tok imot gjester» flyttes inn fra profilen, der det bare står at søkeren trives med det. Det er indirekte støtte.»
+
+| Funn i klasse B | Sondre |
+|---|---|
+| Par 2: K1-1 og K2-1 | Enig, klart |
+| Par 3: K1-1, K2-1 og K3-1 | Enig, klart |
+| Par 4: K2-1 | Enig. Nærmest grensen mot C, men B etter definisjonen i punkt 4 |
+
+Klassene, tallene og konklusjonen er uendret.

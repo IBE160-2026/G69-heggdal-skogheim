@@ -2,7 +2,7 @@
 title: 'Story 4.1 del B: CV-forbedringer med språkmodellen'
 type: 'feature'
 created: '2026-12-01'
-status: 'in-review'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: 'ac9fb051b43a908acf057fc006391563bf961812'
@@ -100,13 +100,13 @@ context:
    - SM-1, SM-2, NFR-10.
 5. - [x] `kjorebok-betalte-tester.md` -- planen for målingen i 4.1 del B, med skjema, kall, anslag og taket på 1,50 kr / stopp ved 1,00 kr.
 6. - [x] Tørrkjøring: `npm run testsett -- --leverandor openai --modell gpt-4.1-mini --mock --del cv` gir en rapport uten feil. Deretter lint, typecheck, test og build, og så gjennomgang. Commit, push og PR venter på Kevins godkjenning. Denne runden lager ingen commit, og den kjører aldri `testsett` uten `--mock`.
-7. - [ ] Måling etter kjøreboka, på den flettede commiten:
+7. - [x] Måling etter kjøreboka, på den flettede commiten (gjort i måling 1–3. Kriteriet er ikke bestått):
    - røyktest: par 1, 1 gap + 1 CV;
    - full måling: 4 gap + 12 CV;
    - robusthet med `annonse-med-instruks`: 1 gap + 1 CV, med kjøreren utenfor repoet som i 3.2.
    - Vurderingen føres i `vurdering-4-1-cv.md`, med klasse og årsak (prompt/gap) per funn, og Sondre kontrollerer.
-8. - [ ] Ved avvik: høyst to runder med én endring hver, målt på samme måte (D). Hver runde godkjennes for seg.
-9. - [ ] Avslutning:
+8. - [x] Ved avvik: høyst to runder med én endring hver, målt på samme måte (D). Hver runde godkjennes for seg. Én av høyst to runder er brukt (måling 4). Kriteriet er ikke bestått, og runde 2 er valgt bort.
+9. - [x] Avslutning (ikke bestått: flagget er `false`, og correct-course er gjennomført. Den manuelle kontrollen med egen CV er ikke gjort, fordi den bare gjelder hvis kriteriet er bestått):
    - **Bestått:** `CV_FOR_EGEN_CV = true` og manuell kontroll i appen med et fiktivt testpar som egen CV (godkjent betalt kall). Statuslinje i `deferred-work.md`, deretter sprint-status og logg.
    - **Ikke bestått:** flagget forblir `false`, og det gjøres en kort correct-course.
 
@@ -175,3 +175,20 @@ Den manuelle kontrollen i appen (2 kall, ca. 0,05 kr) inngår i taket på 1,50 k
 
 **Manual checks:**
 - Rapporten viser forslagene, indikatorene og sjekklisten per kjøring. `git diff` viser ingen endring i `BREV_INSTRUKS` eller gap-prompten.
+
+## Avslutning (2026-12-03, redusert omfang)
+
+Story 4.1 er `done` med redusert omfang etter correct-course ([sprint-change-proposal-2026-12-02.md](../planning-artifacts/sprint-change-proposal-2026-12-02.md)). Kriteriet B er **ikke bestått**. Vurderingen er godkjent av Kevin og kontrollert av Sondre, som er enig i alle de seks funnene i klasse B ([vurdering-4-1-cv.md](vurdering-4-1-cv.md)).
+
+| Akseptansekriterium | Status |
+|---|---|
+| AK 1: `cv.json` for demoeksempelet | Oppfylt (del A) |
+| AK 2: `POST /api/generer/cv` kontrollerer grunnlaget og fjerner forslag uten gyldig belegg | Oppfylt. Egen CV avvises med `ugyldig_inndata` så lenge flagget er av |
+| AK 3: Prompten avgrenser dataene og forbyr å legge til noe nytt | Oppfylt for prompten. Etter runde 1 er den strengere enn AK-en: et forslag kan bare flytte, samle, korte ned eller rydde. Modellen følger ikke alltid reglene (se AK 6) |
+| AK 4 og 5: Fanen, forslagskortene, redigering, kopiering og ny generering | Oppfylt for demoeksempelet (del A). Fanen er skjult for egen CV |
+| AK 6: Testsettet er utvidet med CV-forbedringene og kjørt tre ganger per testpar | Oppfylt for utvidelsen og kjøringen (`--del cv`, to målinger med 12 CV-kjøringer hver) |
+| AK 6: Forslagene består CV-delen og punktet «Gjennomgående» i sjekklisten, uten forbudte påstander (SM-2) | **Ikke oppfylt.** Første måling: 10 funn i klasse A og 19 i klasse B. Runde 1: 0 i klasse A og 6 i klasse B, i 6 av 12 kjøringer |
+| AK 6: Resultatet noteres i sesjonsloggen | Oppfylt |
+| Brukerhistorien: forslag til egen CV | **Ikke levert i v1.** `CV_FOR_EGEN_CV` er `false`, og forslagene vises bare for demoeksempelet. I runde 1 var 36 av 46 forslag uten reell nytteverdi |
+
+**Samlet forbruk:** 0,6245 kr for 40 kall, av taket på 1,50 kr.

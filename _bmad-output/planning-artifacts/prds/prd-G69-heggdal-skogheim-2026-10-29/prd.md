@@ -2,7 +2,7 @@
 title: AI CV & Job Application Assistant — PRD
 status: final
 created: 2026-10-29
-updated: 2026-12-01
+updated: 2026-12-03
 authors: Sondre Skogheim, Kevin Heggdal
 course: IBE160 Programmering med KI, Høgskolen i Molde
 source_brief: _bmad-output/planning-artifacts/briefs/brief-G69-heggdal-skogheim-2026-09-17/brief.md (revidert 2026-10-27)
@@ -10,7 +10,7 @@ source_brief: _bmad-output/planning-artifacts/briefs/brief-G69-heggdal-skogheim-
 
 # PRD: AI CV & Job Application Assistant
 
-> **Status: final.** Sist oppdatert 2026-12-01 etter correct-course for søknadsbrevet (`sprint-change-proposal-2026-12-01.md`). §11 lister beslutningene som gjelder, §12 er en kort endringslogg, og begrunnelsene står i `.memlog.md`. Merket `[ANTAKELSE]` brukes bare om det som ikke er avklart.
+> **Status: final.** Sist oppdatert 2026-12-03 etter correct-course for CV-forbedringene (`sprint-change-proposal-2026-12-02.md`). §11 lister beslutningene som gjelder, §12 er en kort endringslogg, og begrunnelsene står i `.memlog.md`. Merket `[ANTAKELSE]` brukes bare om det som ikke er avklart.
 
 ## 0. Om dokumentet
 
@@ -238,6 +238,8 @@ Systemet gir konkrete forslag til omformulering, rekkefølge eller presisering. 
 - Ingen forslag legger til noe som ikke står i CV-teksten (FR-27).
 - Hvert forslag har én setning om hvorfor, knyttet til et annonsekrav eller nøkkelord. Slik lærer brukeren hva arbeidsgivere ser etter.
 
+> **Avvik i v1 (2026-12-02):** FR-16 er ikke oppfylt for egen CV. I story 4.1 del B ga begge de målte versjonene av prompten forslag med udokumenterte påstander (FR-27), så SM-2 er ikke oppfylt for CV-forbedringene. De vises derfor bare for demoeksempelet i v1 (`CV_FOR_EGEN_CV = false`). Kravet står uendret (`vurdering-4-1-cv.md`).
+
 #### FR-17: ATS-forslag
 Systemet gir konkrete ATS-forslag om format, seksjonsoverskrifter og ordvalg. Et nøkkelord som ikke er funnet (FR-12), foreslås bare når det er knyttet til et annonsekrav (FR-11) som har **Oppfylt** eller **Delvis oppfylt** etter kontrollen i FR-9. Nøkkelord som ikke er knyttet til noe annonsekrav, foreslås ikke.
 - Hvert forslag nevner en bestemt overskrift, linje eller et bestemt nøkkelord, for eksempel «Endre overskriften "Jobber" til "Arbeidserfaring"», ikke «Optimaliser for ATS».
@@ -372,6 +374,8 @@ Med i MVP er alt i §4 og §5, i rekkefølgen grunnmur (4.1, 4.7) → 4.2 → 4.
 
 **Avvik i v1 (2026-12-01):** Søknadsbrevet for egen CV (FR-14 og FR-15) er tatt ut av v1 fordi SM-2 ikke ble oppfylt. Brevet finnes for demoeksempelet. Det kan slås på igjen bare hvis story 5.4 består.
 
+**Avvik i v1 (2026-12-02):** CV-forbedringene for egen CV (FR-16) er kuttet fra v1, fordi SM-2 ikke ble oppfylt. De finnes for demoeksempelet. FR-16 ble kuttet før FR-17 på grunn av måleresultatet, ikke på grunn av tid. FR-17 avgjøres etter målingen i story 4.2.
+
 ### 7.3 Vurderte ideer fra brainstormingen
 
 | Idé | Beslutning | Grunn |
@@ -393,6 +397,7 @@ Med i MVP er alt i §4 og §5, i rekkefølgen grunnmur (4.1, 4.7) → 4.2 → 4.
 - **SM-1 Sjekklisten bestått.** Alle punktene i sjekklisten er bestått for alle fire testpar i `testdata/`. Testsettet kjøres på nytt etter hver vesentlige endring i prompter, og hvert resultat noteres i sesjonsloggen med commit-versjon. Validerer FR-7 til FR-17.
 - **SM-2 Ingen oppdiktning.** Ingen forbudte påstander i noen resultatdel, testet med tre kjøringer per testpar fordi resultatene fra språkmodellen varierer. Feiler én av de tre kjøringene, rettes prompten, og alle tre kjøres på nytt. Siden prompten er endret, kjøres også resten av testsettet på nytt (SM-1). Validerer FR-9, FR-10, FR-15, FR-16 og FR-27.
   - **Avvik (2026-12-01):** Ikke oppfylt for søknadsbrevet med egen CV etter tre målte versjoner av prompten (story 3.2). Brevet er av for egen CV i v1. Markering av påstander teller ikke som oppfylt.
+  - **Avvik (2026-12-02):** Ikke oppfylt for CV-forbedringene med egen CV etter to målte versjoner av prompten (story 4.1 del B). CV-forbedringene er av for egen CV i v1.
 - **SM-3 Riktig kategori.** I alle kjøringene i SM-2 gjelder konsekvensene i FR-8: ingen annonsekrav over fasit, og Mangler er alltid Mangler. Validerer FR-8 og FR-9.
 - **SM-4 Nøkkelord og treff.** Minst 80 % av de forventede nøkkelordene er hentet ut, og enhetstestene for treffprosent er grønne. Validerer FR-11 og FR-12.
 
@@ -505,6 +510,7 @@ Alle er bekreftet av Sondre og Kevin, med mindre noe annet står. Begrunnelsene 
 - **§7.3:** Beslutning for hver idé fra brainstormingen.
 - **SM-2:** Feiler én av tre kjøringer, rettes prompten, og alle kjøres på nytt (avklart av Sondre 2026-11-18).
 - **FR-14, FR-15 og SM-2 for søknadsbrevet (2026-12-01):** Brevet for egen CV er av i v1. SM-2 for brevet er dokumentert som ikke oppfylt. Story 5.4 prøver en sterkere modell (E) og deretter eventuelt et kontrollkall som fjerner påstandene (C-fjerne). Taket er 4 kr samlet for alle målingene av brevet, og målingen stoppes ved 3,50 kr. Hvert alternativ får høyst én runde. Markering teller ikke. Besluttet og signert av Sondre og Kevin (`beslutningsgrunnlag-3-2-sm-2.md`).
+- **FR-16 og SM-2 for CV-forbedringene (2026-12-02):** CV-forbedringene for egen CV er av i v1, og SM-2 er dokumentert som ikke oppfylt. Runde 1 ga færre funn (0 i klasse A og 6 i klasse B, mot 10 og 19), men 36 av 46 forslag var uten reell nytteverdi. Det gjøres ingen runde 2, og det er ingen ny story i v1. Besluttet av Kevin, med Sondres kontroll av `vurdering-4-1-cv.md`.
 - **SM-6 og SM-10:** Testene gjøres av medstudenter utenfor gruppen (SM-10 avklart av Sondre 2026-11-18).
 - **SM-9:** Tabell over hvordan hvert PRD-krav verifiseres.
 
@@ -517,3 +523,4 @@ Alle er bekreftet av Sondre og Kevin, med mindre noe annet står. Begrunnelsene 
 - **2026-11-18, faglærers tilbakemelding:** Normalisering og nye tester i FR-9. Koblingen mellom nøkkelord og annonsekrav i FR-11 og FR-17 (faglærers «minst ett krav» ble forkastet for «ett eller ingen», som i arkitekturen). Ny SM-10 og regel for omkjøring i SM-2. Ordlisten skiller annonsekrav og PRD-krav, og har fått gap-analyse og tvilsregelen. FR-2 er formulert som dataminimering. Tekst på engelsk er avklart (FR-4). §10.1 peker på AD-11 med EU-preferanse. NFR-3 skiller hardt og mykt tak. Historikken er flyttet hit fra statusfeltet, §10 og §11.
 - **2026-11-18, etter gjennomgangen av story 2.1:** FR-9 krever i tillegg ordgrenser og minst 4 tegn i belegget, og at alle bindestreker fjernes, er ikke lenger en antakelse (Sondre). Faglærers forslag om å fjerne bindestrek bare ved linjeskift ble forkastet.
 - **2026-12-01, correct-course for søknadsbrevet:** SM-2 ble ikke oppfylt for brevet i story 3.2 (måling 2, 4 og 5). Brevet for egen CV er av i v1, og avviket står i §4.3, §7.2, §8 og §11. Ny story 5.4. Å endre SM-2 slik at markering teller, ble forkastet. Kravteksten i FR-14, FR-15 og SM-2 er uendret.
+- **2026-12-02, correct-course for CV-forbedringene:** SM-2 ble ikke oppfylt i story 4.1 del B (to målinger). CV-forbedringene for egen CV er av i v1, og avviket står i §4.4, §7.2, §8 og §11. Kravteksten i FR-16, FR-27 og SM-2 er uendret.

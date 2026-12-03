@@ -435,9 +435,9 @@ Sondre planlegger kodedelen av 4.2 del B mens 4.1 måles. Målingene i 4.1 skal 
 - **Commit** `e5efd6d`, `gpt-4.1-mini-2025-04-14` og temperatur 0. Alle de 20 godkjente kallene er brukt, og de kostet 0,3200 kr.
 - **Samlet for 4.1 del B:** 0,6245 kr for 40 kall, av taket på 1,50 kr. Stoppen ved 1,00 kr er ikke nådd.
 - **Stoppregelen etter 4a:** ingen funn i klasse A eller B, så 4b og 4c ble kjørt. Summen ble regnet ut før hver del.
-- **Kriteriet B er ikke bestått** (forslag): 0 A og 6 B, mot 10 A og 19 B i første måling. 5 av de 6 står bare i *Hvorfor*. NFR-9 er bestått, og lengste CV-kall var 8,8 s.
+- **Kriteriet B er ikke bestått** (godkjent av Kevin og kontrollert av Sondre): 0 A og 6 B, mot 10 A og 19 B i første måling. 5 av de 6 står bare i *Hvorfor*. NFR-9 er bestått, og lengste CV-kall var 8,8 s.
 - **Nytten er lav:** 36 av 46 forslag har ingen reell nytteverdi, og ingen lister var tomme. Se punkt 10 i [vurdering-4-1-cv.md](vurdering-4-1-cv.md).
-- **Anbefaling:** kort correct-course nå, uten runde 2. En runde 2 ville kostet ca. 0,32 kr og kunne i verste fall passert 1,00 kr. **Kevin godkjente dette 2026-12-02**, med forbehold om Sondres kontroll av vurderingen. Det gjøres ingen flere betalte kall i 4.1 del B.
+- **Anbefaling:** kort correct-course nå, uten runde 2. En runde 2 ville kostet ca. 0,32 kr og kunne i verste fall passert 1,00 kr. **Kevin godkjente dette 2026-12-02**, med forbehold om Sondres kontroll av vurderingen. Sondre har bekreftet kontrollen og alle de seks funnene i klasse B (ført 2026-12-03), og correct-course er gjennomført. Det gjøres ingen flere betalte kall i 4.1 del B.
 - **Kontrollert hos OpenAI** (Sondre, 2026-12-02): ingen nye oppføringer under *Logs* kl. 20:06–20:09, og forbruket for måling 4 er ca. 0,033 USD, som i rapportene.
 
 ## Story 4.2 del B: plan for målingen
@@ -468,7 +468,9 @@ Setningen i planen for 4.1 del B om at ATS for egen CV er avvist overalt, også 
 
 **Godkjent av Kevin 2026-12-02:** et separat tak på 1,50 kr for 4.2 del B, med stopp og avklaring **før** samlet forbruk kan passere 1,00 kr. Før hvert steg regnes forbruket så langt pluss verste fall for steget. Kan summen passere 1,00 kr, avklares det med Kevin først. Denne regelen gjelder foran forslaget i neste avsnitt, som lot et steg starte så lenge summen ikke kunne passere 1,50 kr. Hver måling krever fortsatt egen godkjenning.
 
-**Antall runder (Sondre og Kevin, 2026-12-02):** én målerunde for ATS (steg 1–3, 20 kall) før videre arbeid avgjøres. Ekstra runder er ikke avtalt. Selve målingen er ikke godkjent ennå.
+**Antall runder (Sondre og Kevin, 2026-12-02):** én målerunde for ATS (steg 1–3, 20 kall) før videre arbeid avgjøres. Ekstra runder er ikke avtalt. **Sondre har også godkjent** runden og det separate taket på 1,50 kr (ført 2026-12-03). Stoppen og avklaringen før forbruket kan passere 1,00 kr beholdes.
+
+**Målingen er ikke startet.** Den starter først når 4.1 er avsluttet og flettet, og Kevin har gitt separat godkjenning.
 
 **Stoppen ved 1,00 kr** (det opprinnelige forslaget) gjelder før hver runde og før den manuelle kontrollen: regn ut samlet forbruk så langt pluss verste fall for det neste steget (ca. 0,68 kr for en runde, ca. 0,06 kr for kontrollen med ATS-svaret på taket). Har forbruket passert 1,00 kr, eller kan summen passere 1,50 kr, stoppes det og avklares med Kevin før steget kjøres. Med forbruket fra forventet fall (ca. 0,90 kr etter to runder) gjelder det altså før runde 3.
 
