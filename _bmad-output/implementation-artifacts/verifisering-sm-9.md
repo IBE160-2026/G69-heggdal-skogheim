@@ -60,7 +60,21 @@ grep -rhoE "it(\.each\([^)]*\))?\(\s*[\"'\`][^\"'\`]*\bFR-n\b" src scripts --inc
 | NFR-7 Kjørbarhet for sensor | SM-6 | README: `git clone`, `npm ci` og `npm run dev`, med `cd` inn i mappen | venter (medstudenttest i 5.3) |
 | NFR-8 Tilgjengelighet og plattform | Manuell test med tastatur og 360 px | 4 tester. Retro R3 og R6 rettet (PR #66). Sidelengs rulling i fanelista i 320 og 360 px funnet og rettet i 5.2 del A, og tastaturflyten med *Prøv med eksempel* virker (`kontroll-5-2.md`). Del B: tastatur, NVDA, VoiceOver, 320/360 px og 200 % zoom bestått (Sondre, 2026-12-03) | bestått |
 | NFR-9 Upålitelig inndata | Testfil med instruks, direkte kall med for lang tekst | 28 tester. B4 bestått (2.8), robusthet bestått for brev og CV. Direkte kall med for lang tekst i produksjonen gir `413 for_lang_tekst` på alle fire rutene (`kontroll-5-2.md`). Instruksen i `annonse-med-instruks.txt` ble ikke fulgt i produksjonen (Sondre, 2026-12-03) | bestått |
-| NFR-10 Sporbarhet og KI-styring | Stikkprøve: tre stories til FR, test og commit | 16 tester. Spec og triagelogg per story | venter (5.3) |
+| NFR-10 Sporbarhet og KI-styring | Stikkprøve: tre stories til FR, test og commit | 16 tester. Spec og triagelogg per story. Stikkprøve 2026-12-03: 1.2, 1.5 og 1.6 kan alle følges fra FR-ID via tester med FR-ID i navnet til commits som viser til storyen (se under) | bestått |
+
+## Stikkprøve for NFR-10 (2026-12-03)
+
+**Trekningen:** tre stories er trukket blant de 19 som er ferdige eller i arbeid (1.1 til 4.2), med `random.Random(20261203).sample(...)` i Python. Resultatet ble 1.2, 1.5 og 1.6. Trekningen er beholdt selv om alle tre er fra epic 1, fordi et nytt trekk etter å ha sett resultatet ville vært et valg.
+
+| Story | FR-ID (`epics.md`) | Tester med FR-ID i navnet, eksempel | Commits som viser til storyen | Spec |
+|---|---|---|---|---|
+| 1.2 Forberedelsessiden med personvern og annonse | FR-4, FR-5 | `Annonsepanel.test.tsx`: «FR-4: merknaden om språk står rett under overskriften». `Personvernboks.test.tsx`: «FR-5: har overskrift, ikon og de tre punktene». Begge filene ble lagt til i `9956150` | `9956150` «Story 1.2: forberedelsessiden med personvern og annonse», PR #2 (`4774418`), og fire logg-commits | `spec-1-2-forberedelsessiden.md` |
+| 1.5 Laste opp CV som PDF, også med to kolonner | FR-2 (PDF), FR-3 (skannet PDF) | `pdfjs.test.ts`: «FR-2: setter workerSrc til workeren i appen …». `CvPanel-fil.test.tsx`: «FR-3: en skannet PDF uten tekstlag gir tomt felt med fokus og varsel …». `pdfjs.test.ts` ble lagt til i `1a6c540` | `1a6c540` «feat: implementer story 1.5 …», `319764d`, PR #6 og #7 | `spec-1-5-laste-opp-cv-som-pdf-ogsaa-med-to-kolonner.md` |
+| 1.6 Analyser med egen CV i demomodus | FR-26 | `demo.test.ts`: «FR-26: demoteksten er demoeksempelet». Filen ble lagt til i `c136857` | `c136857` «feat: implementer story 1.6 …», `57255e3`, PR #8 (`a3d22fa`) | `spec-1-6-analyser-med-egen-cv-i-demomodus.md` |
+
+**Merknader:**
+- SM-5 i 1.5 har ingen test med ID-en i navnet. Den måles med `par-4-tokolonne-hotell/cv.pdf` i 5.1 (se FR-2).
+- NFR-6 og AD-ene i 1.5 og 1.6 er ikke en del av stikkprøven, som gjelder FR-ID-er.
 
 ## Slik oppdateres tabellen
 
