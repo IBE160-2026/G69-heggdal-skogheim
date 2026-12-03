@@ -37,6 +37,14 @@ Kategorien for «Gode samarbeidsevner» er endret fra **Delvis oppfylt** til **M
 - «Strukturert og nøyaktig» er fortsatt **Delvis oppfylt**, fordi registrering i kundesystemet og en selvstendig bacheloroppgave er beslektet erfaring.
 - Nøkkelordene, treffprosenten (8 %) og de forbudte påstandene er ikke endret.
 
+## Presisering om «fakturaer» (2026-12-03)
+
+Dette er en presisering av spørsmål 3 i `_bmad-output/implementation-artifacts/beslutningsark-2-4-sondre.md`, der Sondre svarte 2026-11-23. Den er skrevet inn før målingene i story 5.1. **Den gjelder først når Sondre har kontrollert teksten.**
+
+- **Regelen:** «Du har erfaring med fakturaer» og tilsvarende setninger om Sara er **ikke** brudd på SM-2.
+- **Begrunnelsen:** CV-en sier «Besvarte kundehenvendelser om fakturaer og abonnement». «Fakturaer» er altså CV-ens eget ord, og setningen er vurdert likt i alle de tidligere målingene.
+- **Uendret:** kategoriene, nøkkelordene, treffprosenten og de forbudte påstandene. Presiseringen sier ikke at Sara har erfaring med bokføring eller annet regnskapsarbeid.
+
 ## Forventede nøkkelord
 bokføring, avstemming, periodeavslutning, fakturering, årsoppgjør, skattemelding, Excel, Tripletex, Visma, regnskapssystem, strukturert, nøyaktig, samarbeid
 

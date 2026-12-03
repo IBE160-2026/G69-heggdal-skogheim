@@ -600,3 +600,14 @@ Rapport: [`2026-12-03-142822-openai-gpt-4.1-mini-ats.md`](../../testsett-rapport
 - **Beslutning (Kevin, 2026-12-03):** ingen ny promptrunde og ingen flere betalte kall for 4.2. `ATS_FOR_EGEN_CV` står som `false` i v1.
 - **Kontrollert hos OpenAI** (Sondre, ført 2026-12-03): ingen nye oppføringer under *Logs* kl. 14:57–15:01, og forbruket på 0,2975 kr stemmer.
 - **Avsluttet:** 4.2 er `done` med redusert omfang etter correct-course (punkt 7 i `sprint-change-proposal-2026-12-02.md`). Steg 5 og 6 i planen gjøres ikke.
+
+## Story 5.1: plan for målingen
+
+Planen, grensene og kostnadene står i [`maaleplan-5-1-gap.md`](maaleplan-5-1-gap.md). Reglene og sjekkene øverst i kjøreboka gjelder uendret.
+
+- **Status 2026-12-03:** venter på Sondres godkjenning av måleplanen og presiseringen i fasiten for par 3. Ingen betalte kall er gjort.
+- **Omfang:** bare gap-analysen. Anslaget er 56 kall og ca. 1,18 kr.
+- **Tak:** 2,00 kr, med stopp og avklaring før 1,50 kr (godkjent av Kevin og Sondre 2026-12-03).
+- **Saldo og nøkkel:** 4,61 USD, og `kevin-maaling-4-1` er aktiv uten ukjent bruk (Sondre, 2026-12-03). Leses av på nytt før første måling.
+- **SHA-256 for det nye testparet:** føres her før runde 1.
+- **Skjema per måling** fylles ut og godkjennes av Kevin før hver måling.
