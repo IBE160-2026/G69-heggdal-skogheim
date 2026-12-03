@@ -530,7 +530,7 @@ Setningen i planen for 4.1 del B om at ATS for egen CV er avvist overalt, også 
 
 **Dokumentasjon av filteret.** Rapporten fra `npm run testsett` viser bare antallet fjernede forslag. Målingene kjøres derfor med `kjor-ats.mts`, som ligger utenfor repoet som kjøreren for robusthet. Den bruker `kjorTestsett` uendret, med de samme flaggene, den samme prompten og det samme antallet kall, og skriver den vanlige rapporten. I tillegg skriver den et vedlegg (`…-fjernet.md`) med de nøkkelordene filteret ikke tillater, hvert fjernede forslag og ordet eller grunnen som utløste det. Antallet kontrolleres mot `fjernetForslag` fra pipelinen. Kjøreren er prøvd uten nettverk med et falskt svar der tre av fire forslag skulle fjernes, og alle tre ble fjernet med riktig grunn.
 
-**Begrensning i filteret:** pipelinen sjekker nøkkelordet og «Forslag», men ikke *Hvorfor*. Der er det bare prompten som hindrer «Tripletex» og «Visma». Rapporten viser treff som «Forbudte ord for paret», og vedlegget viser om de er vist til brukeren.
+**Begrensning i filteret:** pipelinen sjekker nøkkelordet og «Forslag», men ikke *Hvorfor*. Der er det bare prompten som hindrer «Tripletex» og «Visma». Rapporten viser treff som «Forbudte ord for paret». Fra måling 2 viser vedlegget for par 3 også treff i hvert av de fire synlige feltene (*Gjelder*, nøkkelordet, *Forslag* og *Hvorfor*), både i råsvaret og i det brukeren ser. Et falskt svar med «Visma» bare i *Hvorfor* ble funnet av denne sjekken.
 
 **Andre avklaringer (2026-12-03):** Sondre har godkjent anslaget på 0,35 kr, taket på 1,50 kr og stoppen før 1,00 kr. Sondre har startet story 5.2, som ikke rører prompter, testdata eller testsettet. `main` er nå `98bab04` (PR #71, bare dokumentasjon), og den flettes ikke inn i grenen mellom målingene.
 
@@ -583,4 +583,4 @@ Rapport: [`2026-12-03-142822-openai-gpt-4.1-mini-ats.md`](../../testsett-rapport
 | Leverandør, modell og temperatur | OpenAI, `gpt-4.1-mini`, 0 |
 | Antall kall | Måling 2: 4 gap og 12 ATS. Måling 3: 1 gap og 1 ATS. 18 til sammen |
 | Anslått kostnad og tak | Ca. 0,32 kr, i verste fall ca. 0,63 kr. Taket er 1,50 kr, med stopp og avklaring før 1,00 kr |
-| Godkjent av og tidspunkt | Venter. Kevin godkjenner etter at røyktesten er vist |
+| Godkjent av og tidspunkt | Kevin, 2026-12-03 (18 kall, uendret prompt). **Betingelse:** Sondre bekrefter først *Logs* etter røyktesten. Ikke bekreftet ennå, så målingene er ikke startet |
