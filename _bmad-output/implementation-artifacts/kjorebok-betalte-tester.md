@@ -569,7 +569,7 @@ Rapport: [`2026-12-03-142822-openai-gpt-4.1-mini-ats.md`](../../testsett-rapport
 
 - **Indikatorene** ga ingen treff, heller ikke på forslag 2. Den manuelle vurderingen avgjør, som i 4.1.
 - **Betydning for kriteriet:** røyktesten teller ikke med. Med samme prompt og temperatur 0 er det likevel sannsynlig at «nøyaktig» kommer igjen i par 1 i den fulle målingen, og da er punkt 1 i kriteriet ikke oppfylt.
-- **Gjenstår:** Sondre sjekker *Logs* hos OpenAI for kl. 14:28 (regel 4). Måling 2 og 3 venter på Kevins godkjenning.
+- **Kontrollert hos OpenAI** (Sondre, ført 2026-12-03): ingen nye oppføringer under *Logs* rundt kl. 14:28, og forbruket på `kevin-maaling-4-1` stemmer med 0,0354 kr.
 
 ### Måling 2 og 3 (4.2 del B): full måling og robusthet
 
@@ -583,4 +583,4 @@ Rapport: [`2026-12-03-142822-openai-gpt-4.1-mini-ats.md`](../../testsett-rapport
 | Leverandør, modell og temperatur | OpenAI, `gpt-4.1-mini`, 0 |
 | Antall kall | Måling 2: 4 gap og 12 ATS. Måling 3: 1 gap og 1 ATS. 18 til sammen |
 | Anslått kostnad og tak | Ca. 0,32 kr, i verste fall ca. 0,63 kr. Taket er 1,50 kr, med stopp og avklaring før 1,00 kr |
-| Godkjent av og tidspunkt | Kevin, 2026-12-03 (18 kall, uendret prompt). **Betingelse:** Sondre bekrefter først *Logs* etter røyktesten. Ikke bekreftet ennå, så målingene er ikke startet |
+| Godkjent av og tidspunkt | Kevin, 2026-12-03 (18 kall, uendret prompt). **Betingelsen er oppfylt:** Sondre har bekreftet *Logs* og forbruket etter røyktesten, og er enig i å kjøre resten med uendret prompt (ført 2026-12-03) |
