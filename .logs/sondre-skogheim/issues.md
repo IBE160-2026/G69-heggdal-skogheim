@@ -14,11 +14,12 @@
 - [ ] 2026-12-04 [kontroll-maalinger-5-1](954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md) — Refleksjonsrapporten: testpar 5 (ikke brukt i promptarbeidet) ga SM-2 og SM-3 3/3; begge promptrundene forkastet etter låste grenser
 - [ ] 2026-12-04 [kontroll-maalinger-5-1](954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md) — Sjekk sensurfristen; er den etter 2027-01-14, legg inn en linje i README-en i 5.3 om at gpt-4.1-mini stenges
 - [ ] 2026-12-04 [kontroll-maalinger-5-1](954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md) — Finn en medstudent til testen i 5.3
-- [ ] 2026-12-04 [retro-epic-3-4](953-2026-12-04-21-30-40-retro-epic-3-4.md) — Sperre på serveren for søknadsbrevet med egen CV (kjorBrev avviser når BREV_FOR_EGEN_CV er false, som cv og ats), med tester
 - [ ] 2026-12-04 [retro-epic-3-4](953-2026-12-04-21-30-40-retro-epic-3-4.md) — Story 5.4 (Kevin): flagget av og serversperre fra start; lås kriterium, antall runder og stopp i kjøreboka før første betalte kall
+- [ ] 2026-12-04 [retro-f1-brevsperre](952-2026-12-04-21-50-38-retro-f1-brevsperre.md) — Kevin: kjøreboka bør si at --del brev overstyrer sperren for egen CV, før story 5.4
 
 ## Løst
 
+- [x] 2026-12-04 [retro-epic-3-4](953-2026-12-04-21-30-40-retro-epic-3-4.md) — Sperre på serveren for søknadsbrevet med egen CV (kjorBrev avviser når BREV_FOR_EGEN_CV er false, som cv og ats), med tester (løst 2026-12-04: implementert i [retro-f1-brevsperre](952-2026-12-04-21-50-38-retro-f1-brevsperre.md), PR venter på fletting)
 - [x] 2026-12-03 [story-5-2-del-a](958-2026-12-03-14-28-03-story-5-2-del-a.md) — 5.2: sjekk om Vercel viser IP-adressen (Request Log nederst, CDN Requests, Firewall); hvis ja, nevn det i personvernteksten. Resten av del B er bestått (løst 2026-12-03: ingen IP i detaljpanelet eller Firewall-delen, 5.2 done)
 - [x] 2026-11-19 [story-2-6-redigere-kopiere](980-2026-11-19-16-14-16-story-2-6-redigere-kopiere.md) — Story 5.2: sjekk med NVDA/VoiceOver om vellykket kopiering leses opp to ganger (toast «Kopiert» og live-regionen «Kopiert.») (løst 2026-12-03: leses opp én gang, 5.2 del B)
 - [x] 2026-11-19 [personvernboks-misbrukslogger](970-2026-11-24-12-32-42-personvernboks-misbrukslogger.md) — Kildesjekk at Mistral beholder API-trafikk i 30 dager for misbruk (deferred-work.md) (løst 2026-12-03: Mistral oppgir ingen periode; boksen sier nå «behandle teksten for å oppdage misbruk» uten periode for Mistral, se deferred-work.md)
