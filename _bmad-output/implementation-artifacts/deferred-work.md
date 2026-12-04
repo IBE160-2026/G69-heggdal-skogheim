@@ -181,3 +181,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-2-del-b-ats-forslag-med-spraakmodellen.md`
   summary: One ATS suggestion with an empty «Forslag» or «Hvorfor» makes `atsSvar` reject the whole answer as `ugyldig_svar`; drop empty suggestions (and report them like filtered ones) instead of failing the tab.
   evidence: 5 of 13 ATS calls in 4.2 part B gave `ugyldig_svar` (`vurdering-4-2-ats.md` §3). Confirmed cause only in the robustness call (suggestion 1 had empty text in both fields); unknown in par 3 run 1 and par 4 runs 1–3 because the raw answers were not kept (the runner now keeps them). No user impact in v1 (`ATS_FOR_EGEN_CV = false`; the demo uses stored answers). Fix before ATS is ever switched on again.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-5-1-testsettet-paa-den-endelige-versjonen.md`
+  summary: Replace `gpt-4.1-mini` before 2027-01-14 if the app is to run after the project; check that the new model supports temperature 0, the answer schema and `store: false`, and rerun the test set.
+  evidence: OpenAI shuts down `gpt-4.1-mini-2025-04-14` on 2027-01-14 and recommends `gpt-6-luna` (deprecations page read 2026-12-04). Kevin decided 2026-12-04 that the app does not need to work after that date, so this is future maintenance and not part of v1. See section 10 in `kjente-svakheter-2-4.md`.

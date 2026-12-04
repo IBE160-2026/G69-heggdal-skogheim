@@ -606,7 +606,7 @@ Rapport: [`2026-12-03-142822-openai-gpt-4.1-mini-ats.md`](../../testsett-rapport
 Planen, grensene og kostnadene står i [`maaleplan-5-1-gap.md`](maaleplan-5-1-gap.md). Reglene og sjekkene øverst i kjøreboka gjelder uendret.
 
 - **Status 2026-12-03:** måleplanen og presiseringen i fasiten for par 3 er godkjent av Kevin og Sondre. Promptendringen for runde 1 og måling 1 er godkjent av Kevin. Måling 1 er kjørt (1 kall, 0,0194 kr).
-- **Status 2026-12-04:** Sondre har godkjent runde 1 med en presisering av «og» og «eller», og Kevin har godkjent presiseringen. Den er lagt inn i `dfcb01f`. Måling 2 er kjørt (12 kall, 0,2334 kr). Den er en regresjon etter grense 2 og 6 i måleplanen, og anbefalingen er å forkaste endringen. Kevin og Sondre har ikke avgjort det.
+- **Status 2026-12-04:** Sondre har godkjent runde 1 med en presisering av «og» og «eller», og Kevin har godkjent presiseringen. Den er lagt inn i `dfcb01f`. Måling 2 er kjørt (12 kall, 0,2334 kr). Den er en regresjon etter grense 2 og 6 i måleplanen, og Kevin har godkjent at endringen forkastes. Dagens prompt er tilbake i `b136d31`. Runde 2 venter på at Sondre kontrollerer måling 2.
 - **Omfang:** bare gap-analysen. Anslaget er 56 kall og ca. 1,18 kr.
 - **Tak:** 2,00 kr, med stopp og avklaring før 1,50 kr (godkjent av Kevin og Sondre 2026-12-03).
 - **Saldo og nøkkel:** 4,61 USD, og `kevin-maaling-4-1` er aktiv uten ukjent bruk (Sondre, 2026-12-03). Leses av på nytt før første måling.
@@ -614,6 +614,8 @@ Planen, grensene og kostnadene står i [`maaleplan-5-1-gap.md`](maaleplan-5-1-ga
 - **Skjema per måling** fylles ut og godkjennes av Kevin før hver måling.
 
 ### Runde 1 (SM-3): promptendringen
+
+> **Forkastet 2026-12-04** etter måling 2, og ikke lenger i koden (`b136d31`). Teksten under beskriver endringen slik den ble målt.
 
 **Godkjent av Kevin 2026-12-03 og lagt inn i koden før måling 1 (`d22951d`). Presisert 2026-12-04 etter Sondres kontroll (`dfcb01f`).** Teksten under er den gjeldende. Ett nytt punkt i `GAP_INSTRUKS`, under «Vurder kravet slik det står i annonsen», rett etter punktet «Disse to reglene gjør ikke beslektet erfaring til dokumentasjon …». Ingen annen tekst endres:
 
@@ -765,10 +767,18 @@ Rapport: [`2026-12-04-151258-openai-gpt-4.1-mini-gap.md`](../../testsett-rapport
 
 **Anbefaling: forkast promptendringen fra runde 1.** Måleplanen sier at endringen forkastes ved regresjon, og grensene ble låst før målingen. Det gjelder både `d22951d` og presiseringen i `dfcb01f`, som er samme endring. Målingen kan ikke vise om regelen er årsaken til feilen i par 1, eller om den er tilfeldig. Å beholde endringen ville kreve at grensene endres etter at resultatet er kjent.
 
-**Hvis den forkastes:** `GAP_INSTRUKS` og testene settes tilbake til før `d22951d`, og runde 2 (SM-4) starter fra dagens prompt. Ingenting er satt tilbake ennå.
+**Hvis den forkastes:** `GAP_INSTRUKS` og testene settes tilbake til før `d22951d`, og runde 2 (SM-4) starter fra dagens prompt.
 
-**Venter på:** Kevins og Sondres beslutning, og at Sondre kontrollerer *Logs* kl. 15:12–15:15 og forbruket på `kevin-maaling-4-1` (0,2334 kr).
+**Beslutning (Kevin, 2026-12-04): promptendringen er forkastet,** i tråd med de avtalte grensene.
+- **Satt tilbake i `b136d31`:** `gap.ts` og `gap.test.ts` er identiske med versjonen før `d22951d`. `gap.ts` er også lik den i `7130bfc`, den siste commiten blant de 42 tidligere kjøringene. Tallene i avsnitt 2 i måleplanen gjelder derfor fortsatt.
+- **Beholdt:** rapportene, råsvarene og vurderingen fra måling 1 og 2, og den nye kommentaren til `TEMPERATUR`, som ikke er en del av prompten.
+- **Gratis kontroller:** 1545 tester (samme antall som før runde 1), typecheck, lint og build er grønne. Tørrkjøringen ga 12 kjøringer og 0 feil.
+- **Runde 2 starter ikke** før Sondre har kontrollert måling 2 og Kevin har godkjent ordlyden og målingen.
+
+**Venter på:** at Sondre kontrollerer grensetilfellene for SM-2, *Logs* kl. 15:12–15:15 og forbruket på `kevin-maaling-4-1` (0,2334 kr).
 
 ### Funn: modellen stenges 2027-01-14
 
-Funnet i priskontrollen 2026-12-04. OpenAI har merket `gpt-4.1-mini-2025-04-14` som utfaset, varslet 2026-10-14. Den **stenges 2027-01-14**, og anbefalt erstatning er `gpt-6-luna` ([OpenAI, Deprecations](https://developers.openai.com/api/docs/deprecations)). Modellen brukes også i produksjonen, så ekte analyser slutter å virke da hvis den ikke byttes. Målingene i 5.1 påvirkes ikke før den datoen, men resultatene gjelder bare denne modellen. Kevin og Sondre avgjør om appen må virke etter 2027-01-14.
+Funnet i priskontrollen 2026-12-04. OpenAI har merket `gpt-4.1-mini-2025-04-14` som utfaset, varslet 2026-10-14. Den **stenges 2027-01-14**, og anbefalt erstatning er `gpt-6-luna` ([OpenAI, Deprecations](https://developers.openai.com/api/docs/deprecations)). Modellen brukes også i produksjonen, så ekte analyser slutter å virke da hvis den ikke byttes. Målingene i 5.1 påvirkes ikke før den datoen, men resultatene gjelder bare denne modellen. 
+
+**Beslutning (Kevin, 2026-12-04):** appen trenger ikke å virke etter 2027-01-14, så `gpt-4.1-mini` beholdes gjennom resten av prosjektet. Avviklingen er ført som en kjent begrensning (avsnitt 10 i [`kjente-svakheter-2-4.md`](kjente-svakheter-2-4.md)) og som et mulig vedlikehold i `deferred-work.md`.

@@ -114,3 +114,10 @@ Status per funn står i Review Findings i `spec-2-4-velge-leverandor-ved-maaling
 - **Behandlingen skjer i USA** (tredjeland). Grunnlaget er punkt 4.1 i DPA-en: SCC eller art. 45 med DPF. Hvilket av dem som brukes, er ikke kontrollert. Det skal med i refleksjonsrapporten (PRD §6).
 - **Loggene for misbruk** hos OpenAI lagres i opptil 30 dager, og personvernboksen nevner dem ikke (spørsmål 9 i beslutningsarket).
 - **56 forespørsler** ble lagret hos OpenAI før `store: false` (spørsmål 8 i beslutningsarket).
+
+## 10. Modellen avvikles 2027-01-14 (ført 2026-12-04)
+
+- **Begrensningen:** OpenAI stenger `gpt-4.1-mini-2025-04-14` 2027-01-14. Det ble varslet 2026-10-14, og anbefalt erstatning er `gpt-6-luna` ([OpenAI, Deprecations](https://developers.openai.com/api/docs/deprecations), lest 2026-12-04).
+- **Følgen:** gap-analyse av egen CV slutter å virke fra den datoen hvis modellen ikke byttes. *Prøv med eksempel* bruker lagrede svar og kaller ikke modellen.
+- **Beslutning (Kevin, 2026-12-04):** appen trenger ikke å virke etter datoen, og modellen beholdes gjennom resten av prosjektet.
+- **Ved eventuell videre drift:** velg en ny modell, kontroller at den støtter oppsettet (temperatur 0, svarskjemaet og `store: false`), kontroller pris og vilkår, og kjør testsettet på nytt. Måleresultatene i prosjektet gjelder bare `gpt-4.1-mini`.
