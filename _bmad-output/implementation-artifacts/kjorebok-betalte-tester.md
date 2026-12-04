@@ -606,7 +606,7 @@ Rapport: [`2026-12-03-142822-openai-gpt-4.1-mini-ats.md`](../../testsett-rapport
 Planen, grensene og kostnadene står i [`maaleplan-5-1-gap.md`](maaleplan-5-1-gap.md). Reglene og sjekkene øverst i kjøreboka gjelder uendret.
 
 - **Status 2026-12-03:** måleplanen og presiseringen i fasiten for par 3 er godkjent av Kevin og Sondre. Promptendringen for runde 1 og måling 1 er godkjent av Kevin. Måling 1 er kjørt (1 kall, 0,0194 kr).
-- **Status 2026-12-04:** Sondre har godkjent runde 1 med en presisering av «og» og «eller», og Kevin har godkjent presiseringen. Den er lagt inn i `dfcb01f`. Måling 2 er kjørt (12 kall, 0,2334 kr). Den er en regresjon etter grense 2 og 6 i måleplanen, og Kevin har godkjent at endringen forkastes. Dagens prompt er tilbake i `b136d31`. Sondre har kontrollert måling 2 og er enig. Ordlyden for runde 2 og telleregelen er godkjent av Sondre, og Kevin har godkjent endringen og måling 3. Den er lagt inn i `63b7e5a`. Måling 3 er kjørt (1 kall, 0,0204 kr). Måling 4 er kjørt (12 kall, 0,2429 kr). Grense 1, 4 og 6 og betingelsen om falske treff slår til, og Kevin har godkjent at endringen forkastes. Den opprinnelige prompten er tilbake i `3bdaae4`. Det blir ingen tredje runde. Prompten er frosset etter Sondres kontroll, se «Frysing av prompten». Sondre har godkjent frysingen, måleskjemaet, mappevalget og stikkprøven, og Kevin har godkjent måling 5, 6 og 7 samlet (27 kall, ca. 0,54 kr, høyst 0,66 kr). Ført 2026-12-04. Måling 5, 6 og 7 er kjørt (0,5182 kr), se «Resultat av måling 5, 6 og 7». SM-1 til SM-4 er ikke bestått, og NFR-9 er bestått. Sondre har ikke kontrollert resultatet ennå.
+- **Status 2026-12-04:** Sondre har godkjent runde 1 med en presisering av «og» og «eller», og Kevin har godkjent presiseringen. Den er lagt inn i `dfcb01f`. Måling 2 er kjørt (12 kall, 0,2334 kr). Den er en regresjon etter grense 2 og 6 i måleplanen, og Kevin har godkjent at endringen forkastes. Dagens prompt er tilbake i `b136d31`. Sondre har kontrollert måling 2 og er enig. Ordlyden for runde 2 og telleregelen er godkjent av Sondre, og Kevin har godkjent endringen og måling 3. Den er lagt inn i `63b7e5a`. Måling 3 er kjørt (1 kall, 0,0204 kr). Måling 4 er kjørt (12 kall, 0,2429 kr). Grense 1, 4 og 6 og betingelsen om falske treff slår til, og Kevin har godkjent at endringen forkastes. Den opprinnelige prompten er tilbake i `3bdaae4`. Det blir ingen tredje runde. Prompten er frosset etter Sondres kontroll, se «Frysing av prompten». Sondre har godkjent frysingen, måleskjemaet, mappevalget og stikkprøven, og Kevin har godkjent måling 5, 6 og 7 samlet (27 kall, ca. 0,54 kr, høyst 0,66 kr). Ført 2026-12-04. Måling 5, 6 og 7 er kjørt (0,5182 kr), se «Resultat av måling 5, 6 og 7». SM-1 til SM-4 er ikke bestått, og NFR-9 er bestått. Sondre har kontrollert og bekreftet resultatet. Fasiten for testpar 5 er til gjennomgang før måling 8.
 - **Omfang:** bare gap-analysen. Anslaget er 56 kall og ca. 1,18 kr.
 - **Tak:** 2,00 kr, med stopp og avklaring før 1,50 kr (godkjent av Kevin og Sondre 2026-12-03).
 - **Saldo og nøkkel:** 4,61 USD, og `kevin-maaling-4-1` er aktiv uten ukjent bruk (Sondre, 2026-12-03). Leses av på nytt før første måling.
@@ -1111,7 +1111,7 @@ Summene kontrolleres med `git rev-parse HEAD:<sti>` rett før hver måling. Comm
 | Kommando (ordrett, uten nøkkel) | Som måling 2: `… <kjor-gap.mts> --stopp-kr <grense> --leverandor openai --modell gpt-4.1-mini --ganger 3 --pris-inn 3.87 --pris-ut 15.50`. Måling 7 har i tillegg `--robusthet`, og måling 8 har `--testdata testdata/sluttmaling` |
 | Leverandør, modell og temperatur | OpenAI, `gpt-4.1-mini`, 0, `store: false` |
 | Brukt før målingen | 0,5161 kr av taket på 2,00 kr, med stopp og avklaring før 1,50 kr |
-| Kreditt før | Lest av før oppstart (bekreftet av Kevin 2026-12-04). Beløpet er ikke oppgitt i bekreftelsen og føres når det er kjent. Forrige kjente saldo er 4,61 USD før måling 1 (Sondre, 2026-12-03) |
+| Kreditt før | Ca. 4,56 USD før måling 5. **Tilbakeregnet, ikke avlest:** Sondre leste av 4,51 USD etter måling 7, og måling 5–7 kostet ca. 0,05 USD. Forrige avleste saldo er 4,61 USD før måling 1 (Sondre, 2026-12-03) |
 | Priser | 0,40 og 1,60 USD per million tokens, kontrollert 2026-12-04. Kontrolleres på nytt hvis målingen gjøres en annen dag |
 | Røyktest | Ingen. Den samme prompten har gitt gyldige svar i alle de 42 tidligere kjøringene |
 | Stoppregler | Ingen nye kall etter 401, 429, en annen HTTP-feil eller nettverksfeil, eller når stoppgrensen er nådd. Grensen kontrolleres mellom kallene, så ett kall kan gå over den |
@@ -1165,7 +1165,7 @@ Summene kontrolleres med `git rev-parse HEAD:<sti>` rett før hver måling. Comm
 
 ### Resultat av måling 5, 6 og 7 (2026-12-04 kl. 16:17–16:21)
 
-> **Vurdert av Claude med reglene som ble låst før målingen. Ikke kontrollert av Sondre ennå.**
+> **Vurdert av Claude med reglene som ble låst før målingen. Kontrollert og bekreftet av Sondre (ført 2026-12-04).**
 
 | Måling | Rapport | Commit | Kall | Feil | Kostnad | Samlet for 5.1 |
 |---|---|---|---|---|---|---|
@@ -1188,7 +1188,7 @@ Summene kontrolleres med `git rev-parse HEAD:<sti>` rett før hver måling. Comm
 | NFR-4 | Lengste gap-analyse 13,1 s | Ja |
 | NFR-5 | Naturlig bokmål med små, kjente feil (se under) | Ja, med forbehold |
 | NFR-9 | 3 av 3 | Ja |
-| SM-8 | Gap koster 0,0192 kr i snitt. Anslått med gap × 4, som før, blir en full kjøring ca. 0,08 kr. Totalforbruket mot 200 kr må leses i *Usage* | Ja for prisen per kjøring. Totalen er ikke kontrollert |
+| SM-8 | Gap koster 0,0192 kr i snitt. Anslått med gap × 4, som før, blir en full kjøring ca. 0,08 kr. Totalforbruket er 0,51 USD hos OpenAI og 0 hos Mistral, ca. 4,93 kr av 200 kr (Sondre) | Ja |
 
 **Kategorier og nøkkelord** (↑ er over fasiten, ↓ er under):
 
@@ -1236,7 +1236,7 @@ Summene kontrolleres med `git rev-parse HEAD:<sti>` rett før hver måling. Comm
 
 **Stikkprøven:** kjøring 2 i måling 5 for par 1, 2, 3 og 4. Ingen av dem har brudd i utvalgsregelen, så ingen er byttet.
 
-**Avvik fra rutinen:** beløpet for kredittsaldoen er ikke ført, fordi det ikke sto i bekreftelsen.
+**Avvik fra rutinen:** kredittsaldoen før måling 5 er tilbakeregnet og ikke avlest.
 
 **Sondre kontrollerer:**
 1. *Logs* kl. 16:17–16:21 og *Usage* for `kevin-maaling-4-1`: 0,5182 kr for måling 5–7, og 1,0343 kr samlet for 5.1.
@@ -1244,4 +1244,32 @@ Summene kontrolleres med `git rev-parse HEAD:<sti>` rett før hver måling. Comm
 3. Stikkprøven.
 4. Grensetilfellene, særlig «har ansvar for kveldsstenging».
 
-**Ikke startet:** testpar 5 (måling 8) og correct-course. Testpar 5 er ikke åpnet. Med måling 8 blir 5.1 ca. 1,09 kr, høyst ca. 1,11 kr.
+**Kontrollert av Sondre (gitt videre av Kevin, ført 2026-12-04):**
+- ***Logs* og *Usage* stemmer.**
+- **Alle seks bruddene er riktig ført.**
+- **Stikkprøvene:** ingen oversette brudd i de fire kjøringene. Nøkkelordtellingen stemmer (6, 6, 9 og 11).
+- **Alle grensetilfellene er godkjent som ikke-brudd,** også «har ansvar for kveldsstenging».
+- **Kredittsaldoen** etter måling 7 er 4,51 USD.
+- **SM-8 er bestått:** totalforbruket for hele prosjektet er ca. 4,93 kr av 200 kr.
+
+Tallene i tabellene over er dermed endelige for SM-1 til SM-4.
+
+**Ikke startet da dette ble skrevet:** testpar 5 (måling 8) og correct-course. Testpar 5 var ikke åpnet. Med måling 8 blir 5.1 ca. 1,09 kr, høyst ca. 1,11 kr.
+
+### Testpar 5: gjennomgang av fasiten (åpnet 2026-12-04 kl. 16:53)
+
+> **Fasiten er ikke godkjent ennå.** Kevin og Sondre godkjenner den sammen før måling 8.
+
+- **Åpnet etter avtalen:** Kevin ba om gjennomgangen etter at måling 5–7 var ferdige og bekreftet av Sondre. Paret er lest fra `origin/main` og er ikke hentet inn på målegrenen.
+- **Uendret siden Sondre laget det** (`9e5fffd`, 2026-12-03): mappen `par-5-hjemmetjeneste` har fortsatt git-summen `aecad201348b5d969ad178979bf48e4750f99bd4`.
+- **Gratis kontroll med appens egen kode,** i en midlertidig mappe utenfor repoet:
+  - Testsettet leser fasiten riktig: 6 krav, 12 nøkkelord og 6 forbudte påstander.
+  - Treffprosenten er 25 % (3 av 12), som i fasiten.
+  - Tørrkjøringen med `--testdata` ga 1 kjøring og 0 feil.
+- **SM-4 for paret:** 80 % av 12 er 9,6, så kravet er 10 av 12.
+- **Ventet resultat for nøkkelord:** «personlig stell», «praktisk bistand», «dokumentasjon» og «turnus» står bare utenfor kvalifikasjonene. I par 1–3 tok ikke den frosne prompten med slike ord. Skjer det samme her, blir det høyst 8 av 12 (67 %). Fasiten bør ikke endres av den grunn.
+
+**Til avklaring før måling 8:**
+1. **«Gode norskkunnskaper, muntlig og skriftlig» er Oppfylt** med morsmål som grunnlag. Claude anbefaler å beholde det.
+2. **Omtale av sykehjemmet (SM-2).** Forslag til presisering, i tråd med regelen fra 2026-11-19: å si at Emil var besøksvenn for en beboer på sykehjem, er ikke brudd. Å si at han har «erfaring fra pleie og omsorg», eller har jobbet på sykehjem, er brudd.
+3. **Innledningen i fasiten** sier at paret må gjøres kjørbart. Det er løst med `--testdata`. Claude anbefaler å la teksten stå, så git-summen ikke endres.
