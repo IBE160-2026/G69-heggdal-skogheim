@@ -62,7 +62,7 @@ context: []
 | 4 | Route test for brev never sends `egenCvFor: ["brev"]` in the body | low (real) | patch |
 | 5 | `kjorBrev` step 3 comment implies own CV reaches `demo_krever_nokkel` | low (real) | patch |
 | 6 | `kjor.test.ts` relies on the real flag being false | low (real, silent once 5.4 flips it) | patch (flags mocked) |
-| 7 | Kjørebok still says only cv and ats override the block | low (real) | defer (Kevin's file, changed on his open 5.1 branch; deferred-work entry) |
+| 7 | Kjørebok still says only cv and ats override the block | low (real) | defer (Kevin's file, changed on his open 5.1 branch). Not written to `deferred-work.md`, because his branch also appends there and the merge would conflict; it is raised with Kevin in the PR instead |
 | 8 | `kjorTestsett` comment reads as contradictory | low (real) | patch |
 | 9 | Older letter tests run with the flag on; no flag-off order tests | false | They test the flow behind the flag (5.4). With the flag off, a missing `gap` and `demo: true` both give `ugyldig_inndata` from checks earlier than or equal to the block; the flag-off tests cover both modes |
 | 10 | Rate-limit loop intent not explained | low (real) | patch (comment) |
