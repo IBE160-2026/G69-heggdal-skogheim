@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-03-2026 14:28
-last_updated: 12-04-2026 21:30
+last_updated: 12-04-2026 22:18
 project: G69-heggdal-skogheim
 project_key: NOKEY
 tracking_system: file-system
@@ -131,7 +131,7 @@ action_items:
     action: "Sperre på serveren for søknadsbrevet med egen CV (kjorBrev avviser når
       BREV_FOR_EGEN_CV er false, som cv og ats), med tester (F1)"
     owner: "Sondre"
-    status: open
+    status: done
     ref: "_bmad-output/implementation-artifacts/epic-3-4-retro-2026-12-04.md"
   - id: "epic-4-retro-item-9-refleksjonsrapporten-epic-3-og-4-tre-fun"
     epic: 4
