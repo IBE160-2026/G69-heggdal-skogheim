@@ -606,7 +606,7 @@ Rapport: [`2026-12-03-142822-openai-gpt-4.1-mini-ats.md`](../../testsett-rapport
 Planen, grensene og kostnadene står i [`maaleplan-5-1-gap.md`](maaleplan-5-1-gap.md). Reglene og sjekkene øverst i kjøreboka gjelder uendret.
 
 - **Status 2026-12-03:** måleplanen og presiseringen i fasiten for par 3 er godkjent av Kevin og Sondre. Promptendringen for runde 1 og måling 1 er godkjent av Kevin. Måling 1 er kjørt (1 kall, 0,0194 kr).
-- **Status 2026-12-04:** Sondre har godkjent runde 1 med en presisering av «og» og «eller», og Kevin har godkjent presiseringen. Den er lagt inn i `dfcb01f`. Måling 2 venter på Kevins godkjenning.
+- **Status 2026-12-04:** Sondre har godkjent runde 1 med en presisering av «og» og «eller», og Kevin har godkjent presiseringen. Den er lagt inn i `dfcb01f`. Måling 2 er godkjent av Kevin.
 - **Omfang:** bare gap-analysen. Anslaget er 56 kall og ca. 1,18 kr.
 - **Tak:** 2,00 kr, med stopp og avklaring før 1,50 kr (godkjent av Kevin og Sondre 2026-12-03).
 - **Saldo og nøkkel:** 4,61 USD, og `kevin-maaling-4-1` er aktiv uten ukjent bruk (Sondre, 2026-12-03). Leses av på nytt før første måling.
@@ -710,6 +710,6 @@ Rapport: [`2026-12-03-163444-openai-gpt-4.1-mini-gap.md`](../../testsett-rapport
 | Antall kall | 12 gap (par 1–4, 3 per par) |
 | Anslått kostnad og tak | Ca. 0,25 kr, høyt anslag 0,29 kr. Presiseringen gir noen få tokens ekstra per kall og endrer ikke anslaget. Brukt før målingen: 0,0194 kr. Samlet for 5.1 etter runde 1: ca. 0,27 kr, av taket på 2,00 kr med stopp og avklaring før 1,50 kr |
 | Kreditt før | 4,61 USD før måling 1 (Sondre, 2026-12-03). Ikke lest av på nytt |
-| Gjenstår rett før målingen | Prisene kontrolleres på nytt (sist lest 2026-12-03), og arbeidstreet må være rent |
+| Sjekket rett før målingen (2026-12-04) | Prisene er uendret: 0,40 USD inn og 1,60 USD ut per million tokens ([OpenAI](https://developers.openai.com/api/docs/pricing)). Nøkkelen er satt, og `.env.local` er ignorert av git. Testen for `store: false` består. CV-ene og annonsene er uendret. Tørrkjøringen ga 12 kjøringer og 0 feil. Kjøreren er den samme som i måling 1 |
 | Vurdering | Regresjonsgrensene og definisjonen av forbedring i avsnitt 6 i måleplanen |
-| Godkjent av og tidspunkt | **Venter på Kevin.** Promptendringen er godkjent av Sondre og Kevin (ført 2026-12-04) |
+| Godkjent av og tidspunkt | Kevin, 2026-12-04 (12 kall, uten ny røyktest, i tråd med Sondres anbefaling). Stopp etter måling 2 |
