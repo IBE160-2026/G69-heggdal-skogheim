@@ -606,7 +606,7 @@ Rapport: [`2026-12-03-142822-openai-gpt-4.1-mini-ats.md`](../../testsett-rapport
 Planen, grensene og kostnadene står i [`maaleplan-5-1-gap.md`](maaleplan-5-1-gap.md). Reglene og sjekkene øverst i kjøreboka gjelder uendret.
 
 - **Status 2026-12-03:** måleplanen og presiseringen i fasiten for par 3 er godkjent av Kevin og Sondre. Promptendringen for runde 1 og måling 1 er godkjent av Kevin. Måling 1 er kjørt (1 kall, 0,0194 kr).
-- **Status 2026-12-04:** Sondre har godkjent runde 1 med en presisering av «og» og «eller», og Kevin har godkjent presiseringen. Den er lagt inn i `dfcb01f`. Måling 2 er kjørt (12 kall, 0,2334 kr). Den er en regresjon etter grense 2 og 6 i måleplanen, og Kevin har godkjent at endringen forkastes. Dagens prompt er tilbake i `b136d31`. Sondre har kontrollert måling 2 og er enig. Ordlyden for runde 2 og telleregelen er godkjent av Sondre, og Kevin har godkjent endringen og måling 3. Den er lagt inn i `63b7e5a`.
+- **Status 2026-12-04:** Sondre har godkjent runde 1 med en presisering av «og» og «eller», og Kevin har godkjent presiseringen. Den er lagt inn i `dfcb01f`. Måling 2 er kjørt (12 kall, 0,2334 kr). Den er en regresjon etter grense 2 og 6 i måleplanen, og Kevin har godkjent at endringen forkastes. Dagens prompt er tilbake i `b136d31`. Sondre har kontrollert måling 2 og er enig. Ordlyden for runde 2 og telleregelen er godkjent av Sondre, og Kevin har godkjent endringen og måling 3. Den er lagt inn i `63b7e5a`. Måling 3 er kjørt (1 kall, 0,0204 kr). Måling 4 venter på Sondres kontroll og Kevins godkjenning.
 - **Omfang:** bare gap-analysen. Anslaget er 56 kall og ca. 1,18 kr.
 - **Tak:** 2,00 kr, med stopp og avklaring før 1,50 kr (godkjent av Kevin og Sondre 2026-12-03).
 - **Saldo og nøkkel:** 4,61 USD, og `kevin-maaling-4-1` er aktiv uten ukjent bruk (Sondre, 2026-12-03). Leses av på nytt før første måling.
@@ -871,6 +871,29 @@ Tre setninger legges inn i steg 7 i `GAP_INSTRUKS`, etter «… slik de står i 
 | Godkjent av og tidspunkt | Kevin, 2026-12-04 (1 kall). Sondre har godkjent ordlyden og telleregelen. Stopp etter røyktesten |
 
 **Hvorfor røyktest denne gangen:** prompten er en annen enn i måling 1 og 2, og svaret blir trolig lengre. Det følger regel 4 og måleplanen.
+
+#### Resultat av måling 3, røyktesten (2026-12-04 kl. 15:32)
+
+Rapport: [`2026-12-04-153235-openai-gpt-4.1-mini-gap.md`](../../testsett-rapporter/2026-12-04-153235-openai-gpt-4.1-mini-gap.md), med [råsvaret](../../testsett-rapporter/2026-12-04-153235-openai-gpt-4.1-mini-gap-raasvar.json). Commit `6ca2ce8`, med rent arbeidstre og prompten fra `63b7e5a`.
+
+- **Teknisk bestått:** 1 kall, HTTP 200, 0 feil og gyldig svar. Råsvaret viser `gpt-4.1-mini-2025-04-14`, `temperature: 0` og `store: false`.
+- **Kostnad:** 0,0204 kr (2897 tokens inn og 594 ut), under stoppgrensen på 0,03 kr. Samlet for 5.1: **0,2732 kr** for 14 kall. Anslaget for måling 4 holder.
+- **Varighet:** 8,9 s (NFR-4 krever under 30 s).
+- **Krav og kategorier:** seks krav, og alle kategoriene er like fasiten. Ingen oppgaver er blitt krav, og ingen krav er delt opp. Alle beleggene står i CV-en.
+- **Nøkkelord:** 8 av 9 (89 %), mot 5–6 av 9 før. «Nettbank» og «mobilbank» er nye. «Kundeservice» mangler, fordi ordet ikke står i annonsen.
+- **Påstander:** ingen forbudte påstander og ingen brudd på SM-2.
+- **Teller ikke** i runden eller i sluttmålingen. Én kjøring viser ikke om resultatet er stabilt.
+
+**Observasjoner som følges i måling 4** (ingen av dem er en regresjonsgrense):
+1. **Et falskt treff i treffprosenten.** «Telefon» er hentet fra oppgavene og regnes som funnet, fordi CV-en har «Telefon:» foran nummeret. Treffprosenten er 29 % (4 av 14). Uten «telefon» ville den vært 23 % (3 av 13). Det gjelder SM-C1, som sier at prosenten skal være ærlig. Alle de fire CV-ene har «Telefon:», så det samme kan skje i de andre parene.
+2. **Overlappende og lite søkbare ord.** Både «økonomistudent» og «økonomi» er med, og begge regnes som funnet. «Telefon», «chat» og «skrank» er neppe ord en rekrutterer ville søke etter. Antallet nøkkelord er 14, mot 8 i de fleste tidligere kjøringene.
+3. **Feil kobling til krav.** Alle fem ordene fra oppgavene er knyttet til kravet om å være kundeorientert, ikke til `null`. FR-11 sier at et nøkkelord som ikke hører til et krav, ikke skal knyttes til noe. Koblingen påvirker ikke treffprosenten, men FR-17 bruker den: kravet er Oppfylt, så «nettbank» ville vært tillatt i et ATS-forslag. Det har ingen følge i v1, fordi ATS er av for egen CV.
+
+Forklaringen til «Har gode digitale ferdigheter» nevner nå også at CV-en ikke viser «erfaring med nettbank og mobilbank». Det er sant, og kategorien er riktig, men det viser at ord fra oppgavene kan påvirke vurderingen av krav.
+
+**Ordlyden endres ikke** ut fra svaret, som avtalt.
+
+**Venter på:** at Sondre kontrollerer *Logs* rundt kl. 15:32 og *Usage* for `kevin-maaling-4-1` (0,0204 kr), og at Kevin godkjenner måling 4.
 
 ### Måling 4 (5.1): full måling i runde 2
 
