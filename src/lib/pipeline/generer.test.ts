@@ -18,7 +18,11 @@ import { generer, type Klienter, LISTETEGN_FORST, LLM_TIDSGRENSE_MS } from "./ge
 import { nullstill } from "./grense";
 
 // Flaggene for egen CV er av. Testene for sperren slår dem på ett om gangen.
-const flagg = vi.hoisted(() => ({ CV_FOR_EGEN_CV: false, ATS_FOR_EGEN_CV: false }));
+const flagg = vi.hoisted(() => ({
+  BREV_FOR_EGEN_CV: false,
+  CV_FOR_EGEN_CV: false,
+  ATS_FOR_EGEN_CV: false,
+}));
 vi.mock("@/lib/kontrakt/egenCvFlagg", () => flagg);
 
 const DEMO_ENV = {};
@@ -36,6 +40,7 @@ const nettverk = vi.fn<typeof fetch>(async () => {
 });
 
 beforeEach(() => {
+  flagg.BREV_FOR_EGEN_CV = false;
   flagg.CV_FOR_EGEN_CV = false;
   flagg.ATS_FOR_EGEN_CV = false;
   logg = vi.spyOn(console, "log").mockImplementation(() => {});
@@ -710,6 +715,12 @@ describe("listetegn først i belegg", () => {
 });
 
 describe("generer for brev", () => {
+  // Testene for brevet med egen CV gjelder flyten når flagget er på (story 5.4). Sperren med
+  // flagget av har egen describe under.
+  beforeEach(() => {
+    flagg.BREV_FOR_EGEN_CV = true;
+  });
+
   // Grunnlaget nettleseren bygger fra `generert` for gap (AD-5).
   async function grunnlag(): Promise<GapGrunnlag> {
     const gap = gapAnalyse.parse(
@@ -1403,6 +1414,83 @@ describe("generer for ats", () => {
     for (const tekst of ["kontanter", "Forslag", "Molde", "kundeorientert"]) {
       expect(logget).not.toContain(tekst);
     }
+  });
+});
+
+describe("sperren for egen CV for brevet (retro epic 3–4, F1)", () => {
+  const TOMT: GapGrunnlag = { krav: [], nokkelord: [] };
+  const BREV = { tekst: "[Ditt navn]\n\nBrevet.", byggerPaa: [] };
+
+  function egetBrev(env: Record<string, string>, valg: Parameters<typeof generer>[3] = {}) {
+    return generer("brev", { cvTekst: EGEN_CV, annonse: ANNONSE_2, gap: TOMT }, env, valg);
+  }
+
+  it("FR-14, AD-9: flagget av gir 400 ugyldig_inndata i begge modi uten kall og uten å bruke rate-limiten", async () => {
+    const env = { ...EKTE_ENV, GRENSE_PER_MINUTT: "1" };
+    const ekte = klientMed(BREV);
+    const k = klienter(ekte);
+
+    // To ganger i ekte modus (grensen er 1, så det andre kallet ville gitt 429 hvis det første
+    // hadde brukt plassen), og én gang i demomodus, der sperren kommer før demo_krever_nokkel.
+    for (const e of [env, env, { GRENSE_PER_MINUTT: "1" }]) {
+      expect(await egetBrev(e, { klienter: k })).toEqual({
+        status: 400,
+        json: { feil: { kode: "ugyldig_inndata" } },
+      });
+    }
+    expect(ekte.skrivSoknadsbrev).not.toHaveBeenCalled();
+    expect(k.mock.skrivSoknadsbrev).not.toHaveBeenCalled();
+    // Plassen i rate-limiten er urørt, så en ekte gap-analyse når adapteren.
+    const gap = await generer("gap", { cvTekst: EGEN_CV, annonse: ANNONSE_2 }, env, { klienter: k });
+    expect(gap.status).not.toBe(429);
+    expect(ekte.analyseGap).toHaveBeenCalledTimes(1);
+  });
+
+  it("FR-24: flagget av slipper fortsatt demoeksempelet gjennom til demobrevet", async () => {
+    const k = klienter();
+    const gap = gapAnalyse.parse(
+      (await generer("gap", { cvTekst: DEMO_CV, annonse: DEMO_ANNONSE }, DEMO_ENV)).json,
+    );
+    const svar = await generer(
+      "brev",
+      {
+        cvTekst: DEMO_CV,
+        annonse: DEMO_ANNONSE,
+        demo: true,
+        gap: {
+          krav: gap.krav.map(({ tekst, kategori, belegg }) => ({ tekst, kategori, belegg })),
+          nokkelord: gap.nokkelord.map(({ tekst, kravIndeks }) => ({ tekst, kravIndeks })),
+        },
+      },
+      DEMO_ENV,
+      { klienter: k },
+    );
+
+    expect(svar.status).toBe(200);
+    expect(soknadsbrev.parse(svar.json).tekst).toBe(brevJson.tekst);
+    expect(k.mock.skrivSoknadsbrev).toHaveBeenCalledTimes(1);
+  });
+
+  it("FR-14, AD-9: egenCvFor: [\"brev\"] slipper egen CV gjennom til den ekte adapteren med flagget av (testsettet)", async () => {
+    const ekte = klientMed(BREV);
+    const k = klienter(ekte);
+
+    const svar = await egetBrev(EKTE_ENV, { klienter: k, egenCvFor: ["brev"] });
+
+    expect(svar.status).toBe(200);
+    expect(ekte.skrivSoknadsbrev).toHaveBeenCalledTimes(1);
+    expect(k.mock.skrivSoknadsbrev).not.toHaveBeenCalled();
+  });
+
+  it("FR-14: egenCvFor for cv og ats slipper ikke brevet gjennom", async () => {
+    const ekte = klientMed(BREV);
+    const k = klienter(ekte);
+
+    expect(await egetBrev(EKTE_ENV, { klienter: k, egenCvFor: ["cv", "ats"] })).toEqual({
+      status: 400,
+      json: { feil: { kode: "ugyldig_inndata" } },
+    });
+    expect(ekte.skrivSoknadsbrev).not.toHaveBeenCalled();
   });
 });
 

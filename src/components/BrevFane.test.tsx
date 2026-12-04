@@ -19,7 +19,8 @@ import {
 import { ANALYSER_ID } from "./CvPanel";
 import { Kunngjoring } from "./Kunngjoring";
 
-// Brevet for egen CV er skrudd av i `brevFlagg.ts` til målingen i story 3.2 er bestått.
+// Brevet for egen CV er skrudd av i `lib/kontrakt/egenCvFlagg.ts` (via `brevFlagg.ts`) til
+// story 5.4 er bestått.
 // Testene her slår det på, så flyten for egen CV er testet når det skrus på igjen.
 // CV-forbedringer for egen CV er av (del B av story 4.1), så bare brevfanen kommer i tillegg.
 const flagg = vi.hoisted(() => ({

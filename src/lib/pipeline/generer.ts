@@ -9,7 +9,7 @@ import { finnNokkelord, ord, treffprosent } from "@/lib/kjerne/treffprosent";
 import { type AtsForslagListe, atsSvar } from "@/lib/kontrakt/ats";
 import { brevSvar, type Soknadsbrev } from "@/lib/kontrakt/brev";
 import { type CvForbedringer, cvSvar } from "@/lib/kontrakt/cv";
-import { ATS_FOR_EGEN_CV, CV_FOR_EGEN_CV } from "@/lib/kontrakt/egenCvFlagg";
+import { ATS_FOR_EGEN_CV, BREV_FOR_EGEN_CV, CV_FOR_EGEN_CV } from "@/lib/kontrakt/egenCvFlagg";
 import { FEIL_STATUS, type Feilkode, type FeilSvar } from "@/lib/kontrakt/feil";
 import {
   type GapAnalyse,
@@ -31,19 +31,22 @@ import { lagStatus } from "./status";
 
 export type Klienter = { mock: LlmKlient; ekte: LlmKlient };
 
-// Forslagsdelene som har en sperre for egen CV (FR-16, FR-17).
+// Forslagsdelene (FR-16, FR-17).
 export type ForslagDel = "cv" | "ats";
+
+// Delene som har en sperre for egen CV (FR-14, FR-16, FR-17).
+export type EgenCvDel = "brev" | ForslagDel;
 
 export type GenererValg = {
   // `request.signal`. Kombineres med tidsgrensen for språkmodellen (AD-8).
   signal?: AbortSignal;
   // Tester injiserer klienter, så ingen nettverkskall skjer.
   klienter?: Klienter;
-  // Overstyrer sperren for egen CV for de oppgitte forslagsdelene, også når flagget er av.
-  // Bare det lokale testsettet sender den (`--del cv` sender ["cv"], og `--del ats` sender
-  // ["ats"]), for å måle før flagget slås på. API-ruten sender den aldri, og en test i
-  // `route.test.ts` låser det.
-  egenCvFor?: readonly ForslagDel[];
+  // Overstyrer sperren for egen CV for de oppgitte delene, også når flagget er av. Bare det
+  // lokale testsettet sender den (`--del brev` sender ["brev"], `--del cv` sender ["cv"], og
+  // `--del ats` sender ["ats"]), for å måle før flagget slås på. API-ruten sender den aldri,
+  // og en test i `route.test.ts` låser det.
+  egenCvFor?: readonly EgenCvDel[];
 };
 
 export type GenererSvar = {
@@ -135,7 +138,7 @@ type Kontekst = {
   klienter: Klienter;
   signal: AbortSignal | undefined;
   tokens: Tokens;
-  egenCvFor: readonly ForslagDel[];
+  egenCvFor: readonly EgenCvDel[];
 };
 
 // FR-12: like nøkkelord (små og store bokstaver, bindestrek og tegnsetting) telles
@@ -343,8 +346,13 @@ async function kjorBrev(
   const { kanonisk, annonse, gap } = inndata;
   if (!gap) throw new GenereringsFeil("ugyldig_inndata");
 
-  // 3. Demoeksempelet går til mock-adapteren. Egen CV går til den ekte adapteren i ekte
-  // modus og gir `demo_krever_nokkel` i demomodus (story 3.2). D. Rate-limit.
+  // 3. Sperren for egen CV (FR-14, retro epic 3–4 F1), før rate-limit: med flagget av og
+  // uten overstyring avvises egen CV med `ugyldig_inndata` i begge modi. Demoeksempelet går
+  // til mock-adapteren. Slipper egen CV gjennom, går den til den ekte adapteren i ekte modus
+  // og gir `demo_krever_nokkel` i demomodus (story 3.2). D. Rate-limit.
+  if (!slippesForbiSperren("brev", kanonisk, annonse, kontekst)) {
+    throw new GenereringsFeil("ugyldig_inndata");
+  }
   const klient = velgKlient(inndata, modus, kontekst);
 
   // `kontrollerKrav` på grunnlaget før adapteren (NFR-9).
@@ -374,15 +382,24 @@ async function kjorBrev(
   };
 }
 
-// Flagget for egen CV per forslagsdel. Leses ved hvert kall, ikke når modulen lastes.
-function egenCvPaa(del: ForslagDel): boolean {
+// Flagget for egen CV per del. Leses ved hvert kall, ikke når modulen lastes.
+function egenCvPaa(del: EgenCvDel): boolean {
+  if (del === "brev") return BREV_FOR_EGEN_CV;
   return del === "cv" ? CV_FOR_EGEN_CV : ATS_FOR_EGEN_CV;
 }
 
-// Delene testsettet kan overstyre sperren for (`egenCvFor`): `cv` (del B av story 4.1) og
-// `ats` (del B av story 4.2). API-ruten sender aldri `egenCvFor`, så i produksjonen styres
-// sperren bare av flaggene.
-const OVERSTYRBARE: readonly ForslagDel[] = ["cv", "ats"];
+// Sperren for egen CV per del: demoeksempelet slipper alltid gjennom, ellers flagget for
+// delen eller overstyringen `egenCvFor`. Bare testsettet sender overstyringen (`--del brev`,
+// `--del cv` og `--del ats`). API-ruten sender den aldri, så i produksjonen styres sperren
+// bare av flaggene.
+function slippesForbiSperren(
+  del: EgenCvDel,
+  kanonisk: string,
+  annonse: string,
+  kontekst: Kontekst,
+): boolean {
+  return erDemoeksempel(kanonisk, annonse) || egenCvPaa(del) || kontekst.egenCvFor.includes(del);
+}
 
 const METODE = {
   cv: "foreslaCvForbedringer",
@@ -407,11 +424,9 @@ async function forslagFraAdapter(
   if (!gap) throw new GenereringsFeil("ugyldig_inndata");
 
   // 3. Sperren for egen CV per del (se over). D. Rate-limit.
-  const slippes =
-    erDemoeksempel(kanonisk, annonse) ||
-    egenCvPaa(del) ||
-    (OVERSTYRBARE.includes(del) && kontekst.egenCvFor.includes(del));
-  if (!slippes) throw new GenereringsFeil("ugyldig_inndata");
+  if (!slippesForbiSperren(del, kanonisk, annonse, kontekst)) {
+    throw new GenereringsFeil("ugyldig_inndata");
+  }
   const klient = velgKlient(inndata, modus, kontekst);
 
   // `kontrollerKrav` på grunnlaget før adapteren (NFR-9).
