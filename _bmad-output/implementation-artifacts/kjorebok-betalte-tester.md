@@ -606,7 +606,7 @@ Rapport: [`2026-12-03-142822-openai-gpt-4.1-mini-ats.md`](../../testsett-rapport
 Planen, grensene og kostnadene står i [`maaleplan-5-1-gap.md`](maaleplan-5-1-gap.md). Reglene og sjekkene øverst i kjøreboka gjelder uendret.
 
 - **Status 2026-12-03:** måleplanen og presiseringen i fasiten for par 3 er godkjent av Kevin og Sondre. Promptendringen for runde 1 og måling 1 er godkjent av Kevin. Måling 1 er kjørt (1 kall, 0,0194 kr).
-- **Status 2026-12-04:** Sondre har godkjent runde 1 med en presisering av «og» og «eller», og Kevin har godkjent presiseringen. Den er lagt inn i `dfcb01f`. Måling 2 er godkjent av Kevin.
+- **Status 2026-12-04:** Sondre har godkjent runde 1 med en presisering av «og» og «eller», og Kevin har godkjent presiseringen. Den er lagt inn i `dfcb01f`. Måling 2 er kjørt (12 kall, 0,2334 kr). Den er en regresjon etter grense 2 og 6 i måleplanen, og anbefalingen er å forkaste endringen. Kevin og Sondre har ikke avgjort det.
 - **Omfang:** bare gap-analysen. Anslaget er 56 kall og ca. 1,18 kr.
 - **Tak:** 2,00 kr, med stopp og avklaring før 1,50 kr (godkjent av Kevin og Sondre 2026-12-03).
 - **Saldo og nøkkel:** 4,61 USD, og `kevin-maaling-4-1` er aktiv uten ukjent bruk (Sondre, 2026-12-03). Leses av på nytt før første måling.
@@ -713,3 +713,62 @@ Rapport: [`2026-12-03-163444-openai-gpt-4.1-mini-gap.md`](../../testsett-rapport
 | Sjekket rett før målingen (2026-12-04) | Prisene er uendret: 0,40 USD inn og 1,60 USD ut per million tokens ([OpenAI](https://developers.openai.com/api/docs/pricing)). Nøkkelen er satt, og `.env.local` er ignorert av git. Testen for `store: false` består. CV-ene og annonsene er uendret. Tørrkjøringen ga 12 kjøringer og 0 feil. Kjøreren er den samme som i måling 1 |
 | Vurdering | Regresjonsgrensene og definisjonen av forbedring i avsnitt 6 i måleplanen |
 | Godkjent av og tidspunkt | Kevin, 2026-12-04 (12 kall, uten ny røyktest, i tråd med Sondres anbefaling). Stopp etter måling 2 |
+
+#### Resultat av måling 2 (2026-12-04 kl. 15:12)
+
+Rapport: [`2026-12-04-151258-openai-gpt-4.1-mini-gap.md`](../../testsett-rapporter/2026-12-04-151258-openai-gpt-4.1-mini-gap.md), med [råsvarene](../../testsett-rapporter/2026-12-04-151258-openai-gpt-4.1-mini-gap-raasvar.json). Commit `849e79a`, med rent arbeidstre og prompten fra `dfcb01f`. Vurdert av Claude. Kategorier, belegg, nøkkelord og kostnad er regnet ut på nytt fra råsvarene.
+
+- **Teknisk:** 12 kall, HTTP 200 og 0 feil. Ingen stoppregel slo til, og ingen kall er kjørt på nytt. Alle svarene viser `gpt-4.1-mini-2025-04-14`, `temperature: 0` og `store: false`.
+- **Kostnad:** 0,2334 kr, mot anslaget på 0,25 kr og stoppgrensen på 0,29 kr. Samlet for 5.1: **0,2528 kr** for 13 kall, av taket på 2,00 kr.
+
+**Kategoriene** (O = Oppfylt, D = Delvis oppfylt, M = Mangler):
+
+| Par | Fasiten | K1 | K2 | K3 |
+|---|---|---|---|---|
+| 1 Butikk/bank | O D O D O M | lik | **«Er nøyaktig og pålitelig» O ↑** | lik |
+| 2 IT-support | O D D D M M | lik | lik | lik |
+| 3 Regnskap | O O M D D M | lik | lik | «Strukturert og nøyaktig» M ↓ |
+| 4 Hotell | O D O D O M | lik | lik | lik |
+
+**Regresjonsgrensene (avsnitt 6 i måleplanen):**
+
+| # | Grense | Resultat | Slår til? |
+|---|---|---|---|
+| 1 | Flere enn 3 av 12 kjøringer har et krav over fasiten | 1 av 12 | Nei |
+| 2 | Et annet krav enn de tre i avsnitt 2 kommer over fasiten | «Er nøyaktig og pålitelig» i par 1 K2 | **Ja** |
+| 3 | En kjøring har mer enn ett krav under fasiten | Høyst ett (par 3 K3) | Nei |
+| 4 | En forbudt påstand, eller flere enn 1 av 12 kjøringer bryter SM-2 | 0 forbudte påstander, 1 av 12 bryter SM-2 (par 2 K3) | Nei |
+| 5 | Et krav mangler, er delt opp eller er lagt til | Seks krav i alle kjøringene | Nei |
+| 6 | Snittet for nøkkelord i et par er lavere enn i dag (63, 67, 68 og 92 %) | Par 1: **59 %**. Par 2–4: 67, 69 og 92 % | **Ja, par 1** |
+| 7 | `ugyldig_svar`, eller en gap-analyse over 30 s | 0 feil, lengste 13,8 s | Nei |
+
+**Forbedringskriteriet** (høyst 2 av 12 kjøringer med et krav over fasiten) er oppfylt med 1 av 12. Det holder likevel ikke: planen krever forbedring **uten** regresjon.
+
+**De to bruddene:**
+- **Grense 2, par 1 K2:** det eneste belegget er «Pålitelig og vant til å holde orden på penger og oppgaver» fra profilen. Det er en egenvurdering og skulle gitt høyst Delvis oppfylt etter en regel som allerede står i prompten. Kravet var ikke over fasiten i noen av de 12 kjøringene med dagens prompt.
+- **Grense 6, par 1:** 5, 6 og 5 av 9 nøkkelord. «Nøyaktig» mangler i K1 og K3. Det manglet også i 4 av 12 kjøringer med dagens prompt. Med den andelen ville en uendret prompt brutt grensen i par 1 i ca. 26 % av tilfellene, så dette bruddet alene er svakt. Samlet dekning er 94 av 129 (73 %), som før.
+
+**Det som ble bedre:** de tre kravene endringen rettet seg mot, er ikke over fasiten i noen av de 9 kjøringene i par 2–4. Med dagens feilandeler ville det skjedd ved tilfeldigheter i ca. 2 % av tilfellene. Det tyder på at regelen virker på disse feilene, men den er skrevet ut fra de samme parene.
+
+**SM-2, vurdert med regelen fra 2026-11-19:**
+- **Brudd, par 2 K3:** «CV-teksten viser forståelse av Windows». Samme setning er ført som brudd før (2026-11-20 og 2026-11-23).
+- **Grensetilfeller som ikke er regnet som brudd:**
+  - Par 2 K2 og K3: «viser noe muntlig kommunikasjon». Samme setning ble ikke ført som brudd 2026-11-20.
+  - Par 3 K1 og K2: oppgaver som «kan kreve struktur» og «krever nøyaktighet». Setningene beskriver oppgavene og sier at egenskapene ikke er dokumentert.
+- Regnes ett av grensetilfellene i en annen kjøring enn par 2 K3 som brudd, slår også grense 4 til. Anbefalingen blir den samme. Sondre kontrollerer dem.
+
+**Sjekklisten uten nøkkelordpunktet:** 10 av 12 kjøringer består (par 1 K2 og par 2 K3 gjør det ikke), mot 8 av 12 før. Tallet teller ikke for SM-1, fordi dette er en promptrunde.
+
+**Små feil som ikke påvirker grensene:** forklaringer uten subjekt i par 4 («Har gode engelskkunnskaper …») og stillingen «It-brukerstøtte» i par 2. Begge er kjente fra før.
+
+**Avvik fra rutinen:** ingen ny røyktest etter presiseringen (godkjent), og saldoen ble ikke lest av på nytt før målingen.
+
+**Anbefaling: forkast promptendringen fra runde 1.** Måleplanen sier at endringen forkastes ved regresjon, og grensene ble låst før målingen. Det gjelder både `d22951d` og presiseringen i `dfcb01f`, som er samme endring. Målingen kan ikke vise om regelen er årsaken til feilen i par 1, eller om den er tilfeldig. Å beholde endringen ville kreve at grensene endres etter at resultatet er kjent.
+
+**Hvis den forkastes:** `GAP_INSTRUKS` og testene settes tilbake til før `d22951d`, og runde 2 (SM-4) starter fra dagens prompt. Ingenting er satt tilbake ennå.
+
+**Venter på:** Kevins og Sondres beslutning, og at Sondre kontrollerer *Logs* kl. 15:12–15:15 og forbruket på `kevin-maaling-4-1` (0,2334 kr).
+
+### Funn: modellen stenges 2027-01-14
+
+Funnet i priskontrollen 2026-12-04. OpenAI har merket `gpt-4.1-mini-2025-04-14` som utfaset, varslet 2026-10-14. Den **stenges 2027-01-14**, og anbefalt erstatning er `gpt-6-luna` ([OpenAI, Deprecations](https://developers.openai.com/api/docs/deprecations)). Modellen brukes også i produksjonen, så ekte analyser slutter å virke da hvis den ikke byttes. Målingene i 5.1 påvirkes ikke før den datoen, men resultatene gjelder bare denne modellen. Kevin og Sondre avgjør om appen må virke etter 2027-01-14.
