@@ -20,8 +20,8 @@ import {
 } from "./GapAvhengigFane";
 import { Kunngjoring } from "./Kunngjoring";
 
-// Delene som bygger på gap, er skrudd av for egen CV i `brevFlagg.ts`. Testene slår dem
-// av og på.
+// Delene som bygger på gap, er skrudd av for egen CV i `lib/kontrakt/egenCvFlagg.ts` (via
+// `brevFlagg.ts`). Testene slår dem av og på.
 const flagg = vi.hoisted(() => ({
   BREV_FOR_EGEN_CV: false,
   CV_FOR_EGEN_CV: false,

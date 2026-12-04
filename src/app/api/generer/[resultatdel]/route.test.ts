@@ -104,8 +104,8 @@ describe("POST /api/generer/[resultatdel]", () => {
     },
   );
 
-  it.each(["cv", "ats"])(
-    "FR-16, FR-17, AD-9: egen CV for %s gir 400 ugyldig_inndata, også med egenCvFor i body, og rate-limiten er urørt",
+  it.each(["brev", "cv", "ats"])(
+    "FR-14, FR-16, FR-17, AD-9: egen CV for %s gir 400 ugyldig_inndata, også med egenCvFor i body, og rate-limiten er urørt",
     async (resultatdel) => {
       vi.stubEnv("OPENAI_API_KEY", "x");
       vi.stubEnv("LLM_LEVERANDOR", "openai");
@@ -123,7 +123,7 @@ describe("POST /api/generer/[resultatdel]", () => {
             cvTekst: "Min egen CV med kundeservice og kassearbeid i butikk",
             annonse: DEMO_ANNONSE,
             gap: { krav: [], nokkelord: [] },
-            egenCvFor: ["cv", "ats"],
+            egenCvFor: ["brev", "cv", "ats"],
           }),
         );
 

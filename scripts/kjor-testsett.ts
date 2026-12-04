@@ -162,10 +162,10 @@ const MAKS_LOPENUMMER = 1000;
 // En kjøring som feiler, står i rapporten og stopper ikke resten. Med `--del brev`
 // kjøres gap-analysen én gang per par, og brevet `valg.ganger` ganger på grunnlaget
 // fra den (B1 i story 3.2). Feiler gap-analysen, skrives ingen brev for paret. `--del cv`
-// gjør det samme for CV-forbedringene (del B av story 4.1), og bare de får overstyre
-// sperren for egen CV (`egenCvFor: ["cv"]`), så par 2–4 når adapteren før flagget er på.
-// `--del ats` gjør det samme for ATS-forslagene (del B av story 4.2), med overstyring bare
-// for ats (`egenCvFor: ["ats"]`).
+// gjør det samme for CV-forbedringene (del B av story 4.1), og `--del ats` for
+// ATS-forslagene (del B av story 4.2). Hver del overstyrer sperren for egen CV bare for seg
+// selv (`egenCvFor: ["brev"]`, `["cv"]` eller `["ats"]`), aldri for gap-analysen, så
+// par 2–4 når adapteren før flagget er på (sperren for brevet: retro epic 3–4 F1).
 export async function kjorTestsett(
   valg: Valg,
   klient: LlmKlient,
@@ -197,6 +197,7 @@ export async function kjorTestsett(
     const start = performance.now();
     const svar = await generer(resultatdel, body, env, {
       klienter,
+      ...(resultatdel === "brev" && { egenCvFor: ["brev"] as const }),
       ...(resultatdel === "cv" && { egenCvFor: ["cv"] as const }),
       ...(resultatdel === "ats" && { egenCvFor: ["ats"] as const }),
     });

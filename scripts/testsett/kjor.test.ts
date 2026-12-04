@@ -43,6 +43,14 @@ const ikkeAts = async (): Promise<never> => {
 };
 
 // Pipelinen er den ekte, men kallene kan leses (overstyringen for egen CV).
+// Flaggene for egen CV er av, som i produksjonen, så testene viser at det er overstyringen
+// `egenCvFor` som slipper egen CV gjennom (også når et flagg slås på senere, story 5.4).
+vi.mock("@/lib/kontrakt/egenCvFlagg", () => ({
+  BREV_FOR_EGEN_CV: false,
+  CV_FOR_EGEN_CV: false,
+  ATS_FOR_EGEN_CV: false,
+}));
+
 vi.mock("@/lib/pipeline/generer", async (original) => {
   const ekte = await original<typeof import("@/lib/pipeline/generer")>();
   return { ...ekte, generer: vi.fn(ekte.generer) };
@@ -532,6 +540,20 @@ describe("kjorTestsett med --del brev", () => {
     expect(analyse).not.toBeNull();
     expect(par1[0].gap).toEqual(lagGapGrunnlag(analyse as GapAnalyse));
     expect(par1[0].cvTekst).toBe(readFileSync("testdata/par-1-butikk-bank/cv.txt", "utf8"));
+  });
+
+  it("FR-14, AD-9: bare brevkallene overstyrer sperren for egen CV, og bare for brev", async () => {
+    const { klient } = brevKlient();
+    vi.mocked(generer).mockClear();
+    await kjorTestsett({ ...BREV_VALG, par: "par-2-it-support", ganger: 2 }, klient, { git: GIT });
+
+    const kall = vi.mocked(generer).mock.calls;
+    expect(kall.map(([del]) => del)).toEqual(["gap", "brev", "brev"]);
+    expect(kall[0][3]?.egenCvFor).toBeUndefined();
+    expect(kall[1][3]?.egenCvFor).toEqual(["brev"]);
+    expect(kall[2][3]?.egenCvFor).toEqual(["brev"]);
+    // Par 2 er egen CV, og brevene når adapteren selv om flagget er av.
+    expect(klient.skrivSoknadsbrev).toHaveBeenCalledTimes(2);
   });
 
   it("SM-8, FR-15: brevet har tokens, kostnad, fjernede og like belegg og de automatiske sjekkene", async () => {
