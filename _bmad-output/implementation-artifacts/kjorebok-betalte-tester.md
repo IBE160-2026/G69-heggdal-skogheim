@@ -887,11 +887,21 @@ Rapport: [`2026-12-04-153235-openai-gpt-4.1-mini-gap.md`](../../testsett-rapport
 **Observasjoner som følges i måling 4** (ingen av dem er en regresjonsgrense):
 1. **Et falskt treff i treffprosenten.** «Telefon» er hentet fra oppgavene og regnes som funnet, fordi CV-en har «Telefon:» foran nummeret. Treffprosenten er 29 % (4 av 14). Uten «telefon» ville den vært 23 % (3 av 13). Det gjelder SM-C1, som sier at prosenten skal være ærlig. Alle de fire CV-ene har «Telefon:», så det samme kan skje i de andre parene.
 2. **Overlappende og lite søkbare ord.** Både «økonomistudent» og «økonomi» er med, og begge regnes som funnet. «Telefon», «chat» og «skrank» er neppe ord en rekrutterer ville søke etter. Antallet nøkkelord er 14, mot 8 i de fleste tidligere kjøringene.
-3. **Feil kobling til krav.** Alle fem ordene fra oppgavene er knyttet til kravet om å være kundeorientert, ikke til `null`. FR-11 sier at et nøkkelord som ikke hører til et krav, ikke skal knyttes til noe. Koblingen påvirker ikke treffprosenten, men FR-17 bruker den: kravet er Oppfylt, så «nettbank» ville vært tillatt i et ATS-forslag. Det har ingen følge i v1, fordi ATS er av for egen CV.
+3. **Feil kobling til krav, et avvik fra FR-11.** Alle fem ordene fra oppgavene er knyttet til kravet om å være kundeorientert, ikke til `null`. FR-11 sier at et nøkkelord som ikke hører til et krav, ikke skal knyttes til noe. Koblingen påvirker ikke treffprosenten, men FR-17 bruker den: kravet er Oppfylt, så «nettbank» ville vært tillatt i et ATS-forslag. Det har ingen følge i v1, fordi ATS er av for egen CV.
 
 Forklaringen til «Har gode digitale ferdigheter» nevner nå også at CV-en ikke viser «erfaring med nettbank og mobilbank». Det er sant, og kategorien er riktig, men det viser at ord fra oppgavene kan påvirke vurderingen av krav.
 
-**Ordlyden endres ikke** ut fra svaret, som avtalt.
+**Ordlyden endres ikke** ut fra svaret. Kevin har bekreftet at prompten beholdes uendret til måling 4 (2026-12-04).
+
+**Oppfølging i vurderingen av måling 4 (Kevin, 2026-12-04).** Alle tre skal vurderes for hver av de 12 kjøringene:
+
+| Bivirkning | Dette føres |
+|---|---|
+| 1. Falske treff (SM-C1) | Hvilke nøkkelord som regnes som funnet uten at CV-en viser det de betyr i annonsen. Treffprosenten med og uten dem, sammenlignet med dagens snitt (26, 24, 21 og 33 %) |
+| 2. Svake og overlappende nøkkelord | Antallet nøkkelord per kjøring, og hvilke som overlapper eller er lite søkbare. Det siste er skjønn og merkes slik |
+| 3. Avviket fra FR-11 (kobling) | Hvor mange nøkkelord fra oppgavene som er knyttet til et krav de ikke hører til, og hvor mange som har `null`. Hentes fra råsvarene |
+
+Bivirkningene er ikke nye regresjonsgrenser. De legges fram sammen med resultatet når Kevin og Sondre avgjør om endringen beholdes.
 
 **Venter på:** at Sondre kontrollerer *Logs* rundt kl. 15:32 og *Usage* for `kevin-maaling-4-1` (0,0204 kr), og at Kevin godkjenner måling 4.
 
@@ -907,5 +917,6 @@ Forklaringen til «Har gode digitale ferdigheter» nevner nå også at CV-en ikk
 | Antall kall | 12 gap (par 1–4, 3 per par) |
 | Anslått kostnad og tak | Ca. 0,26 kr, høyt anslag 0,29 kr. Samlet for 5.1 etter runde 2: ca. 0,53 kr. Med høyt anslag for resten av planen blir det ca. 1,30 kr, under stoppen ved 1,50 kr |
 | Vurdering | Alle sju regresjonsgrensene i avsnitt 6 i måleplanen. Forbedring er samlet nøkkelorddekning over 73 %. Tilleggsregelen for runde 2 gjelder ikke, fordi runde 1 er forkastet |
+| Følges også opp | De tre bivirkningene fra måling 3, også avviket fra FR-11, se tabellen over |
 | Etter målingen | Stopp. Dette er den siste promptrunden. Forkastes endringen, er dagens prompt den som fryses |
 | Godkjent av og tidspunkt | **Venter.** Krever at Sondre har kontrollert *Logs* og *Usage* etter måling 3, og at Kevin godkjenner |
