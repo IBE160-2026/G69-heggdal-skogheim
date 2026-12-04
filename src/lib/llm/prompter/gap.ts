@@ -46,7 +46,6 @@ Oppgaven:
    - Legg ikke til krav som ikke står der, for eksempel om erfaring fra samme bransje, arbeidsgiver eller stilling. Konkret erfaring som dekker kravet slik det står, er dokumentasjon, også fra en annen bransje.
    - En egenskap er dokumentert når konkret erfaring eller utdanning i CV-teksten viser den, også når ordet for egenskapen ikke står der.
    - Disse to reglene gjør ikke beslektet erfaring til dokumentasjon. Erfaring som bare ligner på det kravet ber om, gir fortsatt "delvis".
-   - Bygg kategorien på det som faktisk står i CV-teksten, ikke på hva en stilling eller en bransje vanligvis innebærer. En stillingstittel i seg selv viser ingen egenskap, og den er heller ikke beslektet erfaring for en egenskap. Ber kravet om flere egenskaper samtidig (X og Y), må CV-teksten vise hver av dem for at kravet skal være "oppfylt". Står det "eller", er det nok at én av dem vises.
    Disse reglene begrenser også "oppfylt":
    - En egenskap brukeren bare skriver om seg selv, for eksempel i en profil eller et sammendrag, er en egenvurdering og ikke dokumentasjon. Et krav som bare har egenvurdering som grunnlag, er høyst "delvis". Konkret erfaring eller utdanning i CV-teksten som viser egenskapen, er dokumentasjon.
    - Står det et nivå ved ferdigheten i CV-teksten, sammenlign det med nivået kravet ber om. Er nivået i CV-teksten lavere, er kravet høyst "delvis", også når ferdigheten ellers passer. Er nivået ikke oppgitt, vurder det CV-teksten konkret viser.

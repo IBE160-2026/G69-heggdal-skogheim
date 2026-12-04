@@ -123,8 +123,6 @@ describe("prompten for gap-analysen", () => {
     ["FR-8: konkret erfaring som viser egenskapen, er dokumentasjon", /Konkret erfaring eller utdanning i CV-teksten som viser egenskapen, er dokumentasjon/],
     ["FR-8: lavere nivå i CV-teksten gir høyst delvis, også når ferdigheten passer", /Står det et nivå ved ferdigheten i CV-teksten, sammenlign det med nivået kravet ber om\. Er nivået i CV-teksten lavere, er kravet høyst "delvis", også når ferdigheten ellers passer/],
     ["FR-8: reglene om kravet slik det står, gjør ikke beslektet erfaring til dokumentasjon", /Disse to reglene gjør ikke beslektet erfaring til dokumentasjon\. Erfaring som bare ligner på det kravet ber om, gir fortsatt "delvis"/],
-    ["FR-8, SM-3: kategorien bygger på CV-teksten, ikke på stillingen (5.1, runde 1)", /Bygg kategorien på det som faktisk står i CV-teksten.*En stillingstittel i seg selv viser ingen egenskap/],
-    ["FR-8, SM-3: «og» krever at hver egenskap vises, og «eller» at én av dem vises (5.1, runde 1)", /Ber kravet om flere egenskaper samtidig \(X og Y\), må CV-teksten vise hver av dem for at kravet skal være "oppfylt"\. Står det "eller", er det nok at én av dem vises\./],
     ["FR-8: alternativet må selv være dokumentert", /Det alternativet må selv være dokumentert\. Erfaring som bare ligner på et av alternativene, er beslektet erfaring og gir "delvis"/],
     ["FR-8: kravet vurderes slik det står, uten nye krav", /Vurder kravet slik det står i annonsen:\n\s*- Legg ikke til krav som ikke står der, for eksempel om erfaring fra samme bransje, arbeidsgiver eller stilling/],
     ["FR-8: erfaring fra en annen bransje kan dokumentere kravet", /Konkret erfaring som dekker kravet slik det står, er dokumentasjon, også fra en annen bransje/],
