@@ -2,22 +2,27 @@
 
 ## Åpne
 
-- [x] 2026-12-03 [story-5-2-del-a](958-2026-12-03-14-28-03-story-5-2-del-a.md) — 5.2: sjekk om Vercel viser IP-adressen (Request Log nederst, CDN Requests, Firewall); hvis ja, nevn det i personvernteksten. Resten av del B er bestått (løst 2026-12-03: ingen IP i detaljpanelet eller Firewall-delen, 5.2 done)
 - [ ] 2026-10-29 [prd-finalize](995-2026-10-29-15-15-11-prd-finalize.md) — Valgfritt: full språkvask med bmad-review (structure, prose) på prd.md og addendum.md
-- [x] 2026-11-19 [story-2-6-redigere-kopiere](980-2026-11-19-16-14-16-story-2-6-redigere-kopiere.md) — Story 5.2: sjekk med NVDA/VoiceOver om vellykket kopiering leses opp to ganger (toast «Kopiert» og live-regionen «Kopiert.») (løst 2026-12-03: leses opp én gang, 5.2 del B)
 - [ ] 2026-11-19 [manuelle-tester-1-6](978-2026-11-19-21-53-41-manuelle-tester-1-6.md) — 1.6 i Safari: fødselsnummer med to trykk (krever Mac eller iPhone)
-- [ ] 2026-11-19 [produksjon-c3-c4](975-2026-11-20-14-29-16-produksjon-c3-c4.md) — SM-4: treffprosenten i produksjonen for par 2 er 25 % mot 11 % i fasiten (modellen henter andre nøkkelord). Kevin vurderer
 - [ ] 2026-11-19 [beslutningsark-2-4](971-2026-11-23-16-41-55-beslutningsark-2-4.md) — Refleksjonsrapporten: SM-3 9/12 med prompten i produksjonen (tre krav over fasiten) må stå tydelig
 - [ ] 2026-11-19 [beslutningsark-2-4](971-2026-11-23-16-41-55-beslutningsark-2-4.md) — Tomme signaturlinjer i rundevurderingene 1–5 og vurdering-2-4-leverandorvalg.md: avklar med Kevin om de skal signeres
-- [x] 2026-11-19 [personvernboks-misbrukslogger](970-2026-11-24-12-32-42-personvernboks-misbrukslogger.md) — Kildesjekk at Mistral beholder API-trafikk i 30 dager for misbruk (deferred-work.md) (løst 2026-12-03: Mistral oppgir ingen periode; boksen sier nå «behandle teksten for å oppdage misbruk» uten periode for Mistral, se deferred-work.md)
-- [x] 2026-11-30 [brukertest-2-8](972-2026-11-20-20-38-53-brukertest-2-8.md) — Gå gjennom resultatene og SM-10 (2 av 3 ja, forbehold om T4, 7 analyser mot maks 6) før story 2.8 avsluttes (løst 2026-12-03: 2.8 er done; SM-10 står som eget punkt til refleksjonsrapporten)
 - [ ] 2026-11-19 [brukertest-2-8](972-2026-11-20-20-38-53-brukertest-2-8.md) — Refleksjonsrapporten: SM-10 2 av 3 akkurat på grensen, og T3s innvending om ChatGPT
-- [ ] 2026-12-01 [epic-4-del-a-og-sm-2-beslutning](962-2026-12-01-16-08-03-epic-4-del-a-og-sm-2-beslutning.md) — Del B for 4.2 (Kevin): målingen av ATS-forslagene (4.1 del B er ferdig, CV-forbedringene for egen CV er av i v1, PR #70)
 - [ ] 2026-12-02 [epic-4-del-a-og-sm-2-beslutning](962-2026-12-01-16-08-03-epic-4-del-a-og-sm-2-beslutning.md) — Slett kevin-maaling-4-1 hos OpenAI og DM-en med den etter målingene i epic 4 og story 5.4
 - [ ] 2026-12-02 [story-4-2-del-b-kode](960-2026-12-02-18-38-44-story-4-2-del-b-kode.md) — 5.3: ta nye skjermbilder til README-en på den endelige versjonen (alle fire fanene for eksempelet), og fyll ut verifisering-sm-9.md
+- [ ] 2026-12-04 [kontroll-maalinger-5-1](954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md) — Correct-course for SM-1 til SM-4 med de endelige tallene fra 5.1 (sammen med Kevin)
+- [ ] 2026-12-04 [kontroll-maalinger-5-1](954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md) — Oppdater verifisering-sm-9.md etter 5.1: FR-11, SM-1 til SM-4, SM-8, NFR-4, NFR-5 med forbehold og NFR-9
+- [ ] 2026-12-04 [kontroll-maalinger-5-1](954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md) — Refleksjonsrapporten: testpar 5 (ikke brukt i promptarbeidet) ga SM-2 og SM-3 3/3; begge promptrundene forkastet etter låste grenser
+- [ ] 2026-12-04 [kontroll-maalinger-5-1](954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md) — Sjekk sensurfristen; er den etter 2027-01-14, legg inn en linje i README-en i 5.3 om at gpt-4.1-mini stenges
+- [ ] 2026-12-04 [kontroll-maalinger-5-1](954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md) — Finn en medstudent til testen i 5.3
 
 ## Løst
 
+- [x] 2026-12-03 [story-5-2-del-a](958-2026-12-03-14-28-03-story-5-2-del-a.md) — 5.2: sjekk om Vercel viser IP-adressen (Request Log nederst, CDN Requests, Firewall); hvis ja, nevn det i personvernteksten. Resten av del B er bestått (løst 2026-12-03: ingen IP i detaljpanelet eller Firewall-delen, 5.2 done)
+- [x] 2026-11-19 [story-2-6-redigere-kopiere](980-2026-11-19-16-14-16-story-2-6-redigere-kopiere.md) — Story 5.2: sjekk med NVDA/VoiceOver om vellykket kopiering leses opp to ganger (toast «Kopiert» og live-regionen «Kopiert.») (løst 2026-12-03: leses opp én gang, 5.2 del B)
+- [x] 2026-11-19 [personvernboks-misbrukslogger](970-2026-11-24-12-32-42-personvernboks-misbrukslogger.md) — Kildesjekk at Mistral beholder API-trafikk i 30 dager for misbruk (deferred-work.md) (løst 2026-12-03: Mistral oppgir ingen periode; boksen sier nå «behandle teksten for å oppdage misbruk» uten periode for Mistral, se deferred-work.md)
+- [x] 2026-11-30 [brukertest-2-8](972-2026-11-20-20-38-53-brukertest-2-8.md) — Gå gjennom resultatene og SM-10 (2 av 3 ja, forbehold om T4, 7 analyser mot maks 6) før story 2.8 avsluttes (løst 2026-12-03: 2.8 er done; SM-10 står som eget punkt til refleksjonsrapporten)
+- [x] 2026-11-19 [produksjon-c3-c4](975-2026-11-20-14-29-16-produksjon-c3-c4.md) — SM-4: treffprosenten i produksjonen for par 2 er 25 % mot 11 % i fasiten (modellen henter andre nøkkelord). Kevin vurderer (løst 2026-12-04: sluttmålingen i 5.1 ga 25 % i snitt i par 2; SM-4 tas i correct-course)
+- [x] 2026-12-01 [epic-4-del-a-og-sm-2-beslutning](962-2026-12-01-16-08-03-epic-4-del-a-og-sm-2-beslutning.md) — Del B for 4.2 (Kevin): målingen av ATS-forslagene (4.1 del B er ferdig, CV-forbedringene for egen CV er av i v1, PR #70) (løst 2026-12-04: målingen er gjort og epic 4 er done, PR #77)
 - [x] 2026-12-01 [epic-4-del-a-og-sm-2-beslutning](962-2026-12-01-16-08-03-epic-4-del-a-og-sm-2-beslutning.md) — Slett kevin-maaling-3-2 og DM-en med den når Kevin bekrefter at kevin-maaling-4-1 virker; slett kevin-maaling-4-1 etter målingene i epic 4 og 5.4 (kevin-maaling-3-2 slettet 2026-12-02)
 - [x] 2026-11-19 [story-3-1-soknadsbrev-demo](964-2026-11-30-16-00-52-story-3-1-soknadsbrev-demo.md) — Slett kevin-maaling-3-2 hos OpenAI når målingen i 3.2 er ferdig (erstattet 2026-12-01: ny målenøkkel kevin-maaling-4-1, se punktet under)
 - [x] 2026-12-01 [epic-4-del-a-og-sm-2-beslutning](962-2026-12-01-16-08-03-epic-4-del-a-og-sm-2-beslutning.md) — Kjør bmad-correct-course for SM-2 for brevet: ny story i epic 5 (E og eventuelt C-fjerne), PRD og epics.md, og sett 3.2 til done (løst 2026-12-01: Kevins PR #64, 3.2 og epic 3 done, story 5.4 i backlog)
