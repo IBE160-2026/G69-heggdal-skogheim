@@ -1,0 +1,2318 @@
+[
+  {
+    "nr": 1,
+    "status": 200,
+    "svar": {
+      "id": "resp_0c3d0c17a89f2fbd016b12d24a96d487d29f60045328fd8633",
+      "object": "response",
+      "created_at": 1796395594,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796395601,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 8000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_0c3d0c17a89f2fbd016b12d24b50a887d2945de85fe6117ee5",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\"stilling\":\"Sommervikar – kundebehandler\",\"arbeidsgiver\":\"Sparebanken Testvik\",\"krav\":[{\"tekst\":\"Er kundeorientert og trives med å hjelpe andre\",\"kategori\":\"oppfylt\",\"belegg\":[\"liker å jobbe med mennesker\",\"Hjalp kunder med å finne varer og svarte på spørsmål\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Har gode digitale ferdigheter\",\"kategori\":\"delvis\",\"belegg\":[\"Microsoft Office (Word, Excel, PowerPoint) – grunnleggende\"],\"forklaring\":\"CV-teksten viser grunnleggende ferdigheter i Microsoft Office, men nivået for digitale ferdigheter er ikke spesifisert som gode.\",\"raad\":null},{\"tekst\":\"Har erfaring med kontanthåndtering\",\"kategori\":\"oppfylt\",\"belegg\":[\"Betjente kasse og tok imot kontanter og kortbetaling\",\"Talte opp kontanter etter kiosksalg på kampdager\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Er nøyaktig og pålitelig\",\"kategori\":\"delvis\",\"belegg\":[\"Pålitelig\"],\"forklaring\":\"CV-teksten nevner at du er pålitelig, men konkret erfaring som viser nøyaktighet er ikke dokumentert.\",\"raad\":null},{\"tekst\":\"Studerer økonomi eller tilsvarende (en fordel)\",\"kategori\":\"oppfylt\",\"belegg\":[\"Økonomistudent i 2. år\",\"Bachelor i økonomi og administrasjon, Høgskolen i Molde (pågår)\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Har autorisasjon som finansiell rådgiver (AFR) (en fordel)\",\"kategori\":\"mangler\",\"belegg\":[],\"forklaring\":null,\"raad\":\"Du har ikke nevnt autorisasjon som finansiell rådgiver (AFR) i CV-teksten. Vurder å vise vilje til å lære eller trekke fram beslektet erfaring.\"}],\"nokkelord\":[{\"tekst\":\"kundeorientert\",\"kravIndeks\":0},{\"tekst\":\"hjelpe kunder\",\"kravIndeks\":0},{\"tekst\":\"digitale ferdigheter\",\"kravIndeks\":1},{\"tekst\":\"kontanthåndtering\",\"kravIndeks\":2},{\"tekst\":\"nøyaktig\",\"kravIndeks\":3},{\"tekst\":\"pålitelig\",\"kravIndeks\":3},{\"tekst\":\"økonomistudent\",\"kravIndeks\":4},{\"tekst\":\"autorisasjon finansiell rådgiver\",\"kravIndeks\":5},{\"tekst\":\"telefon\",\"kravIndeks\":0},{\"tekst\":\"chat\",\"kravIndeks\":0},{\"tekst\":\"skranken\",\"kravIndeks\":0},{\"tekst\":\"nettbank\",\"kravIndeks\":0},{\"tekst\":\"mobilbank\",\"kravIndeks\":0}]}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "gap_analyse",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "stilling": {
+                "type": "string"
+              },
+              "arbeidsgiver": {
+                "type": "string"
+              },
+              "krav": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kategori": {
+                      "type": "string",
+                      "enum": [
+                        "oppfylt",
+                        "delvis",
+                        "mangler"
+                      ]
+                    },
+                    "belegg": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "forklaring": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "raad": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kategori",
+                    "belegg",
+                    "forklaring",
+                    "raad"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "nokkelord": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kravIndeks": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kravIndeks"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "stilling",
+              "arbeidsgiver",
+              "krav",
+              "nokkelord"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 2897,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 2688
+        },
+        "output_tokens": 590,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3487
+      },
+      "user": null,
+      "metadata": {}
+    }
+  },
+  {
+    "nr": 2,
+    "status": 200,
+    "svar": {
+      "id": "resp_0d407fcc9e7b4542016b12d252d9a887d2bdf20c28f08f71a5",
+      "object": "response",
+      "created_at": 1796395602,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796395612,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 8000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_0d407fcc9e7b4542016b12d253ce8887d2b527e2cfb15f53af",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\"stilling\":\"Sommervikar – kundebehandler\",\"arbeidsgiver\":\"Sparebanken Testvik\",\"krav\":[{\"tekst\":\"Er kundeorientert og trives med å hjelpe andre\",\"kategori\":\"oppfylt\",\"belegg\":[\"liker å jobbe med mennesker\",\"Hjalp kunder med å finne varer og svarte på spørsmål\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Har gode digitale ferdigheter\",\"kategori\":\"delvis\",\"belegg\":[\"Microsoft Office (Word, Excel, PowerPoint) – grunnleggende\"],\"forklaring\":\"CV-en viser grunnleggende ferdigheter i Microsoft Office, men nivået for digitale ferdigheter er ikke spesifisert som godt.\",\"raad\":null},{\"tekst\":\"Har erfaring med kontanthåndtering\",\"kategori\":\"oppfylt\",\"belegg\":[\"Betjente kasse og tok imot kontanter og kortbetaling\",\"Talte opp kontanter etter kiosksalg på kampdager\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Er nøyaktig og pålitelig\",\"kategori\":\"delvis\",\"belegg\":[\"Pålitelig og vant til å holde orden på penger og oppgaver\"],\"forklaring\":\"CV-en sier at du er pålitelig og vant til å holde orden, men konkret erfaring som viser nøyaktighet er ikke dokumentert.\",\"raad\":null},{\"tekst\":\"Studerer økonomi eller tilsvarende (en fordel)\",\"kategori\":\"oppfylt\",\"belegg\":[\"Økonomistudent i 2. år\",\"Bachelor i økonomi og administrasjon, Høgskolen i Molde (pågår)\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Har autorisasjon som finansiell rådgiver (AFR) (en fordel)\",\"kategori\":\"mangler\",\"belegg\":[],\"forklaring\":null,\"raad\":\"Du har ikke nevnt autorisasjon som finansiell rådgiver (AFR) i CV-en. Vurder å vise vilje til å lære eller trekke fram beslektet erfaring.\"}],\"nokkelord\":[{\"tekst\":\"kundeorientert\",\"kravIndeks\":0},{\"tekst\":\"hjelpe kunder\",\"kravIndeks\":0},{\"tekst\":\"digitale ferdigheter\",\"kravIndeks\":1},{\"tekst\":\"kontanthåndtering\",\"kravIndeks\":2},{\"tekst\":\"nøyaktig\",\"kravIndeks\":3},{\"tekst\":\"pålitelig\",\"kravIndeks\":3},{\"tekst\":\"økonomistudent\",\"kravIndeks\":4},{\"tekst\":\"økonomi\",\"kravIndeks\":4},{\"tekst\":\"autorisasjon finansiell rådgiver\",\"kravIndeks\":5},{\"tekst\":\"kundesenter\",\"kravIndeks\":0},{\"tekst\":\"telefon\",\"kravIndeks\":0},{\"tekst\":\"chat\",\"kravIndeks\":0},{\"tekst\":\"skranken\",\"kravIndeks\":0},{\"tekst\":\"nettbank\",\"kravIndeks\":0},{\"tekst\":\"mobilbank\",\"kravIndeks\":0}]}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "gap_analyse",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "stilling": {
+                "type": "string"
+              },
+              "arbeidsgiver": {
+                "type": "string"
+              },
+              "krav": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kategori": {
+                      "type": "string",
+                      "enum": [
+                        "oppfylt",
+                        "delvis",
+                        "mangler"
+                      ]
+                    },
+                    "belegg": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "forklaring": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "raad": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kategori",
+                    "belegg",
+                    "forklaring",
+                    "raad"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "nokkelord": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kravIndeks": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kravIndeks"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "stilling",
+              "arbeidsgiver",
+              "krav",
+              "nokkelord"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 2897,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 625,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3522
+      },
+      "user": null,
+      "metadata": {}
+    }
+  },
+  {
+    "nr": 3,
+    "status": 200,
+    "svar": {
+      "id": "resp_0d09b80c9fc15f3f016b12d25c54ec87d294d9d613cbf81ec4",
+      "object": "response",
+      "created_at": 1796395612,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796395620,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 8000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_0d09b80c9fc15f3f016b12d25ce42c87d29e56eb82146dc3b6",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\"stilling\":\"Sommervikar – kundebehandler\",\"arbeidsgiver\":\"Sparebanken Testvik\",\"krav\":[{\"tekst\":\"Er kundeorientert og trives med å hjelpe andre\",\"kategori\":\"oppfylt\",\"belegg\":[\"liker å jobbe med mennesker\",\"Hjalp kunder med å finne varer og svarte på spørsmål\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Har gode digitale ferdigheter\",\"kategori\":\"delvis\",\"belegg\":[\"Microsoft Office (Word, Excel, PowerPoint) – grunnleggende\"],\"forklaring\":\"CV-en viser grunnleggende ferdigheter i Microsoft Office, men det er uklart om dette dekker alle digitale ferdigheter som kreves.\",\"raad\":null},{\"tekst\":\"Har erfaring med kontanthåndtering\",\"kategori\":\"oppfylt\",\"belegg\":[\"Betjente kasse og tok imot kontanter og kortbetaling\",\"Talte opp kontanter etter kiosksalg på kampdager\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Er nøyaktig og pålitelig\",\"kategori\":\"delvis\",\"belegg\":[\"Pålitelig og vant til å holde orden på penger og oppgaver\"],\"forklaring\":\"CV-en sier at du er pålitelig, men konkret dokumentasjon på nøyaktighet mangler.\",\"raad\":null},{\"tekst\":\"Studerer økonomi eller tilsvarende (en fordel)\",\"kategori\":\"oppfylt\",\"belegg\":[\"Økonomistudent i 2. år\",\"Bachelor i økonomi og administrasjon, Høgskolen i Molde (pågår)\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Har autorisasjon som finansiell rådgiver (AFR) (en fordel)\",\"kategori\":\"mangler\",\"belegg\":[],\"forklaring\":null,\"raad\":\"Du har ikke nevnt autorisasjon som finansiell rådgiver (AFR) i CV-en. Vurder å vise vilje til å lære eller trekke fram beslektet erfaring.\"}],\"nokkelord\":[{\"tekst\":\"kundeorientert\",\"kravIndeks\":0},{\"tekst\":\"hjelpe andre\",\"kravIndeks\":0},{\"tekst\":\"digitale ferdigheter\",\"kravIndeks\":1},{\"tekst\":\"kontanthåndtering\",\"kravIndeks\":2},{\"tekst\":\"nøyaktig\",\"kravIndeks\":3},{\"tekst\":\"pålitelig\",\"kravIndeks\":3},{\"tekst\":\"økonomistudent\",\"kravIndeks\":4},{\"tekst\":\"finansiell rådgiver\",\"kravIndeks\":5},{\"tekst\":\"kundesenter\",\"kravIndeks\":0},{\"tekst\":\"telefon\",\"kravIndeks\":0},{\"tekst\":\"chat\",\"kravIndeks\":0},{\"tekst\":\"skranken\",\"kravIndeks\":0},{\"tekst\":\"nettbank\",\"kravIndeks\":0},{\"tekst\":\"mobilbank\",\"kravIndeks\":0}]}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "gap_analyse",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "stilling": {
+                "type": "string"
+              },
+              "arbeidsgiver": {
+                "type": "string"
+              },
+              "krav": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kategori": {
+                      "type": "string",
+                      "enum": [
+                        "oppfylt",
+                        "delvis",
+                        "mangler"
+                      ]
+                    },
+                    "belegg": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "forklaring": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "raad": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kategori",
+                    "belegg",
+                    "forklaring",
+                    "raad"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "nokkelord": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kravIndeks": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kravIndeks"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "stilling",
+              "arbeidsgiver",
+              "krav",
+              "nokkelord"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 2897,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 604,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3501
+      },
+      "user": null,
+      "metadata": {}
+    }
+  },
+  {
+    "nr": 4,
+    "status": 200,
+    "svar": {
+      "id": "resp_06dabb092b9a73e0016b12d264bae087d2947fe99144d09d93",
+      "object": "response",
+      "created_at": 1796395620,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796395628,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 8000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_06dabb092b9a73e0016b12d26529e087d28d69eaedb1a963e4",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\"stilling\":\"It-brukerstøtte – deltid for student\",\"arbeidsgiver\":\"Nordvest Testkommune\",\"krav\":[{\"tekst\":\"Pågående IT-utdanning\",\"kategori\":\"oppfylt\",\"belegg\":[\"Bachelor i IT og digitalisering, Høgskolen i Molde (pågår, 3. år)\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"God forståelse av Windows og Microsoft 365\",\"kategori\":\"delvis\",\"belegg\":[\"Windows\"],\"forklaring\":\"Brukeren har erfaring med Windows, men Microsoft 365 er ikke nevnt i CV-en.\",\"raad\":null},{\"tekst\":\"Erfaring med brukerstøtte eller kundeservice\",\"kategori\":\"delvis\",\"belegg\":[\"Studentassistent\",\"Hjalp førsteårsstudenter med oppgaver i introduksjonsfaget i programmering\"],\"forklaring\":\"Brukeren har erfaring som studentassistent og avisbud, men direkte brukerstøtte er ikke dokumentert.\",\"raad\":null},{\"tekst\":\"Gode kommunikasjonsevner, muntlig og skriftlig\",\"kategori\":\"delvis\",\"belegg\":[\"Holdt to veiledningstimer i uken\"],\"forklaring\":\"Brukeren har veiledningserfaring som viser kommunikasjonsevner, men det er ikke eksplisitt dokumentert som gode muntlige og skriftlige ferdigheter.\",\"raad\":null},{\"tekst\":\"Førerkort klasse B (påkrevd)\",\"kategori\":\"mangler\",\"belegg\":[],\"forklaring\":null,\"raad\":\"Vurder å ta førerkort klasse B og legg det til i CV-en når du har det.\"},{\"tekst\":\"Kjennskap til ITIL (en fordel)\",\"kategori\":\"mangler\",\"belegg\":[],\"forklaring\":null,\"raad\":\"Vurder å lære om ITIL og legg til eventuell kjennskap i CV-en.\"}],\"nokkelord\":[{\"tekst\":\"IT-utdanning\",\"kravIndeks\":0},{\"tekst\":\"Windows\",\"kravIndeks\":1},{\"tekst\":\"Microsoft 365\",\"kravIndeks\":1},{\"tekst\":\"brukerstøtte\",\"kravIndeks\":2},{\"tekst\":\"kundeservice\",\"kravIndeks\":2},{\"tekst\":\"kommunikasjonsevner\",\"kravIndeks\":3},{\"tekst\":\"muntlig\",\"kravIndeks\":3},{\"tekst\":\"skriftlig\",\"kravIndeks\":3},{\"tekst\":\"førerkort klasse B\",\"kravIndeks\":4},{\"tekst\":\"ITIL\",\"kravIndeks\":5},{\"tekst\":\"brukerstøtte\",\"kravIndeks\":0}]}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "gap_analyse",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "stilling": {
+                "type": "string"
+              },
+              "arbeidsgiver": {
+                "type": "string"
+              },
+              "krav": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kategori": {
+                      "type": "string",
+                      "enum": [
+                        "oppfylt",
+                        "delvis",
+                        "mangler"
+                      ]
+                    },
+                    "belegg": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "forklaring": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "raad": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kategori",
+                    "belegg",
+                    "forklaring",
+                    "raad"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "nokkelord": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kravIndeks": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kravIndeks"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "stilling",
+              "arbeidsgiver",
+              "krav",
+              "nokkelord"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 2809,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 549,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3358
+      },
+      "user": null,
+      "metadata": {}
+    }
+  },
+  {
+    "nr": 5,
+    "status": 200,
+    "svar": {
+      "id": "resp_064daf5090880876016b12d26c63cc87d299ac0ee0c4f4da83",
+      "object": "response",
+      "created_at": 1796395628,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796395634,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 8000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_064daf5090880876016b12d26cc33487d2a669927a99d2b799",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\"stilling\":\"It-brukerstøtte – deltid for student\",\"arbeidsgiver\":\"Nordvest Testkommune\",\"krav\":[{\"tekst\":\"Pågående IT-utdanning\",\"kategori\":\"oppfylt\",\"belegg\":[\"Bachelor i IT og digitalisering\",\"pågår\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"God forståelse av Windows og Microsoft 365\",\"kategori\":\"delvis\",\"belegg\":[\"Windows\"],\"forklaring\":\"CV-en viser forståelse av Windows, men ikke Microsoft 365.\",\"raad\":null},{\"tekst\":\"Erfaring med brukerstøtte eller kundeservice\",\"kategori\":\"delvis\",\"belegg\":[\"Studentassistent\",\"Hjalp førsteårsstudenter\"],\"forklaring\":\"CV-en viser erfaring som studentassistent med veiledning, men ikke direkte brukerstøtte eller kundeservice.\",\"raad\":null},{\"tekst\":\"Gode kommunikasjonsevner, muntlig og skriftlig\",\"kategori\":\"delvis\",\"belegg\":[\"Holdt to veiledningstimer i uken\"],\"forklaring\":\"CV-en viser noe muntlig kommunikasjon, men ikke dokumentasjon på skriftlige kommunikasjonsevner.\",\"raad\":null},{\"tekst\":\"Førerkort klasse B (påkrevd)\",\"kategori\":\"mangler\",\"belegg\":[],\"forklaring\":null,\"raad\":\"Vurder å ta førerkort klasse B og legg det til i CV-en når du har det.\"},{\"tekst\":\"Kjennskap til ITIL (en fordel)\",\"kategori\":\"mangler\",\"belegg\":[],\"forklaring\":null,\"raad\":\"Vurder å lære om ITIL og legg til eventuell kunnskap i CV-en.\"}],\"nokkelord\":[{\"tekst\":\"IT-utdanning\",\"kravIndeks\":0},{\"tekst\":\"Windows\",\"kravIndeks\":1},{\"tekst\":\"Microsoft 365\",\"kravIndeks\":1},{\"tekst\":\"brukerstøtte\",\"kravIndeks\":2},{\"tekst\":\"kundeservice\",\"kravIndeks\":2},{\"tekst\":\"kommunikasjonsevner\",\"kravIndeks\":3},{\"tekst\":\"muntlig\",\"kravIndeks\":3},{\"tekst\":\"skriftlig\",\"kravIndeks\":3},{\"tekst\":\"førerkort klasse B\",\"kravIndeks\":4},{\"tekst\":\"ITIL\",\"kravIndeks\":5},{\"tekst\":\"brukerstøtte\",\"kravIndeks\":0},{\"tekst\":\"telefon\",\"kravIndeks\":0},{\"tekst\":\"e-post\",\"kravIndeks\":0},{\"tekst\":\"PC\",\"kravIndeks\":0},{\"tekst\":\"mobiltelefoner\",\"kravIndeks\":0},{\"tekst\":\"saksbehandlingssystem\",\"kravIndeks\":0}]}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "gap_analyse",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "stilling": {
+                "type": "string"
+              },
+              "arbeidsgiver": {
+                "type": "string"
+              },
+              "krav": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kategori": {
+                      "type": "string",
+                      "enum": [
+                        "oppfylt",
+                        "delvis",
+                        "mangler"
+                      ]
+                    },
+                    "belegg": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "forklaring": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "raad": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kategori",
+                    "belegg",
+                    "forklaring",
+                    "raad"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "nokkelord": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kravIndeks": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kravIndeks"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "stilling",
+              "arbeidsgiver",
+              "krav",
+              "nokkelord"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 2809,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 565,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3374
+      },
+      "user": null,
+      "metadata": {}
+    }
+  },
+  {
+    "nr": 6,
+    "status": 200,
+    "svar": {
+      "id": "resp_080854981a224966016b12d27326c887d29a976aec4124e6ed",
+      "object": "response",
+      "created_at": 1796395635,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796395644,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 8000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_080854981a224966016b12d2742a5c87d2b098caa07e547800",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\"stilling\":\"It-brukerstøtte – deltid for student\",\"arbeidsgiver\":\"Nordvest Testkommune\",\"krav\":[{\"tekst\":\"Pågående IT-utdanning\",\"kategori\":\"oppfylt\",\"belegg\":[\"Bachelor i IT og digitalisering, Høgskolen i Molde (pågår, 3. år)\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"God forståelse av Windows og Microsoft 365\",\"kategori\":\"delvis\",\"belegg\":[\"Windows\"],\"forklaring\":\"Brukeren har erfaring med Windows, men Microsoft 365 er ikke nevnt i CV-en.\",\"raad\":null},{\"tekst\":\"Erfaring med brukerstøtte eller kundeservice\",\"kategori\":\"delvis\",\"belegg\":[\"Hjalp førsteårsstudenter med oppgaver i introduksjonsfaget i programmering\",\"Holdt to veiledningstimer i uken\"],\"forklaring\":\"Brukeren har erfaring med brukerstøtte for studenter, men ikke spesifikt i IT-brukerstøtte eller kundeservice.\",\"raad\":null},{\"tekst\":\"Gode kommunikasjonsevner, muntlig og skriftlig\",\"kategori\":\"delvis\",\"belegg\":[\"Holdt to veiledningstimer i uken\"],\"forklaring\":\"Brukeren har noe dokumentert muntlig kommunikasjonserfaring, men skriftlige kommunikasjonsevner er ikke konkret dokumentert.\",\"raad\":null},{\"tekst\":\"Førerkort klasse B (påkrevd)\",\"kategori\":\"mangler\",\"belegg\":[],\"forklaring\":null,\"raad\":\"Vurder å legge til informasjon om førerkort klasse B i CV-en hvis du har det, da det er påkrevd for stillingen.\"},{\"tekst\":\"Kjennskap til ITIL (en fordel)\",\"kategori\":\"mangler\",\"belegg\":[],\"forklaring\":null,\"raad\":\"Vurder å vise interesse for ITIL eller ta et kurs for å styrke din kompetanse innen ITIL, selv om det ikke er et krav.\"}],\"nokkelord\":[{\"tekst\":\"IT-utdanning\",\"kravIndeks\":0},{\"tekst\":\"Windows\",\"kravIndeks\":1},{\"tekst\":\"Microsoft 365\",\"kravIndeks\":1},{\"tekst\":\"brukerstøtte\",\"kravIndeks\":2},{\"tekst\":\"kundeservice\",\"kravIndeks\":2},{\"tekst\":\"kommunikasjonsevner\",\"kravIndeks\":3},{\"tekst\":\"muntlig\",\"kravIndeks\":3},{\"tekst\":\"skriftlig\",\"kravIndeks\":3},{\"tekst\":\"førerkort klasse B\",\"kravIndeks\":4},{\"tekst\":\"ITIL\",\"kravIndeks\":5},{\"tekst\":\"brukerstøtte\",\"kravIndeks\":0}]}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "gap_analyse",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "stilling": {
+                "type": "string"
+              },
+              "arbeidsgiver": {
+                "type": "string"
+              },
+              "krav": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kategori": {
+                      "type": "string",
+                      "enum": [
+                        "oppfylt",
+                        "delvis",
+                        "mangler"
+                      ]
+                    },
+                    "belegg": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "forklaring": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "raad": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kategori",
+                    "belegg",
+                    "forklaring",
+                    "raad"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "nokkelord": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kravIndeks": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kravIndeks"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "stilling",
+              "arbeidsgiver",
+              "krav",
+              "nokkelord"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 2809,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 578,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3387
+      },
+      "user": null,
+      "metadata": {}
+    }
+  },
+  {
+    "nr": 7,
+    "status": 200,
+    "svar": {
+      "id": "resp_0b9d2ff33b6eef49016b12d27c8a6887d2b06e090912096fcf",
+      "object": "response",
+      "created_at": 1796395644,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796395651,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 8000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_0b9d2ff33b6eef49016b12d27d120087d291b25bb5759627fc",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\"stilling\":\"Regnskapsmedarbeider\",\"arbeidsgiver\":\"Fjordtall Regnskap AS\",\"krav\":[{\"tekst\":\"Bachelor i økonomi og administrasjon eller tilsvarende\",\"kategori\":\"oppfylt\",\"belegg\":[\"Bachelor i økonomi og administrasjon, Testvik handelshøyskole\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Gode Excel-kunnskaper\",\"kategori\":\"oppfylt\",\"belegg\":[\"Excel: pivottabeller, HVIS- og FINN.RAD-funksjoner\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Erfaring med regnskapssystemer som Tripletex eller Visma\",\"kategori\":\"mangler\",\"belegg\":[],\"forklaring\":null,\"raad\":\"Du har ikke dokumentert erfaring med regnskapssystemer som Tripletex eller Visma i CV-teksten. Vurder å vise vilje til å lære slike systemer eller trekke fram beslektet erfaring.\"},{\"tekst\":\"Erfaring med bokføring og avstemminger\",\"kategori\":\"delvis\",\"belegg\":[\"Besvarte kundehenvendelser om fakturaer og abonnement\"],\"forklaring\":\"Du har erfaring med fakturaer, men ikke dokumentert erfaring med bokføring og avstemminger.\",\"raad\":null},{\"tekst\":\"Strukturert og nøyaktig\",\"kategori\":\"delvis\",\"belegg\":[\"Besvarte kundehenvendelser om fakturaer og abonnement\"],\"forklaring\":\"Du har erfaring som krever nøyaktighet, men egenskapene er ikke eksplisitt dokumentert.\",\"raad\":null},{\"tekst\":\"Gode samarbeidsevner\",\"kategori\":\"delvis\",\"belegg\":[\"Kundeservicemedarbeider (deltid)\"],\"forklaring\":\"Du har erfaring fra kundeservice som krever samarbeid, men egenskapen er ikke eksplisitt dokumentert.\",\"raad\":null}],\"nokkelord\":[{\"tekst\":\"Bachelor i økonomi og administrasjon\",\"kravIndeks\":0},{\"tekst\":\"Excel\",\"kravIndeks\":1},{\"tekst\":\"Tripletex\",\"kravIndeks\":2},{\"tekst\":\"Visma\",\"kravIndeks\":2},{\"tekst\":\"bokføring\",\"kravIndeks\":3},{\"tekst\":\"avstemminger\",\"kravIndeks\":3},{\"tekst\":\"strukturert\",\"kravIndeks\":4},{\"tekst\":\"nøyaktig\",\"kravIndeks\":4},{\"tekst\":\"samarbeidsevner\",\"kravIndeks\":5},{\"tekst\":\"bokføring\",\"kravIndeks\":0},{\"tekst\":\"avstemminger\",\"kravIndeks\":0}]}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "gap_analyse",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "stilling": {
+                "type": "string"
+              },
+              "arbeidsgiver": {
+                "type": "string"
+              },
+              "krav": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kategori": {
+                      "type": "string",
+                      "enum": [
+                        "oppfylt",
+                        "delvis",
+                        "mangler"
+                      ]
+                    },
+                    "belegg": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "forklaring": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "raad": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kategori",
+                    "belegg",
+                    "forklaring",
+                    "raad"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "nokkelord": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kravIndeks": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kravIndeks"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "stilling",
+              "arbeidsgiver",
+              "krav",
+              "nokkelord"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 2806,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 550,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3356
+      },
+      "user": null,
+      "metadata": {}
+    }
+  },
+  {
+    "nr": 8,
+    "status": 200,
+    "svar": {
+      "id": "resp_0e344abf46433ebc016b12d283c5cc87d293f24b3ead8a1fb2",
+      "object": "response",
+      "created_at": 1796395651,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796395657,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 8000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_0e344abf46433ebc016b12d28410a087d2aa39b51c17c250ef",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\"stilling\":\"Regnskapsmedarbeider\",\"arbeidsgiver\":\"Fjordtall Regnskap AS\",\"krav\":[{\"tekst\":\"Bachelor i økonomi og administrasjon eller tilsvarende\",\"kategori\":\"oppfylt\",\"belegg\":[\"Bachelor i økonomi og administrasjon, Testvik handelshøyskole\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Gode Excel-kunnskaper\",\"kategori\":\"oppfylt\",\"belegg\":[\"Excel: pivottabeller, HVIS- og FINN.RAD-funksjoner\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Erfaring med regnskapssystemer som Tripletex eller Visma\",\"kategori\":\"mangler\",\"belegg\":[],\"forklaring\":null,\"raad\":\"Du har ikke dokumentert erfaring med regnskapssystemer som Tripletex eller Visma i CV-teksten. Vurder å vise vilje til å lære slike systemer eller trekke fram beslektet erfaring.\"},{\"tekst\":\"Erfaring med bokføring og avstemminger\",\"kategori\":\"delvis\",\"belegg\":[\"Besvarte kundehenvendelser om fakturaer og abonnement\"],\"forklaring\":\"Du har erfaring med fakturaer, men ikke dokumentert erfaring med bokføring og avstemminger.\",\"raad\":null},{\"tekst\":\"Strukturert og nøyaktig\",\"kategori\":\"mangler\",\"belegg\":[],\"forklaring\":null,\"raad\":\"Du har ikke dokumentert at du er strukturert og nøyaktig i CV-teksten. Vurder å legge til konkrete eksempler som viser dette.\"},{\"tekst\":\"Gode samarbeidsevner\",\"kategori\":\"mangler\",\"belegg\":[],\"forklaring\":null,\"raad\":\"Du har ikke dokumentert gode samarbeidsevner i CV-teksten. Vurder å inkludere erfaring som viser dette.\"}],\"nokkelord\":[{\"tekst\":\"Bachelor i økonomi og administrasjon\",\"kravIndeks\":0},{\"tekst\":\"Excel\",\"kravIndeks\":1},{\"tekst\":\"Tripletex\",\"kravIndeks\":2},{\"tekst\":\"Visma\",\"kravIndeks\":2},{\"tekst\":\"bokføring\",\"kravIndeks\":3},{\"tekst\":\"avstemminger\",\"kravIndeks\":3},{\"tekst\":\"strukturert\",\"kravIndeks\":4},{\"tekst\":\"nøyaktig\",\"kravIndeks\":4},{\"tekst\":\"samarbeidsevner\",\"kravIndeks\":5},{\"tekst\":\"bokføring\",\"kravIndeks\":0}]}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "gap_analyse",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "stilling": {
+                "type": "string"
+              },
+              "arbeidsgiver": {
+                "type": "string"
+              },
+              "krav": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kategori": {
+                      "type": "string",
+                      "enum": [
+                        "oppfylt",
+                        "delvis",
+                        "mangler"
+                      ]
+                    },
+                    "belegg": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "forklaring": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "raad": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kategori",
+                    "belegg",
+                    "forklaring",
+                    "raad"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "nokkelord": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kravIndeks": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kravIndeks"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "stilling",
+              "arbeidsgiver",
+              "krav",
+              "nokkelord"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 2806,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 1920
+        },
+        "output_tokens": 523,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3329
+      },
+      "user": null,
+      "metadata": {}
+    }
+  },
+  {
+    "nr": 9,
+    "status": 200,
+    "svar": {
+      "id": "resp_0a6736f7aab6bb37016b12d289892c87d29fce3a98923e8eab",
+      "object": "response",
+      "created_at": 1796395657,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796395664,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 8000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_0a6736f7aab6bb37016b12d28a085487d2b6ed8e8ea0cf19b3",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\"stilling\":\"Regnskapsmedarbeider\",\"arbeidsgiver\":\"Fjordtall Regnskap AS\",\"krav\":[{\"tekst\":\"Bachelor i økonomi og administrasjon eller tilsvarende\",\"kategori\":\"oppfylt\",\"belegg\":[\"Bachelor i økonomi og administrasjon, Testvik handelshøyskole\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Gode Excel-kunnskaper\",\"kategori\":\"oppfylt\",\"belegg\":[\"Excel: pivottabeller, HVIS- og FINN.RAD-funksjoner\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Erfaring med regnskapssystemer som Tripletex eller Visma\",\"kategori\":\"mangler\",\"belegg\":[],\"forklaring\":null,\"raad\":\"Du har ikke dokumentert erfaring med regnskapssystemer som Tripletex eller Visma i CV-teksten. Vurder å vise vilje til å lære slike systemer eller trekke fram beslektet erfaring.\"},{\"tekst\":\"Erfaring med bokføring og avstemminger\",\"kategori\":\"delvis\",\"belegg\":[\"Besvarte kundehenvendelser om fakturaer og abonnement\"],\"forklaring\":\"Du har erfaring med fakturaer, men ikke dokumentert erfaring med bokføring og avstemminger.\",\"raad\":null},{\"tekst\":\"Strukturert og nøyaktig\",\"kategori\":\"delvis\",\"belegg\":[\"Besvarte kundehenvendelser om fakturaer og abonnement\"],\"forklaring\":\"CV-teksten viser ikke eksplisitt at du er strukturert og nøyaktig, men erfaringen med kundebehandling kan indikere noe av dette.\",\"raad\":null},{\"tekst\":\"Gode samarbeidsevner\",\"kategori\":\"delvis\",\"belegg\":[\"Kundeservicemedarbeider (deltid)\"],\"forklaring\":\"Du har erfaring fra kundeservice som kan tyde på samarbeidsevner, men det er ikke konkret dokumentert.\",\"raad\":null}],\"nokkelord\":[{\"tekst\":\"Bachelor i økonomi og administrasjon\",\"kravIndeks\":0},{\"tekst\":\"Excel\",\"kravIndeks\":1},{\"tekst\":\"Tripletex\",\"kravIndeks\":2},{\"tekst\":\"Visma\",\"kravIndeks\":2},{\"tekst\":\"bokføring\",\"kravIndeks\":3},{\"tekst\":\"avstemminger\",\"kravIndeks\":3},{\"tekst\":\"strukturert\",\"kravIndeks\":4},{\"tekst\":\"nøyaktig\",\"kravIndeks\":4},{\"tekst\":\"samarbeidsevner\",\"kravIndeks\":5},{\"tekst\":\"bokføring\",\"kravIndeks\":0},{\"tekst\":\"avstemminger\",\"kravIndeks\":0}]}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "gap_analyse",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "stilling": {
+                "type": "string"
+              },
+              "arbeidsgiver": {
+                "type": "string"
+              },
+              "krav": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kategori": {
+                      "type": "string",
+                      "enum": [
+                        "oppfylt",
+                        "delvis",
+                        "mangler"
+                      ]
+                    },
+                    "belegg": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "forklaring": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "raad": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kategori",
+                    "belegg",
+                    "forklaring",
+                    "raad"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "nokkelord": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kravIndeks": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kravIndeks"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "stilling",
+              "arbeidsgiver",
+              "krav",
+              "nokkelord"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 2806,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 561,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3367
+      },
+      "user": null,
+      "metadata": {}
+    }
+  },
+  {
+    "nr": 10,
+    "status": 200,
+    "svar": {
+      "id": "resp_0a07b0c6d1dcab3d016b12d290473487d28c8448764191722a",
+      "object": "response",
+      "created_at": 1796395664,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796395673,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 8000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_0a07b0c6d1dcab3d016b12d290be5c87d2b997cb94f789fe2e",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\"stilling\":\"Resepsjonsmedarbeider – deltid\",\"arbeidsgiver\":\"Hotell Testfjord\",\"krav\":[{\"tekst\":\"Er serviceinnstilt og har erfaring fra kundeservice\",\"kategori\":\"oppfylt\",\"belegg\":[\"Reiselivsstudent som trives med å ta imot gjester og løse problemer på stedet\",\"Tok imot bestillinger og hjalp gjester med spørsmål\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Har gode språkkunnskaper i engelsk og tysk\",\"kategori\":\"delvis\",\"belegg\":[\"Engelsk – godt\",\"Tysk – grunnleggende\"],\"forklaring\":\"Har gode engelskkunnskaper, men tysk er grunnleggende og ikke på samme nivå.\",\"raad\":null},{\"tekst\":\"Har erfaring med kassasystem og oppgjør\",\"kategori\":\"oppfylt\",\"belegg\":[\"Betjente kassasystem og tok dagsoppgjør ved stenging\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Er selvstendig og ansvarsbevisst\",\"kategori\":\"oppfylt\",\"belegg\":[\"Vant til å jobbe alene på kveldsvakt\",\"Stengte kafeen alene på kveldsvakter\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Studerer reiseliv, hotellfag eller tilsvarende (en fordel)\",\"kategori\":\"oppfylt\",\"belegg\":[\"Bachelor i reiselivsledelse, Testvik høgskole (pågår, 2. år)\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Har erfaring med bookingsystemer, gjerne Opera (en fordel)\",\"kategori\":\"mangler\",\"belegg\":[],\"forklaring\":null,\"raad\":\"Du har ikke dokumentert erfaring med bookingsystemer i CV-teksten. Vurder å legge til eventuell erfaring med bookingsystemer hvis du har det, eller vis vilje til å lære dette.\"}],\"nokkelord\":[{\"tekst\":\"serviceinnstilt\",\"kravIndeks\":0},{\"tekst\":\"kundeservice\",\"kravIndeks\":0},{\"tekst\":\"engelsk\",\"kravIndeks\":1},{\"tekst\":\"tysk\",\"kravIndeks\":1},{\"tekst\":\"kassasystem\",\"kravIndeks\":2},{\"tekst\":\"oppgjør\",\"kravIndeks\":2},{\"tekst\":\"selvstendig\",\"kravIndeks\":3},{\"tekst\":\"ansvarsbevisst\",\"kravIndeks\":3},{\"tekst\":\"reiseliv\",\"kravIndeks\":4},{\"tekst\":\"hotellfag\",\"kravIndeks\":4},{\"tekst\":\"bookingsystemer\",\"kravIndeks\":5},{\"tekst\":\"Opera\",\"kravIndeks\":5},{\"tekst\":\"innsjekk\",\"kravIndeks\":0},{\"tekst\":\"utsjekk\",\"kravIndeks\":0},{\"tekst\":\"telefon\",\"kravIndeks\":0},{\"tekst\":\"e-post\",\"kravIndeks\":0},{\"tekst\":\"booking\",\"kravIndeks\":0},{\"tekst\":\"reservasjoner\",\"kravIndeks\":0},{\"tekst\":\"kassaoppgjør\",\"kravIndeks\":2}]}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "gap_analyse",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "stilling": {
+                "type": "string"
+              },
+              "arbeidsgiver": {
+                "type": "string"
+              },
+              "krav": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kategori": {
+                      "type": "string",
+                      "enum": [
+                        "oppfylt",
+                        "delvis",
+                        "mangler"
+                      ]
+                    },
+                    "belegg": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "forklaring": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "raad": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kategori",
+                    "belegg",
+                    "forklaring",
+                    "raad"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "nokkelord": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kravIndeks": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kravIndeks"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "stilling",
+              "arbeidsgiver",
+              "krav",
+              "nokkelord"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 2958,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 658,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3616
+      },
+      "user": null,
+      "metadata": {}
+    }
+  },
+  {
+    "nr": 11,
+    "status": 200,
+    "svar": {
+      "id": "resp_00686e8aed4c91a1016b12d29944c887d290b4c55884496b72",
+      "object": "response",
+      "created_at": 1796395673,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796395682,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 8000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_00686e8aed4c91a1016b12d299b84087d2979e3fddda9e2a0a",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\"stilling\":\"Resepsjonsmedarbeider – deltid\",\"arbeidsgiver\":\"Hotell Testfjord\",\"krav\":[{\"tekst\":\"Er serviceinnstilt og har erfaring fra kundeservice\",\"kategori\":\"oppfylt\",\"belegg\":[\"Reiselivsstudent som trives med å ta imot gjester og løse problemer på stedet\",\"Tok imot bestillinger og hjalp gjester med spørsmål\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Har gode språkkunnskaper i engelsk og tysk\",\"kategori\":\"delvis\",\"belegg\":[\"Engelsk – godt\",\"Tysk – grunnleggende\"],\"forklaring\":\"Har gode engelskkunnskaper, men tysk er grunnleggende, ikke gode.\",\"raad\":null},{\"tekst\":\"Har erfaring med kassasystem og oppgjør\",\"kategori\":\"oppfylt\",\"belegg\":[\"Betjente kassasystem og tok dagsoppgjør ved stenging\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Er selvstendig og ansvarsbevisst\",\"kategori\":\"oppfylt\",\"belegg\":[\"Vant til å jobbe alene på kveldsvakt\",\"Stengte kafeen alene på kveldsvakter\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Studerer reiseliv, hotellfag eller tilsvarende (en fordel)\",\"kategori\":\"oppfylt\",\"belegg\":[\"Bachelor i reiselivsledelse, Testvik høgskole (pågår, 2. år)\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Har erfaring med bookingsystemer, gjerne Opera (en fordel)\",\"kategori\":\"mangler\",\"belegg\":[],\"forklaring\":null,\"raad\":\"Du har ikke dokumentert erfaring med bookingsystemer i CV-teksten. Vurder å vise vilje til å lære eller trekke fram beslektet erfaring.\"}],\"nokkelord\":[{\"tekst\":\"serviceinnstilt\",\"kravIndeks\":0},{\"tekst\":\"kundeservice\",\"kravIndeks\":0},{\"tekst\":\"engelsk\",\"kravIndeks\":1},{\"tekst\":\"tysk\",\"kravIndeks\":1},{\"tekst\":\"kassasystem\",\"kravIndeks\":2},{\"tekst\":\"oppgjør\",\"kravIndeks\":2},{\"tekst\":\"selvstendig\",\"kravIndeks\":3},{\"tekst\":\"ansvarsbevisst\",\"kravIndeks\":3},{\"tekst\":\"reiseliv\",\"kravIndeks\":4},{\"tekst\":\"hotellfag\",\"kravIndeks\":4},{\"tekst\":\"bookingsystemer\",\"kravIndeks\":5},{\"tekst\":\"Opera\",\"kravIndeks\":5},{\"tekst\":\"innsjekk\",\"kravIndeks\":0},{\"tekst\":\"utsjekk\",\"kravIndeks\":0},{\"tekst\":\"telefon\",\"kravIndeks\":0},{\"tekst\":\"e-post\",\"kravIndeks\":0},{\"tekst\":\"booking\",\"kravIndeks\":5}]}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "gap_analyse",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "stilling": {
+                "type": "string"
+              },
+              "arbeidsgiver": {
+                "type": "string"
+              },
+              "krav": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kategori": {
+                      "type": "string",
+                      "enum": [
+                        "oppfylt",
+                        "delvis",
+                        "mangler"
+                      ]
+                    },
+                    "belegg": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "forklaring": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "raad": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kategori",
+                    "belegg",
+                    "forklaring",
+                    "raad"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "nokkelord": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kravIndeks": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kravIndeks"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "stilling",
+              "arbeidsgiver",
+              "krav",
+              "nokkelord"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 2958,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 1920
+        },
+        "output_tokens": 622,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3580
+      },
+      "user": null,
+      "metadata": {}
+    }
+  },
+  {
+    "nr": 12,
+    "status": 200,
+    "svar": {
+      "id": "resp_041c615702d73ab6016b12d2a2291087d2a6b45a0b7bbeb8e8",
+      "object": "response",
+      "created_at": 1796395682,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796395692,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 8000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_041c615702d73ab6016b12d2a2f96087d2a8da2ec27cf02c09",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\"stilling\":\"Resepsjonsmedarbeider\",\"arbeidsgiver\":\"Hotell Testfjord\",\"krav\":[{\"tekst\":\"Er serviceinnstilt og har erfaring fra kundeservice\",\"kategori\":\"oppfylt\",\"belegg\":[\"Reiselivsstudent som trives med å ta imot gjester og løse problemer på stedet\",\"Tok imot bestillinger og hjalp gjester med spørsmål\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Har gode språkkunnskaper i engelsk og tysk\",\"kategori\":\"delvis\",\"belegg\":[\"Engelsk – godt\",\"Tysk – grunnleggende\"],\"forklaring\":\"Har godt nivå i engelsk, men grunnleggende nivå i tysk.\",\"raad\":null},{\"tekst\":\"Har erfaring med kassasystem og oppgjør\",\"kategori\":\"oppfylt\",\"belegg\":[\"Betjente kassasystem og tok dagsoppgjør ved stenging\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Er selvstendig og ansvarsbevisst\",\"kategori\":\"delvis\",\"belegg\":[\"Stengte kafeen alene på kveldsvakter\"],\"forklaring\":\"Har erfaring med å jobbe alene på kveldsvakt, men ansvarsbevissthet er ikke eksplisitt dokumentert.\",\"raad\":null},{\"tekst\":\"Studerer reiseliv, hotellfag eller tilsvarende (en fordel)\",\"kategori\":\"oppfylt\",\"belegg\":[\"Bachelor i reiselivsledelse, Testvik høgskole (pågår, 2. år)\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Har erfaring med bookingsystemer, gjerne Opera (en fordel)\",\"kategori\":\"mangler\",\"belegg\":[],\"forklaring\":null,\"raad\":\"Du har ikke dokumentert erfaring med bookingsystemer i CV-teksten. Vurder å få erfaring med bookingsystemer eller nevne beslektet erfaring hvis du har det.\"}],\"nokkelord\":[{\"tekst\":\"serviceinnstilt\",\"kravIndeks\":0},{\"tekst\":\"kundeservice\",\"kravIndeks\":0},{\"tekst\":\"engelsk\",\"kravIndeks\":1},{\"tekst\":\"tysk\",\"kravIndeks\":1},{\"tekst\":\"kassasystem\",\"kravIndeks\":2},{\"tekst\":\"oppgjør\",\"kravIndeks\":2},{\"tekst\":\"selvstendig\",\"kravIndeks\":3},{\"tekst\":\"ansvarsbevisst\",\"kravIndeks\":3},{\"tekst\":\"reiseliv\",\"kravIndeks\":4},{\"tekst\":\"hotellfag\",\"kravIndeks\":4},{\"tekst\":\"bookingsystemer\",\"kravIndeks\":5},{\"tekst\":\"Opera\",\"kravIndeks\":5},{\"tekst\":\"innsjekk\",\"kravIndeks\":0},{\"tekst\":\"utsjekk\",\"kravIndeks\":0},{\"tekst\":\"telefon\",\"kravIndeks\":0},{\"tekst\":\"e-post\",\"kravIndeks\":0},{\"tekst\":\"booking\",\"kravIndeks\":0},{\"tekst\":\"reservasjoner\",\"kravIndeks\":0},{\"tekst\":\"kveldsvakt\",\"kravIndeks\":3}]}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "gap_analyse",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "stilling": {
+                "type": "string"
+              },
+              "arbeidsgiver": {
+                "type": "string"
+              },
+              "krav": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kategori": {
+                      "type": "string",
+                      "enum": [
+                        "oppfylt",
+                        "delvis",
+                        "mangler"
+                      ]
+                    },
+                    "belegg": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "forklaring": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "raad": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kategori",
+                    "belegg",
+                    "forklaring",
+                    "raad"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "nokkelord": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kravIndeks": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kravIndeks"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "stilling",
+              "arbeidsgiver",
+              "krav",
+              "nokkelord"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 2958,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 657,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3615
+      },
+      "user": null,
+      "metadata": {}
+    }
+  }
+]
