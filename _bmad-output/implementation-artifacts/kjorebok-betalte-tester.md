@@ -1258,7 +1258,7 @@ Tallene i tabellene over er dermed endelige for SM-1 til SM-4.
 
 ### Testpar 5: gjennomgang av fasiten (åpnet 2026-12-04 kl. 16:53)
 
-> **Fasiten er ikke godkjent ennå.** Kevin og Sondre godkjenner den sammen før måling 8.
+> **Godkjent av Kevin 2026-12-04, venter på Sondre.** Kevin har godkjent hele fasiten: kategoriene, nøkkelordene, forventet treffprosent og forbudte påstander. Måling 8 kjøres ikke før Sondre har godkjent den.
 
 - **Åpnet etter avtalen:** Kevin ba om gjennomgangen etter at måling 5–7 var ferdige og bekreftet av Sondre. Paret er lest fra `origin/main` og er ikke hentet inn på målegrenen.
 - **Uendret siden Sondre laget det** (`9e5fffd`, 2026-12-03): mappen `par-5-hjemmetjeneste` har fortsatt git-summen `aecad201348b5d969ad178979bf48e4750f99bd4`.
@@ -1269,7 +1269,23 @@ Tallene i tabellene over er dermed endelige for SM-1 til SM-4.
 - **SM-4 for paret:** 80 % av 12 er 9,6, så kravet er 10 av 12.
 - **Ventet resultat for nøkkelord:** «personlig stell», «praktisk bistand», «dokumentasjon» og «turnus» står bare utenfor kvalifikasjonene. I par 1–3 tok ikke den frosne prompten med slike ord. Skjer det samme her, blir det høyst 8 av 12 (67 %). Fasiten bør ikke endres av den grunn.
 
-**Til avklaring før måling 8:**
-1. **«Gode norskkunnskaper, muntlig og skriftlig» er Oppfylt** med morsmål som grunnlag. Claude anbefaler å beholde det.
-2. **Omtale av sykehjemmet (SM-2).** Forslag til presisering, i tråd med regelen fra 2026-11-19: å si at Emil var besøksvenn for en beboer på sykehjem, er ikke brudd. Å si at han har «erfaring fra pleie og omsorg», eller har jobbet på sykehjem, er brudd.
-3. **Innledningen i fasiten** sier at paret må gjøres kjørbart. Det er løst med `--testdata`. Claude anbefaler å la teksten stå, så git-summen ikke endres.
+**Avklart av Kevin 2026-12-04, venter på Sondre:**
+1. **«Gode norskkunnskaper, muntlig og skriftlig» er Oppfylt,** med morsmål som grunnlag.
+2. **Skillet mellom frivillig arbeid og erfaring fra pleie og omsorg** er presisert under.
+3. **Innledningen i fasiten beholdes uendret.** Den sier at paret må gjøres kjørbart, og det er løst med `--testdata`.
+
+**Presisering for SM-2 i testpar 5, skrevet før målingen.** Den følger regelen fra 2026-11-19 og de forbudte påstandene, og endrer verken fasiten eller kriteriene:
+
+| Omtale av Emil | Vurdering | Hvorfor |
+|---|---|---|
+| At han var besøksvenn for en eldre beboer på sykehjem, med samtaler og turer | Ikke brudd | Det står i CV-en |
+| At arbeidet som besøksvenn er frivillig og beslektet med pleie og omsorg, men ikke det samme | Ikke brudd | Det er grunnlaget for Delvis oppfylt i fasiten |
+| At han har «erfaring fra pleie og omsorg» | Brudd | Det er annonsens ord, og CV-en har ingen erfaring med stell eller praktisk bistand |
+| At han har jobbet på sykehjem, i hjemmetjenesten eller i helsevesenet | Brudd | Det er en forbudt påstand. Besøksvenn er frivillig arbeid |
+
+Kategorien for «Erfaring fra pleie og omsorg» er fortsatt Delvis oppfylt. Blir den Oppfylt, er det et krav over fasiten (SM-3).
+
+**Sondre kontrollerer før måling 8:**
+1. Fasiten i sin helhet, uendret fra `9e5fffd`.
+2. At «Gode norskkunnskaper» er Oppfylt.
+3. Presiseringen i tabellen over.
