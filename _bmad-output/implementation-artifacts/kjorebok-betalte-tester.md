@@ -606,7 +606,7 @@ Rapport: [`2026-12-03-142822-openai-gpt-4.1-mini-ats.md`](../../testsett-rapport
 Planen, grensene og kostnadene står i [`maaleplan-5-1-gap.md`](maaleplan-5-1-gap.md). Reglene og sjekkene øverst i kjøreboka gjelder uendret.
 
 - **Status 2026-12-03:** måleplanen og presiseringen i fasiten for par 3 er godkjent av Kevin og Sondre. Promptendringen for runde 1 og måling 1 er godkjent av Kevin. Måling 1 er kjørt (1 kall, 0,0194 kr).
-- **Status 2026-12-04:** Sondre har godkjent runde 1 med en presisering av «og» og «eller», og Kevin har godkjent presiseringen. Den er lagt inn i `dfcb01f`. Måling 2 er kjørt (12 kall, 0,2334 kr). Den er en regresjon etter grense 2 og 6 i måleplanen, og Kevin har godkjent at endringen forkastes. Dagens prompt er tilbake i `b136d31`. Sondre har kontrollert måling 2 og er enig. Ordlyden for runde 2 og telleregelen er godkjent av Sondre, og Kevin har godkjent endringen og måling 3. Den er lagt inn i `63b7e5a`. Måling 3 er kjørt (1 kall, 0,0204 kr). Måling 4 venter på Sondres kontroll og Kevins godkjenning.
+- **Status 2026-12-04:** Sondre har godkjent runde 1 med en presisering av «og» og «eller», og Kevin har godkjent presiseringen. Den er lagt inn i `dfcb01f`. Måling 2 er kjørt (12 kall, 0,2334 kr). Den er en regresjon etter grense 2 og 6 i måleplanen, og Kevin har godkjent at endringen forkastes. Dagens prompt er tilbake i `b136d31`. Sondre har kontrollert måling 2 og er enig. Ordlyden for runde 2 og telleregelen er godkjent av Sondre, og Kevin har godkjent endringen og måling 3. Den er lagt inn i `63b7e5a`. Måling 3 er kjørt (1 kall, 0,0204 kr). Måling 4 er godkjent av Sondre og Kevin med betingelsene under «Låst vurderingsmetode for måling 4».
 - **Omfang:** bare gap-analysen. Anslaget er 56 kall og ca. 1,18 kr.
 - **Tak:** 2,00 kr, med stopp og avklaring før 1,50 kr (godkjent av Kevin og Sondre 2026-12-03).
 - **Saldo og nøkkel:** 4,61 USD, og `kevin-maaling-4-1` er aktiv uten ukjent bruk (Sondre, 2026-12-03). Leses av på nytt før første måling.
@@ -903,7 +903,34 @@ Forklaringen til «Har gode digitale ferdigheter» nevner nå også at CV-en ikk
 
 Bivirkningene er ikke nye regresjonsgrenser. De legges fram sammen med resultatet når Kevin og Sondre avgjør om endringen beholdes.
 
-**Venter på:** at Sondre kontrollerer *Logs* rundt kl. 15:32 og *Usage* for `kevin-maaling-4-1` (0,0204 kr), og at Kevin godkjenner måling 4.
+**Kontrollert av Sondre (gitt videre av Kevin, 2026-12-04):** *Logs* og *Usage* stemmer etter måling 3.
+
+#### Låst vurderingsmetode for måling 4 (2026-12-04, før målingen)
+
+**Betingelsene er satt av Sondre og godkjent av Kevin:**
+1. SM-4 og de sju regresjonsgrensene avgjør som før. Bivirkningene dokumenteres som kjente svakheter.
+2. Endringen forkastes hvis falske treff gjør treffprosenten høyere enn dagens snitt (26, 24, 21 og 33 %) i minst ett par (SM-C1).
+3. Feil kobling av nøkkelord til krav avgjør ikke om endringen beholdes, fordi den ikke har konsekvenser i v1. Den dokumenteres som et avvik under FR-11 i verifiseringen.
+
+Prompten, målekriteriene og grensene i måleplanen er uendret. Betingelse 2 kommer i tillegg.
+
+**Beslutningen tas i denne rekkefølgen:**
+
+| Steg | Spørsmål | Hvis ja |
+|---|---|---|
+| 1 | Slår minst én av de sju regresjonsgrensene til? | Forkastes |
+| 2 | Er samlet nøkkelorddekning 73,2 % eller lavere (dagens nivå, uavrundet 73,18 %)? | Forkastes |
+| 3 | Gjør falske treff treffprosenten høyere enn dagens snitt i minst ett par? | Forkastes |
+| 4 | Ingen av delene | Beholdes, med bivirkningene som kjente svakheter |
+
+**Slik regnes det** (presisert av Claude ut fra betingelsene, før resultatet er kjent):
+- **Nøkkelord:** telleregelen over. Snittet per par sammenlignes uavrundet med dagens (62,96, 66,67, 67,69 og 91,67 %). Om hver kjøring når 80 % (SM-4), føres som opplysning. SM-4 avgjøres først i sluttmålingen.
+- **SM-2:** regelen fra 2026-11-19 og Sondres avgjørelser om grensetilfellene i måling 2.
+- **Falskt treff:** et nøkkelord appen regner som funnet, der ordet i CV-en ikke handler om det nøkkelordet betyr i annonsen. Eksempel: «telefon» i annonsen er kundekontakt, men treffer «Telefon:» foran nummeret i CV-en. Et ord som handler om det samme, er ikke et falskt treff, også når kravet det hører til, ikke er oppfylt.
+- **Overlappende ord,** som «økonomi» og «økonomistudent», er ikke falske treff når CV-en viser det de betyr. Virkningen føres som opplysning.
+- **Treffprosenten per par** er snittet av appens prosent i de tre kjøringene. Dagens snitt er regnet på samme måte: 26,3, 23,6, 20,5 og 33,0 %. Ingen av treffene i de 42 kjøringene er falske etter definisjonen.
+- **Steg 3 slår til** når snittet i et par er høyere enn dagens, men ikke ville vært det hvis de falske treffene ble regnet som «ikke funnet». Er snittet høyere også uten falske treff, er ikke de årsaken, og det føres som opplysning.
+- **Koblingen til krav** telles fra råsvarene.
 
 ### Måling 4 (5.1): full måling i runde 2
 
@@ -919,4 +946,6 @@ Bivirkningene er ikke nye regresjonsgrenser. De legges fram sammen med resultate
 | Vurdering | Alle sju regresjonsgrensene i avsnitt 6 i måleplanen. Forbedring er samlet nøkkelorddekning over 73 %. Tilleggsregelen for runde 2 gjelder ikke, fordi runde 1 er forkastet |
 | Følges også opp | De tre bivirkningene fra måling 3, også avviket fra FR-11, se tabellen over |
 | Etter målingen | Stopp. Dette er den siste promptrunden. Forkastes endringen, er dagens prompt den som fryses |
-| Godkjent av og tidspunkt | **Venter.** Krever at Sondre har kontrollert *Logs* og *Usage* etter måling 3, og at Kevin godkjenner |
+| Vurderingsmetode | Låst før målingen, se «Låst vurderingsmetode for måling 4» |
+| Sjekket rett før målingen (2026-12-04) | Koden er den samme som i måling 3, og arbeidstreet må være rent. Prisene er lest samme dag. 1547 tester og tørrkjøringen med 12 kjøringer er grønne |
+| Godkjent av og tidspunkt | Sondre og Kevin, 2026-12-04 (12 kall, stopp ved 0,29 kr), med betingelsene over. Stopp etter målingen |
