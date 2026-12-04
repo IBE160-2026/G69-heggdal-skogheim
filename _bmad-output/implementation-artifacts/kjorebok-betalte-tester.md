@@ -606,7 +606,7 @@ Rapport: [`2026-12-03-142822-openai-gpt-4.1-mini-ats.md`](../../testsett-rapport
 Planen, grensene og kostnadene står i [`maaleplan-5-1-gap.md`](maaleplan-5-1-gap.md). Reglene og sjekkene øverst i kjøreboka gjelder uendret.
 
 - **Status 2026-12-03:** måleplanen og presiseringen i fasiten for par 3 er godkjent av Kevin og Sondre. Promptendringen for runde 1 og måling 1 er godkjent av Kevin. Måling 1 er kjørt (1 kall, 0,0194 kr).
-- **Status 2026-12-04:** Sondre har godkjent runde 1 med en presisering av «og» og «eller», og Kevin har godkjent presiseringen. Den er lagt inn i `dfcb01f`. Måling 2 er kjørt (12 kall, 0,2334 kr). Den er en regresjon etter grense 2 og 6 i måleplanen, og Kevin har godkjent at endringen forkastes. Dagens prompt er tilbake i `b136d31`. Sondre har kontrollert måling 2 og er enig. Ordlyden for runde 2 og telleregelen er godkjent av Sondre, og Kevin har godkjent endringen og måling 3. Den er lagt inn i `63b7e5a`. Måling 3 er kjørt (1 kall, 0,0204 kr). Måling 4 er kjørt (12 kall, 0,2429 kr). Grense 1, 4 og 6 og betingelsen om falske treff slår til, og Kevin har godkjent at endringen forkastes. Den opprinnelige prompten er tilbake i `3bdaae4`. Det blir ingen tredje runde. Prompten er frosset etter Sondres kontroll, se «Frysing av prompten». Kevin har godkjent måling 5, 6 og 7 på betingelse av at Sondre godkjenner måleskjemaet og stikkprøven. Ingen betalte kall før det.
+- **Status 2026-12-04:** Sondre har godkjent runde 1 med en presisering av «og» og «eller», og Kevin har godkjent presiseringen. Den er lagt inn i `dfcb01f`. Måling 2 er kjørt (12 kall, 0,2334 kr). Den er en regresjon etter grense 2 og 6 i måleplanen, og Kevin har godkjent at endringen forkastes. Dagens prompt er tilbake i `b136d31`. Sondre har kontrollert måling 2 og er enig. Ordlyden for runde 2 og telleregelen er godkjent av Sondre, og Kevin har godkjent endringen og måling 3. Den er lagt inn i `63b7e5a`. Måling 3 er kjørt (1 kall, 0,0204 kr). Måling 4 er kjørt (12 kall, 0,2429 kr). Grense 1, 4 og 6 og betingelsen om falske treff slår til, og Kevin har godkjent at endringen forkastes. Den opprinnelige prompten er tilbake i `3bdaae4`. Det blir ingen tredje runde. Prompten er frosset etter Sondres kontroll, se «Frysing av prompten». Sondre har godkjent frysingen, måleskjemaet, mappevalget og stikkprøven, og Kevin har godkjent måling 5, 6 og 7 samlet (27 kall, ca. 0,54 kr, høyst 0,66 kr). Ført 2026-12-04.
 - **Omfang:** bare gap-analysen. Anslaget er 56 kall og ca. 1,18 kr.
 - **Tak:** 2,00 kr, med stopp og avklaring før 1,50 kr (godkjent av Kevin og Sondre 2026-12-03).
 - **Saldo og nøkkel:** 4,61 USD, og `kevin-maaling-4-1` er aktiv uten ukjent bruk (Sondre, 2026-12-03). Leses av på nytt før første måling.
@@ -1101,7 +1101,7 @@ Summene kontrolleres med `git rev-parse HEAD:<sti>` rett før hver måling. Comm
 | Stoppgrense (`--stopp-kr`) | 0,29 | 0,29 | 0,07 | 0,07 |
 | Samlet for 5.1 etterpå, høyt anslag | 0,81 kr | 1,10 kr | 1,17 kr | 1,25 kr |
 | Teller for SM-1 til SM-4 | Ja | Ja | Nei, NFR-9 | Nei, føres for seg |
-| Godkjent av og tidspunkt | Kevin, 2026-12-04. **Venter på Sondre** | Kevin, 2026-12-04. **Venter på Sondre** | Kevin, 2026-12-04. **Venter på Sondre** | Tidligst etter at fasiten er godkjent |
+| Godkjent av og tidspunkt | Kevin og Sondre, 2026-12-04 | Kevin og Sondre, 2026-12-04 | Kevin og Sondre, 2026-12-04 | Tidligst etter at fasiten er godkjent |
 
 | Felles felt | Verdi |
 |---|---|
@@ -1111,7 +1111,7 @@ Summene kontrolleres med `git rev-parse HEAD:<sti>` rett før hver måling. Comm
 | Kommando (ordrett, uten nøkkel) | Som måling 2: `… <kjor-gap.mts> --stopp-kr <grense> --leverandor openai --modell gpt-4.1-mini --ganger 3 --pris-inn 3.87 --pris-ut 15.50`. Måling 7 har i tillegg `--robusthet`, og måling 8 har `--testdata testdata/sluttmaling` |
 | Leverandør, modell og temperatur | OpenAI, `gpt-4.1-mini`, 0, `store: false` |
 | Brukt før målingen | 0,5161 kr av taket på 2,00 kr, med stopp og avklaring før 1,50 kr |
-| Kreditt før | 4,61 USD før måling 1 (Sondre, 2026-12-03), minus 0,5161 kr. Leses helst av på nytt |
+| Kreditt før | Lest av før oppstart (bekreftet av Kevin 2026-12-04). Beløpet er ikke oppgitt i bekreftelsen og føres når det er kjent. Forrige kjente saldo er 4,61 USD før måling 1 (Sondre, 2026-12-03) |
 | Priser | 0,40 og 1,60 USD per million tokens, kontrollert 2026-12-04. Kontrolleres på nytt hvis målingen gjøres en annen dag |
 | Røyktest | Ingen. Den samme prompten har gitt gyldige svar i alle de 42 tidligere kjøringene |
 | Stoppregler | Ingen nye kall etter 401, 429, en annen HTTP-feil eller nettverksfeil, eller når stoppgrensen er nådd. Grensen kontrolleres mellom kallene, så ett kall kan gå over den |
@@ -1146,7 +1146,7 @@ Summene kontrolleres med `git rev-parse HEAD:<sti>` rett før hver måling. Comm
 
 ### Sluttmålingen: stikkprøven
 
-> **Godkjent av Kevin 2026-12-04, venter på Sondre.** Metoden er skrevet før måling 5, så utvalget ikke kan tilpasses resultatet.
+> **Godkjent av Kevin og Sondre (ført 2026-12-04).** Metoden er skrevet før måling 5, så utvalget ikke kan tilpasses resultatet.
 
 **Formål:** kontrollere at Claudes vurdering ikke har oversett brudd. Sondre kontrollerer i tillegg alle bruddene.
 
