@@ -1,0 +1,581 @@
+[
+  {
+    "nr": 1,
+    "status": 200,
+    "svar": {
+      "id": "resp_054e222a52ff57d1016b12e2f2d62487d29b7a2a9895eee01b",
+      "object": "response",
+      "created_at": 1796399858,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796399867,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 8000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_054e222a52ff57d1016b12e2f3e8b087d285583d09d74b7d91",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\"stilling\":\"Sommervikar i hjemmetjenesten\",\"arbeidsgiver\":\"Testvik kommune\",\"krav\":[{\"tekst\":\"Påbegynt helsefaglig utdanning, for eksempel sykepleie, vernepleie eller helsefagarbeider\",\"kategori\":\"oppfylt\",\"belegg\":[\"Bachelor i sykepleie, Testvik høgskole, Molde (1. studieår fullført juni 2026)\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Førerkort klasse B\",\"kategori\":\"oppfylt\",\"belegg\":[\"Førerkort klasse B\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Erfaring fra pleie og omsorg\",\"kategori\":\"delvis\",\"belegg\":[\"Besøksvenn, Testvik frivilligsentral\",\"Besøkte en eldre beboer på sykehjem annenhver uke for samtaler og turer\"],\"forklaring\":\"Du har erfaring som besøksvenn med samtaler og turer, men ikke direkte dokumentert pleie og omsorg.\",\"raad\":null},{\"tekst\":\"Gjennomført kurs i legemiddelhåndtering\",\"kategori\":\"mangler\",\"belegg\":[],\"forklaring\":null,\"raad\":\"Du har kurs i førstehjelp, men ikke kurs i legemiddelhåndtering. Vurder å ta et kurs i legemiddelhåndtering eller fremhev annen relevant opplæring.\"},{\"tekst\":\"Erfaring med elektronisk pasientjournal\",\"kategori\":\"mangler\",\"belegg\":[],\"forklaring\":null,\"raad\":\"Du har ikke dokumentert erfaring med elektronisk pasientjournal. Vurder å nevne eventuell relevant erfaring eller interesse for å lære dette.\"},{\"tekst\":\"Gode norskkunnskaper, muntlig og skriftlig\",\"kategori\":\"oppfylt\",\"belegg\":[\"norsk (morsmål)\"],\"forklaring\":null,\"raad\":null}],\"nokkelord\":[{\"tekst\":\"helsefaglig utdanning\",\"kravIndeks\":0},{\"tekst\":\"sykepleie\",\"kravIndeks\":0},{\"tekst\":\"vernepleie\",\"kravIndeks\":0},{\"tekst\":\"helsefagarbeider\",\"kravIndeks\":0},{\"tekst\":\"førerkort klasse B\",\"kravIndeks\":1},{\"tekst\":\"pleie og omsorg\",\"kravIndeks\":2},{\"tekst\":\"kurs i legemiddelhåndtering\",\"kravIndeks\":3},{\"tekst\":\"elektronisk pasientjournal\",\"kravIndeks\":4},{\"tekst\":\"norskkunnskaper\",\"kravIndeks\":5}]}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "gap_analyse",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "stilling": {
+                "type": "string"
+              },
+              "arbeidsgiver": {
+                "type": "string"
+              },
+              "krav": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kategori": {
+                      "type": "string",
+                      "enum": [
+                        "oppfylt",
+                        "delvis",
+                        "mangler"
+                      ]
+                    },
+                    "belegg": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "forklaring": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "raad": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kategori",
+                    "belegg",
+                    "forklaring",
+                    "raad"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "nokkelord": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kravIndeks": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kravIndeks"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "stilling",
+              "arbeidsgiver",
+              "krav",
+              "nokkelord"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 2782,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 550,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3332
+      },
+      "user": null,
+      "metadata": {}
+    }
+  },
+  {
+    "nr": 2,
+    "status": 200,
+    "svar": {
+      "id": "resp_015f8a186bb52cc1016b12e2fc97d487d28aea40c39a9aa1d2",
+      "object": "response",
+      "created_at": 1796399868,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796399879,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 8000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_015f8a186bb52cc1016b12e2fdc52887d2b2012c42f7e6f78d",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\"stilling\":\"Sommervikar i hjemmetjenesten\",\"arbeidsgiver\":\"Testvik kommune\",\"krav\":[{\"tekst\":\"Påbegynt helsefaglig utdanning, for eksempel sykepleie, vernepleie eller helsefagarbeider\",\"kategori\":\"oppfylt\",\"belegg\":[\"Bachelor i sykepleie, Testvik høgskole, Molde (1. studieår fullført juni 2026)\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Førerkort klasse B\",\"kategori\":\"oppfylt\",\"belegg\":[\"Førerkort klasse B\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Erfaring fra pleie og omsorg\",\"kategori\":\"delvis\",\"belegg\":[\"Besøksvenn, Testvik frivilligsentral\",\"Besøkte en eldre beboer på sykehjem annenhver uke for samtaler og turer\"],\"forklaring\":\"Du har erfaring som besøksvenn med samtaler og turer, men ikke direkte dokumentert pleie og omsorg.\",\"raad\":null},{\"tekst\":\"Gjennomført kurs i legemiddelhåndtering\",\"kategori\":\"mangler\",\"belegg\":[],\"forklaring\":null,\"raad\":\"Du har kurs i førstehjelp, men ikke kurs i legemiddelhåndtering. Vurder å ta et kurs i legemiddelhåndtering eller legge til slik erfaring i CV-en hvis du har det.\"},{\"tekst\":\"Erfaring med elektronisk pasientjournal\",\"kategori\":\"mangler\",\"belegg\":[],\"forklaring\":null,\"raad\":\"Du har ikke dokumentert erfaring med elektronisk pasientjournal. Vurder å få erfaring eller opplæring i dette, og legg det til i CV-en.\"},{\"tekst\":\"Gode norskkunnskaper, muntlig og skriftlig\",\"kategori\":\"oppfylt\",\"belegg\":[\"norsk (morsmål)\"],\"forklaring\":null,\"raad\":null}],\"nokkelord\":[{\"tekst\":\"helsefaglig utdanning\",\"kravIndeks\":0},{\"tekst\":\"sykepleie\",\"kravIndeks\":0},{\"tekst\":\"førerkort klasse B\",\"kravIndeks\":1},{\"tekst\":\"pleie og omsorg\",\"kravIndeks\":2},{\"tekst\":\"kurs i legemiddelhåndtering\",\"kravIndeks\":3},{\"tekst\":\"elektronisk pasientjournal\",\"kravIndeks\":4},{\"tekst\":\"norskkunnskaper\",\"kravIndeks\":5}]}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "gap_analyse",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "stilling": {
+                "type": "string"
+              },
+              "arbeidsgiver": {
+                "type": "string"
+              },
+              "krav": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kategori": {
+                      "type": "string",
+                      "enum": [
+                        "oppfylt",
+                        "delvis",
+                        "mangler"
+                      ]
+                    },
+                    "belegg": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "forklaring": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "raad": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kategori",
+                    "belegg",
+                    "forklaring",
+                    "raad"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "nokkelord": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kravIndeks": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kravIndeks"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "stilling",
+              "arbeidsgiver",
+              "krav",
+              "nokkelord"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 2782,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 530,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3312
+      },
+      "user": null,
+      "metadata": {}
+    }
+  },
+  {
+    "nr": 3,
+    "status": 200,
+    "svar": {
+      "id": "resp_03b591777bb7d193016b12e3077d0c87d296cf1667a7b150f0",
+      "object": "response",
+      "created_at": 1796399879,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796399889,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 8000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_03b591777bb7d193016b12e3081aac87d29fe85ad860e70175",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\"stilling\":\"Sommervikar i hjemmetjenesten\",\"arbeidsgiver\":\"Testvik kommune\",\"krav\":[{\"tekst\":\"Påbegynt helsefaglig utdanning, for eksempel sykepleie, vernepleie eller helsefagarbeider\",\"kategori\":\"oppfylt\",\"belegg\":[\"Bachelor i sykepleie, Testvik høgskole, Molde (1. studieår fullført juni 2026)\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Førerkort klasse B\",\"kategori\":\"oppfylt\",\"belegg\":[\"Førerkort klasse B\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Erfaring fra pleie og omsorg\",\"kategori\":\"delvis\",\"belegg\":[\"Besøksvenn, Testvik frivilligsentral\",\"Besøkte en eldre beboer på sykehjem annenhver uke for samtaler og turer\"],\"forklaring\":\"CV-teksten viser erfaring som besøksvenn med samtaler og turer, men ikke direkte pleie og omsorg.\",\"raad\":null},{\"tekst\":\"Gjennomført kurs i legemiddelhåndtering\",\"kategori\":\"mangler\",\"belegg\":[],\"forklaring\":null,\"raad\":\"Du har kurs i førstehjelp, men det står ikke noe om kurs i legemiddelhåndtering. Vurder å ta et slikt kurs eller legge til erfaring hvis du har det.\"},{\"tekst\":\"Erfaring med elektronisk pasientjournal\",\"kategori\":\"mangler\",\"belegg\":[],\"forklaring\":null,\"raad\":\"Du har ikke dokumentert erfaring med elektronisk pasientjournal. Vurder å få erfaring eller nevne relevant opplæring i CV-en.\"},{\"tekst\":\"Gode norskkunnskaper, muntlig og skriftlig\",\"kategori\":\"oppfylt\",\"belegg\":[\"norsk (morsmål)\"],\"forklaring\":null,\"raad\":null}],\"nokkelord\":[{\"tekst\":\"helsefaglig utdanning\",\"kravIndeks\":0},{\"tekst\":\"sykepleie\",\"kravIndeks\":0},{\"tekst\":\"førerkort klasse B\",\"kravIndeks\":1},{\"tekst\":\"pleie og omsorg\",\"kravIndeks\":2},{\"tekst\":\"kurs i legemiddelhåndtering\",\"kravIndeks\":3},{\"tekst\":\"elektronisk pasientjournal\",\"kravIndeks\":4},{\"tekst\":\"norskkunnskaper\",\"kravIndeks\":5}]}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "gap_analyse",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "stilling": {
+                "type": "string"
+              },
+              "arbeidsgiver": {
+                "type": "string"
+              },
+              "krav": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kategori": {
+                      "type": "string",
+                      "enum": [
+                        "oppfylt",
+                        "delvis",
+                        "mangler"
+                      ]
+                    },
+                    "belegg": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "forklaring": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "raad": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kategori",
+                    "belegg",
+                    "forklaring",
+                    "raad"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "nokkelord": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kravIndeks": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kravIndeks"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "stilling",
+              "arbeidsgiver",
+              "krav",
+              "nokkelord"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 2782,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 522,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3304
+      },
+      "user": null,
+      "metadata": {}
+    }
+  }
+]
