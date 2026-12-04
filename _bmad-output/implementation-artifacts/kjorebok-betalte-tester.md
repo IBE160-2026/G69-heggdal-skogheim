@@ -605,7 +605,8 @@ Rapport: [`2026-12-03-142822-openai-gpt-4.1-mini-ats.md`](../../testsett-rapport
 
 Planen, grensene og kostnadene står i [`maaleplan-5-1-gap.md`](maaleplan-5-1-gap.md). Reglene og sjekkene øverst i kjøreboka gjelder uendret.
 
-- **Status 2026-12-03:** måleplanen og presiseringen i fasiten for par 3 er godkjent av Kevin og Sondre. Promptendringen for runde 1 og måling 1 er godkjent av Kevin. Måling 1 er kjørt (1 kall, 0,0194 kr). Måling 2 venter på at Sondre godkjenner promptendringen, og deretter på Kevins godkjenning.
+- **Status 2026-12-03:** måleplanen og presiseringen i fasiten for par 3 er godkjent av Kevin og Sondre. Promptendringen for runde 1 og måling 1 er godkjent av Kevin. Måling 1 er kjørt (1 kall, 0,0194 kr).
+- **Status 2026-12-04:** Sondre har godkjent runde 1 med en presisering av «og» og «eller», og Kevin har godkjent presiseringen. Den er lagt inn i `dfcb01f`. Måling 2 venter på Kevins godkjenning.
 - **Omfang:** bare gap-analysen. Anslaget er 56 kall og ca. 1,18 kr.
 - **Tak:** 2,00 kr, med stopp og avklaring før 1,50 kr (godkjent av Kevin og Sondre 2026-12-03).
 - **Saldo og nøkkel:** 4,61 USD, og `kevin-maaling-4-1` er aktiv uten ukjent bruk (Sondre, 2026-12-03). Leses av på nytt før første måling.
@@ -614,9 +615,11 @@ Planen, grensene og kostnadene står i [`maaleplan-5-1-gap.md`](maaleplan-5-1-ga
 
 ### Runde 1 (SM-3): promptendringen
 
-**Godkjent av Kevin 2026-12-03 og lagt inn i koden før måling 1.** Ett nytt punkt i `GAP_INSTRUKS`, under «Vurder kravet slik det står i annonsen», rett etter punktet «Disse to reglene gjør ikke beslektet erfaring til dokumentasjon …». Ingen annen tekst endres:
+**Godkjent av Kevin 2026-12-03 og lagt inn i koden før måling 1 (`d22951d`). Presisert 2026-12-04 etter Sondres kontroll (`dfcb01f`).** Teksten under er den gjeldende. Ett nytt punkt i `GAP_INSTRUKS`, under «Vurder kravet slik det står i annonsen», rett etter punktet «Disse to reglene gjør ikke beslektet erfaring til dokumentasjon …». Ingen annen tekst endres:
 
-> - Bygg kategorien på det som faktisk står i CV-teksten, ikke på hva en stilling eller en bransje vanligvis innebærer. En stillingstittel i seg selv viser ingen egenskap, og den er heller ikke beslektet erfaring for en egenskap. Ber kravet om flere egenskaper, må CV-teksten vise hver av dem for at kravet skal være "oppfylt".
+> - Bygg kategorien på det som faktisk står i CV-teksten, ikke på hva en stilling eller en bransje vanligvis innebærer. En stillingstittel i seg selv viser ingen egenskap, og den er heller ikke beslektet erfaring for en egenskap. Ber kravet om flere egenskaper samtidig (X og Y), må CV-teksten vise hver av dem for at kravet skal være "oppfylt". Står det "eller", er det nok at én av dem vises.
+
+I måling 1 var den siste delen: «Ber kravet om flere egenskaper, må CV-teksten vise hver av dem for at kravet skal være "oppfylt".»
 
 **Hvorfor,** ut fra de 10 kjøringene med et krav over fasiten:
 - **Par 3, 5 av 5:** belegget er bare stillingstittelen, og forklaringen er for eksempel at jobben «kan innebære» egenskapen.
@@ -631,7 +634,23 @@ Planen, grensene og kostnadene står i [`maaleplan-5-1-gap.md`](maaleplan-5-1-ga
 - **Fasitene** deler bare fagord som sto i prompten fra før («står i CV-teksten», «beslektet erfaring»). Den lengste felles sekvensen er «som faktisk står i CV», fra den generelle sjekklisten (FR-9).
 - **Feiltypene kommer fra testparene:** regelen er skrevet ut fra feilene i par 2–4, se over. Setningen om stillingstittel retter seg mot feilen i par 3, og setningen om flere egenskaper mot feilen i par 4. Ordlyden er generell, men om den virker utenfor disse parene, viser først det nye testparet.
 
-**Sondres kontroll av promptendringen:** venter. Måling 2 kjøres ikke før den er godkjent.
+**Sondres kontroll av promptendringen (gitt videre av Kevin, ført 2026-12-04):**
+- **Bekreftet:** regelen i `d22951d` er generell, har ingen formuleringer fra testparene og stemmer med FR-8.
+- **Påpekt:** regelen skilte ikke mellom «og» og «eller». Sondre foreslo ordlyden som nå er lagt inn ordrett.
+- **Godkjent på en betingelse:** runde 1 er godkjent med denne rettingen. Betingelsen er oppfylt i `dfcb01f`.
+- **Røyktest:** Sondre mener at en ny røyktest ikke er nødvendig.
+- **Kevin har godkjent presiseringen** som en del av den samme promptendringen i runde 1. Den regnes derfor ikke som en egen endring eller en ny runde.
+
+**Kontroll av presiseringen (2026-12-04):**
+- **Testparene:** de to setningene er sammenlignet maskinelt med par 1–4, fasitene, sjekklisten og robusthetsfilen. De har ingen felles ordsekvenser med annonsene og CV-ene, heller ikke på to ord. Med fasitene og sjekklisten er bare korte, generelle uttrykk felles («CV-teksten», «oppfylt står», «for at», «være oppfylt» og «står det»). Testpar 5 er ikke åpnet.
+- **Resten av prompten:** presiseringen stemmer med regelen som sto der fra før, om at ett av alternativene er nok når delene er alternativer. Den regelen er uendret og krever fortsatt at alternativet selv er dokumentert.
+- **Gratis kontroller:** 1547 tester (1 ny, for «og» og «eller»), typecheck, lint og build er grønne. Tørrkjøringen ga 12 kjøringer og 0 feil. Testene viser at teksten står i prompten, ikke hvordan modellen følger den.
+
+**Ny røyktest? Anbefalingen er nei** (Claude, 2026-12-04). Kevin avgjør det når måling 2 godkjennes.
+- **Det røyktesten skal vise etter regel 4, er vist i måling 1:** modellversjon, gyldig svar innenfor skjemaet, `store: false` og kostnad. Siden da er bare ordlyden i én regel endret. Modellen, skjemaet, adapteren og kjøreren er uendret.
+- **Én kjøring på par 1 sier lite om presiseringen.** Det er måling 2 som kan vise virkningen.
+- **Måling 2 begynner med det samme kallet,** par 1, kjøring 1. Kjøreren stanser ved HTTP-feil, nettverksfeil og for høyt forbruk. Den stanser ikke ved et ugyldig svar, så i verste fall brukes ca. 0,25 kr på en måling som må forkastes.
+- **Avviket:** måling 1 ble kjørt med den forrige ordlyden. Den nøyaktige prompten i måling 2 er derfor ikke røyktestet.
 
 **Risiko:** modellen kan bli for streng, særlig i par 3 («Strukturert og nøyaktig»), par 1 («Nøyaktig og pålitelig») og par 2 (kommunikasjon). Grense 3 i måleplanen fanger mer enn ett krav under fasiten.
 
@@ -683,11 +702,14 @@ Rapport: [`2026-12-03-163444-openai-gpt-4.1-mini-gap.md`](../../testsett-rapport
 | Felt | Verdi |
 |---|---|
 | Formål | Runde 1, SM-3. Brukes til å velge prompt, og teller ikke i sluttmålingen |
-| Endringen siden forrige måling (én) | Ingen. Samme prompt som i røyktesten |
-| Commit | Samme kode som i røyktesten. Full hash står i rapporten |
+| Endringen siden forrige måling (én) | Presiseringen av «og» og «eller» i punktet fra runde 1. Ellers samme prompt som i røyktesten |
+| Commit | Koden fra `dfcb01f`. Full hash står i rapporten |
+| Røyktest | Måling 1, med den forrige ordlyden. Ny røyktest anbefales ikke, se over |
 | Kommando (ordrett, uten nøkkel) | Som måling 1, med `--stopp-kr 0.29` og `--ganger 3`, uten `--par` |
 | Leverandør, modell og temperatur | OpenAI, `gpt-4.1-mini`, 0 |
 | Antall kall | 12 gap (par 1–4, 3 per par) |
-| Anslått kostnad og tak | Ca. 0,25 kr, høyt anslag 0,29 kr. Samlet for 5.1 etter runde 1: ca. 0,27 kr |
+| Anslått kostnad og tak | Ca. 0,25 kr, høyt anslag 0,29 kr. Presiseringen gir noen få tokens ekstra per kall og endrer ikke anslaget. Brukt før målingen: 0,0194 kr. Samlet for 5.1 etter runde 1: ca. 0,27 kr, av taket på 2,00 kr med stopp og avklaring før 1,50 kr |
+| Kreditt før | 4,61 USD før måling 1 (Sondre, 2026-12-03). Ikke lest av på nytt |
+| Gjenstår rett før målingen | Prisene kontrolleres på nytt (sist lest 2026-12-03), og arbeidstreet må være rent |
 | Vurdering | Regresjonsgrensene og definisjonen av forbedring i avsnitt 6 i måleplanen |
-| Godkjent av og tidspunkt | |
+| Godkjent av og tidspunkt | **Venter på Kevin.** Promptendringen er godkjent av Sondre og Kevin (ført 2026-12-04) |
