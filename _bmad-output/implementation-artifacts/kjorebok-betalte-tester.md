@@ -606,7 +606,7 @@ Rapport: [`2026-12-03-142822-openai-gpt-4.1-mini-ats.md`](../../testsett-rapport
 Planen, grensene og kostnadene står i [`maaleplan-5-1-gap.md`](maaleplan-5-1-gap.md). Reglene og sjekkene øverst i kjøreboka gjelder uendret.
 
 - **Status 2026-12-03:** måleplanen og presiseringen i fasiten for par 3 er godkjent av Kevin og Sondre. Promptendringen for runde 1 og måling 1 er godkjent av Kevin. Måling 1 er kjørt (1 kall, 0,0194 kr).
-- **Status 2026-12-04:** Sondre har godkjent runde 1 med en presisering av «og» og «eller», og Kevin har godkjent presiseringen. Den er lagt inn i `dfcb01f`. Måling 2 er kjørt (12 kall, 0,2334 kr). Den er en regresjon etter grense 2 og 6 i måleplanen, og Kevin har godkjent at endringen forkastes. Dagens prompt er tilbake i `b136d31`. Sondre har kontrollert måling 2 og er enig. Ordlyden for runde 2 og telleregelen er godkjent av Sondre, og Kevin har godkjent endringen og måling 3. Den er lagt inn i `63b7e5a`. Måling 3 er kjørt (1 kall, 0,0204 kr). Måling 4 er kjørt (12 kall, 0,2429 kr). Grense 1, 4 og 6 og betingelsen om falske treff slår til, og anbefalingen er å forkaste endringen. Kevin og Sondre har ikke avgjort det.
+- **Status 2026-12-04:** Sondre har godkjent runde 1 med en presisering av «og» og «eller», og Kevin har godkjent presiseringen. Den er lagt inn i `dfcb01f`. Måling 2 er kjørt (12 kall, 0,2334 kr). Den er en regresjon etter grense 2 og 6 i måleplanen, og Kevin har godkjent at endringen forkastes. Dagens prompt er tilbake i `b136d31`. Sondre har kontrollert måling 2 og er enig. Ordlyden for runde 2 og telleregelen er godkjent av Sondre, og Kevin har godkjent endringen og måling 3. Den er lagt inn i `63b7e5a`. Måling 3 er kjørt (1 kall, 0,0204 kr). Måling 4 er kjørt (12 kall, 0,2429 kr). Grense 1, 4 og 6 og betingelsen om falske treff slår til, og Kevin har godkjent at endringen forkastes. Den opprinnelige prompten er tilbake i `3bdaae4`. Det blir ingen tredje runde. Sluttmålingen venter på Sondres kontroll og en avklaring.
 - **Omfang:** bare gap-analysen. Anslaget er 56 kall og ca. 1,18 kr.
 - **Tak:** 2,00 kr, med stopp og avklaring før 1,50 kr (godkjent av Kevin og Sondre 2026-12-03).
 - **Saldo og nøkkel:** 4,61 USD, og `kevin-maaling-4-1` er aktiv uten ukjent bruk (Sondre, 2026-12-03). Leses av på nytt før første måling.
@@ -794,6 +794,8 @@ Funnet i priskontrollen 2026-12-04. OpenAI har merket `gpt-4.1-mini-2025-04-14` 
 
 ### Runde 2 (SM-4): promptendringen
 
+> **Forkastet 2026-12-04** etter måling 4, og ikke lenger i koden (`3bdaae4`). Teksten under beskriver endringen slik den ble målt.
+>
 > **Godkjent av Sondre og Kevin 2026-12-04, og lagt inn i `63b7e5a` før måling 3.** Sondre har bekreftet at ordlyden er generell og stemmer med FR-11. Utgangspunktet er den opprinnelige prompten, fordi endringen fra runde 1 er forkastet.
 
 Tre setninger legges inn i steg 7 i `GAP_INSTRUKS`, etter «… slik de står i annonsen.». Ingen annen tekst endres:
@@ -1018,10 +1020,30 @@ Rapport: [`2026-12-04-154633-openai-gpt-4.1-mini-gap.md`](../../testsett-rapport
 **Anbefaling: forkast promptendringen fra runde 2.** Tre av de sju grensene og betingelsen om falske treff slår til. Selv om grense 1 og 4 kan skyldes tilfeldigheter, er grense 6 og de falske treffene trolig virkninger av endringen.
 
 **Hvis den forkastes:**
-- `gap.ts` og `gap.test.ts` settes tilbake til før `63b7e5a`. Ingenting er satt tilbake ennå.
+- `gap.ts` og `gap.test.ts` settes tilbake til før `63b7e5a`.
 - Det blir ingen tredje runde. Dagens prompt fryses, og sluttmålingen, robusthetstesten og det nye testparet kjøres med den (avsnitt 9 i måleplanen).
 - Resten av planen er 30 kall, ca. 0,62 kr og høyst ca. 0,73 kr. Samlet blir det høyst ca. 1,25 kr, under stoppen ved 1,50 kr.
 - Med dagens nøkkelorddekning vil SM-4 ikke bestås i par 1–3. Det føres i så fall som ikke bestått.
 - Avviket fra FR-11 gjelder den forkastede prompten. Koblingen i den frosne prompten kontrolleres i sluttmålingen og føres under FR-11 i verifiseringen hvis avviket finnes der.
 
-**Venter på:** Kevins og Sondres beslutning, og at Sondre kontrollerer de to SM-2-bruddene, *Logs* kl. 15:46–15:49 og *Usage* for `kevin-maaling-4-1` (0,2429 kr).
+**Beslutning (Kevin, 2026-12-04): promptendringen er forkastet,** i tråd med måleplanen og betingelsene som er avtalt med Sondre.
+- **Satt tilbake i `3bdaae4`:** `gap.ts` og `gap.test.ts` er identiske med versjonen før runde 1 og runde 2. `gap.ts` er også lik den i `7130bfc`, så dagens nivå i avsnitt 2 i måleplanen gjelder fortsatt.
+- **Beholdt:** rapportene, råsvarene og vurderingene fra begge rundene.
+- **Gratis kontroller:** 1545 tester (samme antall som før rundene), typecheck, lint og build er grønne. Tørrkjøringen ga 12 kjøringer og 0 feil.
+- **Ingen tredje promptrunde.** Arbeidet går videre med den opprinnelige prompten etter Sondres kontroll og en avklaring av sluttmålingen. Prompten er ikke formelt frosset ennå.
+
+**Oppsummering av promptrundene:**
+
+| | Runde 1 (SM-3) | Runde 2 (SM-4) |
+|---|---|---|
+| Målinger | 1 og 2 (13 kall, 0,2528 kr) | 3 og 4 (13 kall, 0,2633 kr) |
+| Forbedringskriteriet | Oppfylt: 1 av 12 kjøringer over fasiten | Oppfylt: 77,5 % mot 73,2 % |
+| Grenser som slo til | 2 og 6 | 1, 4 og 6, og betingelsen om falske treff |
+| Beslutning | Forkastet (`b136d31`) | Forkastet (`3bdaae4`) |
+
+**Sondre kontrollerer:**
+1. *Logs* kl. 15:46–15:49 og *Usage* for `kevin-maaling-4-1`: 0,2429 kr for måling 4, og 0,5161 kr samlet for 5.1.
+2. De to SM-2-bruddene i par 2: «viser forståelse av Windows» (K2) og «har erfaring med brukerstøtte for studenter» (K3).
+3. Grensetilfellene i par 2 (K2 og K3) og par 3 (K1), som ikke er regnet som brudd.
+4. At «telefon» og «e-post» er falske treff, og at «PC» og «kveldsvakt» ikke er det.
+5. At endringen forkastes.

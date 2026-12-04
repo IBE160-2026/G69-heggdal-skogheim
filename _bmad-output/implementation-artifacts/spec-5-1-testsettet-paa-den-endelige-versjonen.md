@@ -64,7 +64,7 @@ context:
 - [x] `--testdata` i testsettet, så det nye testparet kan kjøres fra sin egen mappe
 - [x] Kontroll av prompt, modell og temperatur mot de 42 tidligere kjøringene
 - [x] Oppdatere kommentaren til `TEMPERATUR` (godkjent av Kevin 2026-12-03)
-- [ ] Skjema og sjekker i kjøreboka, så runde 1 og runde 2
+- [x] Skjema og sjekker i kjøreboka, så runde 1 og runde 2 (begge endringene er forkastet 2026-12-04, og den opprinnelige prompten er tilbake)
 - [ ] Fryse prompten og notere commiten
 - [ ] Sluttmåling, robusthet og det nye testparet
 - [ ] Vurdering i `vurdering-5-1-gap.md`. Sondre kontrollerer alle bruddene og et utvalg av kjøringene uten brudd
