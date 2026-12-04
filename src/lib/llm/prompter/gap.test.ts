@@ -85,6 +85,8 @@ describe("prompten for gap-analysen", () => {
     ["FR-8: svakeste kategori ved tvil", /i tvil, velg alltid den svakeste kategorien/],
     ["FR-27: ingen påfunne kvalifikasjoner", /Fyll aldri inn kvalifikasjoner/],
     ["FR-11: kravIndeks til ett krav eller null", /kravIndeks.*eller null/],
+    ["FR-11, SM-4: nøkkelord hentes fra både kvalifikasjonene og oppgavene, hvert for seg (5.1, runde 2)", /Hent dem fra både kvalifikasjonene og oppgavene i jobben, også når de ikke hører til et krav\. Ta med hvert fagord, hvert verktøy, hver ferdighet og hver egenskap for seg\./],
+    ["FR-7, SM-4: regelen om nøkkelord gjør ikke oppgavene til krav og deler ikke opp krav (5.1, runde 2)", /Dette gjelder bare nøkkelordene: oppgavene i jobben er fortsatt ikke krav, og krav deles ikke opp\./],
     ["NFR-5: bokmål", /på naturlig bokmål/],
     ["FR-10: råd som aldri påstår kvalifikasjonen", /aldri være å påstå kvalifikasjonen/],
     ["FR-7: bare kvalifikasjoner er krav", /Bare kvalifikasjoner er krav/],
