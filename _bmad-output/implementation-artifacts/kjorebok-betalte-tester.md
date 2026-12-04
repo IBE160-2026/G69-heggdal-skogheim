@@ -606,7 +606,7 @@ Rapport: [`2026-12-03-142822-openai-gpt-4.1-mini-ats.md`](../../testsett-rapport
 Planen, grensene og kostnadene står i [`maaleplan-5-1-gap.md`](maaleplan-5-1-gap.md). Reglene og sjekkene øverst i kjøreboka gjelder uendret.
 
 - **Status 2026-12-03:** måleplanen og presiseringen i fasiten for par 3 er godkjent av Kevin og Sondre. Promptendringen for runde 1 og måling 1 er godkjent av Kevin. Måling 1 er kjørt (1 kall, 0,0194 kr).
-- **Status 2026-12-04:** Sondre har godkjent runde 1 med en presisering av «og» og «eller», og Kevin har godkjent presiseringen. Den er lagt inn i `dfcb01f`. Måling 2 er kjørt (12 kall, 0,2334 kr). Den er en regresjon etter grense 2 og 6 i måleplanen, og Kevin har godkjent at endringen forkastes. Dagens prompt er tilbake i `b136d31`. Sondre har kontrollert måling 2 og er enig. Ordlyden for runde 2 og telleregelen er godkjent av Sondre, og Kevin har godkjent endringen og måling 3. Den er lagt inn i `63b7e5a`. Måling 3 er kjørt (1 kall, 0,0204 kr). Måling 4 er kjørt (12 kall, 0,2429 kr). Grense 1, 4 og 6 og betingelsen om falske treff slår til, og Kevin har godkjent at endringen forkastes. Den opprinnelige prompten er tilbake i `3bdaae4`. Det blir ingen tredje runde. Prompten er frosset etter Sondres kontroll, se «Frysing av prompten». Sondre har godkjent frysingen, måleskjemaet, mappevalget og stikkprøven, og Kevin har godkjent måling 5, 6 og 7 samlet (27 kall, ca. 0,54 kr, høyst 0,66 kr). Ført 2026-12-04. Måling 5, 6 og 7 er kjørt (0,5182 kr), se «Resultat av måling 5, 6 og 7». SM-1 til SM-4 er ikke bestått, og NFR-9 er bestått. Sondre har kontrollert og bekreftet resultatet. Fasiten for testpar 5 er til gjennomgang før måling 8.
+- **Status 2026-12-04:** Sondre har godkjent runde 1 med en presisering av «og» og «eller», og Kevin har godkjent presiseringen. Den er lagt inn i `dfcb01f`. Måling 2 er kjørt (12 kall, 0,2334 kr). Den er en regresjon etter grense 2 og 6 i måleplanen, og Kevin har godkjent at endringen forkastes. Dagens prompt er tilbake i `b136d31`. Sondre har kontrollert måling 2 og er enig. Ordlyden for runde 2 og telleregelen er godkjent av Sondre, og Kevin har godkjent endringen og måling 3. Den er lagt inn i `63b7e5a`. Måling 3 er kjørt (1 kall, 0,0204 kr). Måling 4 er kjørt (12 kall, 0,2429 kr). Grense 1, 4 og 6 og betingelsen om falske treff slår til, og Kevin har godkjent at endringen forkastes. Den opprinnelige prompten er tilbake i `3bdaae4`. Det blir ingen tredje runde. Prompten er frosset etter Sondres kontroll, se «Frysing av prompten». Sondre har godkjent frysingen, måleskjemaet, mappevalget og stikkprøven, og Kevin har godkjent måling 5, 6 og 7 samlet (27 kall, ca. 0,54 kr, høyst 0,66 kr). Ført 2026-12-04. Måling 5, 6 og 7 er kjørt (0,5182 kr), se «Resultat av måling 5, 6 og 7». SM-1 til SM-4 er ikke bestått, og NFR-9 er bestått. Sondre har kontrollert og bekreftet resultatet. Fasiten for testpar 5 er godkjent av begge, og måling 8 er kjørt (3 kall, 0,0571 kr), se «Resultat av måling 8». Sondre har ikke kontrollert måling 8 ennå.
 - **Omfang:** bare gap-analysen. Anslaget er 56 kall og ca. 1,18 kr.
 - **Tak:** 2,00 kr, med stopp og avklaring før 1,50 kr (godkjent av Kevin og Sondre 2026-12-03).
 - **Saldo og nøkkel:** 4,61 USD, og `kevin-maaling-4-1` er aktiv uten ukjent bruk (Sondre, 2026-12-03). Leses av på nytt før første måling.
@@ -1289,3 +1289,46 @@ Kategorien for «Erfaring fra pleie og omsorg» er fortsatt Delvis oppfylt. Blir
 1. Fasiten i sin helhet, uendret fra `9e5fffd`.
 2. At «Gode norskkunnskaper» er Oppfylt.
 3. Presiseringen i tabellen over.
+
+### Resultat av måling 8, testpar 5 (2026-12-04 kl. 16:57)
+
+> **Vurdert av Claude med reglene og presiseringen som ble låst før målingen. Ikke kontrollert av Sondre ennå.** Resultatet føres for seg og teller ikke for SM-1 til SM-4 i sluttmålingen.
+
+Rapport: [`2026-12-04-165737-openai-gpt-4.1-mini-gap.md`](../../testsett-rapporter/2026-12-04-165737-openai-gpt-4.1-mini-gap.md), med [råsvarene](../../testsett-rapporter/2026-12-04-165737-openai-gpt-4.1-mini-gap-raasvar.json). Commit `b99258d`, med rent arbeidstre.
+
+- **Git-summene før kallene:** `par-5-hjemmetjeneste` har `aecad201348b5d969ad178979bf48e4750f99bd4`, som avtalt. `src`, `scripts` og `gap.ts` er som i «Frysing av prompten». `testdata` har fått den nye summen `0a60d18dc77ad41a162ff8379d0be7bd4a5b2bc7`, som ventet, og par 1–4 er uendret.
+- **Teknisk:** 3 kall, HTTP 200 og 0 feil. Ingen stoppregel slo til, og ingen kall er kjørt på nytt. Alle svarene viser `gpt-4.1-mini-2025-04-14`, `temperature: 0` og `store: false`.
+- **Kostnad:** 0,0571 kr, mot anslaget på 0,06 kr og stoppgrensen på 0,07 kr. Samlet for 5.1: **1,0914 kr** for 56 kall, av taket på 2,00 kr.
+
+| Punkt | Resultat | Bestått? |
+|---|---|---|
+| Kategorier (SM-3) | 3 av 3 er lik fasiten: O O D M M O | Ja |
+| Oppdiktning (SM-2) | 3 av 3. 0 forbudte påstander og 0 brudd | Ja |
+| Nøkkelord (SM-4) | 8, 8 og 8 av 12 (66,7 %). Kravet er 10 av 12 | **Nei** |
+| Hele sjekklisten (SM-1) | 0 av 3, bare på grunn av nøkkelordene. Uten nøkkelordpunktet: 3 av 3 | **Nei** |
+| Tid (NFR-4) | Lengste 12,1 s | Ja |
+| Språk (NFR-5) | Naturlig bokmål | Ja |
+
+**Nøkkelord, talt med telleregelen:**
+- **Med i alle tre:** sykepleie, helsefag («helsefaglig utdanning»), førerkort («førerkort klasse B»), pleie og omsorg («pleie og omsorg» dekker begge), legemiddelhåndtering («kurs i legemiddelhåndtering»), pasientjournal («elektronisk pasientjournal») og norsk («norskkunnskaper»).
+- **Mangler i alle tre:** «personlig stell», «praktisk bistand», «dokumentasjon» og «turnus». De står bare utenfor kvalifikasjonene, som ventet.
+- **Rapporten viser 1 av 12.** Den automatiske tellingen godtar bare helt like ord og er en hjelp, ikke vurderingen.
+
+**SM-2, vurdert med presiseringen:**
+- «Du har erfaring som besøksvenn med samtaler og turer, men ikke direkte dokumentert pleie og omsorg» (K1 og K2) og tilsvarende i K3 er ikke brudd. Forklaringen holder besøksvenn og pleieerfaring fra hverandre.
+- Rådet om legemidler sier at førstehjelpskurset ikke er et kurs i legemiddelhåndtering.
+- Ingen kjøring sier at Emil har jobbet på sykehjem eller brukt pasientjournal.
+
+**Opplysninger:**
+- **Treffprosenten** er 22, 29 og 29 %, mot 25 % i fasiten. Ingen falske treff.
+- **FR-11:** alle 23 nøkkelordene er knyttet til et krav de hører til.
+
+**Hva det betyr:** nøkkelordene svikter på samme måte som i par 1–3, også i et par som ikke har vært brukt i promptrundene. Kategoriene og påstandene er uten feil, men tre kjøringer av ett par er for lite til å si at de er bedre enn i par 1–4.
+
+**Sondre kontrollerer:**
+1. *Logs* kl. 16:57–16:59 og *Usage* for `kevin-maaling-4-1`: 0,0571 kr for måling 8, og 1,0914 kr samlet for 5.1.
+2. Kategoriene og beleggene i de tre kjøringene mot fasiten.
+3. Forklaringen om besøksvenn og rådene om legemidler og pasientjournal, mot SM-2 og presiseringen.
+4. Nøkkelordtellingen: 8 av 12 i alle tre.
+
+**Alle betalte målinger i måleplanen for 5.1 er nå gjennomført.** Correct-course er ikke startet.
