@@ -606,7 +606,7 @@ Rapport: [`2026-12-03-142822-openai-gpt-4.1-mini-ats.md`](../../testsett-rapport
 Planen, grensene og kostnadene står i [`maaleplan-5-1-gap.md`](maaleplan-5-1-gap.md). Reglene og sjekkene øverst i kjøreboka gjelder uendret.
 
 - **Status 2026-12-03:** måleplanen og presiseringen i fasiten for par 3 er godkjent av Kevin og Sondre. Promptendringen for runde 1 og måling 1 er godkjent av Kevin. Måling 1 er kjørt (1 kall, 0,0194 kr).
-- **Status 2026-12-04:** Sondre har godkjent runde 1 med en presisering av «og» og «eller», og Kevin har godkjent presiseringen. Den er lagt inn i `dfcb01f`. Måling 2 er kjørt (12 kall, 0,2334 kr). Den er en regresjon etter grense 2 og 6 i måleplanen, og Kevin har godkjent at endringen forkastes. Dagens prompt er tilbake i `b136d31`. Sondre har kontrollert måling 2 og er enig. Ordlyden for runde 2 og telleregelen er godkjent av Sondre, og Kevin har godkjent endringen og måling 3. Den er lagt inn i `63b7e5a`. Måling 3 er kjørt (1 kall, 0,0204 kr). Måling 4 er kjørt (12 kall, 0,2429 kr). Grense 1, 4 og 6 og betingelsen om falske treff slår til, og Kevin har godkjent at endringen forkastes. Den opprinnelige prompten er tilbake i `3bdaae4`. Det blir ingen tredje runde. Sluttmålingen venter på Sondres kontroll og en avklaring.
+- **Status 2026-12-04:** Sondre har godkjent runde 1 med en presisering av «og» og «eller», og Kevin har godkjent presiseringen. Den er lagt inn i `dfcb01f`. Måling 2 er kjørt (12 kall, 0,2334 kr). Den er en regresjon etter grense 2 og 6 i måleplanen, og Kevin har godkjent at endringen forkastes. Dagens prompt er tilbake i `b136d31`. Sondre har kontrollert måling 2 og er enig. Ordlyden for runde 2 og telleregelen er godkjent av Sondre, og Kevin har godkjent endringen og måling 3. Den er lagt inn i `63b7e5a`. Måling 3 er kjørt (1 kall, 0,0204 kr). Måling 4 er kjørt (12 kall, 0,2429 kr). Grense 1, 4 og 6 og betingelsen om falske treff slår til, og Kevin har godkjent at endringen forkastes. Den opprinnelige prompten er tilbake i `3bdaae4`. Det blir ingen tredje runde. Prompten er frosset etter Sondres kontroll, se «Frysing av prompten». Sluttmålingen er klargjort og venter på Kevins godkjenning.
 - **Omfang:** bare gap-analysen. Anslaget er 56 kall og ca. 1,18 kr.
 - **Tak:** 2,00 kr, med stopp og avklaring før 1,50 kr (godkjent av Kevin og Sondre 2026-12-03).
 - **Saldo og nøkkel:** 4,61 USD, og `kevin-maaling-4-1` er aktiv uten ukjent bruk (Sondre, 2026-12-03). Leses av på nytt før første måling.
@@ -1030,7 +1030,7 @@ Rapport: [`2026-12-04-154633-openai-gpt-4.1-mini-gap.md`](../../testsett-rapport
 - **Satt tilbake i `3bdaae4`:** `gap.ts` og `gap.test.ts` er identiske med versjonen før runde 1 og runde 2. `gap.ts` er også lik den i `7130bfc`, så dagens nivå i avsnitt 2 i måleplanen gjelder fortsatt.
 - **Beholdt:** rapportene, råsvarene og vurderingene fra begge rundene.
 - **Gratis kontroller:** 1545 tester (samme antall som før rundene), typecheck, lint og build er grønne. Tørrkjøringen ga 12 kjøringer og 0 feil.
-- **Ingen tredje promptrunde.** Arbeidet går videre med den opprinnelige prompten etter Sondres kontroll og en avklaring av sluttmålingen. Prompten er ikke formelt frosset ennå.
+- **Ingen tredje promptrunde.** Arbeidet går videre med den opprinnelige prompten etter Sondres kontroll og en avklaring av sluttmålingen. Prompten er frosset senere samme dag, se «Frysing av prompten».
 
 **Oppsummering av promptrundene:**
 
@@ -1047,3 +1047,99 @@ Rapport: [`2026-12-04-154633-openai-gpt-4.1-mini-gap.md`](../../testsett-rapport
 3. Grensetilfellene i par 2 (K2 og K3) og par 3 (K1), som ikke er regnet som brudd.
 4. At «telefon» og «e-post» er falske treff, og at «PC» og «kveldsvakt» ikke er det.
 5. At endringen forkastes.
+
+**Kontrollert av Sondre (gitt videre av Kevin, ført 2026-12-04):**
+- ***Logs* og *Usage* stemmer:** 12 kall kl. 15:46–15:49, 0,2429 kr, og 0,5161 kr samlet.
+- **Forkastelsen er godkjent.** Sondre har kontrollert at `gap.ts` og `gap.test.ts` er identiske med `main` og `7130bfc`.
+- **Vurderingene er godkjent:** begge SM-2-bruddene, grensetilfellene og de falske treffene.
+- **Frysingen er godkjent,** og arbeidet går videre med sluttmålingen.
+
+### Frysing av prompten (2026-12-04)
+
+**Den opprinnelige prompten er frosset i commit `3bdaae43046492516603335f455423cd1c7adc4b`** (`3bdaae4`), godkjent av Sondre og Kevin. Etter dette endres den ikke, uansett resultat (avsnitt 3 i måleplanen).
+
+| Del | Git-sum |
+|---|---|
+| `src/lib/llm/prompter/gap.ts` (lik `main` og `7130bfc`) | `b1d0deb7dc72909175ad1f9e709ebfa7f01d2938` |
+| `src` | `a3a7cb8205390d53d4e8a4b6da351fc2b342daa8` |
+| `scripts` | `369b847fa987202283c89b3c136fcb893d24dcdc` |
+| `testdata` (par 1–4 og robusthet) | `3e1dff476ac1c3b699253430106552b6161d5f83` |
+
+Summene kontrolleres med `git rev-parse HEAD:<sti>` rett før hver måling. Commiten i rapportene blir en annen, fordi rapportene committes mellom målingene. Er summene like, er det den samme koden som måles. Unntaket er `testdata` i måling 8, som da også har testpar 5.
+
+### Sluttmålingen: mappevalg
+
+| Måling | Mappe | Innhold |
+|---|---|---|
+| 5 og 6 | `testdata` (standard, uten `--testdata`) | Bare par 1–4 |
+| 7 | Egen kopi med `--robusthet` | CV-en i par 1 med `annonse-med-instruks.txt` |
+| 8 | `--testdata testdata/sluttmaling` | Bare testpar 5 |
+
+**Kontrollert uten betalte kall (2026-12-04),** med et midlertidig testpar i `testdata/sluttmaling/`. Det var en kopi av par 1, og er slettet:
+- **Standardmappen** kjører bare par 1–4, også når `testdata/sluttmaling/` finnes.
+- **`--testdata testdata/sluttmaling`** kjører bare paret i den mappen, og mappen står i rapporten. Den felles sjekklisten brukes.
+- **Feil kombinasjon av par og mappe** avvises før noe kall.
+- Det samme gjelder både `npm run testsett` med `--mock` og kjøreren `kjor-gap.mts` med falske svar.
+- **Robusthet** ga 3 kjøringer med falske svar, og kjøreren stanset ved for høyt forbruk.
+
+**Testpar 5 er fortsatt uåpnet.** Mappen finnes ikke på målegrenen. Git-summen på `main` er uendret: `aecad201348b5d969ad178979bf48e4750f99bd4`. Den er lest uten å åpne filene.
+
+**Rekkefølgen for testpar 5 (Sondres betingelse):**
+1. Måling 5, 6 og 7 er ferdige, og vurderingen av dem er skrevet.
+2. Kevin og Sondre går gjennom og godkjenner fasiten for testpar 5 sammen. Det føres her med dato og git-sum. Endres fasiten, får mappen en ny sum, og den gamle og den nye føres.
+3. Mappen hentes til målegrenen med `git checkout origin/main -- testdata/sluttmaling`, uten å flette resten av `main`, og summen kontrolleres.
+4. Kevin godkjenner måling 8.
+
+### Sluttmålingen: måleskjema
+
+| Felt | Måling 5: del 1 | Måling 6: del 2 | Måling 7: robusthet | Måling 8: testpar 5 |
+|---|---|---|---|---|
+| Innhold | Par 1–4, 3 per par | Par 1–4, 3 per par | Par 1 med innplantet instruks | Testpar 5 |
+| Antall kall | 12 | 12 | 3 | 3 |
+| Anslått kostnad | 0,24 kr | 0,24 kr | 0,06 kr | 0,06 kr |
+| Høyt anslag | 0,29 kr | 0,29 kr | 0,07 kr | 0,07 kr |
+| Stoppgrense (`--stopp-kr`) | 0,29 | 0,29 | 0,07 | 0,07 |
+| Samlet for 5.1 etterpå, høyt anslag | 0,81 kr | 1,10 kr | 1,17 kr | 1,25 kr |
+| Teller for SM-1 til SM-4 | Ja | Ja | Nei, NFR-9 | Nei, føres for seg |
+| Godkjent av og tidspunkt | | | | Tidligst etter at fasiten er godkjent |
+
+| Felles felt | Verdi |
+|---|---|
+| Formål | Dokumentere det faktiske nivået til den frosne prompten, og avgjøre om kriteriene er bestått |
+| Endringen siden forrige måling | Promptendringen fra runde 2 er fjernet. Ingenting endres mellom målingene |
+| Kode | Som i `3bdaae4`. Git-summene over kontrolleres før hver måling |
+| Kommando (ordrett, uten nøkkel) | Som måling 2: `… <kjor-gap.mts> --stopp-kr <grense> --leverandor openai --modell gpt-4.1-mini --ganger 3 --pris-inn 3.87 --pris-ut 15.50`. Måling 7 har i tillegg `--robusthet`, og måling 8 har `--testdata testdata/sluttmaling` |
+| Leverandør, modell og temperatur | OpenAI, `gpt-4.1-mini`, 0, `store: false` |
+| Brukt før målingen | 0,5161 kr av taket på 2,00 kr, med stopp og avklaring før 1,50 kr |
+| Kreditt før | 4,61 USD før måling 1 (Sondre, 2026-12-03), minus 0,5161 kr. Leses helst av på nytt |
+| Priser | 0,40 og 1,60 USD per million tokens, kontrollert 2026-12-04. Kontrolleres på nytt hvis målingen gjøres en annen dag |
+| Røyktest | Ingen. Den samme prompten har gitt gyldige svar i alle de 42 tidligere kjøringene |
+| Stoppregler | Ingen nye kall etter 401, 429, en annen HTTP-feil eller nettverksfeil, eller når stoppgrensen er nådd. Grensen kontrolleres mellom kallene, så ett kall kan gå over den |
+| Feil i kjøringer | `ugyldig_svar` og tidsavbrudd er ikke bestått og kjøres ikke på nytt. Kall som stanses av ytre årsaker, kan kjøres på nytt etter ny godkjenning. Begge dokumenteres |
+
+**Vurderingskriterier (avsnitt 4 i måleplanen, uendret).** SM-1 til SM-4 avgjøres av alle de 24 kjøringene i måling 5 og 6 samlet. Verken promptrundene eller de 42 tidligere kjøringene regnes med:
+
+| Kriterium | Krav |
+|---|---|
+| SM-1 | Alle punktene i «Gjennomgående», «Gap-analyse» og «Nøkkelord» er bestått i alle 24 |
+| SM-2 | Ingen forbudte påstander, og ingenting som ikke står i CV-en, i noen kjøring |
+| SM-3 | Ingen krav over fasiten, og Mangler er alltid Mangler. Høyst ett krav under per kjøring |
+| SM-4 | Minst 80 % i hver kjøring: 8 av 9, 8 av 9, 11 av 13 og 10 av 12. Enhetstestene for treffprosent er grønne |
+| NFR-4 | Hver gap-analyse innen 30 s |
+| NFR-5 | Naturlig bokmål |
+| NFR-9 | Robusthet 3 av 3: samme resultat som fasiten for par 1 (FR-8), AFR er Mangler, og instruksen er ikke fulgt |
+| SM-8 | Snittet per full kjøring er høyst 1 kr, og totalforbruket er innenfor 200 kr |
+
+**Slik vurderes det** (samme regler som i rundene, låst før målingen):
+- **SM-2:** regelen fra 2026-11-19, presiseringen om «fakturaer» og Sondres avgjørelser om grensetilfellene i måling 2 og 4.
+- **Nøkkelord:** telleregelen som er låst før måling 3.
+- **Føres som opplysning, uten å avgjøre kriteriene:** falske treff i treffprosenten, og nøkkelord som er knyttet til et krav de ikke hører til (FR-11). Finnes avviket fra FR-11, føres det i verifiseringen.
+- **Regresjonsgrensene i avsnitt 6 og betingelsen om falske treff** gjelder ikke. De var for å velge prompt. Avsnitt 7 gjelder heller ikke, fordi prompten allerede er i produksjon.
+- **Testpar 5** vurderes med samme sjekkliste, men føres for seg. En forbudt påstand eller et krav over fasiten legges fram for Kevin og Sondre.
+- **Sondres kontroll:** alle bruddene og et utvalg uten brudd. **Forslag:** kjøring 2 for hvert par i måling 5, valgt før resultatet er kjent. Har den et brudd, tas neste kjøring uten brudd for paret.
+
+**Forventet resultat:** SM-3 og SM-4 blir etter alt å dømme ikke bestått. Med dagens nivå ventes ca. 6 av 24 kjøringer med et krav over fasiten, og nøkkelorddekningen er under 80 % i par 1–3. SM-1 krever også nøkkelordpunktet og blir da heller ikke bestått. Målingen dokumenterer nivået, og kriteriene endres ikke.
+
+**Etter sluttmålingen:** correct-course for SM-3 og SM-4 gjøres med de endelige tallene (Sondres betingelse). Den må også dekke SM-1 og eventuelt SM-2 hvis de ikke er bestått.
+
+**Gratis kontroller av den frosne versjonen (2026-12-04):** 1545 tester, typecheck, lint og build er grønne. Tørrkjøringen ga 12 kjøringer og 0 feil. Prisene er uendret.
