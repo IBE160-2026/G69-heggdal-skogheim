@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-03-2026 14:28
-last_updated: 12-03-2026 15:13
+last_updated: 12-04-2026 21:30
 project: G69-heggdal-skogheim
 project_key: NOKEY
 tracking_system: file-system
@@ -60,14 +60,14 @@ development_status:
   # 3-2: done med redusert omfang, brevet for egen CV er av i v1 (sprint-change-proposal-2026-12-01.md)
   3-2-ekte-soknadsbrev-som-ikke-dikter-opp: done
   3-3-redigere-kopiere-og-lage-soknadsbrevet-paa-nytt: done
-  epic-3-retrospective: optional
+  epic-3-retrospective: done
 
   epic-4: done
   # 4-1: done med redusert omfang, CV-forbedringene for egen CV er av i v1 (sprint-change-proposal-2026-12-02.md)
   4-1-cv-forbedringer-med-belegg: done
   # 4-2: done med redusert omfang, ATS-forslagene for egen CV er av i v1 (punkt 7 i sprint-change-proposal-2026-12-02.md)
   4-2-ats-forslag-som-ikke-oppfordrer-til-nokkelordstapping: done
-  epic-4-retrospective: optional
+  epic-4-retrospective: done
 
   epic-5: in-progress
   5-1-testsettet-paa-den-endelige-versjonen: backlog
@@ -96,7 +96,7 @@ action_items:
     action: "5.1: mål SM-1–SM-3 over flere kjøringer, vurder SM-4 med prefiksmatchingen
       (R4) og grensene i prompten (R2)"
     owner: "Kevin"
-    status: open
+    status: in-progress
     ref: "_bmad-output/implementation-artifacts/epic-2-retro-2026-11-30.md"
   - id: "epic-2-retro-item-4-5-2-fokus-etter-prøv-med-eksempel-i-feil"
     epic: 2
@@ -110,7 +110,7 @@ action_items:
     action: "Kjørebok for betalte tester: kontroller inndata før kallet, og én promptendring
       per måling (P1, P2)"
     owner: "Kevin"
-    status: open
+    status: done
     ref: "_bmad-output/implementation-artifacts/epic-2-retro-2026-11-30.md"
   - id: "epic-2-retro-item-6-epic-3-egen-kjøringsteller-adskilt-fra-g"
     epic: 2
@@ -124,5 +124,26 @@ action_items:
     action: "Refleksjonsrapporten: SM-1–SM-3 ikke bestått (godtatt), SM-10 2 av 3
       på grensen, prosesslærdom P1–P7"
     owner: "Kevin og Sondre"
-    status: open
+    status: in-progress
     ref: "_bmad-output/implementation-artifacts/epic-2-retro-2026-11-30.md"
+  - id: "epic-4-retro-item-8-sperre-på-serveren-for-søknadsbrevet-med"
+    epic: 4
+    action: "Sperre på serveren for søknadsbrevet med egen CV (kjorBrev avviser når
+      BREV_FOR_EGEN_CV er false, som cv og ats), med tester (F1)"
+    owner: "Sondre"
+    status: open
+    ref: "_bmad-output/implementation-artifacts/epic-3-4-retro-2026-12-04.md"
+  - id: "epic-4-retro-item-9-refleksjonsrapporten-epic-3-og-4-tre-fun"
+    epic: 4
+    action: "Refleksjonsrapporten: epic 3 og 4 – tre funksjoner slått av, brevet i
+      produksjonen før måling, del A/del B, FR-17-filteret (F5, F6, F8, F10)"
+    owner: "Kevin og Sondre"
+    status: open
+    ref: "_bmad-output/implementation-artifacts/epic-3-4-retro-2026-12-04.md"
+  - id: "epic-4-retro-item-10-story-5-4-flagget-av-og-serversperre-fra"
+    epic: 4
+    action: "Story 5.4: flagget av og serversperre fra start, lås kriterium, antall
+      runder og stopp i kjøreboka før første betalte kall (F8, F9)"
+    owner: "Kevin"
+    status: open
+    ref: "_bmad-output/implementation-artifacts/epic-3-4-retro-2026-12-04.md"
