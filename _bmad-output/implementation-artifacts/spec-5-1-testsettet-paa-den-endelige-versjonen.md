@@ -67,10 +67,11 @@ context:
 - [x] Skjema og sjekker i kjøreboka, så runde 1 og runde 2 (begge endringene er forkastet 2026-12-04, og den opprinnelige prompten er tilbake)
 - [x] Fryse prompten og notere commiten (`3bdaae4`, 2026-12-04)
 - [x] Sluttmåling, robusthet og det nye testparet (måling 5–8, 2026-12-04. SM-1 til SM-4 er ikke bestått)
-- [ ] Vurdering i `vurdering-5-1-gap.md`. Sondre kontrollerer alle bruddene og et utvalg av kjøringene uten brudd
-- [ ] Vurdere grensene på 30 krav og 40 nøkkelord (R2) og korte nøkkelord i treffprosenten (R4) ut fra resultatene, uten nye kall
-- [ ] Regne ut SM-8, også totalforbruket så langt
-- [ ] Avgjøre produksjonssetting etter avsnitt 7 i måleplanen. Sondre tester robustheten i produksjonen hvis prompten endres
+- [x] Vurdering i `vurdering-5-1-gap.md`. Sondre har kontrollert alle bruddene og stikkprøven (2026-12-04)
+- [x] Vurdere grensene på 30 krav og 40 nøkkelord (R2) og korte nøkkelord i treffprosenten (R4) ut fra resultatene, uten nye kall (avsnitt 5 i vurderingen)
+- [x] Regne ut SM-8, også totalforbruket så langt (bestått, avsnitt 4 i vurderingen)
+- [x] Avgjøre produksjonssetting etter avsnitt 7 i måleplanen (ikke aktuelt, prompten er uendret)
+- [ ] Correct-course for SM-1 til SM-4. Sondre har ansvaret, og starter når målegrenen er flettet. `5-1` står som `in-progress` til det er gjort
 - [ ] Oppdatere `deferred-work.md`, `kjente-svakheter-2-4.md` og `sprint-status.yaml`. Sondre oppdaterer `verifisering-sm-9.md`
 
 ## Acceptance Criteria
