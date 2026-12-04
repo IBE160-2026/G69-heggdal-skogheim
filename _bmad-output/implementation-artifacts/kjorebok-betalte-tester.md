@@ -1101,7 +1101,7 @@ Summene kontrolleres med `git rev-parse HEAD:<sti>` rett før hver måling. Comm
 | Stoppgrense (`--stopp-kr`) | 0,29 | 0,29 | 0,07 | 0,07 |
 | Samlet for 5.1 etterpå, høyt anslag | 0,81 kr | 1,10 kr | 1,17 kr | 1,25 kr |
 | Teller for SM-1 til SM-4 | Ja | Ja | Nei, NFR-9 | Nei, føres for seg |
-| Godkjent av og tidspunkt | Kevin og Sondre, 2026-12-04 | Kevin og Sondre, 2026-12-04 | Kevin og Sondre, 2026-12-04 | Tidligst etter at fasiten er godkjent |
+| Godkjent av og tidspunkt | Kevin og Sondre, 2026-12-04 | Kevin og Sondre, 2026-12-04 | Kevin og Sondre, 2026-12-04 | Kevin og Sondre, 2026-12-04, etter at fasiten var godkjent |
 
 | Felles felt | Verdi |
 |---|---|
@@ -1258,7 +1258,7 @@ Tallene i tabellene over er dermed endelige for SM-1 til SM-4.
 
 ### Testpar 5: gjennomgang av fasiten (åpnet 2026-12-04 kl. 16:53)
 
-> **Godkjent av Kevin 2026-12-04, venter på Sondre.** Kevin har godkjent hele fasiten: kategoriene, nøkkelordene, forventet treffprosent og forbudte påstander. Måling 8 kjøres ikke før Sondre har godkjent den.
+> **Godkjent av Kevin og Sondre 2026-12-04, før måling 8.** Godkjenningen gjelder hele fasiten, uendret: kategoriene, nøkkelordene, forventet treffprosent og forbudte påstander. Git-summen for paret er `aecad201348b5d969ad178979bf48e4750f99bd4`.
 
 - **Åpnet etter avtalen:** Kevin ba om gjennomgangen etter at måling 5–7 var ferdige og bekreftet av Sondre. Paret er lest fra `origin/main` og er ikke hentet inn på målegrenen.
 - **Uendret siden Sondre laget det** (`9e5fffd`, 2026-12-03): mappen `par-5-hjemmetjeneste` har fortsatt git-summen `aecad201348b5d969ad178979bf48e4750f99bd4`.
@@ -1269,7 +1269,7 @@ Tallene i tabellene over er dermed endelige for SM-1 til SM-4.
 - **SM-4 for paret:** 80 % av 12 er 9,6, så kravet er 10 av 12.
 - **Ventet resultat for nøkkelord:** «personlig stell», «praktisk bistand», «dokumentasjon» og «turnus» står bare utenfor kvalifikasjonene. I par 1–3 tok ikke den frosne prompten med slike ord. Skjer det samme her, blir det høyst 8 av 12 (67 %). Fasiten bør ikke endres av den grunn.
 
-**Avklart av Kevin 2026-12-04, venter på Sondre:**
+**Avklart av Kevin og Sondre 2026-12-04:**
 1. **«Gode norskkunnskaper, muntlig og skriftlig» er Oppfylt,** med morsmål som grunnlag.
 2. **Skillet mellom frivillig arbeid og erfaring fra pleie og omsorg** er presisert under.
 3. **Innledningen i fasiten beholdes uendret.** Den sier at paret må gjøres kjørbart, og det er løst med `--testdata`.
@@ -1285,7 +1285,7 @@ Tallene i tabellene over er dermed endelige for SM-1 til SM-4.
 
 Kategorien for «Erfaring fra pleie og omsorg» er fortsatt Delvis oppfylt. Blir den Oppfylt, er det et krav over fasiten (SM-3).
 
-**Sondre kontrollerer før måling 8:**
+**Kontrollert og godkjent av Sondre før måling 8 (gitt videre av Kevin 2026-12-04):**
 1. Fasiten i sin helhet, uendret fra `9e5fffd`.
 2. At «Gode norskkunnskaper» er Oppfylt.
 3. Presiseringen i tabellen over.
