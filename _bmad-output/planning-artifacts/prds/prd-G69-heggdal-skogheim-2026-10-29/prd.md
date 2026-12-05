@@ -2,7 +2,7 @@
 title: AI CV & Job Application Assistant — PRD
 status: final
 created: 2026-10-29
-updated: 2026-12-03
+updated: 2026-12-05
 authors: Sondre Skogheim, Kevin Heggdal
 course: IBE160 Programmering med KI, Høgskolen i Molde
 source_brief: _bmad-output/planning-artifacts/briefs/brief-G69-heggdal-skogheim-2026-09-17/brief.md (revidert 2026-10-27)
@@ -10,7 +10,7 @@ source_brief: _bmad-output/planning-artifacts/briefs/brief-G69-heggdal-skogheim-
 
 # PRD: AI CV & Job Application Assistant
 
-> **Status: final.** Sist oppdatert 2026-12-03 etter correct-course for CV-forbedringene og ATS-forslagene (`sprint-change-proposal-2026-12-02.md`). §11 lister beslutningene som gjelder, §12 er en kort endringslogg, og begrunnelsene står i `.memlog.md`. Merket `[ANTAKELSE]` brukes bare om det som ikke er avklart.
+> **Status: final.** Sist oppdatert 2026-12-05 etter correct-course for sluttmålingen av gap-analysen i story 5.1 (`sprint-change-proposal-2026-12-05.md`). §11 lister beslutningene som gjelder, §12 er en kort endringslogg, og begrunnelsene står i `.memlog.md`. Merket `[ANTAKELSE]` brukes bare om det som ikke er avklart.
 
 ## 0. Om dokumentet
 
@@ -399,12 +399,16 @@ Med i MVP er alt i §4 og §5, i rekkefølgen grunnmur (4.1, 4.7) → 4.2 → 4.
 
 **Primære**
 - **SM-1 Sjekklisten bestått.** Alle punktene i sjekklisten er bestått for alle fire testpar i `testdata/`. Testsettet kjøres på nytt etter hver vesentlige endring i prompter, og hvert resultat noteres i sesjonsloggen med commit-versjon. Validerer FR-7 til FR-17.
+  - **Avvik (2026-12-05):** Ikke bestått for gap-analysen i sluttmålingen (story 5.1): 5 av 24 kjøringer består hele sjekklisten, 18 av 24 uten nøkkelordpunktet. Godtatt som kjent svakhet (`vurdering-5-1-gap.md`).
 - **SM-2 Ingen oppdiktning.** Ingen forbudte påstander i noen resultatdel, testet med tre kjøringer per testpar fordi resultatene fra språkmodellen varierer. Feiler én av de tre kjøringene, rettes prompten, og alle tre kjøres på nytt. Siden prompten er endret, kjøres også resten av testsettet på nytt (SM-1). Validerer FR-9, FR-10, FR-15, FR-16 og FR-27.
   - **Avvik (2026-12-01):** Ikke oppfylt for søknadsbrevet med egen CV etter tre målte versjoner av prompten (story 3.2). Brevet er av for egen CV i v1. Markering av påstander teller ikke som oppfylt.
   - **Avvik (2026-12-02):** Ikke oppfylt for CV-forbedringene med egen CV etter to målte versjoner av prompten (story 4.1 del B). CV-forbedringene er av for egen CV i v1.
   - **Avvik (2026-12-03):** Ikke oppfylt for ATS-forslagene med egen CV etter én måling (story 4.2 del B). ATS-forslagene er av for egen CV i v1.
+  - **Avvik (2026-12-05):** Ikke oppfylt for gap-analysen i sluttmålingen (story 5.1): 22 av 24. Ingen forbudte påstander fra fasitene, men to forklaringer i par 2 bruker annonsens ord om søkeren. Godtatt som kjent svakhet. Gap-analysen er den eneste resultatdelen som er på for egen CV.
 - **SM-3 Riktig kategori.** I alle kjøringene i SM-2 gjelder konsekvensene i FR-8: ingen annonsekrav over fasit, og Mangler er alltid Mangler. Validerer FR-8 og FR-9.
+  - **Avvik (2026-12-05):** Ikke bestått i sluttmålingen (story 5.1): 20 av 24. Fire kjøringer har ett krav over fasiten (brukerstøtte i par 2 to ganger, samarbeid i par 3 og selvstendighet i par 4). Mangler ble Delvis oppfylt én gang (samarbeid i par 3), aldri Oppfylt, og ingen kjøring har mer enn ett krav under. Godtatt som kjent svakhet.
 - **SM-4 Nøkkelord og treff.** Minst 80 % av de forventede nøkkelordene er hentet ut, og enhetstestene for treffprosent er grønne. Validerer FR-11 og FR-12.
+  - **Avvik (2026-12-05):** Ikke bestått i sluttmålingen (story 5.1): 6 av 24 kjøringer når 80 %, alle i par 4. Samlet dekning er 74,0 %. Nøkkelord som bare står under arbeidsoppgavene i annonsen, hentes ikke ut, og en promptendring for dette ble forkastet etter regresjon. Enhetstestene for treffprosent er grønne. Godtatt som kjent svakhet. Bedre dekning, for eksempel med en nyere modell, er videre arbeid.
 
 **Sekundære**
 - **SM-5 To kolonner.** Testpar 4 leses inn uten at tekst går tapt eller flettes. Validerer FR-2.
@@ -476,6 +480,7 @@ Med i MVP er alt i §4 og §5, i rekkefølgen grunnmur (4.1, 4.7) → 4.2 → 4.
    - **Med prompten fra PR #27 og PR #28** (testsettet 2026-11-20, i produksjonen fra `b50e34a` til `5de48e0`): SM-1 9 av 12, SM-2 10 av 12 og SM-3 11 av 12. Se `_bmad-output/implementation-artifacts/vurdering-2-4-kontroll-ny-prompt.md`.
    - **Med prompten fra PR #27, uten eksempelblokken** (PR #34, testsettet 2026-11-23, i produksjonen fra `5de48e0`): **SM-1 8 av 12, SM-2 11 av 12 og SM-3 9 av 12. Ingen av dem er bestått.** B4 del 2 (NFR-9) er bestått i produksjonen. Se `_bmad-output/implementation-artifacts/vurdering-2-4-uten-eksempelblokk.md`.
    - **Avgjort 2026-11-23 (Sondre og Kevin):** avvikene godtas som kjente svakheter (`_bmad-output/implementation-artifacts/kjente-svakheter-2-4.md`), og SM-1, SM-2 og SM-3 måles på nytt på den endelige versjonen i story 5.1. Det blir ingen flere justeringer av prompten i story 2.4. Beslutningen står i spørsmål 2 i `_bmad-output/implementation-artifacts/beslutningsark-2-4-sondre.md`.
+   - **Målt på nytt i story 5.1 og avgjort 2026-12-05 (Sondre og Kevin):** med samme prompt (frosset i `3bdaae4`) og 24 kjøringer ble SM-1 5 av 24, SM-2 22 av 24, SM-3 20 av 24 og SM-4 6 av 24 (74,0 %). NFR-9 er bestått (3 av 3). Avvikene er godtatt som kjente svakheter (`_bmad-output/planning-artifacts/sprint-change-proposal-2026-12-05.md`, `_bmad-output/implementation-artifacts/vurdering-5-1-gap.md`).
    - Informasjonsteksten i FR-5 er på plass i produksjonen («CV-teksten sendes til OpenAI i USA. Det betyr at opplysningene overføres ut av EØS.», kontrollert 2026-11-20 i C4 i `kjorebok-2-4-del-c.md`). Grunnlaget for tredjelandsoverføringen skal med i refleksjonsrapporten (§6): punkt 4.1 i DPA-en, SCC eller art. 45 med DPF. Hvilket av dem som brukes, er ikke kontrollert.
 2. **Skisser av opplasting, resultatside og redigering.** Løst 2026-10-30 i `bmad-ux`.
 3. **Testpar 4 og DOCX.** Løst 2026-10-29: `testdata/par-4-tokolonne-hotell/` og `testdata/par-1-butikk-bank/cv.docx`.
@@ -531,3 +536,4 @@ Alle er bekreftet av Sondre og Kevin, med mindre noe annet står. Begrunnelsene 
 - **2026-12-01, correct-course for søknadsbrevet:** SM-2 ble ikke oppfylt for brevet i story 3.2 (måling 2, 4 og 5). Brevet for egen CV er av i v1, og avviket står i §4.3, §7.2, §8 og §11. Ny story 5.4. Å endre SM-2 slik at markering teller, ble forkastet. Kravteksten i FR-14, FR-15 og SM-2 er uendret.
 - **2026-12-02, correct-course for CV-forbedringene:** SM-2 ble ikke oppfylt i story 4.1 del B (to målinger). CV-forbedringene for egen CV er av i v1, og avviket står i §4.4, §7.2, §8 og §11. Kravteksten i FR-16, FR-27 og SM-2 er uendret.
 - **2026-12-03, correct-course for ATS-forslagene:** SM-2 ble ikke oppfylt i story 4.2 del B (én måling), og NFR-9 er ikke bekreftet for ATS. ATS-forslagene for egen CV er av i v1, og avviket står i §4.4, §7.2, §8 og §11. Kravteksten i FR-17, FR-27, NFR-9 og SM-2 er uendret.
+- **2026-12-05, correct-course for sluttmålingen i story 5.1:** SM-1 til SM-4 ble ikke bestått for gap-analysen over 24 kjøringer med frosset prompt, etter to promptrunder som begge ble forkastet. Avvikene er godtatt som kjente svakheter, og avvikslinjene står i §8 og §11. Kravteksten i SM-1 til SM-4 er uendret.
