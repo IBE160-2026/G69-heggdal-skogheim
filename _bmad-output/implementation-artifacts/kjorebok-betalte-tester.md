@@ -105,7 +105,7 @@ Prisene er regnet med 9,675 kr/USD, som i 5.1: `gpt-4.1-mini` 0,40 og 1,60 USD (
 | Antall kall | 2: 1 gap og 1 brev |
 | Anslått kostnad og tak | **Forventet ca. 0,10 kr:** gap 0,019 kr (2824 inn og ca. 535 ut, som i 5.1) og brev ca. 0,08 kr (ca. 2100 inn og ca. 500 ut, som i måling 2 i 3.2, med prisene for `gpt-4.1`). **Høyeste anslag i måleplanen:** 0,12 kr. **Stopp:** 0,15 kr. **Verste tilfelle med tokentakene:** ca. 0,22 kr, under taket på 0,30 kr. Taket for brevet er 4,00 kr. Brukt før målingen: 1,021 kr |
 | Kreditt før | 4,50 USD (Sondre, 2026-12-05) |
-| Godkjent av og tidspunkt | **Venter på Kevin** |
+| Godkjent av og tidspunkt | Kevin, 2026-12-05 (2 kall, forventet ca. 0,10 kr, stopp 0,15 kr, tak 0,30 kr). Stopp etter røyktesten |
 
 ## Før målingen
 
