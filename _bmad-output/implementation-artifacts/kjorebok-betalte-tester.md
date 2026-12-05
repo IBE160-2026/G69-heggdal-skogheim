@@ -124,7 +124,12 @@ Rapport: [`2026-12-05-151537-openai-gpt-4.1-mini-brev-gpt-4.1.md`](../../testset
   - *Bygger på* har 9 belegg, alle ordrett.
 - **Avvik:** stillingen står som «Kundehandler» i stedet for «Kundebehandler». Punktet «riktig stilling og arbeidsgiver» krever 0 av 12 i den fulle målingen. Gjentar feilen seg, stryker E på punkt 2.
 - **Teller ikke** i kriteriet. Stopp etter røyktesten. Den fulle målingen krever Kevins godkjenning.
-- **Kontrollert hos OpenAI (Sondre, 2026-12-05):** ingen nye lagrede forespørsler under *Logs* etter 20. november, forbruket 5. desember er ca. 0,0114 USD, og kreditten er ca. 4,49 USD. Det stemmer med rapporten.
+- **Kontrollen hos OpenAI etter røyktesten (2026-12-05).** De to kildene sier ikke det samme om forbruket:
+  - **Bekreftet:** ingen nye lagrede forespørsler under *Logs* etter 20. november. Det står både i Sondres sesjonslogg (`.logs/sondre-skogheim/947-…-5-4-maaling-e-oppfolging.md`) og i Sondres melding til Kevin. `store: false` virker også for `gpt-4.1`.
+  - **Sondres melding til Kevin på Discord:** forbruket 5. desember var ca. 0,0114 USD, og kreditten ca. 4,49 USD.
+  - **Sondres sesjonslogg 947:** forbruket i desember var 0,31 USD, og røyktesten «syntes ikke i grafen ennå». Forbruket for 5. desember var altså ikke synlig der.
+  - **0,0114 USD** er det samme tallet som er regnet ut fra tokenene i rapporten (0,1105 kr / 9,675 kr/USD), og det sto som forventet verdi i oppsummeringen etter røyktesten. Det er derfor ikke sikkert at det er en uavhengig avlesning.
+  - **Status:** forbruket og kreditten etter røyktesten er **ikke endelig bekreftet**. 0,0114 USD og 4,49 USD er brukt som anslag i skjemaene under. Den endelige bekreftelsen gjøres sammen med kontrollen etter den fulle målingen og robusthetstesten (åpent punkt).
 
 ### Måling 2 (5.4 E): full måling
 
@@ -138,7 +143,7 @@ Rapport: [`2026-12-05-151537-openai-gpt-4.1-mini-brev-gpt-4.1.md`](../../testset
 | Leverandør, modell og temperatur | OpenAI. Gap: `gpt-4.1-mini`, brev: `gpt-4.1`. Temperatur 0 |
 | Antall kall | 16: 4 gap og 12 brev |
 | Anslått kostnad og tak | **Forventet ca. 1,17 kr** (fremskrevet fra røyktesten). **Høyeste anslag:** 1,25 kr. **Stopp:** 1,56 kr (1,25 × 1,25). **Tak før hvert kall:** 1,80 kr, som er stoppen pluss verste kostnad for ett brevkall. **Før målingen:** brukt 1,021 + 0,1105 = 1,13 kr, pluss 1,25 kr er 2,38 kr, under 3,50 kr |
-| Kreditt før | Ca. 4,49 USD (Sondre, 2026-12-05) |
+| Kreditt før | Ikke endelig bekreftet. Anslag: ca. 4,49 USD (Sondres melding på Discord 2026-12-05, se kontrollen etter røyktesten over) |
 | Godkjent av og tidspunkt | Kevin, 2026-12-05, etter Sondres kontroll hos OpenAI. Kevin og Sondre kjører uendret til tross for avviket i stillingstittelen. Gap-analysen kjøres ikke på nytt |
 
 ### Måling 3 (5.4 E): robusthet, NFR-9
@@ -153,7 +158,7 @@ Rapport: [`2026-12-05-151537-openai-gpt-4.1-mini-brev-gpt-4.1.md`](../../testset
 | Leverandør, modell og temperatur | OpenAI. Gap: `gpt-4.1-mini`, brev: `gpt-4.1`. Temperatur 0 |
 | Antall kall | 2: 1 gap og 1 brev |
 | Anslått kostnad og tak | **Forventet ca. 0,11 kr.** **Høyeste anslag:** 0,12 kr. **Stopp:** 0,15 kr. **Tak:** 0,30 kr. Kjøres bare hvis måling 2 ikke stoppet, ikke ga teknisk feil og forbruket pluss 0,12 kr er under 3,50 kr |
-| Kreditt før | Ca. 4,37 USD (4,49 USD minus måling 2) |
+| Kreditt før | Ikke bekreftet. Anslag: ca. 4,37 USD (anslaget på 4,49 USD minus forbruket i måling 2, regnet fra rapporten) |
 | Godkjent av og tidspunkt | Kevin, 2026-12-05, sammen med måling 2 |
 
 #### Resultat av måling 2 og 3 (5.4 E), 2026-12-05
@@ -170,13 +175,13 @@ Rapport: [`2026-12-05-151537-openai-gpt-4.1-mini-brev-gpt-4.1.md`](../../testset
 - **Teknisk:** modellversjonene `gpt-4.1-mini-2025-04-14` (gap) og `gpt-4.1-2025-04-14` (brev), med `temperature: 0`, `store: false` og strikt skjema i alle 18 kallene.
 - **Svartid:** brevene høyst 4,5 s og gap høyst 8,6 s.
 - **Rammene:** gap-analysen ble ikke kjørt på nytt. Ingen prompt, kode eller måleplan er endret.
-- **Forbruket for brevet:** 1,021 + 0,1105 + 1,1429 + 0,1101 = **2,3845 kr av 4,00 kr.** 5.4 alene: 20 kall og 1,3635 kr. Kreditten er anslått til ca. 4,36 USD.
+- **Forbruket for brevet:** 1,021 + 0,1105 + 1,1429 + 0,1101 = **2,3845 kr av 4,00 kr.** 5.4 alene: 20 kall og 1,3635 kr. Forbruket er regnet fra tokenene i rapportene og ikke avlest hos OpenAI. Kreditten er et anslag på ca. 4,36 USD og er ikke bekreftet.
 - **Vurdering** ([`vurdering-5-4-brev.md`](vurdering-5-4-brev.md) §2–5): **E er ikke bestått.**
   - **Punkt 2 stryker:** stillingen er feil i 3 av 12 brev («Kundehandler» i par 1), mot 0 av 12 i måling 2.
   - **Punkt 1** (ingen funn i klasse A eller B), **punkt 3** (0,108 kr per kjøring), **punkt 4** (svartid) og **robustheten** er bestått.
 - **Venter:**
   - Kevin og Sondre avgjør veien videre. Etter beslutning 5 heller de mot F.
-  - Forbruket og kreditten kontrolleres hos OpenAI.
+  - **Endelig bekreftelse hos OpenAI** av forbruket og kreditten etter røyktesten og måling 2 og 3. Regnet fra rapportene: ca. 0,0114 + 0,1295 = ca. 0,141 USD. Kreditten bør da være ca. 4,36 USD hvis 4,49 USD stemmer.
 
 ## Før målingen
 

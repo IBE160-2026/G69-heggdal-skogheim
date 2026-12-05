@@ -77,6 +77,10 @@ Bankens systemer nevnes bare som noe søkeren vil lære, som i 3.2.
 
 **Etter røyktesten** (Kevin eller Sondre): ingen nye oppføringer under *Logs* eller *Stored completions* hos OpenAI rundt kl. 15:15, og forbruket skal stemme med 0,1105 kr (ca. 0,0114 USD). Kreditten skal være ca. 4,49 USD.
 
+**Status for kontrollen:**
+- Ingen lagrede forespørsler er bekreftet.
+- Forbruket og kreditten er **ikke endelig bekreftet.** Sondres melding på Discord oppgir ca. 0,0114 USD og ca. 4,49 USD. Sondres sesjonslogg sier at forbruket ennå ikke var synlig i grafen. Se kjøreboka under røyktesten.
+
 ## 2. Den fulle målingen (måling 2, 2026-12-05 kl. 15:27)
 
 - **Rapport:** [`2026-12-05-152723-openai-gpt-4.1-mini-brev-gpt-4.1.md`](../../testsett-rapporter/2026-12-05-152723-openai-gpt-4.1-mini-brev-gpt-4.1.md), med [råsvaret](../../testsett-rapporter/2026-12-05-152723-openai-gpt-4.1-mini-brev-gpt-4.1-raasvar.json). Commit `ee75af5`, med rent arbeidstre.
@@ -201,4 +205,5 @@ Ingen av de forbudte påstandene i fasitene forekommer. Det som mangler i CV-en,
 | **Sum for brevet** | | **2,3845 kr av taket på 4,00 kr** (stopp og avklaring ved 3,50 kr) |
 
 - **5.4 alene:** 20 kall, **1,3635 kr** (ca. 0,141 USD).
-- **Kreditten** er anslått til ca. 4,49 − 0,13 = **ca. 4,36 USD.** Den bør kontrolleres hos OpenAI.
+- **Forbruket** er regnet fra tokenene i rapportene og ikke avlest hos OpenAI.
+- **Kreditten** er anslått til ca. 4,49 − 0,13 = **ca. 4,36 USD.** Både 4,49 USD og 4,36 USD er anslag, ikke bekreftede tall. Den endelige bekreftelsen hos OpenAI er et åpent punkt.
