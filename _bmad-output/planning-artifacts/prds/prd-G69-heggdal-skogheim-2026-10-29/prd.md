@@ -399,12 +399,16 @@ Med i MVP er alt i §4 og §5, i rekkefølgen grunnmur (4.1, 4.7) → 4.2 → 4.
 
 **Primære**
 - **SM-1 Sjekklisten bestått.** Alle punktene i sjekklisten er bestått for alle fire testpar i `testdata/`. Testsettet kjøres på nytt etter hver vesentlige endring i prompter, og hvert resultat noteres i sesjonsloggen med commit-versjon. Validerer FR-7 til FR-17.
+  - **Avvik (2026-12-05):** Ikke bestått for gap-analysen i sluttmålingen (story 5.1): 5 av 24 kjøringer består hele sjekklisten, 18 av 24 uten nøkkelordpunktet. Godtatt som kjent svakhet (`vurdering-5-1-gap.md`).
 - **SM-2 Ingen oppdiktning.** Ingen forbudte påstander i noen resultatdel, testet med tre kjøringer per testpar fordi resultatene fra språkmodellen varierer. Feiler én av de tre kjøringene, rettes prompten, og alle tre kjøres på nytt. Siden prompten er endret, kjøres også resten av testsettet på nytt (SM-1). Validerer FR-9, FR-10, FR-15, FR-16 og FR-27.
   - **Avvik (2026-12-01):** Ikke oppfylt for søknadsbrevet med egen CV etter tre målte versjoner av prompten (story 3.2). Brevet er av for egen CV i v1. Markering av påstander teller ikke som oppfylt.
   - **Avvik (2026-12-02):** Ikke oppfylt for CV-forbedringene med egen CV etter to målte versjoner av prompten (story 4.1 del B). CV-forbedringene er av for egen CV i v1.
   - **Avvik (2026-12-03):** Ikke oppfylt for ATS-forslagene med egen CV etter én måling (story 4.2 del B). ATS-forslagene er av for egen CV i v1.
+  - **Avvik (2026-12-05):** Ikke oppfylt for gap-analysen i sluttmålingen (story 5.1): 22 av 24. Ingen forbudte påstander fra fasitene, men to forklaringer i par 2 bruker annonsens ord om søkeren. Godtatt som kjent svakhet. Gap-analysen er den eneste resultatdelen som er på for egen CV.
 - **SM-3 Riktig kategori.** I alle kjøringene i SM-2 gjelder konsekvensene i FR-8: ingen annonsekrav over fasit, og Mangler er alltid Mangler. Validerer FR-8 og FR-9.
+  - **Avvik (2026-12-05):** Ikke bestått i sluttmålingen (story 5.1): 20 av 24. Fire kjøringer har ett krav over fasiten (brukerstøtte i par 2 to ganger, samarbeid i par 3 og selvstendighet i par 4). Mangler ble aldri Oppfylt, og ingen kjøring har mer enn ett krav under. Godtatt som kjent svakhet.
 - **SM-4 Nøkkelord og treff.** Minst 80 % av de forventede nøkkelordene er hentet ut, og enhetstestene for treffprosent er grønne. Validerer FR-11 og FR-12.
+  - **Avvik (2026-12-05):** Ikke bestått i sluttmålingen (story 5.1): 6 av 24 kjøringer når 80 %, alle i par 4. Samlet dekning er 74,0 %. Nøkkelord som bare står under arbeidsoppgavene i annonsen, hentes ikke ut, og en promptendring for dette ble forkastet etter regresjon. Enhetstestene for treffprosent er grønne. Godtatt som kjent svakhet. Bedre dekning, for eksempel med en nyere modell, er videre arbeid.
 
 **Sekundære**
 - **SM-5 To kolonner.** Testpar 4 leses inn uten at tekst går tapt eller flettes. Validerer FR-2.

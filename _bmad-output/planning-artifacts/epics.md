@@ -846,6 +846,17 @@ slik at jeg kan stole på at appen ikke dikter opp.
 **Når** de dokumenteres
 **Så** står hver kjøring i sesjonsloggen med commit-versjon, leverandør, modell og resultat per testpar. Et testpar som ikke består, får en egen oppføring om hva som ble gjort med det (NFR-10)
 
+**Status etter correct-course (2026-12-05): `done` med avvik.** Se `sprint-change-proposal-2026-12-05.md` og `vurdering-5-1-gap.md`.
+
+| Akseptansekriterium | Status |
+|---|---|
+| AK 1: Sjekklisten (SM-1), ingen forbudte påstander (SM-2), ingen krav over fasiten (SM-3) og 80 % av nøkkelordene (SM-4) | **Ikke oppfylt.** SM-1 5/24, SM-2 22/24, SM-3 20/24 og SM-4 6/24 (74,0 %), over 24 kjøringer med frosset prompt (OpenAI `gpt-4.1-mini-2025-04-14`, temperatur 0). Godtatt som kjente svakheter |
+| AK 1: Gap-analysen innen 30 s (NFR-4) | Oppfylt. Lengste 13,1 s |
+| AK 2: Når en kjøring feiler, rettes prompten og alt kjøres på nytt | Gjort innenfor rammen i `maaleplan-5-1-gap.md`: to promptrunder (SM-3 og SM-4), begge forkastet etter regresjonsgrenser som var låst før målingen. Deretter ble den opprinnelige prompten frosset og målt. Ingen tredje runde |
+| AK 3: Høyst 1 kr per full kjøring, totalt under 200 kr (SM-8) | Oppfylt. Ca. 0,08 kr per full kjøring (anslag) og ca. 4,99 kr totalt |
+| AK 4: Hver kjøring dokumentert med commit, leverandør, modell og resultat (NFR-10) | Oppfylt. Rapporter og råsvar for måling 1–8, og kjøreboka |
+| Tillegg: testpar 5, aldri brukt i promptarbeidet | SM-2 og SM-3 3/3, nøkkelord 8 av 12. Ført for seg |
+
 ### Story 5.2: Personvern, hemmeligheter, robusthet og tilgjengelighet er kontrollert
 
 Som sensor,

@@ -14,6 +14,8 @@
 
 ## 1. Suksesskriteriene som ikke er bestått med prompten i produksjonen
 
+> **Oppdatert 2026-12-05:** sluttmålingen i 5.1 gir SM-3 20/24 og SM-4 74,0 % med samme prompt, over 24 kjøringer (`vurdering-5-1-gap.md`). Avvikene er godtatt (`sprint-change-proposal-2026-12-05.md`).
+
 **Oppdatert 2026-11-23, med prompten uten eksempelblokken** (PR #34, `5de48e0`, i produksjonen). Fra [`vurdering-2-4-uten-eksempelblokk.md`](vurdering-2-4-uten-eksempelblokk.md) (testsettet 2026-11-23, 12 kjøringer). **Godtatt som kjente svakheter 2026-11-23** (Sondre: «ja, kjør», gitt videre av Kevin). De måles på nytt i story 5.1.
 
 > **SM-3 er det alvorligste avviket (Sondre, 2026-11-23): 9 av 12, med tre krav vurdert over fasiten.** Det er den retningen PRD-en og FR-8 ikke tillater («ingen annonsekrav over fasit, og Mangler er alltid Mangler»). Det skal fremheves både her og i refleksjonsrapporten.
@@ -75,6 +77,8 @@ Fra `vurdering-2-4-kontroll-ny-prompt.md`, avsnitt 4:
 - **Fra før** (`vurdering-2-4-kontroll-temperatur-0.md`, avsnitt 3 punkt 4): setninger uten subjekt («Har erfaring som studentassistent …»), og i tidligere runder særskriving («Tysk kunnskapsnivået»).
 
 ## 6. Nøkkelordene (SM-4, hører til story 5.1)
+
+> **Oppdatert 2026-12-05:** samlet dekning 74,0 % i sluttmålingen i 5.1, og 6 av 24 kjøringer når 80 % (alle i par 4). En promptendring for nøkkelord fra arbeidsoppgavene ble forkastet etter regresjon. Godtatt (`sprint-change-proposal-2026-12-05.md`).
 
 - 67 %, 67 %, 69 % og 92 % av de forventede nøkkelordene er hentet ut for par 1–4, 74 % til sammen. Målet er 80 %.
 - De som mangler, er stort sett arbeidsoppgaver (periodeavslutning, fakturering, årsoppgjør, førstelinje).

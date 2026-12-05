@@ -2,7 +2,7 @@
 title: 'Story 5.1: Testsettet på den endelige versjonen'
 type: 'feature'
 created: '2026-12-03'
-status: 'in-progress'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: 'e4cb450'

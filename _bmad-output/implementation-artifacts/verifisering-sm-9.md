@@ -26,10 +26,10 @@ grep -rhoE "it(\.each\([^)]*\))?\(\s*[\"'\`][^\"'\`]*\bFR-n\b" src scripts --inc
 | FR-5 Personvern og bekreftelse | Manuell test i nettleseren | 18 tester | venter (5.3, manuell) |
 | FR-6 Maskere fødselsnummer | Enhetstester | 36 tester, grønne | bestått |
 | FR-7 Hente ut alle annonsekrav | Sjekklisten (SM-1) | Alle 42 gap-kjøringer i målingene for 3.2 og 4.1 har med 6 av 6 krav (Kevin, 2026-12-02) | bestått i målingene. Bekreftes i 5.1 |
-| FR-8 Kategori med belegg | SM-1, SM-3 | 9 av 42 gap-kjøringer har ett krav over fasiten (Kevin, 2026-12-02). Kjent svakhet, `kjente-svakheter-2-4.md` | ikke bestått, godtatt avvik. Måles på nytt i 5.1 |
+| FR-8 Kategori med belegg | SM-1, SM-3 | Sluttmålingen i 5.1 (24 kjøringer, frosset prompt): 4 av 24 har ett krav over fasiten, Mangler ble aldri Oppfylt, og ingen har mer enn ett krav under (`vurdering-5-1-gap.md`). Før 5.1: 9 av 42. Kjent svakhet, `kjente-svakheter-2-4.md` | ikke bestått, godtatt avvik (correct-course 2026-12-05) |
 | FR-9 Kontrollere belegg i kode | Enhetstester | 28 tester, grønne | bestått |
 | FR-10 Ærlige råd ved Mangler | Sjekklisten (SM-1) | 1 test. Forklaringen under Mangler (PR #49) | venter (5.1) |
-| FR-11 Hente ut nøkkelord | SM-4 | 1 test. Siste manuelle vurdering av dekningen: 67, 67, 69 og 92 % mot kravet på 80 % (Kevin, 2026-12-02). Avviket i treffprosent for par 2 (25 % mot 11 %) gjelder FR-12/SM-C1, ikke dekningen | ikke bestått. Måles på nytt i 5.1 |
+| FR-11 Hente ut nøkkelord | SM-4 | 1 test. Sluttmålingen i 5.1: samlet dekning 74,0 % (191 av 258), og 6 av 24 kjøringer når 80 %, alle i par 4. Nøkkelord som bare står under arbeidsoppgavene, hentes ikke ut. Testpar 5: 8 av 12. Avviket i treffprosent for par 2 (25 % mot 11 %) gjelder FR-12/SM-C1, ikke dekningen | ikke bestått, godtatt avvik (correct-course 2026-12-05) |
 | FR-12 Treffprosent i kode | Enhetstester | 9 tester, grønne | bestått |
 | FR-13 Treffprosent som veiledende | Sjekklisten (SM-1) | 2 tester | venter (5.1) |
 | FR-14 Generere søknadsbrev | SM-1, SM-2 | 20 tester. Brevet virker for demoeksempelet | kuttet for egen CV i v1 (correct-course 2026-12-01, PR #64). Demoeksempelet verifiseres under FR-24. Story 5.4 kan slå det på |
@@ -45,7 +45,7 @@ grep -rhoE "it(\.each\([^)]*\))?\(\s*[\"'\`][^\"'\`]*\bFR-n\b" src scripts --inc
 | FR-24 Alle resultatdeler i demomodus | SM-6 og flyttesten med mock | 11 tester. Alle fire fanene virker for eksempelet | venter (SM-6) |
 | FR-25 Prøv med eksempel | SM-6 og flyttesten med mock | 5 tester | venter (SM-6) |
 | FR-26 Egen CV i demomodus | SM-6 og flyttesten med mock | 31 tester | venter (SM-6) |
-| FR-27 Ingen oppdiktning | SM-2 | 8 tester. Gap: 11 av 12 (2026-11-23). Brev: ikke oppfylt (3.2). CV: ikke bestått etter to runder (4.1, PR #70). ATS: ikke bestått, 6 A og 15 B (4.2, PR #77) | ikke bestått (gap: godtatt avvik, måles på nytt i 5.1; brev, CV og ATS: kuttet for egen CV, correct-course 2026-12-01, 2026-12-02 og 2026-12-03) |
+| FR-27 Ingen oppdiktning | SM-2 | 8 tester. Gap: 22 av 24 i sluttmålingen i 5.1, ingen forbudte påstander fra fasitene, og testpar 5 3 av 3. Brev: ikke oppfylt (3.2). CV: ikke bestått etter to runder (4.1, PR #70). ATS: ikke bestått, 6 A og 15 B (4.2, PR #77) | ikke bestått (gap: godtatt avvik, correct-course 2026-12-05; brev, CV og ATS: kuttet for egen CV, correct-course 2026-12-01, 2026-12-02 og 2026-12-03) |
 
 ## Ikke-funksjonelle krav
 
@@ -53,14 +53,14 @@ grep -rhoE "it(\.each\([^)]*\))?\(\s*[\"'\`][^\"'\`]*\bFR-n\b" src scripts --inc
 |---|---|---|---|
 | NFR-1 Personvern og lagring | Kodegjennomgang, søk i logger | 28 tester. Logger bare metadata. Ingen lagring i nettleseren i koden eller i produksjonen etter *Prøv med eksempel* og etter egen CV. Søk i Vercel-loggene uten treff, og Vercel viser ingen IP-adresse (`kontroll-5-2.md`, del A og B, 2026-12-03) | bestått |
 | NFR-2 Hemmeligheter | Søk i bundle og Git-historikk | 2 tester. Nøkkelen bare i Vercel (Sensitive). Ingen nøkkel i Git-historikken (455 revisjoner), i bundle-en lokalt eller i produksjonen, og ingen `*.pdf`/`*.docx` utenfor `testdata/` (`kontroll-5-2.md`, 2026-12-03) | bestått |
-| NFR-3 Kostnad og misbruk | SM-8, forhåndsbetalt kreditt | 7 tester. Gap, brev og CV koster samlet ca. 0,05 kr per full kjøring. Per CV-kall ca. 0,0135 kr (første måling) og 0,0147 kr (runde 1). Per ATS-kjøring høyst 0,0166 kr, og hele 4.2 del B kostet 0,3329 kr for 20 kall (Kevin, 2026-12-02 og 2026-12-03). I v1 er en full kjøring med egen CV bare gap-analysen | venter (SM-8 i 5.1) |
-| NFR-4 Ytelse | Tidsmåling for testparene | Gap innen 30 s er bestått i målingene, lengste kjøring 14 s (Kevin, 2026-12-02). Ingen dokumentert måling av kravet på 2 s eller grensen på 4,5 MB | delvis målt. Resten i 5.1 |
-| NFR-5 Språk | Sjekklisten, «Gjennomgående» | 5 tester | venter (5.1) |
+| NFR-3 Kostnad og misbruk | SM-8, forhåndsbetalt kreditt | 7 tester. Gap, brev og CV koster samlet ca. 0,05 kr per full kjøring. Per CV-kall ca. 0,0135 kr (første måling) og 0,0147 kr (runde 1). Per ATS-kjøring høyst 0,0166 kr, og hele 4.2 del B kostet 0,3329 kr for 20 kall (Kevin, 2026-12-02 og 2026-12-03). I v1 er en full kjøring med egen CV bare gap-analysen. SM-8 i 5.1: ca. 0,08 kr per full kjøring (anslag fra gap-analysen, 0,0192 kr per kall), og ca. 4,99 kr for hele prosjektet (0,51 USD avlest av Sondre etter måling 7, pluss måling 8) | bestått |
+| NFR-4 Ytelse | Tidsmåling for testparene | Gap innen 30 s er bestått: lengste kjøring 13,1 s i sluttmålingen i 5.1 (14 s før). Ingen dokumentert måling av kravet på 2 s eller grensen på 4,5 MB | delvis målt (gap innen 30 s bestått) |
+| NFR-5 Språk | Sjekklisten, «Gjennomgående» | 5 tester. Sluttmålingen i 5.1: naturlig bokmål med små, kjente feil, for eksempel «It-brukerstøtte», «Brukeren har» i stedet for du-form og forklaringer uten subjekt (`vurdering-5-1-gap.md`) | bestått med forbehold |
 | NFR-6 Testbarhet | Testene grønne uten API-nøkkel | 1541 tester grønne uten nøkkel, også i CI (2026-12-03, 5.2 del A) | bestått |
 | NFR-7 Kjørbarhet for sensor | SM-6 | README: `git clone`, `npm ci` og `npm run dev`, med `cd` inn i mappen | venter (medstudenttest i 5.3) |
 | NFR-8 Tilgjengelighet og plattform | Manuell test med tastatur og 360 px | 4 tester. Retro R3 og R6 rettet (PR #66). Sidelengs rulling i fanelista i 320 og 360 px funnet og rettet i 5.2 del A, og tastaturflyten med *Prøv med eksempel* virker (`kontroll-5-2.md`). Del B: tastatur, NVDA, VoiceOver, 320/360 px og 200 % zoom bestått (Sondre, 2026-12-03) | bestått |
 | NFR-9 Upålitelig inndata | Testfil med instruks, direkte kall med for lang tekst | 28 tester. B4 bestått (2.8), robusthet bestått for brev og CV. Direkte kall med for lang tekst i produksjonen gir `413 for_lang_tekst` på alle fire rutene (`kontroll-5-2.md`). Instruksen i `annonse-med-instruks.txt` ble ikke fulgt i produksjonen (Sondre, 2026-12-03) | bestått |
-| NFR-10 Sporbarhet og KI-styring | Stikkprøve: tre stories til FR, test og commit | 16 tester. Spec og triagelogg per story. Stikkprøve 2026-12-03: 1.2, 1.5 og 1.6 kan alle følges fra FR-ID via tester med FR-ID i navnet til commits som viser til storyen (se under) | bestått |
+| NFR-10 Sporbarhet og KI-styring | Stikkprøve: tre stories til FR, test og commit | 16 tester. Spec og triagelogg per story. Stikkprøve 2026-12-03: 1.2, 1.5 og 1.6 kan alle følges fra FR-ID via tester med FR-ID i navnet til commits som viser til storyen (se under). Story 5.1: måling 1–8 med rapporter og råsvar i `testsett-rapporter/` og kjøreboka | bestått |
 
 ## Stikkprøve for NFR-10 (2026-12-03)
 
