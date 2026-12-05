@@ -19,10 +19,12 @@
 - [ ] 2026-12-05 [correct-course-5-1](950-2026-12-05-13-13-45-correct-course-5-1.md) — 5.4: ta med avvikene fra gap-analysen når kriteriet, antall runder og stoppunktet låses i kjøreboka (Kevin, gjennomgangen av PR #86)
 - [ ] 2026-12-05 [948-2026-12-05-13-58-49-story-5-3-del-a](948-2026-12-05-13-58-49-story-5-3-del-a.md) — Del B av 5.3: medstudenttest innen 2026-12-12, manuelle kontroller, nye skjermbilder og endelig status for alle rader i verifisering-sm-9.md
 - [ ] 2026-12-05 [948-2026-12-05-13-58-49-story-5-3-del-a](948-2026-12-05-13-58-49-story-5-3-del-a.md) — NFR-5 «bestått med forbehold»: avgjør endelig status (Kevin og Sondre) i del B av 5.3
-- [ ] 2026-12-05 [story-5-3-del-a](948-2026-12-05-13-58-49-story-5-3-del-a.md) — Gå gjennom Kevins PR for modellflagget (5.4 del A) når den kommer
+- [ ] 2026-12-05 [947-2026-12-05-15-45-22-5-4-maaling-e-oppfolging](947-2026-12-05-15-45-22-5-4-maaling-e-oppfolging.md) — Sjekk forbruk og kreditt hos OpenAI etter full måling av E (også røyktesten, ca. 0,0114 USD)
+- [ ] 2026-12-05 [947-2026-12-05-15-45-22-5-4-maaling-e-oppfolging](947-2026-12-05-15-45-22-5-4-maaling-e-oppfolging.md) — Gå gjennom Kevins PR med resultatene av måling E mot den låste måleplanen, og avgjør veien videre
 
 ## Løst
 
+- [x] 2026-12-05 [story-5-3-del-a](948-2026-12-05-13-58-49-story-5-3-del-a.md) — Gå gjennom Kevins PR for modellflagget (5.4 del A) når den kommer (løst 2026-12-05: PR #90 gjennomgått og flettet, se [947-2026-12-05-15-45-22-5-4-maaling-e-oppfolging](947-2026-12-05-15-45-22-5-4-maaling-e-oppfolging.md))
 - [x] 2026-12-04 [sperre-flettet-og-plan](951-2026-12-04-22-22-17-sperre-flettet-og-plan.md) — Sjekk kravene til refleksjonsrapporten i oppgaveteksten (lengde, overskrifter, KI-bruk); levering 15. des (løst 2026-12-05: malen og sensorveiledningen for del 1 er gjennomgått, se [disposisjon-etter-malen](949-2026-12-05-13-21-54-disposisjon-etter-malen.md))
 - [x] 2026-12-05 [correct-course-5-1](950-2026-12-05-13-13-45-correct-course-5-1.md) — Kevin går gjennom PR-en for correct-course 5.1 før fletting (løst 2026-12-05: PR #86 flettet etter rettinger)
 - [x] 2026-12-04 [kontroll-maalinger-5-1](954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md) — Oppdater verifisering-sm-9.md etter 5.1: FR-11, SM-1 til SM-4, SM-8, NFR-4, NFR-5 med forbehold og NFR-9 (løst 2026-12-05: [correct-course-5-1](950-2026-12-05-13-13-45-correct-course-5-1.md))
