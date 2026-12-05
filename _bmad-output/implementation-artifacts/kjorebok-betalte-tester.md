@@ -25,6 +25,16 @@
 
 Utkastet står i [`maaleplan-5-4-brev.md`](maaleplan-5-4-brev.md). Det låses først når Kevin og Sondre har godkjent det. Ingen betalte kall før det.
 
+**Godkjent av Kevin og Sondre 2026-12-05** (Sondre via Kevin), spørsmål 1–6 i avsnitt 10:
+1. Funn i brevet teller uansett årsak, og årsaken dokumenteres for seg.
+2. Et funn i røyktesten stopper videre måling til resultatet er vurdert.
+3. Høyst 1 av 12 brev med brukerens egne kontaktopplysninger, som i det signerte kriteriet.
+4. Stoppunktene og budsjettet: taket er 4,00 kr samlet for brevet, med stopp og avklaring ved 3,50 kr. Sondre har bekreftet kostnadsanslagene.
+5. E gjennomføres innen 2026-12-07. Stryker E, heller de mot F framfor C-fjerne, og det avgjøres sammen etter målingen.
+6. Modellflagget lages i en egen liten PR før målingen.
+
+**Fortsatt åpent:** hva «svartiden er innenfor 45 sekunder» gjelder (spørsmål 7). Planen er ikke låst før det er avgjort.
+
 ## Før målingen
 
 | # | Sjekk | Hvem | Utført |
