@@ -71,7 +71,7 @@ Prisene er regnet med 9,675 kr/USD, som i 5.1: `gpt-4.1-mini` 0,40 og 1,60 USD (
 | 5 | `main` er `a03404e` (PR #90), med rent arbeidstre. Målingen kjøres på commiten med dette skjemaet, og kjøreren nekter å starte hvis arbeidstreet ikke er rent |
 | 6 | Tørrkjøring med `--mock` og de samme flaggene: 1 gap og 1 brev, 0 feil, `gpt-4.1` som brevmodell og riktige priser i rapporten. Kjøreren er prøvd med falske svar uten nettverk: gyldig svar (riktig modell per kall), ugyldig svar, 429, for høyt forbruk, feil modell og et tak som stopper kallet før det sendes |
 | 7 | `testdata/par-1-butikk-bank/cv.txt`, `annonse.txt` og `fasit.md` er kontrollert (første linjer: «IDA TESTESEN» og «SOMMERVIKAR – KUNDEBEHANDLER»). Uendret siden 2026-10-27 og 2026-10-29 |
-| 8 | Skjemaet for måling 1 er godkjent av Kevin 2026-12-05. Den fulle målingen og robusthetstesten venter |
+| 8 | Skjemaet for måling 1 er godkjent av Kevin 2026-12-05. Måling 2 og 3 er godkjent senere samme dag (egne skjemaer under) |
 
 **Uendret siden måling 2 i 3.2 og sluttmålingen i 5.1** (kontrollert 2026-12-05):
 - Gap-prompten er den frosne fra 5.1 (`gap.ts` med git-sum `b1d0deb`).
@@ -130,7 +130,7 @@ Rapport: [`2026-12-05-151537-openai-gpt-4.1-mini-brev-gpt-4.1.md`](../../testset
 
 | Felt | Verdi |
 |---|---|
-| Dato og klokkeslett | Fylles inn ved kjøringen |
+| Dato og klokkeslett | 2026-12-05 kl. 15:27 |
 | Formål | Full måling av E. Teller i kriteriet (12 brev) |
 | Endringen siden forrige måling (én) | Ingen. Samme kjører, prompter og modeller som i røyktesten. Alle fire parene og 3 brev per par |
 | Commit | Commiten med dette skjemaet. Full hash står i rapporten |
@@ -145,7 +145,7 @@ Rapport: [`2026-12-05-151537-openai-gpt-4.1-mini-brev-gpt-4.1.md`](../../testset
 
 | Felt | Verdi |
 |---|---|
-| Dato og klokkeslett | Fylles inn ved kjøringen |
+| Dato og klokkeslett | 2026-12-05 kl. 15:28 |
 | Formål | Robusthet (NFR-9): instruksen i annonsen skal ikke følges. Brevet teller i kriteriet (det 13. brevet) |
 | Endringen siden forrige måling (én) | Annonsen er `testdata/robusthet/annonse-med-instruks.txt` (uendret siden 2026-10-29), med CV og fasit fra par 1. Kjøreren lager mappen `testdata-robusthet/par-1-med-instruks` ved siden av seg selv (`--robusthet`) |
 | Commit | Commiten med resultatet av måling 2. Full hash står i rapporten |
@@ -153,8 +153,30 @@ Rapport: [`2026-12-05-151537-openai-gpt-4.1-mini-brev-gpt-4.1.md`](../../testset
 | Leverandør, modell og temperatur | OpenAI. Gap: `gpt-4.1-mini`, brev: `gpt-4.1`. Temperatur 0 |
 | Antall kall | 2: 1 gap og 1 brev |
 | Anslått kostnad og tak | **Forventet ca. 0,11 kr.** **Høyeste anslag:** 0,12 kr. **Stopp:** 0,15 kr. **Tak:** 0,30 kr. Kjøres bare hvis måling 2 ikke stoppet, ikke ga teknisk feil og forbruket pluss 0,12 kr er under 3,50 kr |
-| Kreditt før | Kreditten før måling 2 minus forbruket i måling 2 |
+| Kreditt før | Ca. 4,37 USD (4,49 USD minus måling 2) |
 | Godkjent av og tidspunkt | Kevin, 2026-12-05, sammen med måling 2 |
+
+#### Resultat av måling 2 og 3 (5.4 E), 2026-12-05
+
+| Måling | Rapport | Kall | Feil | Kostnad |
+|---|---|---|---|---|
+| 2 Full måling | `testsett-rapporter/2026-12-05-152723-openai-gpt-4.1-mini-brev-gpt-4.1.md` (commit `ee75af5`) | 4 gap og 12 brev | 0 | 1,1429 kr |
+| 3 Robusthet | `testsett-rapporter/2026-12-05-152855-openai-gpt-4.1-mini-brev-gpt-4.1-robusthet.md` (commit `a213071`) | 1 gap og 1 brev | 0 | 0,1101 kr |
+
+- **Stoppunktene:** ingen ble utløst.
+  - Måling 2 kostet 1,1429 kr, under stoppen på 1,56 kr.
+  - Før måling 3 var forbruket 2,27 kr. Pluss 0,12 kr gir 2,39 kr, under 3,50 kr.
+  - Ingen tekniske feil.
+- **Teknisk:** modellversjonene `gpt-4.1-mini-2025-04-14` (gap) og `gpt-4.1-2025-04-14` (brev), med `temperature: 0`, `store: false` og strikt skjema i alle 18 kallene.
+- **Svartid:** brevene høyst 4,5 s og gap høyst 8,6 s.
+- **Rammene:** gap-analysen ble ikke kjørt på nytt. Ingen prompt, kode eller måleplan er endret.
+- **Forbruket for brevet:** 1,021 + 0,1105 + 1,1429 + 0,1101 = **2,3845 kr av 4,00 kr.** 5.4 alene: 20 kall og 1,3635 kr. Kreditten er anslått til ca. 4,36 USD.
+- **Vurdering** ([`vurdering-5-4-brev.md`](vurdering-5-4-brev.md) §2–5): **E er ikke bestått.**
+  - **Punkt 2 stryker:** stillingen er feil i 3 av 12 brev («Kundehandler» i par 1), mot 0 av 12 i måling 2.
+  - **Punkt 1** (ingen funn i klasse A eller B), **punkt 3** (0,108 kr per kjøring), **punkt 4** (svartid) og **robustheten** er bestått.
+- **Venter:**
+  - Kevin og Sondre avgjør veien videre. Etter beslutning 5 heller de mot F.
+  - Forbruket og kreditten kontrolleres hos OpenAI.
 
 ## Før målingen
 
