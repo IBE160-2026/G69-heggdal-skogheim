@@ -157,7 +157,7 @@ Velg 2–3. For hver: problem, løsning og hva KI-en gjorde.
 
 - **Effektivitet og produktivitet:**
   - KI var god til kode, tester, gjennomgang og dokumentasjon.
-  - Eksempler: ca. 1550 tester med FR-ID i navnet, og spec per story.
+  - Eksempler: 1573 tester, nesten alle med krav-ID i navnet, og spec per story.
 - **Læring og forståelse:** **mangler stoff**. Skriv hva dere lærte, for eksempel om evaluering av språkmodeller, personvern og testing.
 - **Kvalitet på koden:**
   - Gjennomgangen i tre lag fant reelle feil før fletting (triageloggene i specene).
@@ -313,7 +313,7 @@ Hvert punkt bør si hva målet var, hva vi målte, hvorfor det er godtatt, og hv
   - Godtatt som kjente svakheter (correct-course 2026-12-05). Skal stå tydelig, slik begge `issues.md` sier.
 - **Testpar 5,** som aldri ble brukt i promptarbeidet: SM-2 og SM-3 3 av 3, og nøkkelordene 8 av 12.
 - **NFR-4:** lengste gap-kjøring 13,1 s, mot kravet på 30 s.
-- **Kostnad (SM-8, NFR-3):** ca. 0,08 kr per full kjøring, mot kravet på 1 kr. Ca. 4,99 kr for hele prosjektet.
+- **Kostnad (SM-8, NFR-3):** ca. 0,02 kr per kjøring med egen CV i v1 (bare gap-analysen), og ca. 0,08 kr med alle fire delene, mot kravet på 1 kr. Ca. 4,99 kr for hele prosjektet til og med 5.1, og målingene i 5.4 i tillegg.
 - **SM-2 for brevet, CV-forbedringene og ATS:** se avsnitt 3.1.
 - **Story 5.4 (brevet med `gpt-4.1`):**
   - Ikke bestått på punkt 2 (feil stilling i 3 av 12 brev).

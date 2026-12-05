@@ -3,9 +3,7 @@
 ## Åpne
 
 - [ ] 2026-10-29 [prd-finalize](995-2026-10-29-15-15-11-prd-finalize.md) — Valgfritt: full språkvask med bmad-review (structure, prose) på prd.md og addendum.md
-- [ ] 2026-11-19 [manuelle-tester-1-6](978-2026-11-19-21-53-41-manuelle-tester-1-6.md) — 1.6 i Safari: fødselsnummer med to trykk (krever Mac eller iPhone)
 - [ ] 2026-11-19 [beslutningsark-2-4](971-2026-11-23-16-41-55-beslutningsark-2-4.md) — Refleksjonsrapporten: SM-3 9/12 med prompten i produksjonen (tre krav over fasiten) må stå tydelig
-- [ ] 2026-11-19 [beslutningsark-2-4](971-2026-11-23-16-41-55-beslutningsark-2-4.md) — Tomme signaturlinjer i rundevurderingene 1–5 og vurdering-2-4-leverandorvalg.md: avklar med Kevin om de skal signeres
 - [ ] 2026-11-19 [brukertest-2-8](972-2026-11-20-20-38-53-brukertest-2-8.md) — Refleksjonsrapporten: SM-10 2 av 3 akkurat på grensen, og T3s innvending om ChatGPT
 - [ ] 2026-12-02 [epic-4-del-a-og-sm-2-beslutning](962-2026-12-01-16-08-03-epic-4-del-a-og-sm-2-beslutning.md) — Slett kevin-maaling-4-1 hos OpenAI og DM-en med den etter målingene i epic 4 og story 5.4
 - [ ] 2026-12-02 [story-4-2-del-b-kode](960-2026-12-02-18-38-44-story-4-2-del-b-kode.md) — 5.3: ta nye skjermbilder til README-en på den endelige versjonen (alle fire fanene for eksempelet), og fyll ut verifisering-sm-9.md
@@ -13,17 +11,21 @@
 - [ ] 2026-12-04 [kontroll-maalinger-5-1](954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md) — Finn en medstudent til testen i 5.3
 - [ ] 2026-12-04 [retro-epic-3-4](953-2026-12-04-21-30-40-retro-epic-3-4.md) — Story 5.4 (Kevin): flagget av og serversperre fra start; lås kriterium, antall runder og stopp i kjøreboka før første betalte kall
 - [ ] 2026-12-04 [retro-f1-brevsperre](952-2026-12-04-21-50-38-retro-f1-brevsperre.md) — Kevin: kjøreboka bør si at --del brev overstyrer sperren for egen CV, før story 5.4
-- [ ] 2026-12-04 [sperre-flettet-og-plan](951-2026-12-04-22-22-17-sperre-flettet-og-plan.md) — 5.3: README-linje om at gpt-4.1-mini stenges 2027-01-14 (analysen med egen CV virker til da, eksempelet alltid)
-- [ ] 2026-12-04 [sperre-flettet-og-plan](951-2026-12-04-22-22-17-sperre-flettet-og-plan.md) — Oppdater disposisjon-refleksjonsrapport.md med sluttall fra 5.1, testpar 5, retro epic 3–4 og resultatet av 5.4
 - [ ] 2026-12-05 [disposisjon-etter-malen](949-2026-12-05-13-21-54-disposisjon-etter-malen.md) — Spør om det finnes en egen sensorveiledning for del 2 (refleksjonsrapporten)
-- [ ] 2026-12-05 [correct-course-5-1](950-2026-12-05-13-13-45-correct-course-5-1.md) — 5.4: ta med avvikene fra gap-analysen når kriteriet, antall runder og stoppunktet låses i kjøreboka (Kevin, gjennomgangen av PR #86)
 - [ ] 2026-12-05 [948-2026-12-05-13-58-49-story-5-3-del-a](948-2026-12-05-13-58-49-story-5-3-del-a.md) — Del B av 5.3: medstudenttest innen 2026-12-12, manuelle kontroller, nye skjermbilder og endelig status for alle rader i verifisering-sm-9.md
-- [ ] 2026-12-05 [948-2026-12-05-13-58-49-story-5-3-del-a](948-2026-12-05-13-58-49-story-5-3-del-a.md) — NFR-5 «bestått med forbehold»: avgjør endelig status (Kevin og Sondre) i del B av 5.3
-- [ ] 2026-12-05 [947-2026-12-05-15-45-22-5-4-maaling-e-oppfolging](947-2026-12-05-15-45-22-5-4-maaling-e-oppfolging.md) — Sjekk forbruk og kreditt hos OpenAI etter full måling av E (også røyktesten, ca. 0,0114 USD)
-- [ ] 2026-12-05 [947-2026-12-05-15-45-22-5-4-maaling-e-oppfolging](947-2026-12-05-15-45-22-5-4-maaling-e-oppfolging.md) — Gå gjennom Kevins PR med resultatene av måling E mot den låste måleplanen, og avgjør veien videre
+- [ ] 2026-12-05 [sluttgjennomgang](946-2026-12-05-18-38-23-sluttgjennomgang.md) — PR 2 (bmad-build): introteksten og melding for egen CV (A4), Node 24.15 (B1), norske not-found/error (B5), personvernboksen i demomodus (A12), modus ved --mock (B10)
+- [ ] 2026-12-05 [sluttgjennomgang](946-2026-12-05-18-38-23-sluttgjennomgang.md) — Til slutt: slett flettede greiner på GitHub (B9) og kjør retro for epic 5 før refleksjonsrapporten
 
 ## Løst
 
+- [x] 2026-11-19 [manuelle-tester-1-6](978-2026-11-19-21-53-41-manuelle-tester-1-6.md) — 1.6 i Safari: fødselsnummer med to trykk (krever Mac eller iPhone) (løst 2026-12-05, ført som kjent svakhet i kontroll-5-2.md)
+- [x] 2026-11-19 [beslutningsark-2-4](971-2026-11-23-16-41-55-beslutningsark-2-4.md) — Tomme signaturlinjer i rundevurderingene 1–5 og vurdering-2-4-leverandorvalg.md: avklar med Kevin om de skal signeres (løst 2026-12-05, erstattet med forklaring, ikke signert i ettertid)
+- [x] 2026-12-04 [sperre-flettet-og-plan](951-2026-12-04-22-22-17-sperre-flettet-og-plan.md) — 5.3: README-linje om at gpt-4.1-mini stenges 2027-01-14 (analysen med egen CV virker til da, eksempelet alltid) (løst 2026-12-05, PR 5.3 del A)
+- [x] 2026-12-04 [sperre-flettet-og-plan](951-2026-12-04-22-22-17-sperre-flettet-og-plan.md) — Oppdater disposisjon-refleksjonsrapport.md med sluttall fra 5.1, testpar 5, retro epic 3–4 og resultatet av 5.4 (løst 2026-12-05)
+- [x] 2026-12-05 [correct-course-5-1](950-2026-12-05-13-13-45-correct-course-5-1.md) — 5.4: ta med avvikene fra gap-analysen når kriteriet, antall runder og stoppunktet låses i kjøreboka (Kevin, gjennomgangen av PR #86) (løst 2026-12-05)
+- [x] 2026-12-05 [948-2026-12-05-13-58-49-story-5-3-del-a](948-2026-12-05-13-58-49-story-5-3-del-a.md) — NFR-5 «bestått med forbehold»: avgjør endelig status (Kevin og Sondre) i del B av 5.3 (løst 2026-12-05, bestått, avgjort av Kevin og Sondre)
+- [x] 2026-12-05 [947-2026-12-05-15-45-22-5-4-maaling-e-oppfolging](947-2026-12-05-15-45-22-5-4-maaling-e-oppfolging.md) — Sjekk forbruk og kreditt hos OpenAI etter full måling av E (også røyktesten, ca. 0,0114 USD) (løst 2026-12-05, kreditt 4,38 USD, 0,12 USD i dag)
+- [x] 2026-12-05 [947-2026-12-05-15-45-22-5-4-maaling-e-oppfolging](947-2026-12-05-15-45-22-5-4-maaling-e-oppfolging.md) — Gå gjennom Kevins PR med resultatene av måling E mot den låste måleplanen, og avgjør veien videre (løst 2026-12-05, F valgt)
 - [x] 2026-12-05 [story-5-3-del-a](948-2026-12-05-13-58-49-story-5-3-del-a.md) — Gå gjennom Kevins PR for modellflagget (5.4 del A) når den kommer (løst 2026-12-05: PR #90 gjennomgått og flettet, se [947-2026-12-05-15-45-22-5-4-maaling-e-oppfolging](947-2026-12-05-15-45-22-5-4-maaling-e-oppfolging.md))
 - [x] 2026-12-04 [sperre-flettet-og-plan](951-2026-12-04-22-22-17-sperre-flettet-og-plan.md) — Sjekk kravene til refleksjonsrapporten i oppgaveteksten (lengde, overskrifter, KI-bruk); levering 15. des (løst 2026-12-05: malen og sensorveiledningen for del 1 er gjennomgått, se [disposisjon-etter-malen](949-2026-12-05-13-21-54-disposisjon-etter-malen.md))
 - [x] 2026-12-05 [correct-course-5-1](950-2026-12-05-13-13-45-correct-course-5-1.md) — Kevin går gjennom PR-en for correct-course 5.1 før fletting (løst 2026-12-05: PR #86 flettet etter rettinger)
@@ -50,7 +52,6 @@
 - [x] 2026-11-19 [brukertest-2-8](972-2026-11-20-20-38-53-brukertest-2-8.md) — Funn fra T1 i brukertesten: «Mangler» leses som «du mangler erfaringen». Vurder om visningen eller rådet skal si at CV-en ikke nevner det (løst 2026-11-30: erstattet av punktet om å rette visningen før epic 3)
 - [x] 2026-11-19 [brukertest-2-8](972-2026-11-20-20-38-53-brukertest-2-8.md) — Brukertest 2.8: én medstudent til utenfor gruppen (T1 var en kjenning og teller ikke i SM-10) (løst 2026-11-30: T2–T4 gjennomført og dokumentert)
 - [x] 2026-11-18 [prd-tilbakemelding-faglaerer](986-2026-11-18-14-30-49-prd-tilbakemelding-faglaerer.md) — Brukertesten i SM-10 (tre medstudenter utenfor gruppen) gjøres i story 2.8, før epic 3 (løst 2026-11-30: T2–T4 gjennomført; konklusjonen for SM-10 er eget punkt)
-
 - [x] 2026-11-19 [personvernboks-misbrukslogger](970-2026-11-24-12-32-42-personvernboks-misbrukslogger.md) — Sjekk personvernboksen i Vercel-forhåndsvisningen (lys/mørk, mobil) før PR #38 flettes (løst 2026-11-24: PR #38 flettet)
 - [x] 2026-11-19 [openai-vilkaar-og-kreditt](976-2026-11-20-12-58-08-openai-vilkaar-og-kreditt.md) — SM-1 ikke bestått (9 av 12, to krav i par 3 under fasit). Løses før innleveringen: fasiten eller modellen? (løst 2026-11-24: avvikene godtatt som kjente svakheter (beslutningsarket spørsmål 2), måles på nytt i 5.1)
 - [x] 2026-11-19 [kevin-nokkel-og-todelte-krav](979-2026-11-19-21-42-57-kevin-nokkel-og-todelte-krav.md) — Story 2.4 (Kevin): regelen for krav med to deler (Delvis oppfylt når én del er dekket) inn i gap-prompten, og fasitene sjekkes (løst 2026-11-24: regelen i gap-prompten, bekreftet i spørsmål 10 i beslutningsarket)
@@ -80,17 +81,12 @@
 - [x] 2026-11-19 [story-2-6-redigere-kopiere](980-2026-11-19-16-14-16-story-2-6-redigere-kopiere.md) — Test 2.6 i nettleseren før fletting: rediger et krav, Kopier og lim inn, Generer på nytt med og uten redigering, tastatur alene og 320 px (løst 2026-11-19: Sondre testet, PR #17 flettet)
 - [x] 2026-11-19 [story-2-6-redigere-kopiere](980-2026-11-19-16-14-16-story-2-6-redigere-kopiere.md) — Vurder ordlyden «Lage nytt Gap-analyse og nøkkelord?» i dialogen (malen i EXPERIENCE.md gir feil kjønn) (løst 2026-11-19: tittelen er «Lage ny gap-analyse?», og malen i EXPERIENCE.md har tittel per fane)
 - [x] 2026-11-19 [story-2-5-forstaaelige-feil](981-2026-11-19-15-45-54-story-2-5-forstaaelige-feil.md) — Manuell test av 2.5 før fletting: LLM_MODELL=finnes-ikke gir melding og Prøv igjen, Prøv med eksempel virker; sett gpt-4.1-mini tilbake (løst 2026-11-19: Sondre testet, PR #16 flettet)
-
 - [x] 2026-11-18 [story-2-3-ekte-gap-analyse](983-2026-11-18-20-27-57-story-2-3-ekte-gap-analyse.md) — Manuell test av 2.3 med API-nøkkel (par 2 på bokmål innen 30 s, par 1 med annonse-med-instruks.txt uten AFR/bankerfaring), senest i 2.4 (løst 2026-11-19: bestått med OpenAI gpt-4.1-mini, se loggen)
-
 - [x] 2026-11-18 [prd-tilbakemelding-faglaerer](986-2026-11-18-14-30-49-prd-tilbakemelding-faglaerer.md) — Legg merknaden om språk inn i EXPERIENCE.md når story 2.3 bygges (løst 2026-11-18: språkmerknaden i panelene og EXPERIENCE.md, e1a6247)
 - [x] 2026-11-18 [story-2-1-gap-analyse-api](985-2026-11-18-19-15-43-story-2-1-gap-analyse-api.md) — Story 2.3: ta de tre utsatte punktene fra 2.1 i deferred-work.md (AbortSignal i porten, grenser på gapSvar, duplikate nøkkelord) (løst 2026-11-18: AbortSignal, grenser og deduplisering i e1a6247)
-
 - [x] 2026-11-18 [story-2-2-prov-med-eksempel](984-2026-11-18-20-06-55-story-2-2-prov-med-eksempel.md) — Test 2.2 i nettleseren før fletting: tastatur alene, 320 px og 200 % tekstzoom (NVDA/VoiceOver flyttet til 5.2) (løst 2026-11-18: Sondre testet i forhåndsvisningen, PR #12 flettet)
-
 - [x] 2026-11-18 [prd-tilbakemelding-faglaerer](986-2026-11-18-14-30-49-prd-tilbakemelding-faglaerer.md) — Kevin går gjennom PRD-endringene fra 2026-11-18 og bekrefter [ANTAKELSE] i FR-9 om at alle bindestreker fjernes (løst 2026-11-18: Sondre besluttet ordgrenser, minst 4 tegn og at alle bindestreker fjernes, PR #11; Kevin får beskjed)
 - [x] 2026-11-18 [story-2-1-gap-analyse-api](985-2026-11-18-19-15-43-story-2-1-gap-analyse-api.md) — Kevin vurderer minstelengde eller hele ord for belegg i FR-9 (korte belegg som «og» godtas etter D0), sammen med bindestrekregelen (løst 2026-11-18: Sondre besluttet ordgrenser, minst 4 tegn og at alle bindestreker fjernes, PR #11; Kevin får beskjed)
-
 - [x] 2026-11-03 [arkitektur](993-2026-11-03-13-03-39-arkitektur.md) — Installer Node.js 24 LTS (Sondre og Kevin) før koding (løst 2026-11-18: Node 24.14.1 er installert hos Sondre; oppdatering til 24.15+ er valgfri)
 - [x] 2026-11-05 [story-1-3-cv-innlesing-kevin](987-2026-11-05-10-12-47-story-1-3-cv-innlesing-kevin.md) — Avgjør med gruppen om masker også skal fange «010190-12345» og flere mellomrom (krever ny FR-6 og nye tester) (løst 2026-11-10: FR-6 utvidet og masker rettet i f42bf1c, PR #4)
 - [x] 2026-11-05 [story-1-3-cv-innlesing-kevin](987-2026-11-05-10-12-47-story-1-3-cv-innlesing-kevin.md) — Avgjør om CV- og annonsefeltet skal ha spellCheck={false} (Chromes utvidede stavekontroll kan sende teksten til Google) (løst 2026-11-10: spellCheck={false} på CV- og annonsefeltet i f42bf1c, PR #4)
@@ -102,7 +98,6 @@
 - [x] 2026-11-18 [prd-tilbakemelding-faglaerer](986-2026-11-18-14-30-49-prd-tilbakemelding-faglaerer.md) — Oppdater epics.md etter PRD-endringene: FR-9 med AC i story 2.1, og FR-11 og FR-17 (løst 2026-11-18: sprint change proposal gjennomført, d0cd1c1)
 - [x] 2026-11-05 [story-1-3-cv-innlesing-kevin](987-2026-11-05-10-12-47-story-1-3-cv-innlesing-kevin.md) — Story 1.6 må sjekke maskeringen ved trykk på Analyser i Safari (løst 2026-11-08: står i Kevins issues.md under story 1.6)
 - [x] 2026-11-05 [story-1-3-cv-innlesing-kevin](987-2026-11-05-10-12-47-story-1-3-cv-innlesing-kevin.md) — Story 1.4 må selv vise varselet om kort tekst når en fil gir 0 tegn (løst 2026-11-08: Kevin løste det i story 1.4)
-
 - [x] 2026-11-04 [story-1-1-lokal-app](990-2026-11-04-15-35-17-story-1-1-lokal-app.md) — npm audit rapporterte 21 sårbarheter (2 lave, 19 moderate) som ikke er vurdert (løst 2026-11-04: vurdert som ingen reell risiko nå, ny kjøring i story 5.2, se [rydde-issues](988-2026-11-04-16-52-44-rydde-issues.md))
 - [x] 2026-11-04 [story-1-1-lokal-app](990-2026-11-04-15-35-17-story-1-1-lokal-app.md) — _bmad/config.user.toml må lages på Sondres egen PC og hos Kevin, ellers stopper /bmad-build (løst 2026-11-04: språket ligger nå i _bmad/custom/config.toml, se [rydde-issues](988-2026-11-04-16-52-44-rydde-issues.md))
 - [x] 2026-11-04 [story-1-2-forberedelsessiden](989-2026-11-04-16-23-34-story-1-2-forberedelsessiden.md) — Test forberedelsessiden selv med tastatur, i 320 px og med 200 % zoom (løst 2026-11-04: Sondre flettet og testet i produksjon)

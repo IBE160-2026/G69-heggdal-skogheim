@@ -7,7 +7,7 @@ paradigm: 'funksjonell kjerne / imperativt skall, med porter og adaptere for spr
 scope: 'Hele v1 (MVP i PRD §7.2): innlesing, kontrollsteg, fire resultatdeler, redigering, demomodus, feilhåndtering, publisering'
 status: final
 created: '2026-11-03'
-updated: '2026-11-03'
+updated: '2026-12-05'
 binds: [FR-1..FR-27, NFR-1..NFR-10]
 sources:
   - _bmad-output/planning-artifacts/prds/prd-G69-heggdal-skogheim-2026-10-29/prd.md
@@ -109,6 +109,8 @@ flowchart LR
   K --> L[Svar]
 ```
 
+- **Tillegg i v1 (2026-12-01 til 2026-12-03): sperre for egen CV.** Brevet, CV-forbedringene og ATS-forslagene er av for egen CV etter tre correct-course-beslutninger (PRD §7.2). Flaggene `BREV_FOR_EGEN_CV`, `CV_FOR_EGEN_CV` og `ATS_FOR_EGEN_CV` står i `lib/kontrakt/egenCvFlagg.ts`, fordi både pipelinen og fanene leser dem, og pipelinen ikke får importere `lib/okt` (AD-2). Alle tre er `false`. Når et flagg er av, avviser `generer()` egen CV for den delen med `ugyldig_inndata` etter `erDemoeksempel` og før rate-limit, og fanen er skjult i UI-et. Demoeksempelet går alltid til mock-adapteren og har alle fire delene. Bare det lokale testsettet kan overstyre sperren.
+
 ### AD-5: API-flaten
 
 - **Binds:** FR-5, FR-7–FR-19, FR-23–FR-26, NFR-4, NFR-9
@@ -194,6 +196,8 @@ flowchart LR
   - **Måling:** I den første story-en for gap-analysen kjøres testsettet med `npm run testsett` (`scripts/kjor-testsett.ts`, krever nøkkel) mot både Mistral og OpenAI. Begge brukes på betalt API, der dataene ikke brukes til trening og det finnes en databehandleravtale (kriterium 1, som sjekkes i vilkårene).
   - **Valgregel:** Mistral velges hvis den består SM-1, SM-2, SM-3 og NFR-5 innenfor 1 kr per kjøring. Ellers velges OpenAI.
   - **Etterpå:** Resultatet noteres i sesjonsloggen. FR-5-teksten bygges bare fra `leverandor` i `/api/status`.
+- **Utfall (2026-11-19, Kevin og Sondre):** OpenAI `gpt-4.1-mini-2025-04-14` med temperatur 0. Mistral Medium 3.5 besto ikke SM-3, og Mistral Large 4 feilet NFR-4. `gpt-5-mini` krevde verifisert organisasjon og ble ikke brukt. Produksjonen har `LLM_LEVERANDOR=openai` og `store: false`, og nøkkelen finnes bare i Vercel Production (`vurdering-2-4-kontroll-temperatur-0.md`, `kjorebok-2-4-del-c.md`). Standardleverandøren i koden er fortsatt Mistral, så en lokal kjøring uten `LLM_LEVERANDOR` viser Mistral i personvernboksen.
+- **Etter 2.4:** I story 5.4 ble `gpt-4.1` prøvd for brevet med et eget modellflagg i testsettet (`--modell-brev`). Det besto ikke, så det finnes ingen egen brevmodell i appen (`vurdering-5-4-brev.md`). OpenAI stenger `gpt-4.1-mini` 2027-01-14. Et modellbytte er videre arbeid (`kjente-svakheter-2-4.md` §10).
 
 ### AD-12: Miljøer, hemmeligheter og CI
 
@@ -344,9 +348,9 @@ vercel.json
 
 ## Utsatt
 
-- **Konkret modell (`LLM_MODELL`)** for hver leverandør: avgjøres i målingen i AD-11.
-- **EU-region (`fra1` eller `arn1`, begge finnes)**: velges når Vercel-prosjektet opprettes i første story med en kjørbar app.
-- **Om Vercels plattformlogger viser IP-adresser**: sjekkes i dashboardet etter første publisering. Hvis de gjør det, nevnes det i FR-5-teksten.
+- **Konkret modell (`LLM_MODELL`)** for hver leverandør: avgjøres i målingen i AD-11. **Avgjort 2026-11-19:** `gpt-4.1-mini-2025-04-14` (se utfallet under AD-11).
+- **EU-region (`fra1` eller `arn1`, begge finnes)**: velges når Vercel-prosjektet opprettes i første story med en kjørbar app. **Avgjort i story 1.1:** `arn1` (Stockholm), satt i `vercel.json`.
+- **Om Vercels plattformlogger viser IP-adresser**: sjekkes i dashboardet etter første publisering. Hvis de gjør det, nevnes det i FR-5-teksten. **Sjekket 2026-12-03:** Request Logs viser ingen IP-adresse, så FR-5-teksten trenger ingen endring (`kontroll-5-2.md`).
 - **Feltene i skjemaet for hver resultatdel** utover formene i AD-14: eies av story-en som bygger resultatdelen.
 - **Strømming av svar**: ikke i v1. Vurderes bare hvis NFR-4 ikke nås.
 - **E2E-tester i nettleser (Playwright)**: ikke i v1.

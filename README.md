@@ -2,7 +2,7 @@
 
 Gruppe G69 (Kevin Heggdal og Sondre Skogheim) i **IBE160 Programmering med KI** ved Høgskolen i Molde, høsten 2026.
 
-Appen er for studenter og nyutdannede som søker jobb. Brukeren laster opp CV-en og limer inn en stillingsannonse. Appen viser krav for krav om CV-en dekker kravet (**Oppfylt**, **Delvis oppfylt** eller **Mangler**), siterer ordrett fra CV-en som belegg og gir ærlige råd der noe mangler. Belegget kontrolleres i kode, så et sitat som ikke står i CV-en, blir fjernet. Kjente svakheter står i [`kjente-svakheter-2-4.md`](_bmad-output/implementation-artifacts/kjente-svakheter-2-4.md). Appen har også et søknadsbrev, CV-forbedringer og ATS-forslag. De vises foreløpig bare for eksempelet, se under.
+Appen er for studenter og nyutdannede som søker jobb. Brukeren laster opp CV-en og limer inn en stillingsannonse. Appen viser krav for krav om CV-en dekker kravet (**Oppfylt**, **Delvis oppfylt** eller **Mangler**), siterer ordrett fra CV-en som belegg og gir ærlige råd der noe mangler. Belegget kontrolleres i kode, så et sitat som ikke står i CV-en, blir fjernet. Kjente svakheter står i [`kjente-svakheter-2-4.md`](_bmad-output/implementation-artifacts/kjente-svakheter-2-4.md). Appen har også et søknadsbrev, CV-forbedringer og ATS-forslag. I v1 vises de bare for eksempelet, se under.
 
 | Forside | Resultat (*Prøv med eksempel*) |
 |---|---|
@@ -19,6 +19,8 @@ Appen er for studenter og nyutdannede som søker jobb. Brukeren laster opp CV-en
 **Hva egen CV får i v1:** gap-analysen. Søknadsbrevet er av for egen CV, fordi målingene viste at språkmodellen fortsatt kan dikte opp påstander (SM-2, se [beslutningsgrunnlaget](_bmad-output/implementation-artifacts/beslutningsgrunnlag-3-2-sm-2.md)). Story 5.4 prøvde en sterkere modell (`gpt-4.1`) for brevet. Målingen fant ingen oppdiktede eller forbudte påstander, men flere små udokumenterte utvidelser og en feil stillingstittel, og brevet besto ikke kriteriet. Derfor forblir det av (se [vurderingen](_bmad-output/implementation-artifacts/vurdering-5-4-brev.md)). CV-forbedringene er også av for egen CV, fordi to målinger fant udokumenterte påstander (story 4.1, se [vurderingen](_bmad-output/implementation-artifacts/vurdering-4-1-cv.md)). Det samme gjelder ATS-forslagene (story 4.2, se [vurderingen](_bmad-output/implementation-artifacts/vurdering-4-2-ats.md)). Flaggene står i [`src/lib/kontrakt/egenCvFlagg.ts`](src/lib/kontrakt/egenCvFlagg.ts) og [`src/lib/okt/brevFlagg.ts`](src/lib/okt/brevFlagg.ts).
 
 Den publiserte appen bruker OpenAI `gpt-4.1-mini`. CV-teksten sendes til OpenAI og lagres ikke av appen. Bruk gjerne testdataene i [`testdata/`](testdata/) i stedet for en ekte CV.
+
+**Måleresultatene for gap-analysen** (sluttmålingen i story 5.1, 24 kjøringer med frosset prompt): sjekklisten er bestått i 5 av 24 kjøringer (SM-1), ingen oppdiktning i 22 av 24 (SM-2), riktig kategori i 20 av 24 (SM-3), og 74 % av de forventede nøkkelordene er funnet, mot målet på 80 % (SM-4). Ingen av de fire målene er nådd, og avvikene er godtatt som kjente svakheter. Kriteriene er ikke endret i ettertid. Et testpar som aldri ble brukt i promptarbeidet (testpar 5), ga ingen oppdiktning og riktig kategori i 3 av 3. Svartiden var høyst 13,1 s (krav: 30 s). En analyse koster ca. 0,02 kr (krav: høyst 1 kr). Se [vurderingen](_bmad-output/implementation-artifacts/vurdering-5-1-gap.md) og [verifiseringen av alle krav](_bmad-output/implementation-artifacts/verifisering-sm-9.md).
 
 **Modellen stenges 2027-01-14.** OpenAI fjerner `gpt-4.1-mini-2025-04-14` den dagen. Gap-analysen av egen CV virker til da. Etterpå gir *Analyser* en feilmelding. **Prøv med eksempel** virker alltid, fordi eksempelet bruker lagrede svar og ikke kaller modellen. Se [`kjente-svakheter-2-4.md`](_bmad-output/implementation-artifacts/kjente-svakheter-2-4.md), avsnitt 10.
 
@@ -45,29 +47,31 @@ For ekte analyse kopierer du [`.env.example`](.env.example) til `.env.local` og 
 
 | Variabel | Betydning | Standard |
 |---|---|---|
-| `LLM_LEVERANDOR` | `openai` eller `mistral` | `mistral` |
+| `LLM_LEVERANDOR` | `openai` eller `mistral` | `mistral` (se under) |
 | `OPENAI_API_KEY` / `MISTRAL_API_KEY` | Nøkkelen til den valgte leverandøren. Uten nøkkel: demomodus | tom |
 | `LLM_MODELL` | Modellnavnet | `gpt-4.1-mini` (OpenAI), `mistral-medium-latest` (Mistral) |
 | `GRENSE_PER_MINUTT` / `GRENSE_PER_DOGN` | Grenser for antall analyser | 10 per minutt, 200 per døgn |
 
 Nøkkelen leses bare på serveren og sendes aldri til nettleseren.
 
+**Hvorfor Mistral er standard lokalt:** arkitekturen satte Mistral som standard fordi en leverandør i EU ble foretrukket, og valget skulle avgjøres ved måling. Målingen i story 2.4 valgte OpenAI, fordi Mistral ikke besto kravet til riktig kategori (SM-3). Den publiserte appen setter derfor `LLM_LEVERANDOR=openai` i Vercel. Standarden i koden er ikke endret, så lokalt uten `LLM_LEVERANDOR` viser personvernboksen Mistral. Sett `LLM_LEVERANDOR=openai` for å kjøre som den publiserte appen.
+
 ## Tester og kvalitetssjekker
 
 ```bash
-npm test            # Vitest: enhets- og komponenttester (ca. 1500)
+npm test            # Vitest: 1573 enhets- og komponenttester
 npm run lint        # ESLint, også regler for lag og forbudte klasser
 npm run typecheck   # TypeScript
 npm run build       # produksjonsbygg
 ```
 
-De samme fire kjøres i GitHub Actions på hver PR ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)). Testnavnene starter med kravet de tester (for eksempel `FR-9:` eller `UX-DR10:`), så hver test kan spores tilbake til PRD-en eller UX-spesifikasjonen. Testene trenger verken nøkkel eller nettverk.
+De samme fire kjøres i GitHub Actions på hver PR ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)). Nesten alle testnavnene starter med kravet de tester (for eksempel `FR-9:` eller `UX-DR10:`), så testene kan spores tilbake til PRD-en eller UX-spesifikasjonen. Testene trenger verken nøkkel eller nettverk.
 
 Kvaliteten på svarene fra språkmodellen måles med testsettet under, mot fasitene i [`testdata/`](testdata/) og sjekklisten i [`testdata/sjekkliste.md`](testdata/sjekkliste.md).
 
 ### Testsettet (måling av språkmodellen)
 
-`npm run testsett` kjører alle fire testparene i `testdata/` tre ganger gjennom den samme pipelinen som appen, og skriver en rapport til [`testsett-rapporter/`](testsett-rapporter/). Standard er gap-analysen, med kategorier, belegg, nøkkelord, treffprosent, tokens, varighet og kostnad. Med `--del brev`, `--del cv` eller `--del ats` lages gap-analysen én gang per par, og så måles den valgte delen med sjekklisten og indikatorer for mulige udokumenterte påstander. Skriptet kjøres ikke i CI. Betalte målinger følger [kjøreboka](_bmad-output/implementation-artifacts/kjorebok-betalte-tester.md).
+`npm run testsett` kjører de fire testparene i `testdata/` tre ganger gjennom den samme pipelinen som appen, og skriver en rapport til [`testsett-rapporter/`](testsett-rapporter/). Standard er gap-analysen, med kategorier, belegg, nøkkelord, treffprosent, tokens, varighet og kostnad. Med `--del brev`, `--del cv` eller `--del ats` lages gap-analysen én gang per par, og så måles den valgte delen med sjekklisten og indikatorer for mulige udokumenterte påstander. Skriptet kjøres ikke i CI. Betalte målinger følger [kjøreboka](_bmad-output/implementation-artifacts/kjorebok-betalte-tester.md).
 
 ```bash
 # Tørrkjøring uten nøkkel og uten nettverk (demosvaret for alle parene)
@@ -80,9 +84,10 @@ npm run testsett -- --leverandor openai --pris-inn <kr> --pris-ut <kr>
 - `--leverandor mistral|openai` er påkrevd.
 - `--pris-inn` og `--pris-ut` er kroner per million input- og output-tokens. De er påkrevd ved ekte kjøring og står ikke i koden.
 - `--modell <navn>`, `--ganger <antall>` (standard 3), `--par <mappe>` (for eksempel `par-2-it-support`) og `--del gap|brev|cv|ats` (standard `gap`) er valgfrie.
+- `--testdata <mappe>` bruker en annen mappe med testpar. Testpar 5 ligger i `testdata/sluttmaling/` og ble holdt utenfor promptarbeidet. Det ble bare kjørt i sluttmålingen i story 5.1, med `--testdata testdata/sluttmaling`.
 - `--modell-brev <navn>` sender brevkallene til en egen modell med samme leverandør, og gjelder bare `--del brev`. Gap-analysen bruker fortsatt `--modell`. Ved ekte kjøring kreves `--pris-inn-brev` og `--pris-ut-brev`, og rapporten viser begge modellene og priser brevet for seg (story 5.4).
 
-Rapporter fra ekte målinger committes. Tørrkjøringer får `-mock` i filnavnet og ignoreres av git. Fremgangsmåten og leverandørvalget står i kjørebøkene for story 2.4 ([del B](_bmad-output/implementation-artifacts/kjorebok-2-4-del-b.md), [del C](_bmad-output/implementation-artifacts/kjorebok-2-4-del-c.md)) og i [vurderingen av leverandørvalget](_bmad-output/implementation-artifacts/vurdering-2-4-leverandorvalg.md).
+Rapporter fra ekte målinger committes. [`testsett-rapporter/README.md`](testsett-rapporter/README.md) viser hvilke rapporter som er de endelige. Tørrkjøringer får `-mock` i filnavnet og ignoreres av git. Fremgangsmåten og leverandørvalget står i kjørebøkene for story 2.4 ([del B](_bmad-output/implementation-artifacts/kjorebok-2-4-del-b.md), [del C](_bmad-output/implementation-artifacts/kjorebok-2-4-del-c.md)) og i [vurderingen av leverandørvalget](_bmad-output/implementation-artifacts/vurdering-2-4-leverandorvalg.md).
 
 ## Mappestruktur
 
@@ -98,7 +103,7 @@ src/
     pipeline/          Fast rekkefølge per kall: validering, grenser, språkmodell, kontroll
     okt/               Tilstanden i økten (useReducer), ingenting lagres
 scripts/               Testsettet
-testdata/              Fire fiktive testpar med fasit, og robusthetstester
+testdata/              Fem fiktive testpar med fasit (par 5 i sluttmaling/), og robusthetstester
 testsett-rapporter/    Resultatene fra målingene
 docs/skjermbilder/     Skjermbildene i denne README-en
 _bmad-output/          Planlegging og gjennomføring med BMAD (se under)
@@ -131,17 +136,26 @@ Vi bruker [BMAD](https://github.com/bmad-code-org/BMAD-METHOD) med Claude Code. 
 - [`sprint-status.yaml`](_bmad-output/implementation-artifacts/sprint-status.yaml) viser status for hver story.
 - Hver story har en **spec** (`spec-*.md`). Spec-en er godkjent av en av oss før koden skrives, og den er instruksen KI-agenten implementerer fra. Seksjonen **Review Triage Log** viser hvert funn fra kodegjennomgangen og hva vi gjorde med det: rettet, utsatt eller avvist med begrunnelse. Se for eksempel [story 2.6](_bmad-output/implementation-artifacts/spec-2-6-redigere-kopiere-og-generere-gap-analysen-paa-nytt.md).
 - [`deferred-work.md`](_bmad-output/implementation-artifacts/deferred-work.md) samler funn vi har valgt å utsette.
-- [`verifisering-sm-9.md`](_bmad-output/implementation-artifacts/verifisering-sm-9.md) viser hvordan hvert krav (FR-1 til FR-27, NFR-1 til NFR-10) er verifisert, og status (SM-9).
+- [`verifisering-sm-9.md`](_bmad-output/implementation-artifacts/verifisering-sm-9.md) viser hvordan hvert krav (FR-1 til FR-27, NFR-1 til NFR-10) og hvert suksessmål (SM-1 til SM-10) er verifisert, og status (SM-9).
+- [`kjente-svakheter-2-4.md`](_bmad-output/implementation-artifacts/kjente-svakheter-2-4.md) samler svakhetene vi har godtatt, med målt nivå.
+- Retrospektiver: [epic 2](_bmad-output/implementation-artifacts/epic-2-retro-2026-11-30.md) og [epic 3 og 4](_bmad-output/implementation-artifacts/epic-3-4-retro-2026-12-04.md).
+- [Disposisjonen for refleksjonsrapporten](_bmad-output/implementation-artifacts/disposisjon-refleksjonsrapport.md).
 
 **KI-bruken og beslutningene:**
 
-- **Sesjonslogger:** [`.logs/sondre-skogheim/`](.logs/sondre-skogheim/) og [`.logs/kevin-heggdal/`](.logs/kevin-heggdal/). Hver økt med KI har en logg med oppgave, plan, resultat og åpne punkter. Nyeste logg har lavest nummer.
+- **Sesjonslogger:** [`.logs/sondre-skogheim/`](.logs/sondre-skogheim/) og [`.logs/kevin-heggdal/`](.logs/kevin-heggdal/). Hver økt med KI har en logg med oppgave, plan, resultat og åpne punkter. Nyeste logg har lavest nummer. Commits med meldingen «Logg: …» er disse loggene.
+- **Promptene til KI-agenten:** vi har ikke lagret chatten ordrett. Det vi ba agenten om, står i tre lag: spec-en for hver story (intensjonen er låst etter godkjenning, se `<frozen-after-approval>`), oppgaven øverst i hver sesjonslogg, og de faste instruksene i [`CLAUDE.md`](CLAUDE.md). Promptene som appen sender til språkmodellen, står i [`src/lib/llm/prompter/`](src/lib/llm/prompter/).
 - **Åpne punkter:** [`.logs/sondre-skogheim/issues.md`](.logs/sondre-skogheim/issues.md) og [`.logs/kevin-heggdal/issues.md`](.logs/kevin-heggdal/issues.md). Vi bruker disse i stedet for GitHub Issues.
 - **Arbeidsflyt per story:** egen gren, spec, implementering med KI, kodegjennomgang i tre lag (Blind Hunter, Edge Case Hunter og Verification Gap), retting, PR og manuell test før fletting.
-- **Eksempler på at vi har korrigert KI:**
+- **Eksempler på at vi har overstyrt eller rettet KI-agenten (Claude Code):**
+  - **Funn fra kodegjennomgangen avvist:** Review Triage Log i hver spec viser funn vi avviste med begrunnelse, for eksempel funn 12 i [spec-en for 5.3](_bmad-output/implementation-artifacts/spec-5-3-medstudenttest-forberedelse.md).
+  - **Feil tall fra agenten:** kontrolloggen for 5.1 sa 41 kall. Kevin sjekket råsvarene, fant 56, og tallet ble rettet ([Kevins logg](.logs/kevin-heggdal/986-2026-12-03-15-54-57-story-5-1-planlegging.md)).
+  - **Feil fakta om dokumentasjonen:** Kevin rettet en faktafeil fra agenten om hvor avsnittet om generelle chatboter står. Det står i PRD §1, ikke i README-en (PR #50, [retroen for epic 2](_bmad-output/implementation-artifacts/epic-2-retro-2026-11-30.md)).
+  - **Beslutninger tatt av oss, ikke av agenten:** agenten la fram alternativer, og vi valgte, for eksempel F i stedet for et nytt kontrollkall i story 5.4 ([måleplanen](_bmad-output/implementation-artifacts/maaleplan-5-4-brev.md), beslutning 5) og løsning B for [fasiten for par 3](_bmad-output/implementation-artifacts/beslutningsgrunnlag-2-4-fasit-par-3.md). Hver betalt måling ble godkjent for seg i [kjøreboka](_bmad-output/implementation-artifacts/kjorebok-betalte-tester.md).
+- **Eksempler på at vi har korrigert språkmodellen i appen:**
   - [Leverandørvalget](_bmad-output/implementation-artifacts/vurdering-2-4-leverandorvalg.md): vi målte begge leverandørene i fem runder i stedet for å velge på synsing.
   - Vi regnet en formulering fra modellen som oppdiktning (SM-2) og rettet prompten.
-  - [Fasiten for par 3](_bmad-output/implementation-artifacts/beslutningsgrunnlag-2-4-fasit-par-3.md) ble vurdert på nytt med begrunnelse.
+  - Brevet, CV-forbedringene og ATS-forslagene ble slått av for egen CV da målingene viste oppdiktning, i stedet for å senke kravet.
 - **Agentinstruksene:** [`CLAUDE.md`](CLAUDE.md) og BMAD-skillene i [`.claude/skills/`](.claude/skills/).
 
 ## Medlemmer

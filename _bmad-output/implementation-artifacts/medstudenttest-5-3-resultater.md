@@ -62,6 +62,6 @@
 | FR-20 Kopiere | *Kopier* gir ren tekst som kan limes inn i et annet program | | |
 | FR-21 Ny analyse | *Ny analyse* ber om bekreftelse. *Avbryt* beholder resultatet, og en bekreftelse tømmer resultatet og flytter fokus til starten | | |
 
-**Åpent for del B:** NFR-5 står som «bestått med forbehold», som ikke er en av de endelige statusene. Kevin og Sondre avgjør om det er bestått eller ikke bestått.
+**NFR-5** er avgjort 2026-12-05 av Kevin og Sondre: bestått, med de små språkfeilene i merknaden i `verifisering-sm-9.md`.
 
 **Konklusjon del 2:** ______ (føres per krav i `verifisering-sm-9.md` og i sesjonsloggen)

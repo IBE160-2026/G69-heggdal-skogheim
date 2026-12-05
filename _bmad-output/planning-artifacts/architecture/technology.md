@@ -1,3 +1,5 @@
+> **Merknad fra gruppen (2026-12-05):** Dette er ikke arkitekturen til G69. Fila beskriver en annen app (`pytagoras-website-v2`) og ble lagt inn av faglærer 2026-11-12 (commit `7d46d43`). Vi har latt den stå uendret som referansemateriale. Arkitekturen til G69 står i [`architecture-G69-heggdal-skogheim-2026-11-03/`](architecture-G69-heggdal-skogheim-2026-11-03/ARKITEKTUR-OVERSIKT.md).
+
 # Website V2 – arkitektur, teknologi og nøkler
 
 Oversikt over `pytagoras-website-v2` (Pytagoras Forlag), skrevet for å kunne gjenskape oppsettet for en annen nettside.

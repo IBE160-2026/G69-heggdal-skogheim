@@ -310,4 +310,4 @@ Runde 1 bruker den rettede prompten fra `spec-2-4-del-b-prompt-krav-og-belegg.md
 | PRD §10.1 | Valget er tatt | Merk spørsmålet som løst med dato og lenke hit |
 | Del C | Vilkår, Vercel Production, kreditt under 200 kr, personvernboks | Egen økt |
 
-**Godkjent av:** Kevin ______ Sondre ______ **Dato:** ______
+**Godkjenning:** Skjemaet for denne runden ble ikke signert for seg, og de tomme feltene over ble ikke fylt ut. Kevin og Sondre tok valget samlet 2026-11-19 etter kontrollen med temperatur 0 (`vurdering-2-4-kontroll-temperatur-0.md`). Den vurderingen er beslutningsgrunnlaget for AD-11. (Merknad fra sluttgjennomgangen 2026-12-05.)
