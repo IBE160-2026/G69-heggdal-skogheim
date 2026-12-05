@@ -24,6 +24,11 @@ Avslutte arbeidet etter retroen: få sperren for brevet (PR #82) og statusen for
   4. 5.4 og 5.3 parallelt.
   5. Refleksjonsrapporten til slutt. Den kan fullføres fram til 15. desember.
 - Ingen kodeendringer etter PR #82. Ingen meldinger til Kevin i denne delen av økten.
+- **Etterpå:**
+  - Loggen er flettet i PR #84 (`154ef24`).
+  - Sondre fikk forklart hvorfor README-linjen trengs: OpenAI slår av `gpt-4.1-mini-2025-04-14` 2027-01-14, og da slutter analysen med egen CV å virke, mens eksempelet fortsatt virker.
+  - Det er fortsatt bare README-linjen som er anbefalt, ikke bytte til `gpt-6-luna`, fordi et bytte ville kreve en ny måling.
+  - Sondre sa seg enig.
 
 ### Åpne punkter
 - README-linjen i 5.3 om at `gpt-4.1-mini` stenges 2027-01-14 (anbefalt, fordi sensurfristen er ukjent).
