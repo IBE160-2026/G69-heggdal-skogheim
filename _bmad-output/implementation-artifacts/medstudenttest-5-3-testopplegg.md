@@ -9,7 +9,12 @@ Det som var uklart i README-en, rettes etterpå (akseptansekriteriet i `epics.md
 
 **Dette er ikke brukertesten fra 2.8.** SM-10 er allerede verifisert der og gjentas ikke. Testen bruker ikke språkmodellen, koster ingenting og trenger ingen godkjenning av analyser.
 
-**Varighet:** 15–30 minutter, mest installasjon. Testen gjøres fysisk eller på Teams med skjermdeling. Ett gyldig forsøk er nok.
+> **Endret 2026-12-05, før testen (Kevin og Sondre):** testen gjøres **skriftlig**. Kevin sender oppgaven og skjemaet på melding, medstudenten gjør testen alene, og svarer på skjemaet etterpå. Opprinnelig skulle en av oss se på, fysisk eller på Teams med skjermdeling.
+> - **Grunnen:** det er lettere å få noen til å stille opp før fristen, og testen ligner mer på det sensor gjør: alene, uten hjelp fra gruppen.
+> - **Det vi taper:** vi ser ikke hvor personen nøler, leser på nytt eller gjetter. Vi får bare det personen selv husker og forteller, og vi kan ikke kontrollere at README-en ble fulgt bokstavelig. Dette føres som en svakhet i resultatfilen og i refleksjonsrapporten.
+> - **Uendret:** målet, de tre punktene for å bestå og regelen i punkt 5.
+
+**Varighet:** 15–30 minutter for medstudenten, mest installasjon. Ett gyldig forsøk er nok.
 
 **Frist:** testen er gjennomført innen 2026-12-12, så README-rettinger rekker innleveringen 2026-12-15. Finnes det ingen medstudent innen fristen, eller består ikke testen, føres SM-6, NFR-7 og FR-23 til FR-26 som ikke bestått med begrunnelse i `verifisering-sm-9.md` og i refleksjonsrapporten.
 
@@ -18,62 +23,70 @@ Det som var uklart i README-en, rettes etterpå (akseptansekriteriet i `epics.md
 ## Personvern
 
 - **CV-en blir i nettleseren.** Uten API-nøkkel sender appen ingenting til en språkmodell. Med egen CV i demomodus gir *Analyser* bare en melding om at full analyse krever nøkkel.
-- **Skjermdeling:** medstudenten kan bruke en fiktiv CV fra `testdata/` hvis de ikke vil vise sin egen. Kontrollsteget virker likt, men da er det ikke testet med egen CV. Noter i så fall valget i resultatfilen.
+- **Fiktiv CV er greit:** medstudenten kan bruke en CV fra `testdata/`. Kontrollsteget virker likt, men da er det ikke testet med egen CV. Noter i så fall valget i resultatfilen.
+- **Skjermbildene fra medstudenten** skal bare vise appen med eksempelet, aldri en CV. De committes ikke. De brukes bare til å bekrefte svarene og slettes etterpå.
 - **Ingenting om personen i repoet:** navn, kontaktinformasjon, CV-tekst, sitater fra CV-en og skjermbilder med CV-en skal aldri stå i repoet, i sesjonsloggene, i commit-meldinger, på GitHub eller i chatten med agenten. Personen kalles M1 (M2 ved et nytt forsøk). Ingen liste kobler M-numre til personer.
 
 ## 1. Før testen
 
-- [ ] **Del A av 5.3 er flettet til `main`,** så README-en medstudenten leser, har linjen om at modellen stenges.
-- [ ] **Medstudent utenfor gruppen** er bekreftet før testen. En kjenning som ikke tar emnet, eller noen i gruppen, teller ikke.
-- [ ] **Medstudentens maskin** har ikke prosjektet fra før, og det er ingen `.env.local` med nøkkel.
-  - Git og Node.js 24 kan installeres før testen hvis de mangler. README-en sier hvilken Node-versjon som trengs, og det er en del av det som testes.
-- [ ] **Versjonen er ført:** commit-SHA-en på `main` som README-en kommer fra, føres i resultatfilen. Testen gjelder den versjonen.
-- [ ] **Avtal hvem som leder og hvem som noterer.** Er dere to, gjør én hver ting.
+- [ ] **Denne endringen er flettet til `main`,** så README-en og opplegget medstudenten møter, er de som gjelder.
+- [ ] **Medstudent utenfor gruppen** er bekreftet. En kjenning som ikke tar emnet, eller noen i gruppen, teller ikke.
+- [ ] **Medstudentens maskin** har ikke prosjektet fra før, og det er ingen `.env.local` med nøkkel. Spør om dette i meldingen.
+- [ ] **Versjonen er ført:** commit-SHA-en på `main` når meldingen sendes, føres i resultatfilen. Testen gjelder den versjonen.
 
-## 2. Melding til medstudenten
+## 2. Meldingene
 
-> Hei! Vi (Kevin og Sondre) skal levere appen vår i IBE160, og sensor skal kunne starte den bare ved å følge README-en. Har du 20–30 minutter til å prøve det på din egen PC?
+Kevin sender **melding A** først. Når personen har sagt ja, sender han **melding B** med oppgaven og skjemaet.
+
+**Melding A, invitasjon:**
+
+> Hei! Vi (Kevin og Sondre) leverer snart en app i IBE160. Sensor skal kunne starte den på sin egen PC bare ved å følge README-en på GitHub. Har du 20–30 minutter til å prøve det, så vi ser om README-en holder?
 >
-> Du trenger Git og Node.js (README-en sier hvilken versjon). Du trenger ingen API-nøkkel, og appen sender ingenting til en språkmodell når den kjører uten nøkkel. Hvis du vil, kan du prøve kontrollsteget med din egen CV. Den blir bare i nettleseren din. Vi noterer verken navnet ditt eller noe fra CV-en.
+> Du trenger Git og Node.js (README-en sier hvilken versjon). Du trenger ingen API-nøkkel, og appen sender ingenting til en språkmodell når den kjører uten nøkkel. Hvis du vil, kan du prøve med din egen CV. Den blir bare i nettleseren din, og vi noterer verken navnet ditt eller noe fra CV-en. Du kan også bruke en fiktiv CV fra prosjektet.
 >
-> Passer det [dag/tid]?
+> Du gjør det når det passer deg, innen [dato]. Kan du være med?
 
-## 3. Gjennomføring
+**Melding B, oppgaven og skjemaet:**
 
-**Les dette høyt før start:**
+> Takk! Vi tester README-en, ikke deg. Gjør dette alene, og spør oss ikke underveis, fordi vi vil se om README-en holder uten hjelp. Står du helt fast, skriv det ned i skjemaet og stopp der.
+>
+> Repoet: https://github.com/IBE160-2026/G69-heggdal-skogheim
+>
+> 1. Start appen på maskinen din ved å følge README-en, så bokstavelig som du kan. Noter hver kommando du kjører.
+> 2. Når appen kjører: trykk *Prøv med eksempel* og åpne alle fire fanene.
+> 3. Lim inn eller last opp en CV (din egen eller en fra mappen `testdata/`), sjekk at teksten ble riktig, lim inn en annonse og trykk *Analyser*. Får du en melding om at full analyse krever en API-nøkkel, er det riktig.
+> 4. Ta gjerne ett skjermbilde av eksempelet med fanene synlige. Ikke ta skjermbilde av en CV.
+>
+> Svar på dette når du er ferdig (kopier og fyll inn):
+>
+> 1. Hadde du prosjektet eller en API-nøkkel på maskinen fra før? (ja/nei)
+> 2. Operativsystem, og Node-versjon (`node -v`):
+> 3. Hvilke kommandoer kjørte du, i rekkefølge? Virket alle? (skriv dem)
+> 4. Startet appen, og så du banneret om demomodus? (ja/nei)
+> 5. Viste *Prøv med eksempel* alle fire fanene? (ja/nei)
+> 6. Kunne du lime inn eller laste opp en CV og se teksten i kontrollsteget? (ja/nei) Brukte du egen CV eller en fra `testdata/`?
+> 7. Ga *Analyser* meldingen om at det krever en API-nøkkel? (ja/nei)
+> 8. Omtrent hvor lang tid tok det fra du klonet til appen kjørte?
+> 9. Fikk du feilmeldinger? Hvilke? (skriv dem, ikke lim inn noe fra CV-en)
+> 10. Var noe i README-en uklart eller feil, eller måtte du gjette deg til noe? Hvor?
+> 11. Spurte du noen om hjelp underveis? Om hva?
+> 12. I eksempelet står noen krav under *Mangler*. Hva tror du det betyr for deg som søker?
 
-> Vi tester README-en, ikke deg. Følg den så bokstavelig som du kan, og si høyt hva du tenker. Vi hjelper ikke underveis, for vi vil se om README-en holder alene.
+## 3. Når svaret kommer
 
-**Oppgaven:**
-1. Gi bare lenken til repoet: `https://github.com/IBE160-2026/G69-heggdal-skogheim`.
-2. Si: «Start appen på maskinen din ved å følge README-en, og prøv den.»
-3. Ikke hjelp. Står personen fast i over to minutter, noter hvor og hva som var uklart, og hjelp bare så mye at testen kan fortsette. Hver slik hjelp er et funn i README-en. Hjelp til å installere Git eller Node.js teller ikke, siden README-en bare sier hvilke versjoner som trengs.
-4. Når appen kjører, be personen om å:
-   - trykke *Prøv med eksempel* og åpne alle fire fanene
-   - lime inn eller laste opp sin egen CV (eller en fra `testdata/`), kontrollere teksten og trykke *Analyser*
-5. **Forventet i demomodus:**
-   - Banneret sier «Demomodus: appen kjører uten API-nøkkel …».
-   - *Analyser* med egen CV gir meldingen «Full analyse av din egen CV krever en API-nøkkel …». **Det er riktig oppførsel og ikke en feil.**
+- **Før svaret i resultatfilen** med bare typer og steg, uten personopplysninger. Slett meldingene og skjermbildene etterpå.
+- **Kevin kan stille ett oppfølgingsspørsmål** hvis et svar er uklart, for eksempel hvilken kommando som feilet. Han hjelper ikke med selve oppsettet.
+- **Hjelp:** svarer personen ja på spørsmål 11, og hjelpen gjaldt noe README-en skulle dekket, gjelder regelen i punkt 5. Hjelp til å installere Git eller Node.js teller ikke, siden README-en bare sier hvilke versjoner som trengs.
 
-**Se etter og noter:**
-- hver kommando personen kjørte, og om den virket (også `npm.cmd` på Windows)
-- hvor personen nølte, leste på nytt eller måtte gjette
-- feilmeldinger i terminalen eller i nettleseren
-- om banneret for demomodus ble lagt merke til
-- tiden fra kloning til appen kjørte
+## 4. Valgfritt spørsmål om «Mangler»
 
-## 4. Spørsmål etter testen
-
-- Var noe i README-en uklart eller feil? Hva?
-- Var det noe du måtte gjette deg til?
-- **Valgfritt (retro epic 2, P6), avgjør ikke SM-6:** «I eksempelet står noen krav under *Mangler*. Hva tror du det betyr for deg som søker?» Noter om svaret viser at ordet er forstått.
+Spørsmål 12 er fra retroen for epic 2 (P6) og avgjør ikke SM-6. Noter om svaret viser at ordet er forstått.
 
 ## 5. Etterpå
 
-- **Før raden i resultatfilen** for hånd, bare med typer og steg, uten personopplysninger. Slett notater og meldinger etterpå.
 - **README-feil:** hver uklarhet rettes i en egen liten PR, og rettingen føres i resultatfilen. Er rettingen stor, avgjør Kevin og Sondre om testen må tas på nytt med en ny medstudent.
 - **Regelen for å bestå,** låst før testen:
   - **Bestått:** de tre punktene under «Mål» holder uten hjelp til noe README-en skulle dekket.
   - **Ble det gitt slik hjelp:** README-en rettes, og SM-6 er bestått først når en ny medstudent (M2) klarer det uten hjelp. Rekker vi ikke M2 innen fristen, føres SM-6 som ikke bestått, med rettingen beskrevet.
   - FR-23 til FR-26, NFR-7 og SM-6 får status i `verifisering-sm-9.md` i del B.
-- **Personvern før PR-en:** den som ledet, kjører `git grep -i -F --untracked -f -` fra roten av repoet, og `git log --all --format=%B | grep -i -F -f -` for commit-meldingene. PR-teksten leses gjennom før den sendes. Personens navn, e-post og telefonnummer skrives inn på standard inn, ett per linje, og avsluttes med Ctrl+Z og Enter i PowerShell eller Ctrl+D i Git Bash. Resultatet skal være tomt. Søkeordene skrives aldri på kommandolinjen og lagres ikke noe sted.
+- **Personvern før PR-en:** Kevin kjører `git grep -i -F --untracked -f -` fra roten av repoet, og `git log --all --format=%B | grep -i -F -f -` for commit-meldingene. PR-teksten leses gjennom før den sendes. Personens navn, e-post og telefonnummer skrives inn på standard inn, ett per linje, og avsluttes med Ctrl+Z og Enter i PowerShell eller Ctrl+D i Git Bash. Resultatet skal være tomt. Søkeordene skrives aldri på kommandolinjen og lagres ikke noe sted.

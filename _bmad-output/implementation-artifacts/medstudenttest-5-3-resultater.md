@@ -6,27 +6,30 @@
 
 ## Del 1: medstudenttest av README-en (SM-6, NFR-7, FR-23 til FR-26)
 
-**Versjonen** (commit på `main` som README-en kommer fra): ______
+**Form:** skriftlig. Medstudenten gjør testen alene og svarer på skjemaet i melding B i opplegget (endret 2026-12-05, før testen). Ingen fra gruppen så på, så funnene bygger på det medstudenten selv rapporterte.
+
+**Versjonen** (commit på `main` da melding B ble sendt): ______
 
 | Felt | M1 |
 |---|---|
 | Dato | |
-| Leder og noterer | |
-| Form (fysisk eller Teams) | |
+| Sendt og ført av | |
 | Medstudent utenfor gruppen bekreftet før testen | ja / nei |
 | Operativsystem, Node-versjon før og etter | |
-| Prosjektet og nøkkel fantes ikke fra før | ja / nei |
+| Prosjektet og nøkkel fantes ikke fra før (spørsmål 1) | ja / nei |
 | README-en har den publiserte adressen, og lenken virker | ja / nei |
 | **Kommandoene som ble kjørt** (antall utenom `cd`) | |
 | Appen startet i demomodus, banneret ble vist | ja / nei |
 | *Prøv med eksempel*: alle fire fanene vises | ja / nei |
 | Kontrollsteget med egen CV (eller CV fra `testdata/`, si hvilken) | ja / nei, egen / testdata |
 | *Analyser* ga meldingen om at nøkkel kreves (forventet) | ja / nei |
-| Tid fra kloning til appen kjørte | |
-| Hvor personen sto fast eller måtte gjette | |
-| Hjelp som ble gitt (hvert punkt er et README-funn) | |
+| Tid fra kloning til appen kjørte (oppgitt av medstudenten) | |
+| Hvor personen sto fast eller måtte gjette (spørsmål 10) | |
+| Hjelp underveis (spørsmål 11, hvert punkt om README-innhold er et funn) | |
+| Skjermbilde av eksempelet mottatt og sett (ikke committet) | ja / nei |
+| Oppfølgingsspørsmål fra Kevin, og svaret | |
 | Feilmeldinger | |
-| Valgfritt: forsto «Mangler» (P6) | ja / nei / ikke spurt |
+| Valgfritt: forsto «Mangler» (P6, spørsmål 12) | ja / nei / ikke svart |
 | Annet | |
 
 **README-funn og rettinger:**

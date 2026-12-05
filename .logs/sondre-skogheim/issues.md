@@ -15,6 +15,7 @@
 - [ ] 2026-12-05 [948-2026-12-05-13-58-49-story-5-3-del-a](948-2026-12-05-13-58-49-story-5-3-del-a.md) — Del B av 5.3: medstudenttest innen 2026-12-12, manuelle kontroller, nye skjermbilder og endelig status for alle rader i verifisering-sm-9.md
 - [ ] 2026-12-05 [sluttgjennomgang](946-2026-12-05-18-38-23-sluttgjennomgang.md) — Til slutt: slett flettede greiner på GitHub (B9) og kjør retro for epic 5 før refleksjonsrapporten
 - [ ] 2026-12-05 [sluttgjennomgang](946-2026-12-05-18-38-23-sluttgjennomgang.md) — Oppdater Node på egen maskin til 24.15 eller nyere før neste npm ci
+- [ ] 2026-12-05 [story-5-3-del-a](948-2026-12-05-13-58-49-story-5-3-del-a.md) — Flett PR-en om skriftlig medstudenttest før Kevin sender melding B
 
 ## Løst
 
