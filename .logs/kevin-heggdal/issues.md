@@ -40,7 +40,9 @@
 - [ ] 2026-12-05 [story-5-1-planlegging](986-2026-12-03-15-54-57-story-5-1-planlegging.md) — PRD §12, linjen for 2026-12-05: «§8 og §11» skal være «§8 og §10.1», eller §11 får en beslutningslinje. Rettes i neste dokumentasjons-PR
 - [x] 2026-12-05 [story-5-4-maaleplan](985-2026-12-05-13-34-47-story-5-4-maaleplan.md) — Story 5.4: Sondre svarer på spørsmål 7 i `maaleplan-5-4-brev.md` (hva «svartiden er innenfor 45 sekunder» gjelder). Spørsmål 1–6 er godkjent 2026-12-05, og Kevin støtter A. Planen låses når 7 er avgjort, og ingen betalte kall før det — **Løst 2026-12-05:** A er godkjent av Kevin og Sondre, og måleplanen er låst.
 - [x] 2026-12-05 [story-5-4-maaleplan](985-2026-12-05-13-34-47-story-5-4-maaleplan.md) — Story 5.4: spec-en for modellflagget er godkjent og implementert (`story-5.4-del-a-modellflagg`, ikke pushet) — **Løst 2026-12-05.**
-- [ ] 2026-12-05 [story-5-4-maaleplan](985-2026-12-05-13-34-47-story-5-4-maaleplan.md) — Story 5.4: Kevin godkjenner røyktesten for E (skjemaet er fylt ut i kjøreboka på `story-5.4-maaling-e`; PR #89 og #90 er flettet). Frist for E: 2026-12-07
+- [x] 2026-12-05 [story-5-4-maaleplan](985-2026-12-05-13-34-47-story-5-4-maaleplan.md) — Story 5.4: røyktesten for E — **Løst 2026-12-05:** gjennomført, 0,1105 kr, ingen funn i klasse A eller B, avvik i stillingstittelen (`vurdering-5-4-brev.md` §1)
+- [ ] 2026-12-05 [story-5-4-maaleplan](985-2026-12-05-13-34-47-story-5-4-maaleplan.md) — Story 5.4: kontroller *Logs*, *Stored completions* og forbruket hos OpenAI etter røyktesten (ca. 0,0114 USD)
+- [ ] 2026-12-05 [story-5-4-maaleplan](985-2026-12-05-13-34-47-story-5-4-maaleplan.md) — Story 5.4: Kevin avgjør om den fulle målingen for E godkjennes (avviket «Kundehandler» er kjent). Frist for E: 2026-12-07
 
 ## Løst
 - [x] 2026-12-05 [story-5-1-planlegging](986-2026-12-03-15-54-57-story-5-1-planlegging.md) — Story 5.1: gå gjennom Sondres PR for correct-course (`correct-course-5-1`) med Kevin før flettingen. 5.1 blir `done` med den (løst 2026-12-05: PR #86 er gjennomgått og flettet. 5.1 er `done`)
