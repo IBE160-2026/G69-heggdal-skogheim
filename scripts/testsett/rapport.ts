@@ -46,6 +46,8 @@ export type Metadata = {
   ganger: number;
   mock: boolean;
   del: Del;
+  // Mappen fra `--testdata`. Uten flagget er den ikke med, og rapporten er som før.
+  testdata?: string;
 };
 
 export type Kjoring = {
@@ -210,6 +212,7 @@ function topptekst(meta: Metadata, par: ParResultat[]): string[] {
     `- **Modell (bedt om):** ${meta.modell}`,
     `- **Modellversjon fra leverandøren:** ${versjonerTekst(par, meta)}`,
     `- **Dato:** ${meta.dato}`,
+    ...(meta.testdata === undefined ? [] : [`- **Testdata:** \`${meta.testdata}\``]),
     `- **Priser:** ${prisTekst(meta.prisInn)} per million input-tokens, ${prisTekst(meta.prisUt)} per million output-tokens`,
     ...(meta.del === "brev"
       ? [

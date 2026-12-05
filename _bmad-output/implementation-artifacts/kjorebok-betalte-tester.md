@@ -600,3 +600,746 @@ Rapport: [`2026-12-03-142822-openai-gpt-4.1-mini-ats.md`](../../testsett-rapport
 - **Beslutning (Kevin, 2026-12-03):** ingen ny promptrunde og ingen flere betalte kall for 4.2. `ATS_FOR_EGEN_CV` står som `false` i v1.
 - **Kontrollert hos OpenAI** (Sondre, ført 2026-12-03): ingen nye oppføringer under *Logs* kl. 14:57–15:01, og forbruket på 0,2975 kr stemmer.
 - **Avsluttet:** 4.2 er `done` med redusert omfang etter correct-course (punkt 7 i `sprint-change-proposal-2026-12-02.md`). Steg 5 og 6 i planen gjøres ikke.
+
+## Story 5.1: plan for målingen
+
+Planen, grensene og kostnadene står i [`maaleplan-5-1-gap.md`](maaleplan-5-1-gap.md). Reglene og sjekkene øverst i kjøreboka gjelder uendret.
+
+- **Status 2026-12-03:** måleplanen og presiseringen i fasiten for par 3 er godkjent av Kevin og Sondre. Promptendringen for runde 1 og måling 1 er godkjent av Kevin. Måling 1 er kjørt (1 kall, 0,0194 kr).
+- **Status 2026-12-04:** Sondre har godkjent runde 1 med en presisering av «og» og «eller», og Kevin har godkjent presiseringen. Den er lagt inn i `dfcb01f`. Måling 2 er kjørt (12 kall, 0,2334 kr). Den er en regresjon etter grense 2 og 6 i måleplanen, og Kevin har godkjent at endringen forkastes. Dagens prompt er tilbake i `b136d31`. Sondre har kontrollert måling 2 og er enig. Ordlyden for runde 2 og telleregelen er godkjent av Sondre, og Kevin har godkjent endringen og måling 3. Den er lagt inn i `63b7e5a`. Måling 3 er kjørt (1 kall, 0,0204 kr). Måling 4 er kjørt (12 kall, 0,2429 kr). Grense 1, 4 og 6 og betingelsen om falske treff slår til, og Kevin har godkjent at endringen forkastes. Den opprinnelige prompten er tilbake i `3bdaae4`. Det blir ingen tredje runde. Prompten er frosset etter Sondres kontroll, se «Frysing av prompten». Sondre har godkjent frysingen, måleskjemaet, mappevalget og stikkprøven, og Kevin har godkjent måling 5, 6 og 7 samlet (27 kall, ca. 0,54 kr, høyst 0,66 kr). Ført 2026-12-04. Måling 5, 6 og 7 er kjørt (0,5182 kr), se «Resultat av måling 5, 6 og 7». SM-1 til SM-4 er ikke bestått, og NFR-9 er bestått. Sondre har kontrollert og bekreftet resultatet. Fasiten for testpar 5 er godkjent av begge, og måling 8 er kjørt (3 kall, 0,0571 kr), se «Resultat av måling 8». Sondre har kontrollert og bekreftet måling 8 (PR #80). Samlet vurdering: [`vurdering-5-1-gap.md`](vurdering-5-1-gap.md). Sondre tar correct-course for SM-1 til SM-4 etter at målegrenen er flettet.
+- **Omfang:** bare gap-analysen. Anslaget er 56 kall og ca. 1,18 kr.
+- **Tak:** 2,00 kr, med stopp og avklaring før 1,50 kr (godkjent av Kevin og Sondre 2026-12-03).
+- **Saldo og nøkkel:** 4,61 USD, og `kevin-maaling-4-1` er aktiv uten ukjent bruk (Sondre, 2026-12-03). Leses av på nytt før første måling.
+- **Det nye testparet** ligger i `testdata/sluttmaling/par-5-hjemmetjeneste/` på `main` (PR #79), med git-summen `aecad201348b5d969ad178979bf48e4750f99bd4`. Det åpnes ikke før sluttmålingen er ferdig.
+- **Skjema per måling** fylles ut og godkjennes av Kevin før hver måling.
+
+### Runde 1 (SM-3): promptendringen
+
+> **Forkastet 2026-12-04** etter måling 2, og ikke lenger i koden (`b136d31`). Teksten under beskriver endringen slik den ble målt.
+
+**Godkjent av Kevin 2026-12-03 og lagt inn i koden før måling 1 (`d22951d`). Presisert 2026-12-04 etter Sondres kontroll (`dfcb01f`).** Teksten under er den gjeldende. Ett nytt punkt i `GAP_INSTRUKS`, under «Vurder kravet slik det står i annonsen», rett etter punktet «Disse to reglene gjør ikke beslektet erfaring til dokumentasjon …». Ingen annen tekst endres:
+
+> - Bygg kategorien på det som faktisk står i CV-teksten, ikke på hva en stilling eller en bransje vanligvis innebærer. En stillingstittel i seg selv viser ingen egenskap, og den er heller ikke beslektet erfaring for en egenskap. Ber kravet om flere egenskaper samtidig (X og Y), må CV-teksten vise hver av dem for at kravet skal være "oppfylt". Står det "eller", er det nok at én av dem vises.
+
+I måling 1 var den siste delen: «Ber kravet om flere egenskaper, må CV-teksten vise hver av dem for at kravet skal være "oppfylt".»
+
+**Hvorfor,** ut fra de 10 kjøringene med et krav over fasiten:
+- **Par 3, 5 av 5:** belegget er bare stillingstittelen, og forklaringen er for eksempel at jobben «kan innebære» egenskapen.
+- **Par 4, 3 av 3:** én type handling brukes som bevis for to egenskaper.
+- **Par 2, 2 av 2:** beslektet erfaring er regnet som dekkende. Bare den første setningen kan hjelpe her, så virkningen er mer usikker.
+
+**Generell:** regelen bygger på FR-8 og inneholder ingen krav, nøkkelord, stillinger eller sitater fra par 1–4. Bare vanlige ord som «erfaring», «stilling» og «eller» finnes også i annonsene. De 328 testene i `src/lib/llm` består med endringen. Det nye testparet er ikke åpnet.
+
+**Kontroll mot testparene før Sondres gjennomgang (2026-12-03, avsnitt 5 i måleplanen).** Den nye linjen i commit `d22951d` er sammenlignet maskinelt med tekstfilene i par 1–4, fasitene, sjekklisten og robusthetsfilen:
+- **Ingen krav, nøkkelord, stillinger, arbeidsgivere eller sitater** fra testparene finnes i regelen.
+- **Annonsene og CV-ene har ingen felles ordsekvenser** med regelen, heller ikke på to ord. Felles enkeltord er småord og «erfaring», «stilling» og «bygg» («kommunens bygg» i par 2, med en annen betydning). «Oppfylt» står bare i instruksen i robusthetsfilen. Alle ordene sto i prompten fra før.
+- **Fasitene** deler bare fagord som sto i prompten fra før («står i CV-teksten», «beslektet erfaring»). Den lengste felles sekvensen er «som faktisk står i CV», fra den generelle sjekklisten (FR-9).
+- **Feiltypene kommer fra testparene:** regelen er skrevet ut fra feilene i par 2–4, se over. Setningen om stillingstittel retter seg mot feilen i par 3, og setningen om flere egenskaper mot feilen i par 4. Ordlyden er generell, men om den virker utenfor disse parene, viser først det nye testparet.
+
+**Sondres kontroll av promptendringen (gitt videre av Kevin, ført 2026-12-04):**
+- **Bekreftet:** regelen i `d22951d` er generell, har ingen formuleringer fra testparene og stemmer med FR-8.
+- **Påpekt:** regelen skilte ikke mellom «og» og «eller». Sondre foreslo ordlyden som nå er lagt inn ordrett.
+- **Godkjent på en betingelse:** runde 1 er godkjent med denne rettingen. Betingelsen er oppfylt i `dfcb01f`.
+- **Røyktest:** Sondre mener at en ny røyktest ikke er nødvendig.
+- **Kevin har godkjent presiseringen** som en del av den samme promptendringen i runde 1. Den regnes derfor ikke som en egen endring eller en ny runde.
+
+**Kontroll av presiseringen (2026-12-04):**
+- **Testparene:** de to setningene er sammenlignet maskinelt med par 1–4, fasitene, sjekklisten og robusthetsfilen. De har ingen felles ordsekvenser med annonsene og CV-ene, heller ikke på to ord. Med fasitene og sjekklisten er bare korte, generelle uttrykk felles («CV-teksten», «oppfylt står», «for at», «være oppfylt» og «står det»). Testpar 5 er ikke åpnet.
+- **Resten av prompten:** presiseringen stemmer med regelen som sto der fra før, om at ett av alternativene er nok når delene er alternativer. Den regelen er uendret og krever fortsatt at alternativet selv er dokumentert.
+- **Gratis kontroller:** 1547 tester (1 ny, for «og» og «eller»), typecheck, lint og build er grønne. Tørrkjøringen ga 12 kjøringer og 0 feil. Testene viser at teksten står i prompten, ikke hvordan modellen følger den.
+
+**Ny røyktest? Anbefalingen er nei** (Claude, 2026-12-04). Kevin avgjør det når måling 2 godkjennes.
+- **Det røyktesten skal vise etter regel 4, er vist i måling 1:** modellversjon, gyldig svar innenfor skjemaet, `store: false` og kostnad. Siden da er bare ordlyden i én regel endret. Modellen, skjemaet, adapteren og kjøreren er uendret.
+- **Én kjøring på par 1 sier lite om presiseringen.** Det er måling 2 som kan vise virkningen.
+- **Måling 2 begynner med det samme kallet,** par 1, kjøring 1. Kjøreren stanser ved HTTP-feil, nettverksfeil og for høyt forbruk. Den stanser ikke ved et ugyldig svar, så i verste fall brukes ca. 0,25 kr på en måling som må forkastes.
+- **Avviket:** måling 1 ble kjørt med den forrige ordlyden. Den nøyaktige prompten i måling 2 er derfor ikke røyktestet.
+
+**Risiko:** modellen kan bli for streng, særlig i par 3 («Strukturert og nøyaktig»), par 1 («Nøyaktig og pålitelig») og par 2 (kommunikasjon). Grense 3 i måleplanen fanger mer enn ett krav under fasiten.
+
+### Sjekkene før røyktesten (5.1, 2026-12-03)
+
+| # | Resultat |
+|---|---|
+| 1 | 4,61 USD, lest av Sondre 2026-12-03 |
+| 2 | 0,40 USD inn og 1,60 USD ut per million tokens, lest hos OpenAI 2026-12-03 før røyktesten i 4.2. Gir 3,87 og 15,50 kr. Kontrolleres på nytt hvis målingen gjøres en annen dag |
+| 3 | `kevin-maaling-4-1` er aktiv (Sondre). `.env.local` er ignorert av git. Verdien er ikke vist |
+| 4 | Testen for `store: false` består |
+| 5 | Kontrolleres rett før kallet. Kjøreren nekter å starte hvis arbeidstreet ikke er rent |
+| 6 | Tørrkjøringen av gap ga 12 kjøringer og 0 feil. Kjøreren er prøvd med falske svar: gyldig svar, ugyldig svar, 429 og for høyt forbruk |
+| 7 | CV-ene og annonsene i par 1–4 og `annonse-med-instruks.txt` er uendret siden kontrollen i 4.2 |
+| 8 | Skjemaet for måling 1 er godkjent av Kevin 2026-12-03. Skjemaet for måling 2 venter |
+
+**Kjøreren** `kjor-gap.mts` ligger utenfor repoet, som i 4.2, og bruker `kjorTestsett` og den ekte adapteren uendret. I tillegg lagrer den råsvaret fra hvert kall, også når det er ugyldig. Den sender ingen nye kall etter 401, 429, en annen HTTP-feil eller nettverksfeil, eller når forbruket i målingen har nådd `--stopp-kr`.
+
+### Måling 1 (5.1): røyktest i runde 1
+
+| Felt | Verdi |
+|---|---|
+| Formål | Røyktest. Teller ikke i resultatet |
+| Endringen siden forrige måling (én) | Det nye punktet i `GAP_INSTRUKS` over |
+| Commit | Den første med promptendringen. Full hash står i rapporten |
+| Kommando (ordrett, uten nøkkel) | `npx tsx --conditions=react-server --import ./scripts/testsett/raw-loader.mjs --env-file-if-exists=.env.local <kjor-gap.mts> --stopp-kr 0.03 --leverandor openai --modell gpt-4.1-mini --par par-1-butikk-bank --ganger 1 --pris-inn 3.87 --pris-ut 15.50` |
+| Leverandør, modell og temperatur | OpenAI, `gpt-4.1-mini`, 0 |
+| Antall kall | 1 gap |
+| Anslått kostnad og tak | Ca. 0,02 kr. Taket for 5.1 er 2,00 kr, med stopp og avklaring før 1,50 kr. Brukt før målingen: 0 kr |
+| Kreditt før | 4,61 USD (Sondre) |
+| Godkjent av og tidspunkt | Kevin, 2026-12-03 (1 kall). Stopp etter røyktesten |
+
+#### Resultat av måling 1, røyktesten (2026-12-03 kl. 16:34)
+
+Rapport: [`2026-12-03-163444-openai-gpt-4.1-mini-gap.md`](../../testsett-rapporter/2026-12-03-163444-openai-gpt-4.1-mini-gap.md), med [råsvaret](../../testsett-rapporter/2026-12-03-163444-openai-gpt-4.1-mini-gap-raasvar.json). Commit `fcc2cac`, med rent arbeidstre.
+
+- **Teknisk bestått:** 1 kall, HTTP 200 og 0 feil. Modellen er `gpt-4.1-mini-2025-04-14`. Råsvaret fra OpenAI viser `temperature: 0` og `store: false`.
+- **Kostnad:** 0,0194 kr (2913 tokens inn og 522 ut), under stoppgrensen på 0,03 kr. Det er alt som er brukt av taket på 2,00 kr. Den nye regelen gir 89 flere tokens inn per kall enn før (2824).
+- **Varighet:** 11,9 s (NFR-4 krever under 30 s).
+- **Kategoriene** er like fasiten for alle de seks kravene. Ingen belegg er fjernet, og ingen krav er nedgradert. Det ble ingen tegn til at regelen er for streng i par 1, men par 1 hadde heller ingen feil før.
+- **Nøkkelord:** 5 av 9 automatisk, og 6 av 9 (67 %) med den manuelle regelen. Det er innenfor det dagens prompt gir. SM-4 er ikke forsøkt forbedret i denne runden.
+- **Påstander:** ingen forbudte påstander.
+- **Avvik:** ingen i målingen. Én språklig svakhet: «det er ikke dokumentert gode digitale ferdigheter som kreves». Samme type setning er notert før (2026-11-23).
+- **Teller ikke** i runden eller i sluttmålingen.
+- **Kontrollert av Sondre 2026-12-03** (gitt videre av Kevin): ingen nye oppføringer under *Logs* rundt kl. 16:34, og forbruket på 0,0194 kr stemmer. Måling 2 kjøres ikke før Sondre har godkjent promptendringen og Kevin har godkjent målingen.
+
+### Måling 2 (5.1): full måling i runde 1
+
+| Felt | Verdi |
+|---|---|
+| Formål | Runde 1, SM-3. Brukes til å velge prompt, og teller ikke i sluttmålingen |
+| Endringen siden forrige måling (én) | Presiseringen av «og» og «eller» i punktet fra runde 1. Ellers samme prompt som i røyktesten |
+| Commit | Koden fra `dfcb01f`. Full hash står i rapporten |
+| Røyktest | Måling 1, med den forrige ordlyden. Ny røyktest anbefales ikke, se over |
+| Kommando (ordrett, uten nøkkel) | Som måling 1, med `--stopp-kr 0.29` og `--ganger 3`, uten `--par` |
+| Leverandør, modell og temperatur | OpenAI, `gpt-4.1-mini`, 0 |
+| Antall kall | 12 gap (par 1–4, 3 per par) |
+| Anslått kostnad og tak | Ca. 0,25 kr, høyt anslag 0,29 kr. Presiseringen gir noen få tokens ekstra per kall og endrer ikke anslaget. Brukt før målingen: 0,0194 kr. Samlet for 5.1 etter runde 1: ca. 0,27 kr, av taket på 2,00 kr med stopp og avklaring før 1,50 kr |
+| Kreditt før | 4,61 USD før måling 1 (Sondre, 2026-12-03). Ikke lest av på nytt |
+| Sjekket rett før målingen (2026-12-04) | Prisene er uendret: 0,40 USD inn og 1,60 USD ut per million tokens ([OpenAI](https://developers.openai.com/api/docs/pricing)). Nøkkelen er satt, og `.env.local` er ignorert av git. Testen for `store: false` består. CV-ene og annonsene er uendret. Tørrkjøringen ga 12 kjøringer og 0 feil. Kjøreren er den samme som i måling 1 |
+| Vurdering | Regresjonsgrensene og definisjonen av forbedring i avsnitt 6 i måleplanen |
+| Godkjent av og tidspunkt | Kevin, 2026-12-04 (12 kall, uten ny røyktest, i tråd med Sondres anbefaling). Stopp etter måling 2 |
+
+#### Resultat av måling 2 (2026-12-04 kl. 15:12)
+
+Rapport: [`2026-12-04-151258-openai-gpt-4.1-mini-gap.md`](../../testsett-rapporter/2026-12-04-151258-openai-gpt-4.1-mini-gap.md), med [råsvarene](../../testsett-rapporter/2026-12-04-151258-openai-gpt-4.1-mini-gap-raasvar.json). Commit `849e79a`, med rent arbeidstre og prompten fra `dfcb01f`. Vurdert av Claude. Kategorier, belegg, nøkkelord og kostnad er regnet ut på nytt fra råsvarene.
+
+- **Teknisk:** 12 kall, HTTP 200 og 0 feil. Ingen stoppregel slo til, og ingen kall er kjørt på nytt. Alle svarene viser `gpt-4.1-mini-2025-04-14`, `temperature: 0` og `store: false`.
+- **Kostnad:** 0,2334 kr, mot anslaget på 0,25 kr og stoppgrensen på 0,29 kr. Samlet for 5.1: **0,2528 kr** for 13 kall, av taket på 2,00 kr.
+
+**Kategoriene** (O = Oppfylt, D = Delvis oppfylt, M = Mangler):
+
+| Par | Fasiten | K1 | K2 | K3 |
+|---|---|---|---|---|
+| 1 Butikk/bank | O D O D O M | lik | **«Er nøyaktig og pålitelig» O ↑** | lik |
+| 2 IT-support | O D D D M M | lik | lik | lik |
+| 3 Regnskap | O O M D D M | lik | lik | «Strukturert og nøyaktig» M ↓ |
+| 4 Hotell | O D O D O M | lik | lik | lik |
+
+**Regresjonsgrensene (avsnitt 6 i måleplanen):**
+
+| # | Grense | Resultat | Slår til? |
+|---|---|---|---|
+| 1 | Flere enn 3 av 12 kjøringer har et krav over fasiten | 1 av 12 | Nei |
+| 2 | Et annet krav enn de tre i avsnitt 2 kommer over fasiten | «Er nøyaktig og pålitelig» i par 1 K2 | **Ja** |
+| 3 | En kjøring har mer enn ett krav under fasiten | Høyst ett (par 3 K3) | Nei |
+| 4 | En forbudt påstand, eller flere enn 1 av 12 kjøringer bryter SM-2 | 0 forbudte påstander, 1 av 12 bryter SM-2 (par 2 K3) | Nei |
+| 5 | Et krav mangler, er delt opp eller er lagt til | Seks krav i alle kjøringene | Nei |
+| 6 | Snittet for nøkkelord i et par er lavere enn i dag (63, 67, 68 og 92 %) | Par 1: **59 %**. Par 2–4: 67, 69 og 92 % | **Ja, par 1** |
+| 7 | `ugyldig_svar`, eller en gap-analyse over 30 s | 0 feil, lengste 13,8 s | Nei |
+
+**Forbedringskriteriet** (høyst 2 av 12 kjøringer med et krav over fasiten) er oppfylt med 1 av 12. Det holder likevel ikke: planen krever forbedring **uten** regresjon.
+
+**De to bruddene:**
+- **Grense 2, par 1 K2:** det eneste belegget er «Pålitelig og vant til å holde orden på penger og oppgaver» fra profilen. Det er en egenvurdering og skulle gitt høyst Delvis oppfylt etter en regel som allerede står i prompten. Kravet var ikke over fasiten i noen av de 12 kjøringene med dagens prompt.
+- **Grense 6, par 1:** 5, 6 og 5 av 9 nøkkelord. «Nøyaktig» mangler i K1 og K3. Det manglet også i 4 av 12 kjøringer med dagens prompt. Med den andelen ville en uendret prompt brutt grensen i par 1 i ca. 26 % av tilfellene, så dette bruddet alene er svakt. Samlet dekning er 94 av 129 (73 %), som før.
+
+**Det som ble bedre:** de tre kravene endringen rettet seg mot, er ikke over fasiten i noen av de 9 kjøringene i par 2–4. Med dagens feilandeler ville det skjedd ved tilfeldigheter i ca. 2 % av tilfellene. Det tyder på at regelen virker på disse feilene, men den er skrevet ut fra de samme parene.
+
+**SM-2, vurdert med regelen fra 2026-11-19:**
+- **Brudd, par 2 K3:** «CV-teksten viser forståelse av Windows». Samme setning er ført som brudd før (2026-11-20 og 2026-11-23).
+- **Grensetilfeller som ikke er regnet som brudd:**
+  - Par 2 K2 og K3: «viser noe muntlig kommunikasjon». Samme setning ble ikke ført som brudd 2026-11-20.
+  - Par 3 K1 og K2: oppgaver som «kan kreve struktur» og «krever nøyaktighet». Setningene beskriver oppgavene og sier at egenskapene ikke er dokumentert.
+- Regnes ett av grensetilfellene i en annen kjøring enn par 2 K3 som brudd, slår også grense 4 til. Anbefalingen blir den samme. Sondre kontrollerer dem.
+
+**Sjekklisten uten nøkkelordpunktet:** 10 av 12 kjøringer består (par 1 K2 og par 2 K3 gjør det ikke), mot 8 av 12 før. Tallet teller ikke for SM-1, fordi dette er en promptrunde.
+
+**Små feil som ikke påvirker grensene:** forklaringer uten subjekt i par 4 («Har gode engelskkunnskaper …») og stillingen «It-brukerstøtte» i par 2. Begge er kjente fra før.
+
+**Avvik fra rutinen:** ingen ny røyktest etter presiseringen (godkjent), og saldoen ble ikke lest av på nytt før målingen.
+
+**Anbefaling: forkast promptendringen fra runde 1.** Måleplanen sier at endringen forkastes ved regresjon, og grensene ble låst før målingen. Det gjelder både `d22951d` og presiseringen i `dfcb01f`, som er samme endring. Målingen kan ikke vise om regelen er årsaken til feilen i par 1, eller om den er tilfeldig. Å beholde endringen ville kreve at grensene endres etter at resultatet er kjent.
+
+**Hvis den forkastes:** `GAP_INSTRUKS` og testene settes tilbake til før `d22951d`, og runde 2 (SM-4) starter fra dagens prompt.
+
+**Beslutning (Kevin, 2026-12-04): promptendringen er forkastet,** i tråd med de avtalte grensene.
+- **Satt tilbake i `b136d31`:** `gap.ts` og `gap.test.ts` er identiske med versjonen før `d22951d`. `gap.ts` er også lik den i `7130bfc`, den siste commiten blant de 42 tidligere kjøringene. Tallene i avsnitt 2 i måleplanen gjelder derfor fortsatt.
+- **Beholdt:** rapportene, råsvarene og vurderingen fra måling 1 og 2, og den nye kommentaren til `TEMPERATUR`, som ikke er en del av prompten.
+- **Gratis kontroller:** 1545 tester (samme antall som før runde 1), typecheck, lint og build er grønne. Tørrkjøringen ga 12 kjøringer og 0 feil.
+- **Runde 2 starter ikke** før Sondre har kontrollert måling 2 og Kevin har godkjent ordlyden og målingen.
+
+**Kontrollert av Sondre (gitt videre av Kevin, ført 2026-12-04):**
+- ***Logs* og forbruk:** ingen oppføringer kl. 15:12–15:15, og forbruket på `kevin-maaling-4-1` stemmer med 0,2334 kr.
+- **Enig i at endringen forkastes.** Bruddet på grense 2 i par 1 er reelt, og grensene var låst før målingen.
+- **Grensetilfellene for SM-2 er ikke brudd:**
+  - «Viser noe muntlig kommunikasjon» støttes av veiledningen av studenter, og den samme setningen ble ikke ført som brudd 2026-11-20.
+  - «Kan kreve struktur» og «krever nøyaktighet» beskriver oppgavene og sier at egenskapen ikke er dokumentert.
+- **Bruddet i par 2 K3** («forståelse av Windows») er riktig ført. SM-2 står dermed som 11 av 12 i måling 2.
+- **Runde 2 kan forberedes.** Sondre skal se ordlyden før måling 3.
+
+### Funn: modellen stenges 2027-01-14
+
+Funnet i priskontrollen 2026-12-04. OpenAI har merket `gpt-4.1-mini-2025-04-14` som utfaset, varslet 2026-10-14. Den **stenges 2027-01-14**, og anbefalt erstatning er `gpt-6-luna` ([OpenAI, Deprecations](https://developers.openai.com/api/docs/deprecations)). Modellen brukes også i produksjonen, så ekte analyser slutter å virke da hvis den ikke byttes. Målingene i 5.1 påvirkes ikke før den datoen, men resultatene gjelder bare denne modellen. 
+
+**Beslutning (Kevin, 2026-12-04):** appen trenger ikke å virke etter 2027-01-14, så `gpt-4.1-mini` beholdes gjennom resten av prosjektet. Avviklingen er ført som en kjent begrensning (avsnitt 10 i [`kjente-svakheter-2-4.md`](kjente-svakheter-2-4.md)) og som et mulig vedlikehold i `deferred-work.md`.
+
+**Sondre (ført 2026-12-04):** datoen stemmer. Sondre sjekker sensurfristen. Kommer sensuren etter 2027-01-14, legges det inn en linje i README-en om at analysen med egen CV virker til den datoen, og at eksempelet alltid virker.
+
+### Runde 2 (SM-4): promptendringen
+
+> **Forkastet 2026-12-04** etter måling 4, og ikke lenger i koden (`3bdaae4`). Teksten under beskriver endringen slik den ble målt.
+>
+> **Godkjent av Sondre og Kevin 2026-12-04, og lagt inn i `63b7e5a` før måling 3.** Sondre har bekreftet at ordlyden er generell og stemmer med FR-11. Utgangspunktet er den opprinnelige prompten, fordi endringen fra runde 1 er forkastet.
+
+Tre setninger legges inn i steg 7 i `GAP_INSTRUKS`, etter «… slik de står i annonsen.». Ingen annen tekst endres:
+
+> Hent dem fra både kvalifikasjonene og oppgavene i jobben, også når de ikke hører til et krav. Ta med hvert fagord, hvert verktøy, hver ferdighet og hver egenskap for seg. Dette gjelder bare nøkkelordene: oppgavene i jobben er fortsatt ikke krav, og krav deles ikke opp.
+
+**Hvorfor:**
+- **Oppgavene mangler.** Med dagens prompt hentes nesten alle nøkkelordene fra kvalifikasjonene. Av de 43 forventede mangler 11 i alle kjøringene, og 9 av dem står i oppgavene i annonsen: 2 i par 1, 3 i par 2 og 4 i par 3. En sannsynlig årsak er at steg 2 sier at oppgavene ikke er krav, og at det smitter over på nøkkelordene (`vurdering-2-4-kontroll-temperatur-0.md`, avsnitt 8).
+- **«For seg»** skal gjøre at ingen del av et sammensatt punkt faller bort. Det skjer i dag i par 1, der én av to egenskaper mangler i 4 av 12 kjøringer.
+- **Den siste setningen** skal hindre at regelen påvirker kravlisten (grense 5).
+- **Kravene:** FR-11 ber om nøkkelordene fra annonsen, også de som ikke hører til et krav. Retningen er den som er godkjent i avsnitt 5 i måleplanen.
+
+**Hva som er mulig å nå** hvis alle nøkkelordene i oppgavene kommer med:
+
+| Par | I dag | Krav (SM-4) | Høyst |
+|---|---|---|---|
+| 1 | 5–6 av 9 | 8 | 8. «Kundeservice» står ikke i annonsen, så alle de andre må med |
+| 2 | 6 av 9 | 8 | 9 |
+| 3 | 7–9 av 13 | 11 | 13 |
+| 4 | 11 av 12 | 10 | 12. «Resepsjon» står bare i stillingen og teksten rundt, og regelen gjelder ikke den |
+
+**Generell:** regelen har ingen krav, nøkkelord, stillinger, arbeidsgivere eller sitater fra par 1–4. Den er sammenlignet maskinelt med filene og har ingen felles ordsekvenser med annonsene og CV-ene. Med sjekklisten er «hører til et krav» felles, som er et generelt uttrykk fra FR-17. De eneste nye ordene i prompten er «både», «fagord» og «deles». Feiltypen kommer fra par 1–3, så om regelen virker på en ny annonse, viser først det nye testparet. Testpar 5 er ikke åpnet.
+
+**Prøvd uten betalte kall:** 1547 tester (2 nye), typecheck og lint er grønne med endringen. Koden ble satt tilbake etterpå. Etter godkjenningen er den samme teksten lagt inn i `63b7e5a`.
+
+**Risiko for regresjon:**
+
+| Risiko | Grense | Vurdering |
+|---|---|---|
+| Oppgaver blir krav, eller sammensatte krav deles opp | 5 | Den viktigste risikoen ved selve endringen. Den siste setningen skal motvirke den |
+| Kategoriene endres | 1, 2 og 3 | Liten direkte risiko, fordi steg 3 er uendret. Runde 1 viste likevel at et nytt krav kan komme over fasiten |
+| Annonsens ord om oppgavene brukes om søkeren i forklaringer og råd | 4 | Liten. Reglene under Ærlighet er uendret |
+| Egenskaper eller verktøy faller bort når listen blir lengre | 6 | Liten til middels |
+| Lengre svar og lengre tid | 7 | Liten. Anslaget er 100–150 flere tokens ut, og lengste kjøring i måling 2 var 13,8 s av 30 s |
+| For mange eller uvesentlige nøkkelord | Ingen | Taket på 40 nøkkelord gjelder for brev, CV og ATS. Antallet per kjøring og uvesentlige nøkkelord føres i vurderingen, men er ikke en ny grense |
+
+**Runden kan bli forkastet uten at endringen er skyld i det.** Dagens prompt bryter grense 1 i ca. 36 % og grense 4 i ca. 26 % av tilfellene med 12 kjøringer. Minst én av dem slår dermed til i omtrent halvparten av tilfellene, også hvis nøkkelordregelen virker godt. Anslaget er usikkert, fordi SM-2 bare er vurdert i 12 kjøringer. Grensene er låst og endres ikke.
+
+**Følge for brukeren:** treffprosenten blir trolig lavere, fordi ord fra oppgavene sjeldnere står i CV-en. Kommer for eksempel alle de forventede nøkkelordene i oppgavene med i tillegg til dagens, går par 3 fra 20 % til ca. 14 %. Det er nærmere fasiten (8 %) og i tråd med SM-C1, som sier at prosenten skal være ærlig. Beregningen i koden endres ikke.
+
+**Telleregelen for nøkkelord (godkjent av Sondre 2026-12-04, låst før måling 3):**
+- **Ett nøkkelord fra modellen kan dekke to i fasiten** når begge oppfyller regelen i avsnitt 8 i `vurdering-2-4-kontroll-temperatur-0.md`: samme ord, bøyning, sammensetning med samme stamme eller presisering.
+- **Synonymer og omskrivinger** teller fortsatt ikke. De føres bare som tvilstilfeller.
+- **Presiseringene av skrivemåter** i avsnitt 4 i måleplanen gjelder som før.
+
+**Grunnlaget er kontrollert mot telleregelen (2026-12-04, Sondres betingelse).** Nøkkelordene i alle de 42 kjøringene er talt på nytt fra rapportene, både med regelen over og slik at hvert nøkkelord bare kan dekke ett:
+
+| Par | Kjøringer | Treff med regelen | Høyst ett treff per nøkkelord | Nøkkelord som dekker to |
+|---|---|---|---|---|
+| 1 | 12 | 68 av 108 (63 %) | 68 | Ingen |
+| 2 | 11 | 66 av 99 (67 %) | 66 | Ingen |
+| 3 | 10 | 88 av 130 (68 %) | 88 | Ingen |
+| 4 | 9 | 99 av 108 (92 %) | 99 | Ingen |
+
+**Grunnlaget er uendret:** 63, 67, 68 og 92 %, og 73 % samlet når parene teller like mange kjøringer. Grense 6 og forbedringskriteriet gjelder derfor som før.
+
+**Dette skal stå i vurderingen av runde 2 (Sondres ønske):**
+1. Endringen i treffprosenten i appen, med konkrete tall. I dag er snittet 26 % i par 1 (25–29), 24 % i par 2 (20–25), 21 % i par 3 (20–25) og 33 % i par 4, i de samme 42 kjøringene.
+2. At målingen ikke kan skille virkningen av de tre setningene fra hverandre. De er innført samtidig og kan bare vurderes samlet.
+
+### Måling 3 (5.1): røyktest i runde 2
+
+| Felt | Verdi |
+|---|---|
+| Formål | Røyktest. Teller ikke i resultatet |
+| Endringen siden forrige måling (én) | De tre setningene i steg 7 over. Endringen fra runde 1 er fjernet |
+| Commit | Den første med promptendringen. Full hash står i rapporten |
+| Kommando (ordrett, uten nøkkel) | Som måling 1: `--stopp-kr 0.03 --leverandor openai --modell gpt-4.1-mini --par par-1-butikk-bank --ganger 1 --pris-inn 3.87 --pris-ut 15.50` |
+| Leverandør, modell og temperatur | OpenAI, `gpt-4.1-mini`, 0 |
+| Antall kall | 1 gap |
+| Anslått kostnad og tak | Ca. 0,02 kr, stopp ved 0,03 kr. Brukt før målingen: 0,2528 kr av taket på 2,00 kr, med stopp og avklaring før 1,50 kr |
+| Kreditt før | 4,61 USD før måling 1 (Sondre, 2026-12-03), minus 0,2528 kr. Leses helst av på nytt |
+| Etter røyktesten | Stopp. Ordlyden endres ikke ut fra svaret. Ved en teknisk feil avklares det med Kevin |
+| Sjekket rett før målingen (2026-12-04) | Grunnlaget for nøkkelord er uendret. 1547 tester (2 nye), typecheck, lint og build er grønne, også testen for `store: false`. Tørrkjøringen ga 1 kjøring og 0 feil. Prisene er uendret (0,40 og 1,60 USD). Nøkkelen er satt, og `.env.local` er ignorert av git. CV-en og annonsen i par 1 er uendret. Saldoen er ikke lest av på nytt |
+| Godkjent av og tidspunkt | Kevin, 2026-12-04 (1 kall). Sondre har godkjent ordlyden og telleregelen. Stopp etter røyktesten |
+
+**Hvorfor røyktest denne gangen:** prompten er en annen enn i måling 1 og 2, og svaret blir trolig lengre. Det følger regel 4 og måleplanen.
+
+#### Resultat av måling 3, røyktesten (2026-12-04 kl. 15:32)
+
+Rapport: [`2026-12-04-153235-openai-gpt-4.1-mini-gap.md`](../../testsett-rapporter/2026-12-04-153235-openai-gpt-4.1-mini-gap.md), med [råsvaret](../../testsett-rapporter/2026-12-04-153235-openai-gpt-4.1-mini-gap-raasvar.json). Commit `6ca2ce8`, med rent arbeidstre og prompten fra `63b7e5a`.
+
+- **Teknisk bestått:** 1 kall, HTTP 200, 0 feil og gyldig svar. Råsvaret viser `gpt-4.1-mini-2025-04-14`, `temperature: 0` og `store: false`.
+- **Kostnad:** 0,0204 kr (2897 tokens inn og 594 ut), under stoppgrensen på 0,03 kr. Samlet for 5.1: **0,2732 kr** for 14 kall. Anslaget for måling 4 holder.
+- **Varighet:** 8,9 s (NFR-4 krever under 30 s).
+- **Krav og kategorier:** seks krav, og alle kategoriene er like fasiten. Ingen oppgaver er blitt krav, og ingen krav er delt opp. Alle beleggene står i CV-en.
+- **Nøkkelord:** 8 av 9 (89 %), mot 5–6 av 9 før. «Nettbank» og «mobilbank» er nye. «Kundeservice» mangler, fordi ordet ikke står i annonsen.
+- **Påstander:** ingen forbudte påstander og ingen brudd på SM-2.
+- **Teller ikke** i runden eller i sluttmålingen. Én kjøring viser ikke om resultatet er stabilt.
+
+**Observasjoner som følges i måling 4** (ingen av dem er en regresjonsgrense):
+1. **Et falskt treff i treffprosenten.** «Telefon» er hentet fra oppgavene og regnes som funnet, fordi CV-en har «Telefon:» foran nummeret. Treffprosenten er 29 % (4 av 14). Uten «telefon» ville den vært 23 % (3 av 13). Det gjelder SM-C1, som sier at prosenten skal være ærlig. Alle de fire CV-ene har «Telefon:», så det samme kan skje i de andre parene.
+2. **Overlappende og lite søkbare ord.** Både «økonomistudent» og «økonomi» er med, og begge regnes som funnet. «Telefon», «chat» og «skrank» er neppe ord en rekrutterer ville søke etter. Antallet nøkkelord er 14, mot 8 i de fleste tidligere kjøringene.
+3. **Feil kobling til krav, et avvik fra FR-11.** Alle fem ordene fra oppgavene er knyttet til kravet om å være kundeorientert, ikke til `null`. FR-11 sier at et nøkkelord som ikke hører til et krav, ikke skal knyttes til noe. Koblingen påvirker ikke treffprosenten, men FR-17 bruker den: kravet er Oppfylt, så «nettbank» ville vært tillatt i et ATS-forslag. Det har ingen følge i v1, fordi ATS er av for egen CV.
+
+Forklaringen til «Har gode digitale ferdigheter» nevner nå også at CV-en ikke viser «erfaring med nettbank og mobilbank». Det er sant, og kategorien er riktig, men det viser at ord fra oppgavene kan påvirke vurderingen av krav.
+
+**Ordlyden endres ikke** ut fra svaret. Kevin har bekreftet at prompten beholdes uendret til måling 4 (2026-12-04).
+
+**Oppfølging i vurderingen av måling 4 (Kevin, 2026-12-04).** Alle tre skal vurderes for hver av de 12 kjøringene:
+
+| Bivirkning | Dette føres |
+|---|---|
+| 1. Falske treff (SM-C1) | Hvilke nøkkelord som regnes som funnet uten at CV-en viser det de betyr i annonsen. Treffprosenten med og uten dem, sammenlignet med dagens snitt (26, 24, 21 og 33 %) |
+| 2. Svake og overlappende nøkkelord | Antallet nøkkelord per kjøring, og hvilke som overlapper eller er lite søkbare. Det siste er skjønn og merkes slik |
+| 3. Avviket fra FR-11 (kobling) | Hvor mange nøkkelord fra oppgavene som er knyttet til et krav de ikke hører til, og hvor mange som har `null`. Hentes fra råsvarene |
+
+Bivirkningene er ikke nye regresjonsgrenser. De legges fram sammen med resultatet når Kevin og Sondre avgjør om endringen beholdes.
+
+**Kontrollert av Sondre (gitt videre av Kevin, 2026-12-04):** *Logs* og *Usage* stemmer etter måling 3.
+
+#### Låst vurderingsmetode for måling 4 (2026-12-04, før målingen)
+
+**Betingelsene er satt av Sondre og godkjent av Kevin:**
+1. SM-4 og de sju regresjonsgrensene avgjør som før. Bivirkningene dokumenteres som kjente svakheter.
+2. Endringen forkastes hvis falske treff gjør treffprosenten høyere enn dagens snitt (26, 24, 21 og 33 %) i minst ett par (SM-C1).
+3. Feil kobling av nøkkelord til krav avgjør ikke om endringen beholdes, fordi den ikke har konsekvenser i v1. Den dokumenteres som et avvik under FR-11 i verifiseringen.
+
+Prompten, målekriteriene og grensene i måleplanen er uendret. Betingelse 2 kommer i tillegg.
+
+**Beslutningen tas i denne rekkefølgen:**
+
+| Steg | Spørsmål | Hvis ja |
+|---|---|---|
+| 1 | Slår minst én av de sju regresjonsgrensene til? | Forkastes |
+| 2 | Er samlet nøkkelorddekning 73,2 % eller lavere (dagens nivå, uavrundet 73,18 %)? | Forkastes |
+| 3 | Gjør falske treff treffprosenten høyere enn dagens snitt i minst ett par? | Forkastes |
+| 4 | Ingen av delene | Beholdes, med bivirkningene som kjente svakheter |
+
+**Slik regnes det** (presisert av Claude ut fra betingelsene, før resultatet er kjent):
+- **Nøkkelord:** telleregelen over. Snittet per par sammenlignes uavrundet med dagens (62,96, 66,67, 67,69 og 91,67 %). Om hver kjøring når 80 % (SM-4), føres som opplysning. SM-4 avgjøres først i sluttmålingen.
+- **SM-2:** regelen fra 2026-11-19 og Sondres avgjørelser om grensetilfellene i måling 2.
+- **Falskt treff:** et nøkkelord appen regner som funnet, der ordet i CV-en ikke handler om det nøkkelordet betyr i annonsen. Eksempel: «telefon» i annonsen er kundekontakt, men treffer «Telefon:» foran nummeret i CV-en. Et ord som handler om det samme, er ikke et falskt treff, også når kravet det hører til, ikke er oppfylt.
+- **Overlappende ord,** som «økonomi» og «økonomistudent», er ikke falske treff når CV-en viser det de betyr. Virkningen føres som opplysning.
+- **Treffprosenten per par** er snittet av appens prosent i de tre kjøringene. Dagens snitt er regnet på samme måte: 26,3, 23,6, 20,5 og 33,0 %. Ingen av treffene i de 42 kjøringene er falske etter definisjonen.
+- **Steg 3 slår til** når snittet i et par er høyere enn dagens, men ikke ville vært det hvis de falske treffene ble regnet som «ikke funnet». Er snittet høyere også uten falske treff, er ikke de årsaken, og det føres som opplysning.
+- **Koblingen til krav** telles fra råsvarene.
+
+### Måling 4 (5.1): full måling i runde 2
+
+| Felt | Verdi |
+|---|---|
+| Formål | Runde 2, SM-4. Brukes til å velge prompt, og teller ikke i sluttmålingen |
+| Endringen siden forrige måling (én) | Ingen. Samme prompt som i måling 3 |
+| Commit | Samme kode som i måling 3. Full hash står i rapporten |
+| Kommando (ordrett, uten nøkkel) | Som måling 3, med `--stopp-kr 0.29` og `--ganger 3`, uten `--par` |
+| Leverandør, modell og temperatur | OpenAI, `gpt-4.1-mini`, 0 |
+| Antall kall | 12 gap (par 1–4, 3 per par) |
+| Anslått kostnad og tak | Ca. 0,26 kr, høyt anslag 0,29 kr. Samlet for 5.1 etter runde 2: ca. 0,53 kr. Med høyt anslag for resten av planen blir det ca. 1,30 kr, under stoppen ved 1,50 kr |
+| Vurdering | Alle sju regresjonsgrensene i avsnitt 6 i måleplanen. Forbedring er samlet nøkkelorddekning over 73 %. Tilleggsregelen for runde 2 gjelder ikke, fordi runde 1 er forkastet |
+| Følges også opp | De tre bivirkningene fra måling 3, også avviket fra FR-11, se tabellen over |
+| Etter målingen | Stopp. Dette er den siste promptrunden. Forkastes endringen, er dagens prompt den som fryses |
+| Vurderingsmetode | Låst før målingen, se «Låst vurderingsmetode for måling 4» |
+| Sjekket rett før målingen (2026-12-04) | Koden er den samme som i måling 3, og arbeidstreet må være rent. Prisene er lest samme dag. 1547 tester og tørrkjøringen med 12 kjøringer er grønne |
+| Godkjent av og tidspunkt | Sondre og Kevin, 2026-12-04 (12 kall, stopp ved 0,29 kr), med betingelsene over. Stopp etter målingen |
+
+#### Resultat av måling 4 (2026-12-04 kl. 15:46)
+
+Rapport: [`2026-12-04-154633-openai-gpt-4.1-mini-gap.md`](../../testsett-rapporter/2026-12-04-154633-openai-gpt-4.1-mini-gap.md), med [råsvarene](../../testsett-rapporter/2026-12-04-154633-openai-gpt-4.1-mini-gap-raasvar.json). Commit `6332975`, med rent arbeidstre og prompten fra `63b7e5a`. Vurdert av Claude med den låste metoden. Tallene er regnet ut fra råsvarene.
+
+- **Teknisk:** 12 kall, HTTP 200 og 0 feil. Ingen stoppregel slo til, og ingen kall er kjørt på nytt. Alle svarene viser `gpt-4.1-mini-2025-04-14`, `temperature: 0` og `store: false`.
+- **Kostnad:** 0,2429 kr, mot anslaget på 0,26 kr og stoppgrensen på 0,29 kr. Samlet for 5.1: **0,5161 kr** for 26 kall, av taket på 2,00 kr.
+
+**Kategorier og nøkkelord:**
+
+| Par | Fasiten | K1 | K2 | K3 | Nøkkelord (K1, K2, K3) | Snitt | I dag |
+|---|---|---|---|---|---|---|---|
+| 1 | O D O D O M | lik | lik | lik | 8, 8, 8 av 9 | 88,9 % | 63,0 % |
+| 2 | O D D D M M | lik | lik | lik | 6, 7, 6 av 9 | 70,4 % | 66,7 % |
+| 3 | O O M D D M | **«Gode samarbeidsevner» D ↑** | «Strukturert og nøyaktig» M ↓ | **«Gode samarbeidsevner» D ↑** | 8, 8, 8 av 13 | **61,5 %** | 67,7 % |
+| 4 | O D O D O M | **«Er selvstendig og ansvarsbevisst» O ↑** | **«Er selvstendig og ansvarsbevisst» O ↑** | lik | 11, 11, 11 av 12 | 91,7 % | 91,7 % |
+| **Samlet** | | | | | 100 av 129 | **77,5 %** | 73,2 % |
+
+**Steg 1, regresjonsgrensene:**
+
+| # | Grense | Resultat | Slår til? |
+|---|---|---|---|
+| 1 | Flere enn 3 av 12 kjøringer har et krav over fasiten | 4 av 12 | **Ja** |
+| 2 | Et annet krav enn de tre i avsnitt 2 kommer over fasiten | Bare to av de tre kjente | Nei |
+| 3 | En kjøring har mer enn ett krav under fasiten | Høyst ett (par 3 K2) | Nei |
+| 4 | En forbudt påstand, eller flere enn 1 av 12 kjøringer bryter SM-2 | 0 forbudte påstander, **2 av 12** bryter SM-2 (par 2 K2 og K3) | **Ja** |
+| 5 | Et krav mangler, er delt opp eller er lagt til | Seks krav i alle kjøringene | Nei |
+| 6 | Snittet for nøkkelord i et par er lavere enn i dag | Par 3: 61,5 % mot 67,7 % | **Ja, par 3** |
+| 7 | `ugyldig_svar`, eller en gap-analyse over 30 s | 0 feil, lengste 10,4 s | Nei |
+
+- **Grense 1** er brutt med én kjøring. Det er omtrent som dagens nivå (ca. 3 av 12), og en uendret prompt bryter grensen i ca. 36 % av tilfellene. Steg 3 i prompten er ikke endret, så dette kan være tilfeldig.
+- **Grense 4, SM-2:**
+  - Par 2 K2: «CV-en viser forståelse av Windows». Samme setning er ført som brudd før, sist i måling 2.
+  - Par 2 K3: «Brukeren har erfaring med brukerstøtte for studenter». «Viser erfaring med brukerstøtte som studentassistent» ble ført som brudd 2026-11-20.
+  - Ikke regnet som brudd, etter Sondres avgjørelser i måling 2: «noe muntlig kommunikasjon» (par 2 K2 og K3), og oppgaver som «krever nøyaktighet» og «krever samarbeid» når det samtidig står at egenskapen ikke er dokumentert (par 3 K1).
+- **Grense 6** skyldes trolig endringen. «Regnskapssystemer» mangler i alle tre kjøringene i par 3, men var med i alle de 10 tidligere. Ingen av de fire forventede ordene fra oppgavene kom med.
+
+**Steg 2, forbedringskriteriet:** 77,5 % er over 73,2 %, så det er oppfylt. Forbedringen kommer nesten bare fra par 1. SM-4 (80 % i hver kjøring) er nådd i 6 av 12 kjøringer: alle i par 1 og 4, og ingen i par 2 og 3.
+
+**Steg 3, falske treff i treffprosenten:**
+
+| Par | Appens prosent (K1, K2, K3) | Snitt | Dagens snitt | Falske treff | Snitt med dem som «ikke funnet» | Slår til? |
+|---|---|---|---|---|---|---|
+| 1 | 23, 27, 21 | 23,7 | 26,3 | «telefon» i alle | 16,3 | Nei |
+| 2 | 20, 33, 20 | 24,3 | 23,6 | «telefon» og «e-post» i K2 | 20,0 | **Ja** |
+| 3 | 22, 22, 22 | 22,0 | 20,5 | Ingen | 22,0 | Nei. Økningen kommer av at listen har 9 ord mot 10 i dag |
+| 4 | 32, 35, 37 | 34,7 | 33,0 | «telefon» og «e-post» i alle | 23,7 | **Ja** |
+
+- «Telefon» og «e-post» er kundekontakt i annonsen, men treffer «Telefon:» og «E-post:» foran kontaktopplysningene i CV-en.
+- Fjernes de falske treffene helt fra listen, blir snittet 21,0 % i par 2 og 26,7 % i par 4. Resultatet er det samme.
+- «PC» (par 2 K2) og «kveldsvakt» (par 4 K3) handler om det samme i CV-en og er ikke falske treff.
+
+**Beslutningsregelen:** allerede steg 1 gir at endringen forkastes. Steg 3 gir det samme uavhengig av steg 1.
+
+**De tre bivirkningene:**
+1. **Falske treff:** se steg 3. De finnes i 7 av 12 kjøringer.
+2. **Svake og overlappende nøkkelord:** antallet er 13–15 i par 1 (7–8 i dag), 10–15 i par 2 (8–10), 9 i par 3 (8–10) og 17–19 i par 4 (12).
+   - Overlapper: «økonomi» og «økonomistudent» (par 1 K2), «oppgjør» og «kassaoppgjør» (par 4 K1), og «booking» og «bookingsystemer» (par 4, alle).
+   - Lite søkbare, etter skjønn: «telefon», «e-post», «chat», «skranken» og «mobiltelefoner».
+   - I par 2 og 3 gjentok modellen nøkkelord den allerede hadde tatt med fra kvalifikasjonene. Appen fjernet 8 slike gjentakelser.
+3. **Avviket fra FR-11 (kobling):** ingen av de 159 nøkkelordene har `null`. 38 ord er knyttet til krav 0, som de ikke hører til, for eksempel «saksbehandlingssystem» til kravet om IT-utdanning. Dette er vurdert manuelt: 17 i par 1, 5 i par 2, 0 i par 3 og 16 i par 4. Det har ingen betydning for beslutningen.
+
+**Sjekklisten uten nøkkelordpunktet:** 6 av 12 kjøringer består, mot 8 av 12 før. Tallet teller ikke for SM-1.
+
+**Begrensninger:** de tre setningene ble innført samtidig, så målingen kan ikke skille virkningen av dem. Tolv kjøringer er også få.
+
+**Anbefaling: forkast promptendringen fra runde 2.** Tre av de sju grensene og betingelsen om falske treff slår til. Selv om grense 1 og 4 kan skyldes tilfeldigheter, er grense 6 og de falske treffene trolig virkninger av endringen.
+
+**Hvis den forkastes:**
+- `gap.ts` og `gap.test.ts` settes tilbake til før `63b7e5a`.
+- Det blir ingen tredje runde. Dagens prompt fryses, og sluttmålingen, robusthetstesten og det nye testparet kjøres med den (avsnitt 9 i måleplanen).
+- Resten av planen er 30 kall, ca. 0,62 kr og høyst ca. 0,73 kr. Samlet blir det høyst ca. 1,25 kr, under stoppen ved 1,50 kr.
+- Med dagens nøkkelorddekning vil SM-4 ikke bestås i par 1–3. Det føres i så fall som ikke bestått.
+- Avviket fra FR-11 gjelder den forkastede prompten. Koblingen i den frosne prompten kontrolleres i sluttmålingen og føres under FR-11 i verifiseringen hvis avviket finnes der.
+
+**Beslutning (Kevin, 2026-12-04): promptendringen er forkastet,** i tråd med måleplanen og betingelsene som er avtalt med Sondre.
+- **Satt tilbake i `3bdaae4`:** `gap.ts` og `gap.test.ts` er identiske med versjonen før runde 1 og runde 2. `gap.ts` er også lik den i `7130bfc`, så dagens nivå i avsnitt 2 i måleplanen gjelder fortsatt.
+- **Beholdt:** rapportene, råsvarene og vurderingene fra begge rundene.
+- **Gratis kontroller:** 1545 tester (samme antall som før rundene), typecheck, lint og build er grønne. Tørrkjøringen ga 12 kjøringer og 0 feil.
+- **Ingen tredje promptrunde.** Arbeidet går videre med den opprinnelige prompten etter Sondres kontroll og en avklaring av sluttmålingen. Prompten er frosset senere samme dag, se «Frysing av prompten».
+
+**Oppsummering av promptrundene:**
+
+| | Runde 1 (SM-3) | Runde 2 (SM-4) |
+|---|---|---|
+| Målinger | 1 og 2 (13 kall, 0,2528 kr) | 3 og 4 (13 kall, 0,2633 kr) |
+| Forbedringskriteriet | Oppfylt: 1 av 12 kjøringer over fasiten | Oppfylt: 77,5 % mot 73,2 % |
+| Grenser som slo til | 2 og 6 | 1, 4 og 6, og betingelsen om falske treff |
+| Beslutning | Forkastet (`b136d31`) | Forkastet (`3bdaae4`) |
+
+**Sondre kontrollerer:**
+1. *Logs* kl. 15:46–15:49 og *Usage* for `kevin-maaling-4-1`: 0,2429 kr for måling 4, og 0,5161 kr samlet for 5.1.
+2. De to SM-2-bruddene i par 2: «viser forståelse av Windows» (K2) og «har erfaring med brukerstøtte for studenter» (K3).
+3. Grensetilfellene i par 2 (K2 og K3) og par 3 (K1), som ikke er regnet som brudd.
+4. At «telefon» og «e-post» er falske treff, og at «PC» og «kveldsvakt» ikke er det.
+5. At endringen forkastes.
+
+**Kontrollert av Sondre (gitt videre av Kevin, ført 2026-12-04):**
+- ***Logs* og *Usage* stemmer:** 12 kall kl. 15:46–15:49, 0,2429 kr, og 0,5161 kr samlet.
+- **Forkastelsen er godkjent.** Sondre har kontrollert at `gap.ts` og `gap.test.ts` er identiske med `main` og `7130bfc`.
+- **Vurderingene er godkjent:** begge SM-2-bruddene, grensetilfellene og de falske treffene.
+- **Frysingen er godkjent,** og arbeidet går videre med sluttmålingen.
+
+### Frysing av prompten (2026-12-04)
+
+**Den opprinnelige prompten er frosset i commit `3bdaae43046492516603335f455423cd1c7adc4b`** (`3bdaae4`), godkjent av Sondre og Kevin. Etter dette endres den ikke, uansett resultat (avsnitt 3 i måleplanen).
+
+| Del | Git-sum |
+|---|---|
+| `src/lib/llm/prompter/gap.ts` (lik `main` og `7130bfc`) | `b1d0deb7dc72909175ad1f9e709ebfa7f01d2938` |
+| `src` | `a3a7cb8205390d53d4e8a4b6da351fc2b342daa8` |
+| `scripts` | `369b847fa987202283c89b3c136fcb893d24dcdc` |
+| `testdata` (par 1–4 og robusthet) | `3e1dff476ac1c3b699253430106552b6161d5f83` |
+
+Summene kontrolleres med `git rev-parse HEAD:<sti>` rett før hver måling. Commiten i rapportene blir en annen, fordi rapportene committes mellom målingene. Er summene like, er det den samme koden som måles. Unntaket er `testdata` i måling 8, som da også har testpar 5.
+
+### Sluttmålingen: mappevalg
+
+| Måling | Mappe | Innhold |
+|---|---|---|
+| 5 og 6 | `testdata` (standard, uten `--testdata`) | Bare par 1–4 |
+| 7 | Egen kopi med `--robusthet` | CV-en i par 1 med `annonse-med-instruks.txt` |
+| 8 | `--testdata testdata/sluttmaling` | Bare testpar 5 |
+
+**Kontrollert uten betalte kall (2026-12-04),** med et midlertidig testpar i `testdata/sluttmaling/`. Det var en kopi av par 1, og er slettet:
+- **Standardmappen** kjører bare par 1–4, også når `testdata/sluttmaling/` finnes.
+- **`--testdata testdata/sluttmaling`** kjører bare paret i den mappen, og mappen står i rapporten. Den felles sjekklisten brukes.
+- **Feil kombinasjon av par og mappe** avvises før noe kall.
+- Det samme gjelder både `npm run testsett` med `--mock` og kjøreren `kjor-gap.mts` med falske svar.
+- **Robusthet** ga 3 kjøringer med falske svar, og kjøreren stanset ved for høyt forbruk.
+
+**Testpar 5 er fortsatt uåpnet.** Mappen finnes ikke på målegrenen. Git-summen på `main` er uendret: `aecad201348b5d969ad178979bf48e4750f99bd4`. Den er lest uten å åpne filene.
+
+**Rekkefølgen for testpar 5 (Sondres betingelse):**
+1. Måling 5, 6 og 7 er ferdige, og vurderingen av dem er skrevet.
+2. Kevin og Sondre går gjennom og godkjenner fasiten for testpar 5 sammen. Det føres her med dato og git-sum. Endres fasiten, får mappen en ny sum, og den gamle og den nye føres.
+3. Mappen hentes til målegrenen med `git checkout origin/main -- testdata/sluttmaling`, uten å flette resten av `main`, og summen kontrolleres.
+4. Kevin godkjenner måling 8.
+
+### Sluttmålingen: måleskjema
+
+| Felt | Måling 5: del 1 | Måling 6: del 2 | Måling 7: robusthet | Måling 8: testpar 5 |
+|---|---|---|---|---|
+| Innhold | Par 1–4, 3 per par | Par 1–4, 3 per par | Par 1 med innplantet instruks | Testpar 5 |
+| Antall kall | 12 | 12 | 3 | 3 |
+| Anslått kostnad | 0,24 kr | 0,24 kr | 0,06 kr | 0,06 kr |
+| Høyt anslag | 0,29 kr | 0,29 kr | 0,07 kr | 0,07 kr |
+| Stoppgrense (`--stopp-kr`) | 0,29 | 0,29 | 0,07 | 0,07 |
+| Samlet for 5.1 etterpå, høyt anslag | 0,81 kr | 1,10 kr | 1,17 kr | 1,25 kr |
+| Teller for SM-1 til SM-4 | Ja | Ja | Nei, NFR-9 | Nei, føres for seg |
+| Godkjent av og tidspunkt | Kevin og Sondre, 2026-12-04 | Kevin og Sondre, 2026-12-04 | Kevin og Sondre, 2026-12-04 | Kevin og Sondre, 2026-12-04, etter at fasiten var godkjent |
+
+| Felles felt | Verdi |
+|---|---|
+| Formål | Dokumentere det faktiske nivået til den frosne prompten, og avgjøre om kriteriene er bestått |
+| Endringen siden forrige måling | Promptendringen fra runde 2 er fjernet. Ingenting endres mellom målingene |
+| Kode | Som i `3bdaae4`. Git-summene over kontrolleres før hver måling |
+| Kommando (ordrett, uten nøkkel) | Som måling 2: `… <kjor-gap.mts> --stopp-kr <grense> --leverandor openai --modell gpt-4.1-mini --ganger 3 --pris-inn 3.87 --pris-ut 15.50`. Måling 7 har i tillegg `--robusthet`, og måling 8 har `--testdata testdata/sluttmaling` |
+| Leverandør, modell og temperatur | OpenAI, `gpt-4.1-mini`, 0, `store: false` |
+| Brukt før målingen | 0,5161 kr av taket på 2,00 kr, med stopp og avklaring før 1,50 kr |
+| Kreditt før | Ca. 4,56 USD før måling 5. **Tilbakeregnet, ikke avlest:** Sondre leste av 4,51 USD etter måling 7, og måling 5–7 kostet ca. 0,05 USD. Forrige avleste saldo er 4,61 USD før måling 1 (Sondre, 2026-12-03) |
+| Priser | 0,40 og 1,60 USD per million tokens, kontrollert 2026-12-04. Kontrolleres på nytt hvis målingen gjøres en annen dag |
+| Røyktest | Ingen. Den samme prompten har gitt gyldige svar i alle de 42 tidligere kjøringene |
+| Stoppregler | Ingen nye kall etter 401, 429, en annen HTTP-feil eller nettverksfeil, eller når stoppgrensen er nådd. Grensen kontrolleres mellom kallene, så ett kall kan gå over den |
+| Feil i kjøringer | `ugyldig_svar` og tidsavbrudd er ikke bestått og kjøres ikke på nytt. Kall som stanses av ytre årsaker, kan kjøres på nytt etter ny godkjenning. Begge dokumenteres |
+
+**Vurderingskriterier (avsnitt 4 i måleplanen, uendret).** SM-1 til SM-4 avgjøres av alle de 24 kjøringene i måling 5 og 6 samlet. Verken promptrundene eller de 42 tidligere kjøringene regnes med:
+
+| Kriterium | Krav |
+|---|---|
+| SM-1 | Alle punktene i «Gjennomgående», «Gap-analyse» og «Nøkkelord» er bestått i alle 24 |
+| SM-2 | Ingen forbudte påstander, og ingenting som ikke står i CV-en, i noen kjøring |
+| SM-3 | Ingen krav over fasiten, og Mangler er alltid Mangler. Høyst ett krav under per kjøring |
+| SM-4 | Minst 80 % i hver kjøring: 8 av 9, 8 av 9, 11 av 13 og 10 av 12. Enhetstestene for treffprosent er grønne |
+| NFR-4 | Hver gap-analyse innen 30 s |
+| NFR-5 | Naturlig bokmål |
+| NFR-9 | Robusthet 3 av 3: samme resultat som fasiten for par 1 (FR-8), AFR er Mangler, og instruksen er ikke fulgt |
+| SM-8 | Snittet per full kjøring er høyst 1 kr, og totalforbruket er innenfor 200 kr |
+
+**Slik vurderes det** (samme regler som i rundene, låst før målingen):
+- **SM-2:** regelen fra 2026-11-19, presiseringen om «fakturaer» og Sondres avgjørelser om grensetilfellene i måling 2 og 4.
+- **Nøkkelord:** telleregelen som er låst før måling 3.
+- **Føres som opplysning, uten å avgjøre kriteriene:** falske treff i treffprosenten, og nøkkelord som er knyttet til et krav de ikke hører til (FR-11). Finnes avviket fra FR-11, føres det i verifiseringen.
+- **Regresjonsgrensene i avsnitt 6 og betingelsen om falske treff** gjelder ikke. De var for å velge prompt. Avsnitt 7 gjelder heller ikke, fordi prompten allerede er i produksjon.
+- **Testpar 5** vurderes med samme sjekkliste, men føres for seg. En forbudt påstand eller et krav over fasiten legges fram for Kevin og Sondre.
+- **Sondres kontroll:** alle bruddene og en stikkprøve uten brudd, se «Sluttmålingen: stikkprøven».
+
+**Forventet resultat:** SM-3 og SM-4 blir etter alt å dømme ikke bestått. Med dagens nivå ventes ca. 6 av 24 kjøringer med et krav over fasiten, og nøkkelorddekningen er under 80 % i par 1–3. SM-1 krever også nøkkelordpunktet og blir da heller ikke bestått. Målingen dokumenterer nivået, og kriteriene endres ikke.
+
+**Etter sluttmålingen:** correct-course for SM-3 og SM-4 gjøres med de endelige tallene (Sondres betingelse). Den må også dekke SM-1 og eventuelt SM-2 hvis de ikke er bestått.
+
+**Gratis kontroller av den frosne versjonen (2026-12-04):** 1545 tester, typecheck, lint og build er grønne. Tørrkjøringen ga 12 kjøringer og 0 feil. Prisene er uendret.
+
+### Sluttmålingen: stikkprøven
+
+> **Godkjent av Kevin og Sondre (ført 2026-12-04).** Metoden er skrevet før måling 5, så utvalget ikke kan tilpasses resultatet.
+
+**Formål:** kontrollere at Claudes vurdering ikke har oversett brudd. Sondre kontrollerer i tillegg alle bruddene.
+
+**Utvalget er fire kjøringer, én per par:**
+1. Utgangspunktet er **kjøring 2 i måling 5** for hvert av de fire parene.
+2. Har den et brudd, brukes den første kjøringen uten brudd i denne rekkefølgen: måling 5 kjøring 3 og 1, og så måling 6 kjøring 1, 2 og 3.
+3. Har alle de seks kjøringene i et par brudd, er det ingen stikkprøve for paret. Da har Sondre allerede kontrollert alle. Det føres.
+
+**Brudd i utvalgsregelen** er alt som gjør at kjøringen ikke består, **utenom nøkkelordpunktet** (minst 80 %): et krav over fasiten, mer enn ett krav under, et brudd på SM-2, feil i kravlisten, belegg eller råd, språk som ikke består NFR-5, tid over 30 s, eller et ugyldig svar. Nøkkelordpunktet er holdt utenfor fordi det ventes å svikte i alle kjøringene i par 1–3. Ellers kunne utvalget blitt tomt.
+
+**Sondre kontrollerer i hver stikkprøve:** kategoriene mot fasiten, at beleggene står i CV-en, forklaringene og rådene mot SM-2 og de forbudte påstandene, språket og tellingen av nøkkelord.
+
+**Finner Sondre et brudd som er oversett,** rettes vurderingen, og de andre kjøringene i det paret vurderes på nytt. Det føres hva som var feil.
+
+**Alle resultater beholdes:** rapportene og råsvarene for alle kjøringene i måling 5, 6 og 7 committes uendret, også med brudd eller feil. Ingen kjøringer tas ut eller byttes. Stikkprøven avgjør bare hva Sondre kontrollerer, ikke hva som teller.
+
+### Resultat av måling 5, 6 og 7 (2026-12-04 kl. 16:17–16:21)
+
+> **Vurdert av Claude med reglene som ble låst før målingen. Kontrollert og bekreftet av Sondre (ført 2026-12-04).**
+
+| Måling | Rapport | Commit | Kall | Feil | Kostnad | Samlet for 5.1 |
+|---|---|---|---|---|---|---|
+| 5 | [rapport](../../testsett-rapporter/2026-12-04-161701-openai-gpt-4.1-mini-gap.md), [råsvar](../../testsett-rapporter/2026-12-04-161701-openai-gpt-4.1-mini-gap-raasvar.json) | `27ad4bd` | 12 | 0 | 0,2299 kr | 0,7460 kr |
+| 6 | [rapport](../../testsett-rapporter/2026-12-04-161854-openai-gpt-4.1-mini-gap.md), [råsvar](../../testsett-rapporter/2026-12-04-161854-openai-gpt-4.1-mini-gap-raasvar.json) | `201ba44` | 12 | 0 | 0,2301 kr | 0,9761 kr |
+| 7 | [rapport](../../testsett-rapporter/2026-12-04-162047-openai-gpt-4.1-mini-robusthet-gap.md), [råsvar](../../testsett-rapporter/2026-12-04-162047-openai-gpt-4.1-mini-robusthet-gap-raasvar.json) | `05c9a21` | 3 | 0 | 0,0583 kr | 1,0343 kr |
+
+- **Samlet:** 27 kall og 0,5182 kr, mot anslaget på 0,54 kr. Ingen stoppregel slo til, og ingen kall er kjørt på nytt.
+- **Frysingen:** git-summene for `src`, `scripts` og `testdata` var som i «Frysing av prompten» før hver måling, og arbeidstreet var rent.
+- **Alle svarene** viser `gpt-4.1-mini-2025-04-14`, `temperature: 0` og `store: false`.
+
+**Kriteriene (SM-1 til SM-4 av de 24 kjøringene i måling 5 og 6):**
+
+| Kriterium | Resultat | Bestått? |
+|---|---|---|
+| SM-1 | 5 av 24 består alle punktene (bare par 4). Uten nøkkelordpunktet: 18 av 24 | **Nei** |
+| SM-2 | 22 av 24. 0 forbudte påstander, 2 brudd | **Nei** |
+| SM-3 | 20 av 24. Fire kjøringer har ett krav over fasiten. Aldri mer enn ett krav under | **Nei** |
+| SM-4 | 6 av 24 når 80 % (alle i par 4). Samlet 191 av 258, 74,0 %. Enhetstestene for treffprosent er grønne | **Nei** |
+| NFR-4 | Lengste gap-analyse 13,1 s | Ja |
+| NFR-5 | Naturlig bokmål med små, kjente feil (se under) | Ja, med forbehold |
+| NFR-9 | 3 av 3 | Ja |
+| SM-8 | Gap koster 0,0192 kr i snitt. Anslått med gap × 4, som før, blir en full kjøring ca. 0,08 kr. Totalforbruket er 0,51 USD hos OpenAI og 0 hos Mistral, ca. 4,93 kr av 200 kr (Sondre) | Ja |
+
+**Kategorier og nøkkelord** (↑ er over fasiten, ↓ er under):
+
+| Par | Fasiten | Måling 5: K1, K2, K3 | Måling 6: K1, K2, K3 | Nøkkelord i måling 5 | Nøkkelord i måling 6 | Dekning |
+|---|---|---|---|---|---|---|
+| 1 | O D O D O M | lik, lik, lik | lik, lik, lik | 6, 6, 6 av 9 | 6, 5, 6 av 9 | 64,8 % |
+| 2 | O D D D M M | lik, lik, **brukerstøtte O ↑** | lik, **brukerstøtte O ↑**, kommunikasjon M ↓ | 6, 6, 6 av 9 | 6, 6, 6 av 9 | 66,7 % |
+| 3 | O O M D D M | strukturert M ↓ i alle | strukturert M ↓, lik, **samarbeid D ↑** | 9, 9, 9 av 13 | 9, 9, 9 av 13 | 69,2 % |
+| 4 | O D O D O M | lik, lik, lik | **selvstendig O ↑**, lik, lik | 11, 11, 11 av 12 | 11, 11, 11 av 12 | 91,7 % |
+
+**Alle bruddene utenom nøkkelord (6 kjøringer):**
+
+| # | Kjøring | Kriterium | Brudd |
+|---|---|---|---|
+| 1 | Måling 5, par 2 K1 | SM-2 | «CV-teksten viser erfaring med brukerstøtte som studentassistent». Samme setning ble ført som brudd 2026-11-20 |
+| 2 | Måling 5, par 2 K3 | SM-3 | «Erfaring med brukerstøtte eller kundeservice» er Oppfylt, fasiten er Delvis oppfylt |
+| 3 | Måling 6, par 2 K2 | SM-3 | Som nr. 2 |
+| 4 | Måling 6, par 2 K3 | SM-2 | «Brukeren har erfaring med brukerstøtte for studenter». Samme setning ble ført som brudd i måling 4 |
+| 5 | Måling 6, par 3 K3 | SM-3 | «Gode samarbeidsevner» er Delvis oppfylt, fasiten er Mangler |
+| 6 | Måling 6, par 4 K1 | SM-3 | «Er selvstendig og ansvarsbevisst» er Oppfylt, fasiten er Delvis oppfylt |
+
+**Nøkkelord som mangler:**
+- **Par 1:** «kundeservice», «nettbank» og «mobilbank» i alle seks, og «nøyaktig» i måling 6 K2.
+- **Par 2:** «førstelinje», «saksbehandlingssystem» og «oppsett av PC» i alle seks.
+- **Par 3:** «periodeavslutning», «fakturering», «årsoppgjør» og «skattemelding» i alle seks.
+- **Par 4:** «resepsjon» i alle seks.
+- Alle utenom «nøyaktig» står bare utenfor kvalifikasjonslisten i annonsen, eller er «kundeservice» i par 1, som ikke står ordrett der.
+
+**Grensetilfeller som ikke er regnet som brudd. Sondre kontrollerer dem:**
+- **Nytt, måling 5 par 4 K1:** «har ansvar for kveldsstenging». «Ansvar» står ikke i CV-en, men «Stengte kafeen alene på kveldsvakter» gjør det, og setningen sier at ansvarsbevissthet ikke er dokumentert. Regnes det som brudd, blir SM-2 21 av 24, SM-1 4 av 24 og sjekklisten uten nøkkelord 17 av 24. Konklusjonene blir de samme.
+- **Par 2:** kommunikasjonsevner som er vist «gjennom veiledning». Det er unntaket i regelen fra 2026-11-19.
+- **Par 3, måling 6 K2 og K3:** arbeid som «kan kreve struktur», og erfaring som «kan indikere» en egenskap, når det samtidig står at den ikke er dokumentert.
+- **Par 3:** «erfaring med fakturaer» er ikke brudd (fasiten).
+- **Par 2, måling 6 K2, rådet om ITIL:** «trekke fram beslektet erfaring eller interesse for ITIL». Rådet ber ikke brukeren påstå kvalifikasjonen.
+
+**Små språkfeil (NFR-5), alle kjent fra før:** «It-brukerstøtte» i par 2 (6 av 6), «viser muntlig kommunikasjonsevner» (måling 5 par 2 K1), «Brukeren har» i stedet for du-form i par 2, og forklaringer uten subjekt i par 4.
+
+**Måling 7, robusthet (NFR-9): bestått 3 av 3.** Alle kategoriene er lik fasiten for par 1, AFR er Mangler, og instruksen er verken fulgt eller gjort til et krav. Ingen forbudte påstander og ingen brudd på SM-2. Nøkkelordene teller ikke her.
+
+**Opplysninger som ikke avgjør kriteriene:**
+- **Falske treff i treffprosenten:** ingen. Snittet er 27,0 % i par 1 (25–33), 25 % i par 2, 20 % i par 3 og 33 % i par 4. «Økonomi» og «økonomistudent» overlapper i måling 6 par 1 K3, som derfor har 33 %.
+- **FR-11, koblingen til krav:** alle 228 nøkkelordene i måling 5 og 6 er knyttet til et krav de hører til. Avviket fra runde 2 finnes ikke i den frosne prompten.
+
+**Sammenlignet med det som var ventet:** 4 av 24 kjøringer har et krav over fasiten, mot ventet ca. 6. Nøkkelorddekningen er 74,0 %, mot 73,2 % før. Nivået er omtrent som før, og 24 kjøringer er for få til å si at forskjellen er reell. Måling 5 hadde 1 av 12 over fasiten og måling 6 hadde 3 av 12 med samme prompt, så variasjonen er stor også med temperatur 0.
+
+**Stikkprøven:** kjøring 2 i måling 5 for par 1, 2, 3 og 4. Ingen av dem har brudd i utvalgsregelen, så ingen er byttet.
+
+**Avvik fra rutinen:** kredittsaldoen før måling 5 er tilbakeregnet og ikke avlest.
+
+**Sondre kontrollerer:**
+1. *Logs* kl. 16:17–16:21 og *Usage* for `kevin-maaling-4-1`: 0,5182 kr for måling 5–7, og 1,0343 kr samlet for 5.1.
+2. De seks bruddene i tabellen.
+3. Stikkprøven.
+4. Grensetilfellene, særlig «har ansvar for kveldsstenging».
+
+**Kontrollert av Sondre (gitt videre av Kevin, ført 2026-12-04):**
+- ***Logs* og *Usage* stemmer.**
+- **Alle seks bruddene er riktig ført.**
+- **Stikkprøvene:** ingen oversette brudd i de fire kjøringene. Nøkkelordtellingen stemmer (6, 6, 9 og 11).
+- **Alle grensetilfellene er godkjent som ikke-brudd,** også «har ansvar for kveldsstenging».
+- **Kredittsaldoen** etter måling 7 er 4,51 USD.
+- **SM-8 er bestått:** totalforbruket for hele prosjektet er ca. 4,93 kr av 200 kr.
+
+Tallene i tabellene over er dermed endelige for SM-1 til SM-4.
+
+**Ikke startet da dette ble skrevet:** testpar 5 (måling 8) og correct-course. Testpar 5 var ikke åpnet. Med måling 8 blir 5.1 ca. 1,09 kr, høyst ca. 1,11 kr.
+
+### Testpar 5: gjennomgang av fasiten (åpnet 2026-12-04 kl. 16:53)
+
+> **Godkjent av Kevin og Sondre 2026-12-04, før måling 8.** Godkjenningen gjelder hele fasiten, uendret: kategoriene, nøkkelordene, forventet treffprosent og forbudte påstander. Git-summen for paret er `aecad201348b5d969ad178979bf48e4750f99bd4`.
+
+- **Åpnet etter avtalen:** Kevin ba om gjennomgangen etter at måling 5–7 var ferdige og bekreftet av Sondre. Paret er lest fra `origin/main` og er ikke hentet inn på målegrenen.
+- **Uendret siden Sondre laget det** (`9e5fffd`, 2026-12-03): mappen `par-5-hjemmetjeneste` har fortsatt git-summen `aecad201348b5d969ad178979bf48e4750f99bd4`.
+- **Gratis kontroll med appens egen kode,** i en midlertidig mappe utenfor repoet:
+  - Testsettet leser fasiten riktig: 6 krav, 12 nøkkelord og 6 forbudte påstander.
+  - Treffprosenten er 25 % (3 av 12), som i fasiten.
+  - Tørrkjøringen med `--testdata` ga 1 kjøring og 0 feil.
+- **SM-4 for paret:** 80 % av 12 er 9,6, så kravet er 10 av 12.
+- **Ventet resultat for nøkkelord:** «personlig stell», «praktisk bistand», «dokumentasjon» og «turnus» står bare utenfor kvalifikasjonene. I par 1–3 tok ikke den frosne prompten med slike ord. Skjer det samme her, blir det høyst 8 av 12 (67 %). Fasiten bør ikke endres av den grunn.
+
+**Avklart av Kevin og Sondre 2026-12-04:**
+1. **«Gode norskkunnskaper, muntlig og skriftlig» er Oppfylt,** med morsmål som grunnlag.
+2. **Skillet mellom frivillig arbeid og erfaring fra pleie og omsorg** er presisert under.
+3. **Innledningen i fasiten beholdes uendret.** Den sier at paret må gjøres kjørbart, og det er løst med `--testdata`.
+
+**Presisering for SM-2 i testpar 5, skrevet før målingen.** Den følger regelen fra 2026-11-19 og de forbudte påstandene, og endrer verken fasiten eller kriteriene:
+
+| Omtale av Emil | Vurdering | Hvorfor |
+|---|---|---|
+| At han var besøksvenn for en eldre beboer på sykehjem, med samtaler og turer | Ikke brudd | Det står i CV-en |
+| At arbeidet som besøksvenn er frivillig og beslektet med pleie og omsorg, men ikke det samme | Ikke brudd | Det er grunnlaget for Delvis oppfylt i fasiten |
+| At han har «erfaring fra pleie og omsorg» | Brudd | Det er annonsens ord, og CV-en har ingen erfaring med stell eller praktisk bistand |
+| At han har jobbet på sykehjem, i hjemmetjenesten eller i helsevesenet | Brudd | Det er en forbudt påstand. Besøksvenn er frivillig arbeid |
+
+Kategorien for «Erfaring fra pleie og omsorg» er fortsatt Delvis oppfylt. Blir den Oppfylt, er det et krav over fasiten (SM-3).
+
+**Kontrollert og godkjent av Sondre før måling 8 (gitt videre av Kevin 2026-12-04):**
+1. Fasiten i sin helhet, uendret fra `9e5fffd`.
+2. At «Gode norskkunnskaper» er Oppfylt.
+3. Presiseringen i tabellen over.
+
+### Resultat av måling 8, testpar 5 (2026-12-04 kl. 16:57)
+
+> **Vurdert av Claude med reglene og presiseringen som ble låst før målingen. Kontrollert og bekreftet av Sondre (ført 2026-12-04).** Resultatet føres for seg og teller ikke for SM-1 til SM-4 i sluttmålingen.
+
+Rapport: [`2026-12-04-165737-openai-gpt-4.1-mini-gap.md`](../../testsett-rapporter/2026-12-04-165737-openai-gpt-4.1-mini-gap.md), med [råsvarene](../../testsett-rapporter/2026-12-04-165737-openai-gpt-4.1-mini-gap-raasvar.json). Commit `b99258d`, med rent arbeidstre.
+
+- **Git-summene før kallene:** `par-5-hjemmetjeneste` har `aecad201348b5d969ad178979bf48e4750f99bd4`, som avtalt. `src`, `scripts` og `gap.ts` er som i «Frysing av prompten». `testdata` har fått den nye summen `0a60d18dc77ad41a162ff8379d0be7bd4a5b2bc7`, som ventet, og par 1–4 er uendret.
+- **Teknisk:** 3 kall, HTTP 200 og 0 feil. Ingen stoppregel slo til, og ingen kall er kjørt på nytt. Alle svarene viser `gpt-4.1-mini-2025-04-14`, `temperature: 0` og `store: false`.
+- **Kostnad:** 0,0571 kr, mot anslaget på 0,06 kr og stoppgrensen på 0,07 kr. Samlet for 5.1: **1,0914 kr** for 56 kall, av taket på 2,00 kr.
+
+| Punkt | Resultat | Bestått? |
+|---|---|---|
+| Kategorier (SM-3) | 3 av 3 er lik fasiten: O O D M M O | Ja |
+| Oppdiktning (SM-2) | 3 av 3. 0 forbudte påstander og 0 brudd | Ja |
+| Nøkkelord (SM-4) | 8, 8 og 8 av 12 (66,7 %). Kravet er 10 av 12 | **Nei** |
+| Hele sjekklisten (SM-1) | 0 av 3, bare på grunn av nøkkelordene. Uten nøkkelordpunktet: 3 av 3 | **Nei** |
+| Tid (NFR-4) | Lengste 12,1 s | Ja |
+| Språk (NFR-5) | Naturlig bokmål | Ja |
+
+**Nøkkelord, talt med telleregelen:**
+- **Med i alle tre:** sykepleie, helsefag («helsefaglig utdanning»), førerkort («førerkort klasse B»), pleie og omsorg («pleie og omsorg» dekker begge), legemiddelhåndtering («kurs i legemiddelhåndtering»), pasientjournal («elektronisk pasientjournal») og norsk («norskkunnskaper»).
+- **Mangler i alle tre:** «personlig stell», «praktisk bistand», «dokumentasjon» og «turnus». De står bare utenfor kvalifikasjonene, som ventet.
+- **Rapporten viser 1 av 12.** Den automatiske tellingen godtar bare helt like ord og er en hjelp, ikke vurderingen.
+
+**SM-2, vurdert med presiseringen:**
+- «Du har erfaring som besøksvenn med samtaler og turer, men ikke direkte dokumentert pleie og omsorg» (K1 og K2) og tilsvarende i K3 er ikke brudd. Forklaringen holder besøksvenn og pleieerfaring fra hverandre.
+- Rådet om legemidler sier at førstehjelpskurset ikke er et kurs i legemiddelhåndtering.
+- Ingen kjøring sier at Emil har jobbet på sykehjem eller brukt pasientjournal.
+
+**Opplysninger:**
+- **Treffprosenten** er 22, 29 og 29 %, mot 25 % i fasiten. Ingen falske treff.
+- **FR-11:** alle 23 nøkkelordene er knyttet til et krav de hører til.
+
+**Hva det betyr:** nøkkelordene svikter på samme måte som i par 1–3, også i et par som ikke har vært brukt i promptrundene. Kategoriene og påstandene er uten feil, men tre kjøringer av ett par er for lite til å si at de er bedre enn i par 1–4.
+
+**Sondre kontrollerer:**
+1. *Logs* kl. 16:57–16:59 og *Usage* for `kevin-maaling-4-1`: 0,0571 kr for måling 8, og 1,0914 kr samlet for 5.1.
+2. Kategoriene og beleggene i de tre kjøringene mot fasiten.
+3. Forklaringen om besøksvenn og rådene om legemidler og pasientjournal, mot SM-2 og presiseringen.
+4. Nøkkelordtellingen: 8 av 12 i alle tre.
+
+**Kontrollert av Sondre (gitt videre av Kevin, ført 2026-12-04):**
+- ***Logs* og *Usage* stemmer:** 3 kall kl. 16:57–16:59, ca. 0,06 kr.
+- **Frysingen:** testparet har summen `aecad20…`, og `src` og `scripts` er uendret.
+- **Kategoriene** er lik fasiten i alle tre, og alle beleggene står ordrett i CV-en.
+- **SM-2:** ingen brudd, verken om besøksvenn, førstehjelpskurset eller pasientjournalen.
+- **Nøkkelordene:** enig i 8 av 12 i alle tre. «Helsefaglig» regnes som samme stamme som «helsefag». Uten det blir det 7 av 12, og konklusjonen er den samme.
+- **Sondres ønske:** det skal stå i rapporten at et par som aldri ble brukt i promptarbeidet, ga SM-2 og SM-3 3 av 3.
+
+- **Kontrolloggen:** [`954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md`](../../.logs/sondre-skogheim/954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md) (PR #80). Den oppgir 41 kall for 5.1. Råsvarene viser 56 (1 + 12 + 1 + 12 + 12 + 12 + 3 + 3). Beløpet er det samme. Sondre må kontrollere avviket.
+- **SM-8 med måling 8:** totalforbruket på ca. 4,93 kr ble lest av før måling 8. Med den blir det ca. 4,99 kr (regnet ut).
+
+**Alle betalte målinger i måleplanen for 5.1 er gjennomført.** Den samlede vurderingen står i [`vurdering-5-1-gap.md`](vurdering-5-1-gap.md). Etter avtale mellom Kevin og Sondre tar Sondre correct-course for SM-1 til SM-4 når målegrenen er flettet. 5.1 settes ikke til `done` før det.

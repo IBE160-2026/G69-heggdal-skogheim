@@ -2,7 +2,7 @@
 // `testsett-rapporter/`. Kjøres med `npm run testsett -- --leverandor mistral|openai`.
 // Krever nøkkel uten `--mock`, og kjøres ikke i CI.
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -169,7 +169,7 @@ const MAKS_LOPENUMMER = 1000;
 export async function kjorTestsett(
   valg: Valg,
   klient: LlmKlient,
-  { testdata = TESTDATA, git = lesGit, na = () => new Date() }: Opsjoner = {},
+  { testdata = valg.testdata ?? TESTDATA, git = lesGit, na = () => new Date() }: Opsjoner = {},
 ): Promise<{ rapport: string; data: RapportData }> {
   const env = genererEnv(valg);
   const maaler = medTokens(klient);
@@ -183,7 +183,11 @@ export async function kjorTestsett(
     body: { cvTekst: les(navn, "cv.txt"), annonse: les(navn, "annonse.txt") },
     fasit: lesFasit(les(navn, "fasit.md")),
   }));
-  const sjekkliste = lesSjekkliste(les("sjekkliste.md"));
+  // En egen mappe med testpar (`--testdata`) bruker den felles sjekklisten når den ikke har sin egen.
+  const egenSjekkliste = path.join(testdata, "sjekkliste.md");
+  const sjekkliste = lesSjekkliste(
+    readFileSync(existsSync(egenSjekkliste) ? egenSjekkliste : path.join(TESTDATA, "sjekkliste.md"), "utf8"),
+  );
   let gitInfo: GitInfo;
   try {
     gitInfo = git();
@@ -329,6 +333,7 @@ export async function kjorTestsett(
       ganger: valg.ganger,
       mock: valg.mock,
       del: valg.del,
+      ...(valg.testdata !== undefined && { testdata: valg.testdata }),
     },
     sjekkliste,
     par,
@@ -347,7 +352,9 @@ export async function main(
     na = () => new Date(),
   }: { rapportmappe?: string; na?: () => Date } = {},
 ): Promise<number> {
-  const tolket = lesArgumenter(argv, kjentePar(), (l) => nokkel(env, l) !== "");
+  const finnPar = (testdata?: string) =>
+    testdata === undefined || existsSync(testdata) ? kjentePar(testdata) : [];
+  const tolket = lesArgumenter(argv, finnPar, (l) => nokkel(env, l) !== "");
   if (!tolket.ok) {
     console.error(tolket.melding);
     return 1;

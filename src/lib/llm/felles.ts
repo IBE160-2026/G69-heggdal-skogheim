@@ -19,10 +19,9 @@ import { CV_INSTRUKS, cvBrukermelding } from "./prompter/cv";
 import { GAP_INSTRUKS, gapBrukermelding } from "./prompter/gap";
 
 // AD-3: lav temperatur, så svaret blir stabilt. Grensen er 0–0,3. Valgt 0 sammen med
-// OpenAI gpt-4.1-mini (AD-11, 2026-11-19). Med 0 var kategoriene like i alle kjøringene,
-// og ingen krav kom over fasiten. SM-1 er likevel ikke bestått, fordi par 3 har to krav
-// under fasiten (vurdering-2-4-kontroll-temperatur-0.md). Verdien gjelder begge
-// leverandørene. Mistral er bare målt med 0,2 (målerundene 1–5). Testene i
+// OpenAI gpt-4.1-mini (AD-11, 2026-11-19). Svarene kan likevel variere mellom kjøringer.
+// Resultatene står i kjente-svakheter-2-4.md og maaleplan-5-1-gap.md. Verdien gjelder
+// begge leverandørene. Mistral er bare målt med 0,2 (målerundene 1–5). Testene i
 // adaptere.test.ts låser verdien.
 export const TEMPERATUR = 0;
 
