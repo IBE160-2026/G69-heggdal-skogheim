@@ -15,6 +15,8 @@ grep -rhoE "it(\.each\([^)]*\))?\(\s*[\"'\`][^\"'\`]*\bFR-n\b" src scripts --inc
 - **kuttet:** kravet er tatt ut av v1 etter PRD §7.2, eller ved en correct-course som har endret PRD-en (se `sprint-change-proposal-2026-12-01.md` og `sprint-change-proposal-2026-12-02.md`). Er bare en del kuttet, står det hvilken.
 - **venter:** metoden krever den endelige versjonen eller en manuell test. Hvem og hvor står i parentes.
 
+Radene som venter på 5.3, kontrolleres etter [`medstudenttest-5-3-testopplegg.md`](medstudenttest-5-3-testopplegg.md) og føres i [`medstudenttest-5-3-resultater.md`](medstudenttest-5-3-resultater.md).
+
 ## Funksjonelle krav
 
 | Krav | Metode (PRD §8) | Bevis nå | Status |
@@ -54,7 +56,7 @@ grep -rhoE "it(\.each\([^)]*\))?\(\s*[\"'\`][^\"'\`]*\bFR-n\b" src scripts --inc
 | NFR-1 Personvern og lagring | Kodegjennomgang, søk i logger | 28 tester. Logger bare metadata. Ingen lagring i nettleseren i koden eller i produksjonen etter *Prøv med eksempel* og etter egen CV. Søk i Vercel-loggene uten treff, og Vercel viser ingen IP-adresse (`kontroll-5-2.md`, del A og B, 2026-12-03) | bestått |
 | NFR-2 Hemmeligheter | Søk i bundle og Git-historikk | 2 tester. Nøkkelen bare i Vercel (Sensitive). Ingen nøkkel i Git-historikken (455 revisjoner), i bundle-en lokalt eller i produksjonen, og ingen `*.pdf`/`*.docx` utenfor `testdata/` (`kontroll-5-2.md`, 2026-12-03) | bestått |
 | NFR-3 Kostnad og misbruk | SM-8, forhåndsbetalt kreditt | 7 tester. Gap, brev og CV koster samlet ca. 0,05 kr per full kjøring. Per CV-kall ca. 0,0135 kr (første måling) og 0,0147 kr (runde 1). Per ATS-kjøring høyst 0,0166 kr, og hele 4.2 del B kostet 0,3329 kr for 20 kall (Kevin, 2026-12-02 og 2026-12-03). I v1 er en full kjøring med egen CV bare gap-analysen. SM-8 i 5.1: ca. 0,08 kr per full kjøring (anslag fra gap-analysen, 0,0192 kr per kall), og ca. 4,99 kr for hele prosjektet (0,51 USD avlest av Sondre etter måling 7, pluss måling 8) | bestått |
-| NFR-4 Ytelse | Tidsmåling for testparene | Gap innen 30 s er bestått: lengste kjøring 13,1 s i sluttmålingen i 5.1 (14 s før). Ingen dokumentert måling av kravet på 2 s eller grensen på 4,5 MB | delvis målt (gap innen 30 s bestått) |
+| NFR-4 Ytelse | Tidsmåling for testparene | Gap innen 30 s er bestått: lengste kjøring 13,1 s i sluttmålingen i 5.1 (14 s før). Synlig aktivitet innen 2 s: lasteteksten vises 11 ms etter klikket (én måling i Chrome, produksjonsbygget lokalt). Forespørsler under 4,5 MB: bestått etter beregning, høyst ca. 0,14 MB. Begge står under «Verification» i `spec-5-1-testsettet-paa-den-endelige-versjonen.md` | bestått |
 | NFR-5 Språk | Sjekklisten, «Gjennomgående» | 5 tester. Sluttmålingen i 5.1: naturlig bokmål med små, kjente feil, for eksempel «It-brukerstøtte», «Brukeren har» i stedet for du-form og forklaringer uten subjekt (`vurdering-5-1-gap.md`) | bestått med forbehold |
 | NFR-6 Testbarhet | Testene grønne uten API-nøkkel | 1541 tester grønne uten nøkkel, også i CI (2026-12-03, 5.2 del A) | bestått |
 | NFR-7 Kjørbarhet for sensor | SM-6 | README: `git clone`, `npm ci` og `npm run dev`, med `cd` inn i mappen | venter (medstudenttest i 5.3) |
