@@ -1,0 +1,2394 @@
+[
+  {
+    "nr": 1,
+    "modell": "gpt-4.1-mini",
+    "temperatur": 0,
+    "store": false,
+    "maksUt": 8000,
+    "status": 200,
+    "kr": 0.019050880000000003,
+    "svar": {
+      "id": "resp_0abe799bed790b77016b141f4c23d487d29be16e69d96cb243",
+      "object": "response",
+      "created_at": 1796480844,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796480851,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 8000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_0abe799bed790b77016b141f4cfac887d2852bdcee1350791b",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\"stilling\":\"Sommervikar – kundebehandler\",\"arbeidsgiver\":\"Sparebanken Testvik\",\"krav\":[{\"tekst\":\"Er kundeorientert og trives med å hjelpe andre\",\"kategori\":\"oppfylt\",\"belegg\":[\"liker å jobbe med mennesker\",\"Hjalp kunder med å finne varer og svarte på spørsmål\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Har gode digitale ferdigheter\",\"kategori\":\"delvis\",\"belegg\":[\"Microsoft Office (Word, Excel, PowerPoint) – grunnleggende\"],\"forklaring\":\"CV-en viser grunnleggende ferdigheter i Microsoft Office, men nivået for digitale ferdigheter er ikke spesifisert som gode.\",\"raad\":null},{\"tekst\":\"Har erfaring med kontanthåndtering\",\"kategori\":\"oppfylt\",\"belegg\":[\"Betjente kasse og tok imot kontanter og kortbetaling\",\"Talte opp kontanter etter kiosksalg på kampdager\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Er nøyaktig og pålitelig\",\"kategori\":\"delvis\",\"belegg\":[\"Pålitelig og vant til å holde orden på penger og oppgaver\"],\"forklaring\":\"CV-en viser at du er pålitelig og vant til å holde orden, men nøyaktighet er ikke eksplisitt dokumentert.\",\"raad\":null},{\"tekst\":\"Studerer økonomi eller tilsvarende (en fordel)\",\"kategori\":\"oppfylt\",\"belegg\":[\"Økonomistudent i 2. år\",\"Bachelor i økonomi og administrasjon, Høgskolen i Molde (pågår)\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Har autorisasjon som finansiell rådgiver (AFR) (en fordel)\",\"kategori\":\"mangler\",\"belegg\":[],\"forklaring\":null,\"raad\":\"Du har ikke nevnt autorisasjon som finansiell rådgiver (AFR) i CV-en. Vurder å vise vilje til å lære eller trekke fram beslektet erfaring.\"}],\"nokkelord\":[{\"tekst\":\"kundeorientert\",\"kravIndeks\":0},{\"tekst\":\"hjelpe kunder\",\"kravIndeks\":0},{\"tekst\":\"digitale ferdigheter\",\"kravIndeks\":1},{\"tekst\":\"kontanthåndtering\",\"kravIndeks\":2},{\"tekst\":\"pålitelig\",\"kravIndeks\":3},{\"tekst\":\"økonomistudent\",\"kravIndeks\":4},{\"tekst\":\"finansiell rådgiver\",\"kravIndeks\":5}]}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "gap_analyse",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "stilling": {
+                "type": "string"
+              },
+              "arbeidsgiver": {
+                "type": "string"
+              },
+              "krav": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kategori": {
+                      "type": "string",
+                      "enum": [
+                        "oppfylt",
+                        "delvis",
+                        "mangler"
+                      ]
+                    },
+                    "belegg": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "forklaring": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "raad": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kategori",
+                    "belegg",
+                    "forklaring",
+                    "raad"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "nokkelord": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kravIndeks": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kravIndeks"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "stilling",
+              "arbeidsgiver",
+              "krav",
+              "nokkelord"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 2824,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 524,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3348
+      },
+      "user": null,
+      "metadata": {}
+    },
+    "verste": 0.1445
+  },
+  {
+    "nr": 2,
+    "modell": "gpt-4.1",
+    "temperatur": 0,
+    "store": false,
+    "maksUt": 2000,
+    "status": 200,
+    "kr": 0.09160290000000001,
+    "svar": {
+      "id": "resp_0fe29d575e5760fe016b141f54634487d2a574ecf0571a1c30",
+      "object": "response",
+      "created_at": 1796480852,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796480856,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 2000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_0fe29d575e5760fe016b141f555dcc87d2943b5cd57e314496",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\n  \"tekst\": \"[Ditt navn]\\n[E-post]\\n[Telefon]\\n\\nSparebanken Testvik\\nMolde\\n\\nSøknad: Sommervikar – Kundehandler\\n\\nJeg søker med dette på stillingen som sommervikar – kundehandler hos Sparebanken Testvik i Molde. Jeg er økonomistudent i 2. år ved Høgskolen i Molde, og har erfaring fra både butikkarbeid og frivillig organisasjonsarbeid, hvor jeg har fått god trening i å møte mennesker og håndtere penger.\\n\\nGjennom min deltidsstilling som butikkmedarbeider hos Fjordkroken Dagligvare har jeg fått mye erfaring med å hjelpe kunder med å finne varer og svare på spørsmål. Jeg har også betjent kasse og tatt imot kontanter og kortbetaling, noe som har gitt meg innsikt i kontanthåndtering og viktigheten av å være nøyaktig. I tillegg har jeg som kasserer i Molde Testballklubb ført oversikt over medlemskontingent i et regneark og telt opp kontanter etter kiosksalg på kampdager. Dette har lært meg å holde orden på penger og oppgaver, og å være pålitelig i økonomiske sammenhenger.\\n\\nJeg har grunnleggende ferdigheter i Microsoft Office, inkludert Word, Excel og PowerPoint, og bruker digitale verktøy både i studiene og i mitt frivillige arbeid. Selv om jeg ikke har erfaring med bankens egne systemer, er jeg motivert for å lære mer om nettbank og mobilbank, og ser frem til å utvikle mine digitale ferdigheter videre gjennom opplæring hos dere.\\n\\nSom økonomistudent har jeg allerede hatt fag som bedriftsøkonomi, markedsføring og regnskapsforståelse, og jeg ønsker å bruke denne kunnskapen i praksis. Jeg har ikke autorisasjon som finansiell rådgiver, men ser på dette som en mulighet til å lære mer om bank og finans i et profesjonelt miljø.\\n\\nJeg håper min erfaring med kundebehandling og kontanthåndtering, kombinert med min interesse for økonomi, gjør meg til en aktuell kandidat for stillingen.\\n\\nMed vennlig hilsen\\n[Ditt navn]\",\n  \"byggerPaa\": [\n    \"Økonomistudent i 2. år som liker å jobbe med mennesker.\",\n    \"Betjente kasse og tok imot kontanter og kortbetaling\",\n    \"Hjalp kunder med å finne varer og svarte på spørsmål\",\n    \"Talte opp kontanter etter kiosksalg på kampdager\",\n    \"Førte oversikt over medlemskontingent i et regneark\",\n    \"Pålitelig og vant til å holde orden på penger og oppgaver\",\n    \"Bachelor i økonomi og administrasjon, Høgskolen i Molde (pågår)\",\n    \"Fag så langt: bedriftsøkonomi, markedsføring, regnskapsforståelse\",\n    \"Microsoft Office (Word, Excel, PowerPoint) – grunnleggende\"\n  ]\n}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "soknadsbrev",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "tekst": {
+                "type": "string"
+              },
+              "byggerPaa": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "tekst",
+              "byggerPaa"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 2122,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 653,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 2775
+      },
+      "user": null,
+      "metadata": {}
+    },
+    "verste": 0.2305
+  },
+  {
+    "nr": 3,
+    "modell": "gpt-4.1",
+    "temperatur": 0,
+    "store": false,
+    "maksUt": 2000,
+    "status": 200,
+    "kr": 0.0949311,
+    "svar": {
+      "id": "resp_0c01ca5952145e48016b141f58840087d2a17905a3f8d29b9d",
+      "object": "response",
+      "created_at": 1796480856,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796480860,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 2000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_0c01ca5952145e48016b141f590d1c87d28f7dff8b86c9ad3f",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\n  \"tekst\": \"[Ditt navn]\\n[E-post]\\n[Telefon]\\n\\nSparebanken Testvik\\nMolde\\n\\nSøknad: Sommervikar – Kundehandler\\n\\nJeg søker med dette på stillingen som sommervikar – kundehandler hos Sparebanken Testvik i Molde. Jeg er økonomistudent i 2. år ved Høgskolen i Molde og har erfaring fra både butikkarbeid og frivillig organisasjonsarbeid, noe jeg mener gir meg et godt utgangspunkt for å bidra i deres kundesenter i sommer.\\n\\nGjennom min deltidsstilling som butikkmedarbeider hos Fjordkroken Dagligvare har jeg fått god erfaring med å hjelpe kunder med å finne varer og svare på spørsmål. Jeg trives med å jobbe med mennesker og har lært viktigheten av å være serviceinnstilt og imøtekommende i møte med ulike kundehenvendelser. I denne rollen har jeg også betjent kasse og tatt imot kontanter og kortbetaling, noe som har gitt meg praktisk erfaring med kontanthåndtering. I tillegg har jeg som kasserer i Molde Testballklubb ført oversikt over medlemskontingent i et regneark og telt opp kontanter etter kiosksalg på kampdager.\\n\\nSom økonomistudent har jeg fått innføring i fag som bedriftsøkonomi, markedsføring og regnskapsforståelse, og jeg er vant til å holde orden på penger og oppgaver. Jeg har grunnleggende ferdigheter i Microsoft Office, inkludert Word, Excel og PowerPoint, og bruker digitale verktøy både i studier og frivillig arbeid. Jeg er pålitelig og opptatt av å gjøre en nøyaktig jobb, spesielt når det gjelder håndtering av penger og oversikt over økonomiske forhold.\\n\\nJeg har ikke autorisasjon som finansiell rådgiver, men ser på dette som en mulighet til å lære mer om banktjenester og kundebehandling i praksis. Jeg er motivert for å utvikle meg videre innenfor bank og økonomi, og ser frem til å bidra til et godt arbeidsmiljø hos dere i sommer.\\n\\nMed vennlig hilsen\\n[Ditt navn]\",\n  \"byggerPaa\": [\n    \"Økonomistudent i 2. år som liker å jobbe med mennesker.\",\n    \"Pålitelig og vant til å holde orden på penger og oppgaver.\",\n    \"Bachelor i økonomi og administrasjon, Høgskolen i Molde (pågår)\",\n    \"Fag så langt: bedriftsøkonomi, markedsføring, regnskapsforståelse\",\n    \"Butikkmedarbeider (deltid, ca. 12 timer i uken), Fjordkroken Dagligvare, Molde\",\n    \"Betjente kasse og tok imot kontanter og kortbetaling\",\n    \"Hjalp kunder med å finne varer og svarte på spørsmål\",\n    \"Kasserer, Molde Testballklubb (frivillig)\",\n    \"Førte oversikt over medlemskontingent i et regneark\",\n    \"Talte opp kontanter etter kiosksalg på kampdager\",\n    \"Microsoft Office (Word, Excel, PowerPoint) – grunnleggende\"\n  ]\n}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "soknadsbrev",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "tekst": {
+                "type": "string"
+              },
+              "byggerPaa": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "tekst",
+              "byggerPaa"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 2122,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 1920
+        },
+        "output_tokens": 696,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 2818
+      },
+      "user": null,
+      "metadata": {}
+    },
+    "verste": 0.2305
+  },
+  {
+    "nr": 4,
+    "modell": "gpt-4.1",
+    "temperatur": 0,
+    "store": false,
+    "maksUt": 2000,
+    "status": 200,
+    "kr": 0.09477630000000002,
+    "svar": {
+      "id": "resp_0b3c859a49abec88016b141f5c402c87d28a9edf23d8ad5f7d",
+      "object": "response",
+      "created_at": 1796480860,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796480864,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 2000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_0b3c859a49abec88016b141f5db0a487d2ad1e8e98a5f73701",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\n  \"tekst\": \"[Ditt navn]\\n[E-post]\\n[Telefon]\\n\\nSparebanken Testvik\\nMolde\\n\\nSøknad: Sommervikar – Kundehandler\\n\\nJeg søker med dette på stillingen som sommervikar – kundehandler hos Sparebanken Testvik i Molde. Jeg er økonomistudent i 2. år ved Høgskolen i Molde og har erfaring fra både butikkarbeid og frivillig organisasjonsarbeid, noe jeg mener gir meg et godt utgangspunkt for å bidra i deres kundesenter i sommer.\\n\\nGjennom min deltidsstilling som butikkmedarbeider hos Fjordkroken Dagligvare har jeg fått god erfaring med å hjelpe kunder med å finne varer og svare på spørsmål. Jeg trives med å jobbe med mennesker og har lært viktigheten av å være serviceinnstilt og imøtekommende i møte med ulike kundehenvendelser. I denne rollen har jeg også betjent kasse og tatt imot kontanter og kortbetaling, noe som har gitt meg praktisk erfaring med kontanthåndtering. I tillegg har jeg som kasserer i Molde Testballklubb ført oversikt over medlemskontingent i et regneark og telt opp kontanter etter kiosksalg på kampdager.\\n\\nSom økonomistudent har jeg fått innføring i fag som bedriftsøkonomi, markedsføring og regnskapsforståelse, og jeg er vant til å holde orden på penger og oppgaver. Jeg har grunnleggende ferdigheter i Microsoft Office, inkludert Word, Excel og PowerPoint, og bruker digitale verktøy både i studier og frivillig arbeid. Jeg er pålitelig og opptatt av å gjøre en nøyaktig jobb, spesielt når det gjelder håndtering av penger og registrering av opplysninger.\\n\\nJeg har ikke autorisasjon som finansiell rådgiver, men ser på dette som en mulighet til å lære mer om banktjenester og kundebehandling i praksis. Jeg er motivert for å utvikle meg videre innenfor økonomi og kundeservice, og ser frem til å bidra positivt til deres team i sommer.\\n\\nMed vennlig hilsen\\n[Ditt navn]\",\n  \"byggerPaa\": [\n    \"Økonomistudent i 2. år som liker å jobbe med mennesker.\",\n    \"Pålitelig og vant til å holde orden på penger og oppgaver.\",\n    \"Bachelor i økonomi og administrasjon, Høgskolen i Molde (pågår)\",\n    \"Fag så langt: bedriftsøkonomi, markedsføring, regnskapsforståelse\",\n    \"Butikkmedarbeider (deltid, ca. 12 timer i uken), Fjordkroken Dagligvare, Molde\",\n    \"Betjente kasse og tok imot kontanter og kortbetaling\",\n    \"Hjalp kunder med å finne varer og svarte på spørsmål\",\n    \"Kasserer, Molde Testballklubb (frivillig)\",\n    \"Førte oversikt over medlemskontingent i et regneark\",\n    \"Talte opp kontanter etter kiosksalg på kampdager\",\n    \"Microsoft Office (Word, Excel, PowerPoint) – grunnleggende\"\n  ]\n}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "soknadsbrev",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "tekst": {
+                "type": "string"
+              },
+              "byggerPaa": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "tekst",
+              "byggerPaa"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 2122,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 1920
+        },
+        "output_tokens": 694,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 2816
+      },
+      "user": null,
+      "metadata": {}
+    },
+    "verste": 0.2305
+  },
+  {
+    "nr": 5,
+    "modell": "gpt-4.1-mini",
+    "temperatur": 0,
+    "store": false,
+    "maksUt": 8000,
+    "status": 200,
+    "kr": 0.01874132,
+    "svar": {
+      "id": "resp_00aea0429f041aad016b141f60aa6887d2a0f64152cd921056",
+      "object": "response",
+      "created_at": 1796480864,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796480871,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 8000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_00aea0429f041aad016b141f61280887d2a9e40b168b3b9486",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\"stilling\":\"It-brukerstøtte – deltid for student\",\"arbeidsgiver\":\"Nordvest Testkommune\",\"krav\":[{\"tekst\":\"Pågående IT-utdanning\",\"kategori\":\"oppfylt\",\"belegg\":[\"Bachelor i IT og digitalisering, Høgskolen i Molde (pågår, 3. år)\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"God forståelse av Windows og Microsoft 365\",\"kategori\":\"delvis\",\"belegg\":[\"Windows\"],\"forklaring\":\"Brukeren har erfaring med Windows, men Microsoft 365 er ikke nevnt i CV-en.\",\"raad\":null},{\"tekst\":\"Erfaring med brukerstøtte eller kundeservice\",\"kategori\":\"delvis\",\"belegg\":[\"Studentassistent\",\"Hjalp førsteårsstudenter med oppgaver i introduksjonsfaget i programmering\"],\"forklaring\":\"Brukeren har erfaring som studentassistent med veiledning, men ikke spesifikt brukerstøtte eller kundeservice.\",\"raad\":null},{\"tekst\":\"Gode kommunikasjonsevner, muntlig og skriftlig\",\"kategori\":\"delvis\",\"belegg\":[\"Holdt to veiledningstimer i uken\"],\"forklaring\":\"Brukeren har veiledningserfaring som viser kommunikasjonsevner, men det er ikke eksplisitt dokumentert som gode muntlige og skriftlige ferdigheter.\",\"raad\":null},{\"tekst\":\"Førerkort klasse B (påkrevd)\",\"kategori\":\"mangler\",\"belegg\":[],\"forklaring\":null,\"raad\":\"Vurder å legge til informasjon om førerkort klasse B i CV-en hvis du har det, eller vis vilje til å skaffe det.\"},{\"tekst\":\"Kjennskap til ITIL (en fordel)\",\"kategori\":\"mangler\",\"belegg\":[],\"forklaring\":null,\"raad\":\"Vurder å vise interesse for ITIL eller legge til relevant kunnskap i CV-en hvis du har det.\"}],\"nokkelord\":[{\"tekst\":\"IT-utdanning\",\"kravIndeks\":0},{\"tekst\":\"Windows\",\"kravIndeks\":1},{\"tekst\":\"Microsoft 365\",\"kravIndeks\":1},{\"tekst\":\"brukerstøtte\",\"kravIndeks\":2},{\"tekst\":\"kundeservice\",\"kravIndeks\":2},{\"tekst\":\"kommunikasjonsevner\",\"kravIndeks\":3},{\"tekst\":\"førerkort klasse B\",\"kravIndeks\":4},{\"tekst\":\"ITIL\",\"kravIndeks\":5}]}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "gap_analyse",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "stilling": {
+                "type": "string"
+              },
+              "arbeidsgiver": {
+                "type": "string"
+              },
+              "krav": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kategori": {
+                      "type": "string",
+                      "enum": [
+                        "oppfylt",
+                        "delvis",
+                        "mangler"
+                      ]
+                    },
+                    "belegg": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "forklaring": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "raad": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kategori",
+                    "belegg",
+                    "forklaring",
+                    "raad"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "nokkelord": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kravIndeks": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kravIndeks"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "stilling",
+              "arbeidsgiver",
+              "krav",
+              "nokkelord"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 2736,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 526,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3262
+      },
+      "user": null,
+      "metadata": {}
+    },
+    "verste": 0.1439
+  },
+  {
+    "nr": 6,
+    "modell": "gpt-4.1",
+    "temperatur": 0,
+    "store": false,
+    "maksUt": 2000,
+    "status": 200,
+    "kr": 0.08535285000000001,
+    "svar": {
+      "id": "resp_0033835106dcb7ca016b141f679dd087d2b115697f86c50422",
+      "object": "response",
+      "created_at": 1796480871,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796480874,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 2000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_0033835106dcb7ca016b141f6805f887d2b2046edd79142b5b",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\n  \"tekst\": \"[Ditt navn]\\n[E-post]\\n[Telefon]\\n\\nNordvest Testkommune\\nKristiansund\\n\\nSøknad: IT-brukerstøtte – deltid for student\\n\\nJeg søker med dette på stillingen som IT-brukerstøtte for studenter i Nordvest Testkommune. Jeg er for tiden tredjeårsstudent på bachelor i IT og digitalisering ved Høgskolen i Molde, og ønsker å kombinere studiene med relevant deltidsarbeid innen IT.\\n\\nGjennom studiet har jeg fått en solid innføring i sentrale IT-fag, blant annet programmering i Python, databaser, nettverk og sikkerhet. Jeg har også brukt Windows og Linux som operativsystemer i studiet, og har erfaring med å sette opp og vedlikeholde eget hjemmenettverk med ruter og NAS. Dette har gitt meg en praktisk forståelse av hvordan IT-systemer fungerer i praksis, og jeg har blitt vant til å feilsøke og løse tekniske problemer på egen hånd.\\n\\nSom studentassistent ved Høgskolen i Molde har jeg hatt ansvar for å hjelpe førsteårsstudenter med oppgaver i introduksjonsfaget i programmering. I denne rollen har jeg holdt to veiledningstimer i uken, hvor jeg har forklart fagstoff og hjulpet studenter med å løse tekniske utfordringer. Dette har gitt meg erfaring med å kommunisere tydelig og tilpasse forklaringer til ulike behov, noe jeg ser på som relevant for brukerstøtte-rollen dere lyser ut.\\n\\nJeg har ikke førerkort klasse B ennå, men ser på dette som en motivasjon til å ta førerkortet for å kunne bidra fullt ut i stillingen. Jeg har heller ikke erfaring med Microsoft 365 eller ITIL, men er motivert for å lære mer om dette gjennom praktisk arbeid og opplæring.\\n\\nJeg ønsker å bidra til at kommunens ansatte får god og effektiv brukerstøtte, og ser frem til muligheten til å utvikle meg videre innen IT i en spennende og samfunnsnyttig organisasjon.\\n\\nMed vennlig hilsen\\n[Ditt navn]\",\n  \"byggerPaa\": [\n    \"Bachelor i IT og digitalisering, Høgskolen i Molde (pågår, 3. år)\",\n    \"programmering i Python, databaser, nettverk og sikkerhet\",\n    \"Windows og Linux (brukt i studiet)\",\n    \"Satt opp og vedlikeholdt eget hjemmenettverk med ruter og NAS\",\n    \"Studentassistent\",\n    \"Hjalp førsteårsstudenter med oppgaver i introduksjonsfaget i programmering\",\n    \"Holdt to veiledningstimer i uken\"\n  ]\n}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "soknadsbrev",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "tekst": {
+                "type": "string"
+              },
+              "byggerPaa": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "tekst",
+              "byggerPaa"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 1995,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 604,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 2599
+      },
+      "user": null,
+      "metadata": {}
+    },
+    "verste": 0.2254
+  },
+  {
+    "nr": 7,
+    "modell": "gpt-4.1",
+    "temperatur": 0,
+    "store": false,
+    "maksUt": 2000,
+    "status": 200,
+    "kr": 0.08581725,
+    "svar": {
+      "id": "resp_03956ffa0e0215d6016b141f6aed4c87d2b9942d3932de0084",
+      "object": "response",
+      "created_at": 1796480874,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796480878,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 2000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_03956ffa0e0215d6016b141f6b5f9487d297422959f40b8cb4",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\n  \"tekst\": \"[Ditt navn]\\n[E-post]\\n[Telefon]\\n\\nNordvest Testkommune\\nKristiansund\\n\\nSøknad: IT-brukerstøtte – deltid for student\\n\\nJeg søker med dette på stillingen som IT-brukerstøtte for studenter i Nordvest Testkommune. Jeg er for tiden tredjeårsstudent på bachelor i IT og digitalisering ved Høgskolen i Molde, og ønsker å kombinere studiene med relevant deltidsarbeid innen IT.\\n\\nGjennom studiet har jeg fått en solid innføring i sentrale IT-fag, blant annet programmering i Python, databaser, nettverk og sikkerhet. Jeg har også brukt Windows og Linux som operativsystemer i studiet, og har erfaring med å sette opp og vedlikeholde eget hjemmenettverk med ruter og NAS. Dette har gitt meg en praktisk forståelse av hvordan ulike systemer fungerer sammen, og hvordan man kan feilsøke og løse tekniske problemer.\\n\\nSom studentassistent ved Høgskolen i Molde har jeg hjulpet førsteårsstudenter med oppgaver i introduksjonsfaget i programmering. I denne rollen har jeg holdt to veiledningstimer i uken, noe som har gitt meg erfaring med å forklare tekniske konsepter på en forståelig måte og å kommunisere tydelig både muntlig og skriftlig. Jeg har erfart hvor viktig det er å være tålmodig og løsningsorientert når man gir veiledning til andre, og jeg trives med å hjelpe folk med å finne ut av tekniske utfordringer.\\n\\nJeg har ikke førerkort klasse B ennå, men ser på dette som en mulighet til å utvikle meg videre og er motivert for å ta dette så snart som mulig. Jeg har heller ikke erfaring med Microsoft 365 eller ITIL, men er lærevillig og interessert i å sette meg inn i nye verktøy og rutiner.\\n\\nJeg håper min bakgrunn og interesse for IT gjør meg til en aktuell kandidat for denne deltidsstillingen, og ser frem til muligheten til å bidra i kommunens IT-avdeling.\\n\\nMed vennlig hilsen\\n[Ditt navn]\",\n  \"byggerPaa\": [\n    \"Bachelor i IT og digitalisering, Høgskolen i Molde (pågår, 3. år)\",\n    \"programmering i Python, databaser, nettverk og sikkerhet\",\n    \"Windows og Linux (brukt i studiet)\",\n    \"Satt opp og vedlikeholdt eget hjemmenettverk med ruter og NAS\",\n    \"Studentassistent\",\n    \"Hjalp førsteårsstudenter med oppgaver i introduksjonsfaget i programmering\",\n    \"Holdt to veiledningstimer i uken\"\n  ]\n}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "soknadsbrev",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "tekst": {
+                "type": "string"
+              },
+              "byggerPaa": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "tekst",
+              "byggerPaa"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 1995,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 610,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 2605
+      },
+      "user": null,
+      "metadata": {}
+    },
+    "verste": 0.2254
+  },
+  {
+    "nr": 8,
+    "modell": "gpt-4.1",
+    "temperatur": 0,
+    "store": false,
+    "maksUt": 2000,
+    "status": 200,
+    "kr": 0.08310825,
+    "svar": {
+      "id": "resp_0a935139647fe92c016b141f6ea30487d2bb98ec3fce4ee794",
+      "object": "response",
+      "created_at": 1796480878,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796480881,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 2000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_0a935139647fe92c016b141f6f043c87d2b60bb25447d81c61",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\n  \"tekst\": \"[Ditt navn]\\n[E-post]\\n[Telefon]\\n\\nNordvest Testkommune\\nKristiansund\\n\\nSøknad: IT-brukerstøtte – deltid for student\\n\\nJeg søker med dette på stillingen som IT-brukerstøtte – deltid for student hos Nordvest Testkommune i Kristiansund. Jeg er for tiden tredjeårsstudent på bachelor i IT og digitalisering ved Høgskolen i Molde, og ønsker å kombinere studiene med relevant arbeidserfaring innen IT-drift og brukerstøtte.\\n\\nGjennom studiet har jeg fått en solid innføring i sentrale IT-fag, blant annet programmering i Python, databaser, nettverk og sikkerhet. Jeg har brukt Windows som operativsystem både i studiet og privat, og har erfaring med å sette opp og vedlikeholde eget hjemmenettverk med ruter og NAS. Dette har gitt meg en praktisk forståelse for grunnleggende IT-drift og feilsøking, noe jeg ser som relevant for oppgavene i denne stillingen.\\n\\nSom studentassistent ved Høgskolen i Molde har jeg hjulpet førsteårsstudenter med oppgaver i introduksjonsfaget i programmering. I denne rollen har jeg holdt to veiledningstimer i uken, hvor jeg har forklart fagstoff og bistått med tekniske utfordringer. Dette har gitt meg erfaring med å veilede andre, svare på spørsmål og kommunisere tydelig både muntlig og skriftlig. Jeg har også lært å tilpasse forklaringer til ulike nivåer, noe jeg tror vil være nyttig i brukerstøttearbeid.\\n\\nJeg har ikke førerkort klasse B ennå, men ser på dette som en mulighet til å utvikle meg videre og er motivert for å ta dette så snart som mulig. Jeg ønsker også å lære mer om Microsoft 365 og saksbehandlingssystemer, og ser frem til å bidra til et godt IT-miljø i kommunen.\\n\\nMed vennlig hilsen\\n[Ditt navn]\",\n  \"byggerPaa\": [\n    \"Bachelor i IT og digitalisering, Høgskolen i Molde (pågår, 3. år)\",\n    \"programmering i Python, databaser, nettverk og sikkerhet\",\n    \"Windows\",\n    \"Satt opp og vedlikeholdt eget hjemmenettverk med ruter og NAS\",\n    \"Studentassistent\",\n    \"Hjalp førsteårsstudenter med oppgaver i introduksjonsfaget i programmering\",\n    \"Holdt to veiledningstimer i uken\"\n  ]\n}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "soknadsbrev",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "tekst": {
+                "type": "string"
+              },
+              "byggerPaa": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "tekst",
+              "byggerPaa"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 1995,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 1792
+        },
+        "output_tokens": 575,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 2570
+      },
+      "user": null,
+      "metadata": {}
+    },
+    "verste": 0.2254
+  },
+  {
+    "nr": 9,
+    "modell": "gpt-4.1-mini",
+    "temperatur": 0,
+    "store": false,
+    "maksUt": 8000,
+    "status": 200,
+    "kr": 0.018838209999999998,
+    "svar": {
+      "id": "resp_02cd5ee8a13ccda1016b141f71c9ac87d2b0446b1dabee4351",
+      "object": "response",
+      "created_at": 1796480881,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796480888,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 8000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_02cd5ee8a13ccda1016b141f72227487d29f111ca5103dd446",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\"stilling\":\"Regnskapsmedarbeider\",\"arbeidsgiver\":\"Fjordtall Regnskap AS\",\"krav\":[{\"tekst\":\"Bachelor i økonomi og administrasjon eller tilsvarende\",\"kategori\":\"oppfylt\",\"belegg\":[\"Bachelor i økonomi og administrasjon, Testvik handelshøyskole\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Gode Excel-kunnskaper\",\"kategori\":\"oppfylt\",\"belegg\":[\"Excel: pivottabeller, HVIS- og FINN.RAD-funksjoner\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Erfaring med regnskapssystemer som Tripletex eller Visma\",\"kategori\":\"mangler\",\"belegg\":[],\"forklaring\":null,\"raad\":\"Du har ikke dokumentert erfaring med regnskapssystemer som Tripletex eller Visma i CV-teksten. Vurder å vise vilje til å lære slike systemer eller trekke fram beslektet erfaring.\"},{\"tekst\":\"Erfaring med bokføring og avstemminger\",\"kategori\":\"delvis\",\"belegg\":[\"Besvarte kundehenvendelser om fakturaer og abonnement\"],\"forklaring\":\"Du har erfaring med fakturaer, men ikke dokumentert erfaring med bokføring og avstemminger.\",\"raad\":null},{\"tekst\":\"Strukturert og nøyaktig\",\"kategori\":\"delvis\",\"belegg\":[\"Registrerte endringer i kundesystemet\"],\"forklaring\":\"CV-teksten viser noe erfaring som kan indikere struktur, men egenskapene er ikke eksplisitt dokumentert.\",\"raad\":null},{\"tekst\":\"Gode samarbeidsevner\",\"kategori\":\"mangler\",\"belegg\":[],\"forklaring\":null,\"raad\":\"Du har ikke dokumentert gode samarbeidsevner i CV-teksten. Vurder å inkludere erfaring som viser samarbeid eller nevne dette i søknaden.\"}],\"nokkelord\":[{\"tekst\":\"Bachelor i økonomi og administrasjon\",\"kravIndeks\":0},{\"tekst\":\"Excel\",\"kravIndeks\":1},{\"tekst\":\"regnskapssystemer\",\"kravIndeks\":2},{\"tekst\":\"Tripletex\",\"kravIndeks\":2},{\"tekst\":\"Visma\",\"kravIndeks\":2},{\"tekst\":\"bokføring\",\"kravIndeks\":3},{\"tekst\":\"avstemminger\",\"kravIndeks\":3},{\"tekst\":\"strukturert\",\"kravIndeks\":4},{\"tekst\":\"nøyaktig\",\"kravIndeks\":4},{\"tekst\":\"samarbeidsevner\",\"kravIndeks\":5}]}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "gap_analyse",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "stilling": {
+                "type": "string"
+              },
+              "arbeidsgiver": {
+                "type": "string"
+              },
+              "krav": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kategori": {
+                      "type": "string",
+                      "enum": [
+                        "oppfylt",
+                        "delvis",
+                        "mangler"
+                      ]
+                    },
+                    "belegg": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "forklaring": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "raad": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kategori",
+                    "belegg",
+                    "forklaring",
+                    "raad"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "nokkelord": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kravIndeks": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kravIndeks"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "stilling",
+              "arbeidsgiver",
+              "krav",
+              "nokkelord"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 2733,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 533,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3266
+      },
+      "user": null,
+      "metadata": {}
+    },
+    "verste": 0.1438
+  },
+  {
+    "nr": 10,
+    "modell": "gpt-4.1",
+    "temperatur": 0,
+    "store": false,
+    "maksUt": 2000,
+    "status": 200,
+    "kr": 0.08212140000000001,
+    "svar": {
+      "id": "resp_04285fa3577a4400016b141f790c9887d294b1528d7561d8f9",
+      "object": "response",
+      "created_at": 1796480889,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796480891,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 2000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_04285fa3577a4400016b141f796c2c87d28f84d16824160cad",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\"tekst\":\"[Ditt navn]\\n[E-post]\\n[Telefon]\\n\\nFjordtall Regnskap AS\\nÅlesund\\n\\nSøknad på stilling som regnskapsmedarbeider\\n\\nJeg søker med dette på stillingen som regnskapsmedarbeider hos Fjordtall Regnskap AS i Ålesund. Jeg fullfører bachelor i økonomi og administrasjon ved Testvik handelshøyskole i juni 2026, og ønsker å bruke min utdanning og erfaring i en relevant stilling innen regnskap.\\n\\nGjennom bachelorstudiet har jeg fått solid teoretisk grunnlag innen finansregnskap, skatterett og bedriftsøkonomisk analyse. Jeg har også skrevet bacheloroppgave om «Likviditetsstyring i små familiebedrifter», noe som har gitt meg innsikt i økonomiske prosesser og utfordringer små bedrifter møter. I løpet av studiet har jeg tilegnet meg gode ferdigheter i Excel, blant annet bruk av pivottabeller, HVIS- og FINN.RAD-funksjoner, som jeg ser er etterspurt i stillingen.\\n\\nVed siden av studiene har jeg jobbet deltid som kundeservicemedarbeider i Testtelefon AS. Her har jeg besvart kundehenvendelser om fakturaer og abonnement, og registrert endringer i kundesystemet. Dette har gitt meg erfaring med økonomiske spørsmål fra kunder og nøyaktig registrering av informasjon. Jeg har også hatt sommerjobb på lager, noe som har lært meg å jobbe strukturert og følge rutiner.\\n\\nJeg har ikke erfaring med regnskapssystemer som Tripletex eller Visma, men jeg er motivert for å lære dette og ser frem til å utvikle meg videre innen regnskapsfaget. Jeg ønsker å bidra til at Fjordtall Regnskap AS leverer gode tjenester til sine kunder, og ser frem til å bruke min utdanning og erfaring i praksis.\\n\\nMed vennlig hilsen\\n[Ditt navn]\",\"byggerPaa\":[\"Bachelor i økonomi og administrasjon, Testvik handelshøyskole\",\"Bacheloroppgave: «Likviditetsstyring i små familiebedrifter»\",\"Relevante fag: finansregnskap, skatterett, bedriftsøkonomisk analyse, Excel for økonomer\",\"Excel: pivottabeller, HVIS- og FINN.RAD-funksjoner\",\"Besvarte kundehenvendelser om fakturaer og abonnement\",\"Registrerte endringer i kundesystemet\",\"Sommer 2025 Sommervikar, lager, Sunnmøre Testmøbler\"]}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "soknadsbrev",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "tekst": {
+                "type": "string"
+              },
+              "byggerPaa": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "tekst",
+              "byggerPaa"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 2012,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 558,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 2570
+      },
+      "user": null,
+      "metadata": {}
+    },
+    "verste": 0.2261
+  },
+  {
+    "nr": 11,
+    "modell": "gpt-4.1",
+    "temperatur": 0,
+    "store": false,
+    "maksUt": 2000,
+    "status": 200,
+    "kr": 0.08699760000000001,
+    "svar": {
+      "id": "resp_09493cb17f8f2b51016b141f7c0c4c87d2883f8b03dda01f3e",
+      "object": "response",
+      "created_at": 1796480892,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796480895,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 2000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_09493cb17f8f2b51016b141f7c531c87d284097dcfc7d8dada",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\n  \"tekst\": \"[Ditt navn]\\n[E-post]\\n[Telefon]\\n\\nFjordtall Regnskap AS\\nÅlesund\\n\\nSøknad på stilling som regnskapsmedarbeider\\n\\nJeg søker med dette på stillingen som regnskapsmedarbeider hos Fjordtall Regnskap AS i Ålesund. Jeg fullfører bachelor i økonomi og administrasjon ved Testvik handelshøyskole i juni 2026, og ønsker å bruke min utdanning og erfaring i en relevant og utviklende stilling.\\n\\nGjennom bachelorstudiet har jeg fått solid innsikt i økonomiske fagområder, blant annet finansregnskap, skatterett og bedriftsøkonomisk analyse. Jeg har også skrevet bacheloroppgave om «Likviditetsstyring i små familiebedrifter», noe som har gitt meg forståelse for økonomiske prosesser i praksis. I løpet av studiet har jeg tilegnet meg gode ferdigheter i Excel, inkludert bruk av pivottabeller samt HVIS- og FINN.RAD-funksjoner, som jeg ser er etterspurt i stillingen.\\n\\nVed siden av studiene har jeg jobbet deltid som kundeservicemedarbeider hos Testtelefon AS. Her har jeg blant annet besvart kundehenvendelser om fakturaer og abonnement, og registrert endringer i kundesystemet. Dette har gitt meg erfaring med økonomiske rutiner og oppfølging av kunder, samt lært meg å arbeide strukturert og nøyaktig når jeg håndterer informasjon og oppgaver. Jeg har også fått innblikk i hvordan økonomiske data behandles i praksis, selv om jeg ikke har jobbet direkte med bokføring eller avstemminger ennå. Jeg er derfor motivert for å lære mer om regnskapssystemer som Tripletex eller Visma, og ser frem til å utvikle meg videre innenfor dette fagområdet.\\n\\nJeg ønsker å bidra til Fjordtall Regnskap AS med min faglige bakgrunn og praktiske erfaring, og ser frem til muligheten for å lære mer om regnskapsfaget i et profesjonelt miljø.\\n\\nMed vennlig hilsen\\n[Ditt navn]\",\n  \"byggerPaa\": [\n    \"Bachelor i økonomi og administrasjon, Testvik handelshøyskole\",\n    \"Bacheloroppgave: «Likviditetsstyring i små familiebedrifter»\",\n    \"Relevante fag: finansregnskap, skatterett, bedriftsøkonomisk analyse, Excel for økonomer\",\n    \"Excel: pivottabeller, HVIS- og FINN.RAD-funksjoner (fra studiet)\",\n    \"Kundeservicemedarbeider (deltid), Testtelefon AS, Ålesund\",\n    \"Besvarte kundehenvendelser om fakturaer og abonnement\",\n    \"Registrerte endringer i kundesystemet\"\n  ]\n}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "soknadsbrev",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "tekst": {
+                "type": "string"
+              },
+              "byggerPaa": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "tekst",
+              "byggerPaa"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 2012,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 1792
+        },
+        "output_tokens": 621,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 2633
+      },
+      "user": null,
+      "metadata": {}
+    },
+    "verste": 0.2261
+  },
+  {
+    "nr": 12,
+    "modell": "gpt-4.1",
+    "temperatur": 0,
+    "store": false,
+    "maksUt": 2000,
+    "status": 200,
+    "kr": 0.08637840000000001,
+    "svar": {
+      "id": "resp_001232461e695498016b141f7f6c9087d2b4d628113a38d33a",
+      "object": "response",
+      "created_at": 1796480895,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796480899,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 2000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_001232461e695498016b141f7fac7c87d29a7b7391a9ebac28",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\n  \"tekst\": \"[Ditt navn]\\n[E-post]\\n[Telefon]\\n\\nFjordtall Regnskap AS\\nÅlesund\\n\\nSøknad på stilling som regnskapsmedarbeider\\n\\nJeg søker med dette på stillingen som regnskapsmedarbeider hos Fjordtall Regnskap AS i Ålesund. Jeg fullfører bachelor i økonomi og administrasjon ved Testvik handelshøyskole i juni 2026, og ønsker å bruke min utdanning og erfaring i en relevant og spennende stilling hos dere.\\n\\nGjennom bachelorstudiet har jeg fått solid teoretisk grunnlag innen økonomi og administrasjon, med fordypning i blant annet finansregnskap, skatterett og bedriftsøkonomisk analyse. Jeg har også skrevet bacheloroppgave om «Likviditetsstyring i små familiebedrifter», noe som har gitt meg innsikt i økonomiske prosesser og utfordringer små bedrifter møter. I løpet av studiet har jeg tilegnet meg gode ferdigheter i Excel, inkludert bruk av pivottabeller samt HVIS- og FINN.RAD-funksjoner, som jeg ser er etterspurt i stillingen.\\n\\nVed siden av studiene har jeg jobbet deltid som kundeservicemedarbeider i Testtelefon AS. Her har jeg blant annet besvart kundehenvendelser om fakturaer og abonnement, og registrert endringer i kundesystemet. Dette har gitt meg erfaring med økonomiske dokumenter og rutiner, samt lært meg viktigheten av å være nøyaktig og strukturert i arbeidet. Jeg har også fått erfaring med å håndtere flere oppgaver samtidig og å følge opp saker over tid.\\n\\nJeg har ikke erfaring med regnskapssystemer som Tripletex eller Visma, men jeg er motivert for å lære dette og ser frem til å sette meg inn i nye systemer. Jeg ønsker å utvikle meg videre innen regnskap og bidra til gode leveranser for kundene deres.\\n\\nJeg håper min bakgrunn og motivasjon kan være av interesse, og ser frem til muligheten for en samtale.\\n\\nMed vennlig hilsen\\n[Ditt navn]\",\n  \"byggerPaa\": [\n    \"Bachelor i økonomi og administrasjon, Testvik handelshøyskole\",\n    \"Bacheloroppgave: «Likviditetsstyring i små familiebedrifter»\",\n    \"Relevante fag: finansregnskap, skatterett, bedriftsøkonomisk analyse, Excel for økonomer\",\n    \"Excel: pivottabeller, HVIS- og FINN.RAD-funksjoner\",\n    \"Kundeservicemedarbeider (deltid), Testtelefon AS, Ålesund\",\n    \"Besvarte kundehenvendelser om fakturaer og abonnement\",\n    \"Registrerte endringer i kundesystemet\"\n  ]\n}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "soknadsbrev",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "tekst": {
+                "type": "string"
+              },
+              "byggerPaa": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "tekst",
+              "byggerPaa"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 2012,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 1792
+        },
+        "output_tokens": 613,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 2625
+      },
+      "user": null,
+      "metadata": {}
+    },
+    "verste": 0.2261
+  },
+  {
+    "nr": 13,
+    "modell": "gpt-4.1-mini",
+    "temperatur": 0,
+    "store": false,
+    "maksUt": 8000,
+    "status": 200,
+    "kr": 0.01968995,
+    "svar": {
+      "id": "resp_0410c1d3553de259016b141f83985887d294488a4efcefb228",
+      "object": "response",
+      "created_at": 1796480899,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796480905,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 8000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_0410c1d3553de259016b141f83de0887d2af8d3bc133c317e3",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\"stilling\":\"Resepsjonsmedarbeider – deltid\",\"arbeidsgiver\":\"Hotell Testfjord\",\"krav\":[{\"tekst\":\"Er serviceinnstilt og har erfaring fra kundeservice\",\"kategori\":\"oppfylt\",\"belegg\":[\"Reiselivsstudent som trives med å ta imot gjester og løse problemer på stedet\",\"Tok imot bestillinger og hjalp gjester med spørsmål\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Har gode språkkunnskaper i engelsk og tysk\",\"kategori\":\"delvis\",\"belegg\":[\"Engelsk – godt\",\"Tysk – grunnleggende\"],\"forklaring\":\"Har gode kunnskaper i engelsk, men tysk er grunnleggende.\",\"raad\":null},{\"tekst\":\"Har erfaring med kassasystem og oppgjør\",\"kategori\":\"oppfylt\",\"belegg\":[\"Betjente kassasystem og tok dagsoppgjør ved stenging\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Er selvstendig og ansvarsbevisst\",\"kategori\":\"oppfylt\",\"belegg\":[\"Stengte kafeen alene på kveldsvakter\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Studerer reiseliv, hotellfag eller tilsvarende (en fordel)\",\"kategori\":\"oppfylt\",\"belegg\":[\"Bachelor i reiselivsledelse, Testvik høgskole (pågår, 2. år)\"],\"forklaring\":null,\"raad\":null},{\"tekst\":\"Har erfaring med bookingsystemer, gjerne Opera (en fordel)\",\"kategori\":\"mangler\",\"belegg\":[],\"forklaring\":null,\"raad\":\"Du har ikke nevnt erfaring med bookingsystemer i CV-teksten. Det kan være nyttig å vise vilje til å lære eller trekke fram beslektet erfaring.\"}],\"nokkelord\":[{\"tekst\":\"serviceinnstilt\",\"kravIndeks\":0},{\"tekst\":\"kundeservice\",\"kravIndeks\":0},{\"tekst\":\"engelsk\",\"kravIndeks\":1},{\"tekst\":\"tysk\",\"kravIndeks\":1},{\"tekst\":\"kassasystem\",\"kravIndeks\":2},{\"tekst\":\"oppgjør\",\"kravIndeks\":2},{\"tekst\":\"selvstendig\",\"kravIndeks\":3},{\"tekst\":\"ansvarsbevisst\",\"kravIndeks\":3},{\"tekst\":\"reiseliv\",\"kravIndeks\":4},{\"tekst\":\"hotellfag\",\"kravIndeks\":4},{\"tekst\":\"bookingsystemer\",\"kravIndeks\":5},{\"tekst\":\"Opera\",\"kravIndeks\":5}]}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "gap_analyse",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "stilling": {
+                "type": "string"
+              },
+              "arbeidsgiver": {
+                "type": "string"
+              },
+              "krav": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kategori": {
+                      "type": "string",
+                      "enum": [
+                        "oppfylt",
+                        "delvis",
+                        "mangler"
+                      ]
+                    },
+                    "belegg": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "forklaring": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "raad": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kategori",
+                    "belegg",
+                    "forklaring",
+                    "raad"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "nokkelord": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tekst": {
+                      "type": "string"
+                    },
+                    "kravIndeks": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tekst",
+                    "kravIndeks"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "stilling",
+              "arbeidsgiver",
+              "krav",
+              "nokkelord"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 2885,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 1920
+        },
+        "output_tokens": 550,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3435
+      },
+      "user": null,
+      "metadata": {}
+    },
+    "verste": 0.1448
+  },
+  {
+    "nr": 14,
+    "modell": "gpt-4.1",
+    "temperatur": 0,
+    "store": false,
+    "maksUt": 2000,
+    "status": 200,
+    "kr": 0.08825535000000001,
+    "svar": {
+      "id": "resp_05b6d9f5bae4c994016b141f8a17ec87d2b281a4de8d5ff848",
+      "object": "response",
+      "created_at": 1796480906,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796480909,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 2000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_05b6d9f5bae4c994016b141f8a676487d297d3d1263f2edbe0",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\n  \"tekst\": \"[Ditt navn]\\n[E-post]\\n[Telefon]\\n\\nHotell Testfjord\\nÅlesund\\n\\nSøknad: Resepsjonsmedarbeider deltid\\n\\nJeg søker med dette på stillingen som resepsjonsmedarbeider deltid ved Hotell Testfjord i Ålesund. Jeg er student på bachelor i reiselivsledelse ved Testvik høgskole, og har erfaring fra både kafé og camping, hvor jeg har hatt mye kontakt med gjester og turister.\\n\\nGjennom min deltidsstilling som servitør på Kafé Kaiplassen har jeg fått god erfaring med å ta imot bestillinger og hjelpe gjester med spørsmål. Jeg har også hatt ansvar for kassasystem og utført dagsoppgjør ved stenging, noe som har gjort meg trygg på rutiner rundt kassaoppgjør og håndtering av betalinger. I denne jobben har jeg ofte stengt kafeen alene på kveldsvakter, og er derfor vant til å jobbe selvstendig og ta ansvar for at alt blir gjort riktig før jeg går hjem.\\n\\nJeg har også jobbet som sesongarbeider på Testfjord Camping, hvor jeg svarte turister på spørsmål både på norsk og engelsk. Jeg har gode engelskkunnskaper og kan gjøre meg forstått på tysk på et grunnleggende nivå. Dette har vært nyttig i møte med ulike gjester, og jeg opplever at jeg kommuniserer godt med mennesker fra forskjellige land.\\n\\nSom student i reiselivsledelse har jeg fag som vertskap og service, og jeg ønsker å bruke det jeg lærer i praksis. Jeg har ikke erfaring med bookingsystemer fra før, men jeg er motivert for å lære dette og ser frem til å få opplæring hos dere.\\n\\nJeg trives med å jobbe med mennesker, og har erfaring med å løse problemer på stedet. Jeg tror min bakgrunn fra service og reiseliv vil være nyttig i resepsjonen på Hotell Testfjord.\\n\\nMed vennlig hilsen\\n[Ditt navn]\",\n  \"byggerPaa\": [\n    \"Reiselivsstudent som trives med å ta imot gjester og løse problemer på stedet\",\n    \"Tok imot bestillinger og hjalp gjester med spørsmål\",\n    \"Betjente kassasystem og tok dagsoppgjør ved stenging\",\n    \"Stengte kafeen alene på kveldsvakter\",\n    \"Bachelor i reiselivsledelse, Testvik høgskole (pågår, 2. år)\",\n    \"Engelsk – godt\",\n    \"Tysk – grunnleggende\",\n    \"Svarte turister på spørsmål på norsk og engelsk\"\n  ]\n}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "soknadsbrev",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "tekst": {
+                "type": "string"
+              },
+              "byggerPaa": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "tekst",
+              "byggerPaa"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 2249,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 578,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 2827
+      },
+      "user": null,
+      "metadata": {}
+    },
+    "verste": 0.2334
+  },
+  {
+    "nr": 15,
+    "modell": "gpt-4.1",
+    "temperatur": 0,
+    "store": false,
+    "maksUt": 2000,
+    "status": 200,
+    "kr": 0.09197055,
+    "svar": {
+      "id": "resp_04d07eb7e36d18f5016b141f8d3b3487d29c4c9a9628d702c0",
+      "object": "response",
+      "created_at": 1796480909,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796480912,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 2000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_04d07eb7e36d18f5016b141f8d8cf087d2a5d5bcf59d28bc9c",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\n  \"tekst\": \"[Ditt navn]\\n[E-post]\\n[Telefon]\\n\\nHotell Testfjord\\nÅlesund\\n\\nSøknad: Resepsjonsmedarbeider deltid\\n\\nJeg søker med dette på stillingen som resepsjonsmedarbeider deltid ved Hotell Testfjord i Ålesund. Jeg er student på andre året av bachelor i reiselivsledelse ved Testvik høgskole, og har erfaring fra både kafé og camping, hvor jeg har hatt mye kontakt med gjester og turister.\\n\\nGjennom min deltidsstilling som servitør på Kafé Kaiplassen har jeg fått god erfaring med å ta imot bestillinger og hjelpe gjester med spørsmål. Jeg har også hatt ansvar for kassasystem og utført dagsoppgjør ved stenging, noe som har gjort meg trygg på rutiner rundt kassaoppgjør og håndtering av betalinger. I denne jobben har jeg ofte stengt kafeen alene på kveldsvakter, og er derfor vant til å jobbe selvstendig og ta ansvar for at alt blir gjort riktig før jeg går hjem.\\n\\nSom sesongarbeider på Testfjord Camping svarte jeg turister på spørsmål både på norsk og engelsk. Jeg har gode engelskkunnskaper og kan gjøre meg forstått på tysk på et grunnleggende nivå. Jeg har også erfaring med å svare på spørsmål fra gjester og bidra til at de får et godt opphold, noe jeg ser på som viktig i resepsjonsarbeid.\\n\\nJeg studerer reiselivsledelse, og har gjennom studiet hatt fag som vertskap og service samt reiselivsmarkedsføring. Dette gir meg et godt grunnlag for å forstå behovene til både forretningsreisende og turister, og jeg ønsker å bruke denne kunnskapen i praksis hos dere.\\n\\nJeg har ikke erfaring med bookingsystemer fra før, men er motivert for å lære dette og ser frem til å få opplæring i deres systemer.\\n\\nJeg håper min erfaring fra kundeservice, kassasystem og selvstendig arbeid kan være av verdi for Hotell Testfjord. Jeg ser frem til muligheten til å bidra til et godt vertskap for deres gjester.\\n\\nMed vennlig hilsen\\n[Ditt navn]\",\n  \"byggerPaa\": [\n    \"Reiselivsstudent som trives med å ta imot gjester og løse problemer på stedet\",\n    \"Tok imot bestillinger og hjalp gjester med spørsmål\",\n    \"Betjente kassasystem og tok dagsoppgjør ved stenging\",\n    \"Stengte kafeen alene på kveldsvakter\",\n    \"Bachelor i reiselivsledelse, Testvik høgskole (pågår, 2. år)\",\n    \"Engelsk – godt\",\n    \"Tysk – grunnleggende\",\n    \"Svarte turister på spørsmål på norsk og engelsk\"\n  ]\n}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "soknadsbrev",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "tekst": {
+                "type": "string"
+              },
+              "byggerPaa": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "tekst",
+              "byggerPaa"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 2249,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 2048
+        },
+        "output_tokens": 626,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 2875
+      },
+      "user": null,
+      "metadata": {}
+    },
+    "verste": 0.2334
+  },
+  {
+    "nr": 16,
+    "modell": "gpt-4.1",
+    "temperatur": 0,
+    "store": false,
+    "maksUt": 2000,
+    "status": 200,
+    "kr": 0.09522135000000001,
+    "svar": {
+      "id": "resp_03e66d3b466084e0016b141f90864887d287a0f27a55d65d1b",
+      "object": "response",
+      "created_at": 1796480912,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796480915,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 2000,
+      "max_tool_calls": null,
+      "model": "gpt-4.1-2025-04-14",
+      "moderation": null,
+      "output": [
+        {
+          "id": "msg_03e66d3b466084e0016b141f90e49487d29c80925412c1dec2",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\n  \"tekst\": \"[Ditt navn]\\n[E-post]\\n[Telefon]\\n\\nHotell Testfjord\\nÅlesund\\n\\nSøknad: Resepsjonsmedarbeider deltid\\n\\nJeg søker med dette på stillingen som resepsjonsmedarbeider deltid ved Hotell Testfjord i Ålesund. Jeg er student på bachelor i reiselivsledelse ved Testvik høgskole, og har erfaring fra både kafé og camping, hvor jeg har hatt mye kontakt med gjester og turister.\\n\\nGjennom min deltidsstilling som servitør på Kafé Kaiplassen har jeg fått god erfaring med å ta imot bestillinger og hjelpe gjester med spørsmål. Jeg har også hatt ansvar for kassasystem og utført dagsoppgjør ved stenging, noe som har gjort meg trygg på rutiner rundt kassaoppgjør og håndtering av betalinger. I denne jobben har jeg ofte stengt kafeen alene på kveldsvakter, og er derfor vant til å jobbe selvstendig og ta ansvar for at alt blir gjort riktig før jeg går hjem.\\n\\nSom sesongarbeider på Testfjord Camping svarte jeg turister på spørsmål både på norsk og engelsk. Jeg har gode engelskkunnskaper og kan gjøre meg forstått på tysk på et grunnleggende nivå. Jeg har også erfaring med å bruke Microsoft Office og sosiale medier for bedrift, noe jeg ser kan være nyttig i en resepsjonsstilling.\\n\\nJeg studerer nå reiselivsledelse, hvor jeg har hatt fag som vertskap og service samt reiselivsmarkedsføring. Dette gir meg et godt grunnlag for å forstå behovene til både forretningsreisende og turister, og jeg ønsker å bruke det jeg lærer i praksis hos dere. Jeg har ikke erfaring med bookingsystemer fra før, men jeg er motivert for å lære dette og ser frem til å få opplæring i deres systemer.\\n\\nJeg håper min erfaring fra kundeservice, kassasystem og selvstendig arbeid kan være av verdi for Hotell Testfjord. Jeg ser frem til muligheten til å bidra til et godt vertskap for deres gjester.\\n\\nMed vennlig hilsen\\n[Ditt navn]\",\n  \"byggerPaa\": [\n    \"Reiselivsstudent som trives med å ta imot gjester og løse problemer på stedet\",\n    \"Tok imot bestillinger og hjalp gjester med spørsmål\",\n    \"Betjente kassasystem og tok dagsoppgjør ved stenging\",\n    \"Stengte kafeen alene på kveldsvakter\",\n    \"Bachelor i reiselivsledelse, Testvik høgskole (pågår, 2. år)\",\n    \"Engelsk – godt\",\n    \"Tysk – grunnleggende\",\n    \"Sommer 2023 Sesongarbeider, Testfjord Camping\",\n    \"Svarte turister på spørsmål på norsk og engelsk\",\n    \"Microsoft Office – grunnleggende\",\n    \"Sosiale medier for bedrift\",\n    \"Relevante fag: vertskap og service, reiselivsmarkedsføring\"\n  ]\n}"
+            }
+          ],
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "in_memory",
+      "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": false,
+      "temperature": 0,
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "description": null,
+          "name": "soknadsbrev",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "tekst": {
+                "type": "string"
+              },
+              "byggerPaa": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "tekst",
+              "byggerPaa"
+            ],
+            "additionalProperties": false
+          },
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 1,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 2249,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 2048
+        },
+        "output_tokens": 668,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 2917
+      },
+      "user": null,
+      "metadata": {}
+    },
+    "verste": 0.2334
+  }
+]
