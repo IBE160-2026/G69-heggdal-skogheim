@@ -127,12 +127,26 @@ function medTokens(klient: LlmKlient) {
 
 const to = (n: number) => String(n).padStart(2, "0");
 
-// `<ÅÅÅÅ-MM-DD-TTMMSS>-<leverandor>-<modell>[-mock].md`, med lokal tid. Sekundene
-// skiller kjøringer som starter i samme minutt (en kontroll og en full måling).
+// Story 5.4 del A: brevet går til brevklienten, alt annet til gap-klienten. Pipelinen får
+// fortsatt én klient og vet ikke at det er to modeller.
+export function kombinerKlienter(gap: LlmKlient, brev: LlmKlient): LlmKlient {
+  return {
+    analyseGap: (inndata) => gap.analyseGap(inndata),
+    skrivSoknadsbrev: (inndata) => brev.skrivSoknadsbrev(inndata),
+    foreslaCvForbedringer: (inndata) => gap.foreslaCvForbedringer(inndata),
+    foreslaAts: (inndata) => gap.foreslaAts(inndata),
+  };
+}
+
+const filnavnModell = (modell: string) => modell.toLowerCase().replace(/[^a-z0-9.-]+/g, "-");
+
+// `<ÅÅÅÅ-MM-DD-TTMMSS>-<leverandor>-<modell>[-brev-<modell>][-mock].md`, med lokal tid.
+// Sekundene skiller kjøringer som starter i samme minutt (en kontroll og en full måling).
+// `-brev-<modell>` står bare med `--modell-brev` (story 5.4 del A).
 export function rapportNavn(valg: Valg, dato: Date): string {
   const tid = `${dato.getFullYear()}-${to(dato.getMonth() + 1)}-${to(dato.getDate())}-${to(dato.getHours())}${to(dato.getMinutes())}${to(dato.getSeconds())}`;
-  const modell = valg.modell.toLowerCase().replace(/[^a-z0-9.-]+/g, "-");
-  return `${tid}-${valg.leverandor}-${modell}${valg.mock ? "-mock" : ""}.md`;
+  const brev = valg.modellBrev === undefined ? "" : `-brev-${filnavnModell(valg.modellBrev)}`;
+  return `${tid}-${valg.leverandor}-${filnavnModell(valg.modell)}${brev}${valg.mock ? "-mock" : ""}.md`;
 }
 
 // Skriver rapporten uten å overskrive en som finnes. Er navnet tatt (samme sekund),
@@ -334,6 +348,11 @@ export async function kjorTestsett(
       mock: valg.mock,
       del: valg.del,
       ...(valg.testdata !== undefined && { testdata: valg.testdata }),
+      // Brevprisene sendes som de er. Mangler de (en kjører utenfor repoet som bygger `Valg`
+      // selv), viser rapporten brevkostnaden som ukjent, ikke som 0 kr.
+      ...(valg.modellBrev !== undefined && { modellBrev: valg.modellBrev }),
+      ...(valg.modellBrev !== undefined && valg.prisInnBrev !== undefined && { prisInnBrev: valg.prisInnBrev }),
+      ...(valg.modellBrev !== undefined && valg.prisUtBrev !== undefined && { prisUtBrev: valg.prisUtBrev }),
     },
     sjekkliste,
     par,
@@ -370,11 +389,12 @@ export async function main(
       return 1;
     }
     // Bare de tre variablene, aldri hele `process.env`.
-    klient = lagEkteKlient({
-      LLM_LEVERANDOR: valg.leverandor,
-      LLM_MODELL: valg.modell,
-      [variabel]: verdi,
-    });
+    const lag = (modell: string) =>
+      lagEkteKlient({ LLM_LEVERANDOR: valg.leverandor, LLM_MODELL: modell, [variabel]: verdi });
+    klient = lag(valg.modell);
+    // Story 5.4 del A: med `--modell-brev` går brevet til en egen klient med samme
+    // leverandør og nøkkel. Uten flagget er det én klient, som før.
+    if (valg.modellBrev !== undefined) klient = kombinerKlienter(klient, lag(valg.modellBrev));
   }
 
   const dato = na();
