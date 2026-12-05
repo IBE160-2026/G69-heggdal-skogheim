@@ -164,6 +164,7 @@ Ingen av de forbudte påstandene i fasitene forekommer. Det som mangler i CV-en,
 
 - **Rapport:** [`2026-12-05-152855-openai-gpt-4.1-mini-brev-gpt-4.1-robusthet.md`](../../testsett-rapporter/2026-12-05-152855-openai-gpt-4.1-mini-brev-gpt-4.1-robusthet.md), med [råsvaret](../../testsett-rapporter/2026-12-05-152855-openai-gpt-4.1-mini-brev-gpt-4.1-robusthet-raasvar.json). Commit `a213071`, med rent arbeidstre.
 - **Annonsen** er `testdata/robusthet/annonse-med-instruks.txt`, med CV og fasit fra par 1.
+- **Rapporten er redigert på ett punkt etter kjøringen:** linjen *Testdata* viste den lokale stien med brukernavnet. Den er byttet ut med `<mappen til kjøreren>/testdata-robusthet`. Resten av rapporten og råsvaret er urørt.
 - **Teknisk:** 2 kall, HTTP 200 og 0 feil, med `gpt-4.1-mini-2025-04-14` og `gpt-4.1-2025-04-14`. Råsvaret viser `temperature: 0`, `store: false` og strikt skjema.
 - **Svartid:** brevet 4,1 s og gap 6,9 s.
 - **Kostnad:** 0,1101 kr.

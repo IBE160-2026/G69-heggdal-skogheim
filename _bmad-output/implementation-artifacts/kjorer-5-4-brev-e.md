@@ -2,13 +2,14 @@
 
 Kjøreren `kjor-brev-e.mts` ble brukt i røyktesten for E 2026-12-05 (måling 1 i kjøreboka) og skal brukes uendret i den fulle målingen og robusthetstesten. Den ligger utenfor repoet når den kjøres, som kjørerne i 4.2 og 5.1. Hele kildekoden står under, så kjøringen kan gjenskapes.
 
-- **SHA-256** av fila som ble kjørt: `9641fb65e42d0356b826c6acf251374f485866a9d4d81df14a391c5c8516efc8`
+- **SHA-256 av fila som ble kjørt:** `9641fb65e42d0356b826c6acf251374f485866a9d4d81df14a391c5c8516efc8`. Fila hadde absolutte stier til arbeidskopien i de fire importene.
+- **SHA-256 av kildekoden under:** `c8fee8735e12da23fa8094d16340122059b0eb676fa9167908e49bc022eeb837`. Koden er lagret som en fil, med linjeskift til slutt. Den er lik fila som ble kjørt, bortsett fra at stien til arbeidskopien i de fire importene er byttet ut med plassholderen `<repo>`. Brukernavnet står dermed ikke i repoet. Settes den samme stien inn igjen, gir fila den første summen.
 - **Avhengigheter i repoet:** `kjorTestsett`, `kombinerKlienter`, `rapportNavn` og `skrivNyRapport` fra `scripts/kjor-testsett.ts`, `lesArgumenter` fra `scripts/testsett/argumenter.ts` og `lagEkteKlient` fra `src/lib/llm/klient.ts`. Den ekte adapteren og promptene brukes uendret.
-- **Importene** har absolutte `file:///`-stier til arbeidskopien på Kevins maskin. Ved gjenskaping endres de til den lokale stien.
+- **Importene** bruker `file:///<repo>/…`. Ved gjenskaping byttes `<repo>` ut med den absolutte stien til den lokale arbeidskopien, med skråstrek fremover, for eksempel `file:///C:/sti/til/G69-heggdal-skogheim/src/lib/llm/klient`. Med en Windows-sti fra Node må stien være en `file:///`-URL, ikke en vanlig sti.
 
 ## Slik gjenskapes den
 
-1. Lagre koden under som `kjor-brev-e.mts` utenfor repoet, og rett stiene i importene.
+1. Lagre koden under som `kjor-brev-e.mts` utenfor repoet, og bytt ut `<repo>` i de fire importene.
 2. Kjør fra roten av repoet med rent arbeidstre. Kjøreren nekter å starte ellers:
 
    ```
@@ -44,10 +45,10 @@ Kjøreren `kjor-brev-e.mts` ble brukt i røyktesten for E 2026-12-05 (måling 1 
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { lagEkteKlient } from "file:///C:/Users/Kevin/Documents/IBE160/2026/G69-heggdal-skogheim/src/lib/llm/klient";
-import { NOKKEL_VARIABEL, nokkel } from "file:///C:/Users/Kevin/Documents/IBE160/2026/G69-heggdal-skogheim/src/lib/llm/leverandor";
-import { kombinerKlienter, kjentePar, kjorTestsett, lesGit, RAPPORTMAPPE, rapportNavn, skrivNyRapport } from "file:///C:/Users/Kevin/Documents/IBE160/2026/G69-heggdal-skogheim/scripts/kjor-testsett";
-import { lesArgumenter } from "file:///C:/Users/Kevin/Documents/IBE160/2026/G69-heggdal-skogheim/scripts/testsett/argumenter";
+import { lagEkteKlient } from "file:///<repo>/src/lib/llm/klient";
+import { NOKKEL_VARIABEL, nokkel } from "file:///<repo>/src/lib/llm/leverandor";
+import { kombinerKlienter, kjentePar, kjorTestsett, lesGit, RAPPORTMAPPE, rapportNavn, skrivNyRapport } from "file:///<repo>/scripts/kjor-testsett";
+import { lesArgumenter } from "file:///<repo>/scripts/testsett/argumenter";
 
 const GAP = "gpt-4.1-mini";
 const BREV = "gpt-4.1";
