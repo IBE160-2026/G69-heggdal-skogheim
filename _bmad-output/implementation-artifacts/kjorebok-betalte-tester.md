@@ -39,6 +39,27 @@ Utkastet står i [`maaleplan-5-4-brev.md`](maaleplan-5-4-brev.md). Det låses f�
 
 **Måleplanen er låst 2026-12-05.** Endringer krever ny godkjenning fra Kevin og Sondre. Hver betalt måling krever fortsatt Kevins godkjenning.
 
+### Modellflagget for brevet (5.4 del A)
+
+`npm run testsett` har tre nye, valgfrie flagg (`spec-5-4-del-a-modellflagg-for-brevet.md`):
+- `--modell-brev <navn>` sender brevkallene til en egen modell med samme leverandør og nøkkel. Gap-analysen bruker fortsatt `--modell`. Flagget gjelder bare `--del brev`.
+- `--pris-inn-brev <kr>` og `--pris-ut-brev <kr>` gir prisene for brevkallene. De er påkrevd ved ekte kjøring med `--modell-brev`.
+- Rapporten viser begge modellene, versjonene for gap og brev hver for seg, og prisene for brevet. Filnavnet får `-brev-<modell>`. Uten flaggene er testsettet og rapporten som før.
+
+**Mal for kommandoene i E** (ikke en godkjenning; prisene kontrolleres på nytt rett før røyktesten):
+
+| Måling | Kommando |
+|---|---|
+| Røyktest | `npm run testsett -- --leverandor openai --modell gpt-4.1-mini --modell-brev gpt-4.1 --del brev --par par-1-butikk-bank --ganger 1 --pris-inn 3,87 --pris-ut 15,5 --pris-inn-brev 19,35 --pris-ut-brev 77,4` |
+| Full måling | `npm run testsett -- --leverandor openai --modell gpt-4.1-mini --modell-brev gpt-4.1 --del brev --ganger 3 --pris-inn 3,87 --pris-ut 15,5 --pris-inn-brev 19,35 --pris-ut-brev 77,4` |
+| Robusthet | `npm run testsett -- --leverandor openai --modell gpt-4.1-mini --modell-brev gpt-4.1 --del brev --ganger 1 --testdata <robusthetsmappe> --pris-inn 3,87 --pris-ut 15,5 --pris-inn-brev 19,35 --pris-ut-brev 77,4` |
+
+Prisene er regnet med 9,675 kr/USD, som i 5.1: `gpt-4.1-mini` 0,40 og 1,60 USD (3,87 og 15,48 kr, ført som 15,5 kr som i 5.1), og `gpt-4.1` 2,00 og 8,00 USD (19,35 og 77,4 kr).
+
+**Robusthetsmappen** lages lokalt og committes ikke: én mappe `par-1-med-instruks` med `cv.txt` og `fasit.md` fra par 1 og `testdata/robusthet/annonse-med-instruks.txt` som `annonse.txt`. Med `--testdata` gjelder `--modell-brev` og brevprisene også her, så robusthetsbrevet skrives av `gpt-4.1` (Sondres tillegg). Det er vist med en test og en tørrkjøring.
+
+**Kjøres målingen med en kjører utenfor repoet** (råsvar og kostnadsvakt, som i 5.1), skal den bruke `kombinerKlienter(gap, brev)` fra `scripts/kjor-testsett.ts` og sende de samme brevprisene i `Valg`. **Kostnadsvakten skal prise brevkallene med brevprisene**, ikke med prisene for gap-analysen, ellers undervurderer den brevet omtrent fem ganger. Grensene for vakten er de høyeste anslagene i avsnitt 5 i måleplanen ganget med 1,25 (stoppunkt 4). Mangler brevprisene i `Valg`, viser rapporten brevkostnaden som ukjent, ikke som 0 kr.
+
 ## Før målingen
 
 | # | Sjekk | Hvem | Utført |

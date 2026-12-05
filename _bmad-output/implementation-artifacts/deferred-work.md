@@ -193,3 +193,7 @@
 - source_spec: `_bmad-output/planning-artifacts/sprint-change-proposal-2026-12-05.md`
   summary: Improve keyword coverage (SM-4, FR-11). Keywords that appear only under the job tasks in the ad are not extracted: 74.0 % overall against 80 %, and 8 of 12 in testpar 5.
   evidence: `vurdering-5-1-gap.md` sections 1–3. Round 2 in 5.1 reached 77.5 % but broke the locked regression limits (more requirements above the key, SM-2 breaches). Options: a newer or stronger model (also needed before 2027-01-14), or a separate keyword call. Either needs a new provider assessment under AD-11 and a full re-measurement of the gap analysis. Future work, not part of v1.
+
+## Deferred from: code review of spec-5-4-del-a-modellflagg-for-brevet.md (2026-12-05)
+
+- **Ingen automatisk test for uendret rapport uten de nye flaggene** (`scripts/testsett/kjor.test.ts`). AK 2 er kontrollert manuelt: 8 rapporter (alle fire delene, med mock og med en falsk ekte klient) er tegn for tegn like før og etter endringen. En test med referansefiler ville fanget senere endringer, men er en større endring enn PR-en for modellflagget.
