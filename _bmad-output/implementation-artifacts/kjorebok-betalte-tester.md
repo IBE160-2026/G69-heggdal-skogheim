@@ -179,9 +179,38 @@ Rapport: [`2026-12-05-151537-openai-gpt-4.1-mini-brev-gpt-4.1.md`](../../testset
 - **Vurdering** ([`vurdering-5-4-brev.md`](vurdering-5-4-brev.md) §2–5): **E er ikke bestått.**
   - **Punkt 2 stryker:** stillingen er feil i 3 av 12 brev («Kundehandler» i par 1), mot 0 av 12 i måling 2.
   - **Punkt 1** (ingen funn i klasse A eller B), **punkt 3** (0,108 kr per kjøring), **punkt 4** (svartid) og **robustheten** er bestått.
-- **Venter:**
+- **Avklart 2026-12-05** (se «Avslutning av story 5.4» under): F er valgt, og Sondre har lest av kreditten (4,38 USD) og forbruket (0,12 USD). Det som opprinnelig ventet:
   - Kevin og Sondre avgjør veien videre. Etter beslutning 5 heller de mot F.
   - **Endelig bekreftelse hos OpenAI** av forbruket og kreditten etter røyktesten og måling 2 og 3. Regnet fra rapportene: ca. 0,0114 + 0,1295 = ca. 0,141 USD. Kreditten bør da være ca. 4,36 USD hvis 4,49 USD stemmer.
+
+### Avslutning av story 5.4: F (besluttet 2026-12-05)
+
+**Kontroll hos OpenAI etter alle tre målingene** (Sondre, 2026-12-05, etter gjennomgangen av PR #93):
+
+| | Verdi | Status |
+|---|---|---|
+| Kreditt etter målingene | **4,38 USD** | Avlest av Sondre |
+| Forbruk 5. desember | **0,12 USD** | Avlest av Sondre. Stemmer med kreditten før E (4,50 USD) minus kreditten etter (4,38 USD) |
+| Forbruk regnet fra tokenene i rapportene | ca. 0,141 USD (1,3635 kr) | Øvre anslag |
+
+- **Forskjellen** på ca. 0,02 USD kan skyldes billigere bufret input eller forsinket registrering hos OpenAI. Det er ikke bekreftet. Kostnaden i rapportene behandles derfor som et **øvre anslag**, ikke som det faktiske forbruket.
+- **Anslaget på ca. 4,49 USD** etter røyktesten (se kontrollen etter røyktesten over) er ikke avlest og står fortsatt som et anslag.
+- **Regnet fra rapportene** er forbruket for brevet samlet 2,3845 kr av taket på 4,00 kr, hvorav 1,3635 kr i story 5.4. Taket og stoppen på 3,50 kr er ikke nådd.
+
+**Beslutningen:** Kevin og Sondre har sammen valgt **F framfor C-fjerne**, i tråd med beslutning 5 i den låste måleplanen («Stryker E, heller Kevin og Sondre mot F framfor C-fjerne, men det avgjøres sammen etter målingen»).
+- **E er ikke bestått.** Punkt 2 i kriteriet stryker: stillingen er feil i 3 av 12 brev. Punkt 1, 3 og 4 og robustheten er bestått (`vurdering-5-4-brev.md`).
+- **C-fjerne gjennomføres ikke.** Det er et valg, ikke et resultat: C-fjerne er ikke prøvd og derfor heller ikke underkjent.
+- **F:** søknadsbrevet forblir av for egen CV i v1 (`BREV_FOR_EGEN_CV = false`, med sperren på serveren). Avviket mot FR-14, FR-15 og SM-2 står.
+- **Kravene og kriteriene er uendret.** Det gjelder FR-14, FR-15, FR-27, SM-2 og kriteriet for 5.4 i `epics.md`. Den låste måleplanen er ikke endret, fordi F er utfall 3 i planen (§1).
+- **Story 5.4 avsluttes som `done`** med dokumentert avvik.
+
+**Gjenstår etter 5.4:**
+- **Nøkkelen `kevin-maaling-4-1` er tilbakekalt** (måleplanen §6, punkt 5).
+  - Sondre bekreftet 2026-12-05 at den er tilbakekalt hos OpenAI, og at produksjonen fortsatt virker uten demobanner. Produksjonen bruker altså ikke denne nøkkelen.
+  - Samme dag ble verdien til `OPENAI_API_KEY` tømt i Kevins `.env.local`. Den var den eneste OpenAI-nøkkelen i fila.
+  - Koblingen til `kevin-maaling-4-1` bygger på dokumentasjonen: nøkkelen ble lagt inn etter oppryddingen 2026-11-24, forbruket under det nøkkelnavnet har stemt med målingene, og ingen senere nøkkelbytte er dokumentert.
+  - Ingen andre variabler er endret, og verdien er ikke vist. Nye betalte målinger krever en ny nøkkel.
+- **Refleksjonsrapporten:** økningen i klasse C-funn med `gpt-4.1` skal med.
 
 ## Før målingen
 

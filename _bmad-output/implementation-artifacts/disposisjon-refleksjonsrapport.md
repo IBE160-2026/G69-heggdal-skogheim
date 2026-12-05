@@ -12,7 +12,7 @@
 
 **Venter på:**
 - Story 5.3: medstudenttesten og den endelige verifiseringstabellen.
-- Story 5.4: resultatet for brevet med egen CV.
+- ~~Story 5.4: resultatet for brevet med egen CV.~~ Ferdig 2026-12-05: F (se avsnitt 3.1, kandidat 1 og «Videre arbeid»).
 
 Tallene under gjelder 2026-12-05. Sluttallene fra 5.1 står i `vurdering-5-1-gap.md` og i correct-course 2026-12-05 (`sprint-change-proposal-2026-12-05.md`).
 
@@ -101,8 +101,14 @@ Velg 2–3. For hver: problem, løsning og hva KI-en gjorde.
 - **Løsning:**
   - Delene ble slått av for egen CV (correct-course 2026-12-01, 2026-12-02 og 2026-12-03).
   - Senere kom en sperre på serveren for brevet (retro epic 3–4, F1, `spec-retro-f1-brevsperre-egen-cv.md`).
+  - **Story 5.4** prøvde en sterkere modell for brevet (E, `gpt-4.1`, uendret prompt). Resultatet:
+    - Ingen funn i klasse A eller B i 13 brev. Lengden, plassholderne og grammatikken ble bedre.
+    - Klasse C økte, fra 10 funn i 7 av 12 brev i 3.2 til 2–4 funn i hvert av de 12 brevene.
+    - En systematisk tittelfeil («Kundehandler» for «Kundebehandler» i alle fem brevene for par 1) stoppet E på punkt 2 i kriteriet.
+    - Kevin og Sondre valgte sammen F framfor C-fjerne (beslutning 5 i `maaleplan-5-4-brev.md`). Brevet forblir av for egen CV (`vurdering-5-4-brev.md`).
 - **KI sin rolle:**
   - Den lille modellen holder seg til belegget når den bare klassifiserer (gap), men legger til ting når den skriver fritt.
+  - Den sterkere modellen diktet ikke opp, men skrev lengre og la oftere til små egenskaper og sammenhenger som CV-en ikke dokumenterer (klasse C). Det er et poeng til refleksjonen: bedre på det som ble målt strengt, ikke på alt.
   - Claude fant sperrehullet i retroen.
 
 **Kandidat 2: Leverandørvalget**
@@ -287,7 +293,7 @@ Kandidater:
 - Skjermbilder: `docs/skjermbilder/`. Nye kommer i 5.3.
 - Lenke til GitHub-repoet.
 - **Videre arbeid:**
-  - brevet for egen CV (5.4)
+  - brevet for egen CV: 5.4 endte med F. Neste forsøk kan være C-fjerne (et kontrollkall som fjerner udokumenterte påstander), som ikke ble prøvd
   - sterkere modell for CV-forbedringene og nøkkelorddekningen
   - eventuelt en EU-leverandør
   - modellbytte før 2027-01-14
@@ -308,7 +314,12 @@ Hvert punkt bør si hva målet var, hva vi målte, hvorfor det er godtatt, og hv
 - **Testpar 5,** som aldri ble brukt i promptarbeidet: SM-2 og SM-3 3 av 3, og nøkkelordene 8 av 12.
 - **NFR-4:** lengste gap-kjøring 13,1 s, mot kravet på 30 s.
 - **Kostnad (SM-8, NFR-3):** ca. 0,08 kr per full kjøring, mot kravet på 1 kr. Ca. 4,99 kr for hele prosjektet.
-- **SM-2 for brevet, CV-forbedringene og ATS:** se avsnitt 3.1. Resultatet av 5.4 legges til her.
+- **SM-2 for brevet, CV-forbedringene og ATS:** se avsnitt 3.1.
+- **Story 5.4 (brevet med `gpt-4.1`):**
+  - Ikke bestått på punkt 2 (feil stilling i 3 av 12 brev).
+  - Punkt 1 (ingen funn i klasse A eller B), kostnaden (0,108 kr per kjøring), svartiden (høyst 6,8 s) og robustheten er bestått.
+  - F er valgt, og brevet forblir av.
+  - Forbruket 5. desember er avlest til 0,12 USD (rapportene regner 1,3635 kr, et øvre anslag). Det kommer i tillegg til ca. 4,99 kr over.
 - **SM-10 (brukertesten i 2.8):**
   - 2 av 3 svarte ja, akkurat på grensen, og T4 hadde et forbehold.
   - Det ble 7 analyser mot maks 6.

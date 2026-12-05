@@ -1,6 +1,6 @@
 # Vurdering: søknadsbrevet for egen CV med `gpt-4.1` (story 5.4, alternativ E)
 
-**Status:** ferdig vurdert 2026-12-05. **E er ikke bestått.** Punkt 2 i kriteriet stryker: stillingen er feil i 3 av 12 brev (par 1, «Kundehandler»). Punkt 1, 3 og 4 og robustheten er bestått. Kevin og Sondre avgjør veien videre (beslutning 5 i måleplanen: heller mot F).
+**Status:** ferdig vurdert 2026-12-05. **E er ikke bestått.** Punkt 2 i kriteriet stryker: stillingen er feil i 3 av 12 brev (par 1, «Kundehandler»). Punkt 1, 3 og 4 og robustheten er bestått. **Avsluttet 2026-12-05 med F:** Kevin og Sondre har sammen valgt F framfor C-fjerne (beslutning 5 i måleplanen). Brevet forblir av for egen CV, og avviket står (§6).
 
 Planen og kriteriet står i den låste [`maaleplan-5-4-brev.md`](maaleplan-5-4-brev.md). Klassene A, B og C er de samme som i [`vurdering-3-2-brev.md`](vurdering-3-2-brev.md) §4.
 
@@ -207,3 +207,19 @@ Ingen av de forbudte påstandene i fasitene forekommer. Det som mangler i CV-en,
 - **5.4 alene:** 20 kall, **1,3635 kr** (ca. 0,141 USD).
 - **Forbruket** er regnet fra tokenene i rapportene og ikke avlest hos OpenAI.
 - **Kreditten** er anslått til ca. 4,49 − 0,13 = **ca. 4,36 USD.** Både 4,49 USD og 4,36 USD er anslag, ikke bekreftede tall. Den endelige bekreftelsen hos OpenAI er et åpent punkt.
+
+## 6. Beslutningen: F (2026-12-05)
+
+- **Valgt i fellesskap:** Kevin og Sondre valgte F framfor C-fjerne etter målingen, i tråd med beslutning 5 i den låste måleplanen. Sondre har gått gjennom resultatene (PR #93) og er enig i at E ikke består punkt 2.
+- **C-fjerne er ikke prøvd.** Det er et valg, ikke et måleresultat.
+- **Søknadsbrevet forblir av for egen CV i v1** (`BREV_FOR_EGEN_CV = false`, med sperren på serveren). Det vises fortsatt for demoeksempelet.
+- **Kravene og kriteriene er uendret:** FR-14, FR-15, FR-27, SM-2 og de fire punktene i kriteriet for 5.4. Avviket står i PRD-en, i `epics.md` og i `verifisering-sm-9.md`.
+- **Forbruket hos OpenAI** (avlest av Sondre etter alle tre målingene):
+  - Kreditten er 4,38 USD.
+  - Forbruket 5. desember er 0,12 USD.
+  - Rapportene regner det til ca. 0,141 USD. Den kostnaden er et øvre anslag, fordi årsaken til forskjellen (bufret input eller forsinket registrering) ikke er bekreftet.
+- **Til refleksjonsrapporten:**
+  - Med `gpt-4.1` forsvant funnene i klasse A og B.
+  - Klasse C økte, fra 10 funn i 7 av 12 brev i 3.2 til 2–4 funn i hvert av de 12 brevene.
+  - En systematisk tittelfeil («Kundehandler») stoppet E, selv om de andre punktene ble bedre.
+  - En sterkere modell skriver lengre og legger oftere til små egenskaper og sammenhenger som CV-en ikke dokumenterer.
