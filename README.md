@@ -20,6 +20,8 @@ Appen er for studenter og nyutdannede som søker jobb. Brukeren laster opp CV-en
 
 Den publiserte appen bruker OpenAI `gpt-4.1-mini`. CV-teksten sendes til OpenAI og lagres ikke av appen. Bruk gjerne testdataene i [`testdata/`](testdata/) i stedet for en ekte CV.
 
+**Modellen stenges 2027-01-14.** OpenAI fjerner `gpt-4.1-mini-2025-04-14` den dagen. Gap-analysen av egen CV virker til da. Etterpå gir *Analyser* en feilmelding. **Prøv med eksempel** virker alltid, fordi eksempelet bruker lagrede svar og ikke kaller modellen. Se [`kjente-svakheter-2-4.md`](_bmad-output/implementation-artifacts/kjente-svakheter-2-4.md), avsnitt 10.
+
 ## Kjøre appen lokalt
 
 **Krav:** Node.js 24 (`"engines": { "node": "24.x" }`) og npm.
@@ -121,6 +123,7 @@ Vi bruker [BMAD](https://github.com/bmad-code-org/BMAD-METHOD) med Claude Code. 
 | [Endringsforslag 2026-11-18](_bmad-output/planning-artifacts/sprint-change-proposal-2026-11-18.md) | Planen endret etter tilbakemelding fra faglærer |
 | [Endringsforslag 2026-12-01](_bmad-output/planning-artifacts/sprint-change-proposal-2026-12-01.md) | Søknadsbrevet for egen CV tatt ut av v1 (SM-2), ny story 5.4 |
 | [Endringsforslag 2026-12-02](_bmad-output/planning-artifacts/sprint-change-proposal-2026-12-02.md) | CV-forbedringene og ATS-forslagene for egen CV tatt ut av v1 (SM-2) |
+| [Endringsforslag 2026-12-05](_bmad-output/planning-artifacts/sprint-change-proposal-2026-12-05.md) | Sluttmålingen av gap-analysen (story 5.1): SM-1 til SM-4 godtatt som kjente svakheter |
 
 **Gjennomføring** ([`_bmad-output/implementation-artifacts/`](_bmad-output/implementation-artifacts/)):
 
