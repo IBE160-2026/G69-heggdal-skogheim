@@ -9,8 +9,6 @@
 - [ ] 2026-11-19 [brukertest-2-8](972-2026-11-20-20-38-53-brukertest-2-8.md) — Refleksjonsrapporten: SM-10 2 av 3 akkurat på grensen, og T3s innvending om ChatGPT
 - [ ] 2026-12-02 [epic-4-del-a-og-sm-2-beslutning](962-2026-12-01-16-08-03-epic-4-del-a-og-sm-2-beslutning.md) — Slett kevin-maaling-4-1 hos OpenAI og DM-en med den etter målingene i epic 4 og story 5.4
 - [ ] 2026-12-02 [story-4-2-del-b-kode](960-2026-12-02-18-38-44-story-4-2-del-b-kode.md) — 5.3: ta nye skjermbilder til README-en på den endelige versjonen (alle fire fanene for eksempelet), og fyll ut verifisering-sm-9.md
-- [ ] 2026-12-04 [kontroll-maalinger-5-1](954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md) — Correct-course for SM-1 til SM-4 med de endelige tallene fra 5.1 (sammen med Kevin)
-- [ ] 2026-12-04 [kontroll-maalinger-5-1](954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md) — Oppdater verifisering-sm-9.md etter 5.1: FR-11, SM-1 til SM-4, SM-8, NFR-4, NFR-5 med forbehold og NFR-9
 - [ ] 2026-12-04 [kontroll-maalinger-5-1](954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md) — Refleksjonsrapporten: testpar 5 (ikke brukt i promptarbeidet) ga SM-2 og SM-3 3/3; begge promptrundene forkastet etter låste grenser
 - [ ] 2026-12-04 [kontroll-maalinger-5-1](954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md) — Finn en medstudent til testen i 5.3
 - [ ] 2026-12-04 [retro-epic-3-4](953-2026-12-04-21-30-40-retro-epic-3-4.md) — Story 5.4 (Kevin): flagget av og serversperre fra start; lås kriterium, antall runder og stopp i kjøreboka før første betalte kall
@@ -18,9 +16,12 @@
 - [ ] 2026-12-04 [sperre-flettet-og-plan](951-2026-12-04-22-22-17-sperre-flettet-og-plan.md) — 5.3: README-linje om at gpt-4.1-mini stenges 2027-01-14 (analysen med egen CV virker til da, eksempelet alltid)
 - [ ] 2026-12-04 [sperre-flettet-og-plan](951-2026-12-04-22-22-17-sperre-flettet-og-plan.md) — Sjekk kravene til refleksjonsrapporten i oppgaveteksten (lengde, overskrifter, KI-bruk); levering 15. des
 - [ ] 2026-12-04 [sperre-flettet-og-plan](951-2026-12-04-22-22-17-sperre-flettet-og-plan.md) — Oppdater disposisjon-refleksjonsrapport.md med sluttall fra 5.1, testpar 5, retro epic 3–4 og resultatet av 5.4
+- [ ] 2026-12-05 [correct-course-5-1](950-2026-12-05-13-13-45-correct-course-5-1.md) — Kevin går gjennom PR-en for correct-course 5.1 før fletting
 
 ## Løst
 
+- [x] 2026-12-04 [kontroll-maalinger-5-1](954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md) — Oppdater verifisering-sm-9.md etter 5.1: FR-11, SM-1 til SM-4, SM-8, NFR-4, NFR-5 med forbehold og NFR-9 (løst 2026-12-05: [correct-course-5-1](950-2026-12-05-13-13-45-correct-course-5-1.md))
+- [x] 2026-12-04 [kontroll-maalinger-5-1](954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md) — Correct-course for SM-1 til SM-4 med de endelige tallene fra 5.1 (sammen med Kevin) (løst 2026-12-05: [correct-course-5-1](950-2026-12-05-13-13-45-correct-course-5-1.md))
 - [x] 2026-12-04 [kontroll-maalinger-5-1](954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md) — Sjekk sensurfristen; er den etter 2027-01-14, legg inn en linje i README-en i 5.3 om at gpt-4.1-mini stenges (erstattet 2026-12-04: innlevering 15. des, sensurfristen ukjent; README-linjen anbefales uansett, se [sperre-flettet-og-plan](951-2026-12-04-22-22-17-sperre-flettet-og-plan.md))
 - [x] 2026-12-04 [retro-epic-3-4](953-2026-12-04-21-30-40-retro-epic-3-4.md) — Sperre på serveren for søknadsbrevet med egen CV (kjorBrev avviser når BREV_FOR_EGEN_CV er false, som cv og ats), med tester (løst 2026-12-04: implementert i [retro-f1-brevsperre](952-2026-12-04-21-50-38-retro-f1-brevsperre.md), PR #82 flettet)
 - [x] 2026-12-03 [story-5-2-del-a](958-2026-12-03-14-28-03-story-5-2-del-a.md) — 5.2: sjekk om Vercel viser IP-adressen (Request Log nederst, CDN Requests, Firewall); hvis ja, nevn det i personvernteksten. Resten av del B er bestått (løst 2026-12-03: ingen IP i detaljpanelet eller Firewall-delen, 5.2 done)
