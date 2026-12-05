@@ -71,7 +71,7 @@ Prisene er regnet med 9,675 kr/USD, som i 5.1: `gpt-4.1-mini` 0,40 og 1,60 USD (
 | 5 | `main` er `a03404e` (PR #90), med rent arbeidstre. Målingen kjøres på commiten med dette skjemaet, og kjøreren nekter å starte hvis arbeidstreet ikke er rent |
 | 6 | Tørrkjøring med `--mock` og de samme flaggene: 1 gap og 1 brev, 0 feil, `gpt-4.1` som brevmodell og riktige priser i rapporten. Kjøreren er prøvd med falske svar uten nettverk: gyldig svar (riktig modell per kall), ugyldig svar, 429, for høyt forbruk, feil modell og et tak som stopper kallet før det sendes |
 | 7 | `testdata/par-1-butikk-bank/cv.txt`, `annonse.txt` og `fasit.md` er kontrollert (første linjer: «IDA TESTESEN» og «SOMMERVIKAR – KUNDEBEHANDLER»). Uendret siden 2026-10-27 og 2026-10-29 |
-| 8 | Skjemaet for måling 1 venter på Kevins godkjenning |
+| 8 | Skjemaet for måling 1 er godkjent av Kevin 2026-12-05. Den fulle målingen og robusthetstesten venter |
 
 **Uendret siden måling 2 i 3.2 og sluttmålingen i 5.1** (kontrollert 2026-12-05):
 - Gap-prompten er den frosne fra 5.1 (`gap.ts` med git-sum `b1d0deb`).
@@ -96,7 +96,7 @@ Prisene er regnet med 9,675 kr/USD, som i 5.1: `gpt-4.1-mini` 0,40 og 1,60 USD (
 
 | Felt | Verdi |
 |---|---|
-| Dato og klokkeslett | Fylles inn ved kjøringen |
+| Dato og klokkeslett | 2026-12-05 kl. 15:15 |
 | Formål | Røyktest av E. Teller ikke i kriteriet. Skal vise riktig modell for gap og brev, `temperature: 0` og `store: false` i råsvaret, et svar innenfor skjemaet og at brevkallet er innen 45 s |
 | Endringen siden forrige måling (én) | Brevmodellen er `gpt-4.1` i stedet for `gpt-4.1-mini`. Promptene er uendret |
 | Commit | Commiten med dette skjemaet. Full hash står i rapporten |
@@ -106,6 +106,25 @@ Prisene er regnet med 9,675 kr/USD, som i 5.1: `gpt-4.1-mini` 0,40 og 1,60 USD (
 | Anslått kostnad og tak | **Forventet ca. 0,10 kr:** gap 0,019 kr (2824 inn og ca. 535 ut, som i 5.1) og brev ca. 0,08 kr (ca. 2100 inn og ca. 500 ut, som i måling 2 i 3.2, med prisene for `gpt-4.1`). **Høyeste anslag i måleplanen:** 0,12 kr. **Stopp:** 0,15 kr. **Verste tilfelle med tokentakene:** ca. 0,22 kr, under taket på 0,30 kr. Taket for brevet er 4,00 kr. Brukt før målingen: 1,021 kr |
 | Kreditt før | 4,50 USD (Sondre, 2026-12-05) |
 | Godkjent av og tidspunkt | Kevin, 2026-12-05 (2 kall, forventet ca. 0,10 kr, stopp 0,15 kr, tak 0,30 kr). Stopp etter røyktesten |
+
+#### Resultat av måling 1 (5.4 E), røyktesten (2026-12-05 kl. 15:15)
+
+Rapport: [`2026-12-05-151537-openai-gpt-4.1-mini-brev-gpt-4.1.md`](../../testsett-rapporter/2026-12-05-151537-openai-gpt-4.1-mini-brev-gpt-4.1.md), med [råsvaret](../../testsett-rapporter/2026-12-05-151537-openai-gpt-4.1-mini-brev-gpt-4.1-raasvar.json). Commit `f6dc2bd`, med rent arbeidstre. Kjøreren er dokumentert i [`kjorer-5-4-brev-e.md`](kjorer-5-4-brev-e.md) (SHA-256 `9641fb65…`). Vurderingen står i [`vurdering-5-4-brev.md`](vurdering-5-4-brev.md) §1.
+
+- **Teknisk bestått:**
+  - 2 kall, HTTP 200 og 0 feil.
+  - Gap: `gpt-4.1-mini-2025-04-14`. Brev: `gpt-4.1-2025-04-14`.
+  - Råsvaret viser `temperature: 0`, `store: false` og strikt JSON-skjema for begge.
+- **Svartid:** brevet 6,8 s (innen 45 s). Gap 13,2 s (innen 30 s, NFR-4).
+- **Kostnad:** **0,1105 kr** (gap 0,0197 kr og brev 0,0908 kr). Det er under stoppen på 0,15 kr og under 1 kr per kjøring. Forbruket for brevet er 1,13 kr av taket på 4,00 kr.
+- **Gap-analysen:** alle seks kategoriene er like fasiten, og ingen krav ligger over den.
+- **Brevet:**
+  - Ingen funn i klasse A eller B. Fire små funn i klasse C.
+  - 283 ord, med alle tre plassholderne og ingen kontaktopplysninger fra CV-en.
+  - *Bygger på* har 9 belegg, alle ordrett.
+- **Avvik:** stillingen står som «Kundehandler» i stedet for «Kundebehandler». Punktet «riktig stilling og arbeidsgiver» krever 0 av 12 i den fulle målingen. Gjentar feilen seg, stryker E på punkt 2.
+- **Teller ikke** i kriteriet. Stopp etter røyktesten. Den fulle målingen krever Kevins godkjenning.
+- **Venter:** kontrollen av *Logs*, *Stored completions* og forbruket hos OpenAI (Kevin eller Sondre).
 
 ## Før målingen
 
