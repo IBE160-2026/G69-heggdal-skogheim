@@ -48,6 +48,11 @@ export type Metadata = {
   del: Del;
   // Mappen fra `--testdata`. Uten flagget er den ikke med, og rapporten er som før.
   testdata?: string;
+  // Story 5.4 del A: egen modell og egne priser for brevet (`--modell-brev`). Uten flagget
+  // er feltene ikke med, og rapporten er tegn for tegn som før.
+  modellBrev?: string;
+  prisInnBrev?: number;
+  prisUtBrev?: number;
 };
 
 export type Kjoring = {
@@ -156,11 +161,24 @@ function kjoringKostnad(k: MedTokens, meta: Metadata): number | null {
   return kostnad(k.inputTokens, k.outputTokens, meta.prisInn, meta.prisUt);
 }
 
+// Story 5.4 del A: et brevkall prises med brevprisene når `--modell-brev` er satt.
+function brevKostnad(k: MedTokens, meta: Metadata): number | null {
+  if (meta.modellBrev === undefined) return kjoringKostnad(k, meta);
+  // Uten brevpriser er kostnaden ukjent, aldri 0 kr.
+  if (meta.prisInnBrev === undefined || meta.prisUtBrev === undefined) return null;
+  return kostnad(k.inputTokens, k.outputTokens, meta.prisInnBrev, meta.prisUtBrev);
+}
+
+// Modellen som ble bedt om for brevkallene.
+function brevModell(meta: Metadata): string {
+  return meta.modellBrev ?? meta.modell;
+}
+
 // AD-8: resonneringen Mistral-adapteren sender for modellen (NFR-10). Mock og
 // OpenAI sender ingen.
-function resonneringTekst(meta: Metadata): string {
+function resonneringTekst(meta: Metadata, modell: string = meta.modell): string {
   if (meta.mock || meta.leverandor !== "mistral") return "ikke satt";
-  return resonnering(meta.modell) ?? "ikke satt (leverandørens standard)";
+  return resonnering(modell) ?? "ikke satt (leverandørens standard)";
 }
 
 const UKJENT_VERSJON = "ukjent";
@@ -175,8 +193,8 @@ function versjon(k: { modellversjon: string | null }): string {
 }
 
 // Versjonen kommer fra leverandøren, så den escapes som modelltekst.
-function versjonVisning(v: string, meta: Metadata): string {
-  return `${celle(v)}${v === meta.modell ? SAMME_SOM_NAVNET : ""}`;
+function versjonVisning(v: string, meta: Metadata, modell: string = meta.modell): string {
+  return `${celle(v)}${v === modell ? SAMME_SOM_NAVNET : ""}`;
 }
 
 function kjoringerTekst(antall: number): string {
@@ -185,14 +203,13 @@ function kjoringerTekst(antall: number): string {
 
 // NFR-10: hver distinkte versjon med antall kjøringer, i rekkefølgen de kom.
 // Ukjent står til slutt.
-function versjonerTekst(par: ParResultat[], meta: Metadata): string {
+function versjonerTekst(
+  kjoringer: readonly { modellversjon: string | null }[],
+  meta: Metadata,
+  modell: string = meta.modell,
+): string {
   const antall = new Map<string, number>();
-  for (const k of par.flatMap((p) => [
-    ...p.kjoringer,
-    ...(p.brev ?? []),
-    ...(p.cv ?? []),
-    ...(p.ats ?? []),
-  ])) {
+  for (const k of kjoringer) {
     antall.set(versjon(k), (antall.get(versjon(k)) ?? 0) + 1);
   }
   const navn = [...antall.keys()].sort(
@@ -200,20 +217,46 @@ function versjonerTekst(par: ParResultat[], meta: Metadata): string {
   );
   return navn.length === 0
     ? "–"
-    : navn.map((v) => `${versjonVisning(v, meta)} (${kjoringerTekst(antall.get(v) ?? 0)})`).join(", ");
+    : navn.map((v) => `${versjonVisning(v, meta, modell)} (${kjoringerTekst(antall.get(v) ?? 0)})`).join(", ");
+}
+
+// NFR-10: modellen og versjonene i toppteksten. Med `--modell-brev` står gap og brev hver
+// for seg (story 5.4 del A). Uten flagget er linjene som før.
+function modellLinjer(meta: Metadata, par: ParResultat[]): string[] {
+  const gap = par.flatMap((p) => [...p.kjoringer, ...(p.cv ?? []), ...(p.ats ?? [])]);
+  const brev = par.flatMap((p) => p.brev ?? []);
+  if (meta.modellBrev === undefined) {
+    return [
+      `- **Modell (bedt om):** ${meta.modell}`,
+      `- **Modellversjon fra leverandøren:** ${versjonerTekst(
+        par.flatMap((p) => [...p.kjoringer, ...(p.brev ?? []), ...(p.cv ?? []), ...(p.ats ?? [])]),
+        meta,
+      )}`,
+    ];
+  }
+  return [
+    `- **Modell (bedt om):** ${meta.modell}`,
+    `- **Modell for brevet (bedt om):** ${meta.modellBrev}`,
+    `- **Modellversjon fra leverandøren (gap):** ${versjonerTekst(gap, meta)}`,
+    `- **Modellversjon fra leverandøren (brev):** ${versjonerTekst(brev, meta, meta.modellBrev)}`,
+  ];
 }
 
 function topptekst(meta: Metadata, par: ParResultat[]): string[] {
   return [
-    `# Testsett: ${meta.leverandor} ${meta.modell}${meta.mock ? " (tørrkjøring med mock)" : ""}`,
+    `# Testsett: ${meta.leverandor} ${meta.modell}${meta.modellBrev === undefined ? "" : `, brev ${meta.modellBrev}`}${meta.mock ? " (tørrkjøring med mock)" : ""}`,
     "",
     `- **Commit:** \`${meta.commit}\`${meta.endringer ? " (arbeidstreet har endringer som ikke er committet)" : ""}`,
     `- **Leverandør:** ${meta.leverandor}`,
-    `- **Modell (bedt om):** ${meta.modell}`,
-    `- **Modellversjon fra leverandøren:** ${versjonerTekst(par, meta)}`,
+    ...modellLinjer(meta, par),
     `- **Dato:** ${meta.dato}`,
     ...(meta.testdata === undefined ? [] : [`- **Testdata:** \`${meta.testdata}\``]),
     `- **Priser:** ${prisTekst(meta.prisInn)} per million input-tokens, ${prisTekst(meta.prisUt)} per million output-tokens`,
+    ...(meta.modellBrev === undefined
+      ? []
+      : [
+          `- **Priser for brevet:** ${meta.prisInnBrev === undefined ? "ikke oppgitt" : prisTekst(meta.prisInnBrev)} per million input-tokens, ${meta.prisUtBrev === undefined ? "ikke oppgitt" : prisTekst(meta.prisUtBrev)} per million output-tokens`,
+        ]),
     ...(meta.del === "brev"
       ? [
           `- **Del:** brev (én gap-analyse per par og brevet ${meta.ganger} ${meta.ganger === 1 ? "gang" : "ganger"} på det samme grunnlaget)`,
@@ -236,6 +279,9 @@ function topptekst(meta: Metadata, par: ParResultat[]): string[] {
     ...(meta.del === "cv" ? [`- **Tak for output-tokens (CV):** ${MAKS_UTDATA_TOKENS_CV}`] : []),
     ...(meta.del === "ats" ? [`- **Tak for output-tokens (ATS):** ${MAKS_UTDATA_TOKENS_ATS}`] : []),
     `- **Resonnering (reasoningEffort):** ${resonneringTekst(meta)}`,
+    ...(meta.modellBrev === undefined
+      ? []
+      : [`- **Resonnering for brevet (reasoningEffort):** ${resonneringTekst(meta, meta.modellBrev)}`]),
     ...(meta.mock
       ? ["", "> Tørrkjøring: alle parene fikk demosvaret fra mock-adapteren. Dette er ikke en måling og skal ikke committes som en."]
       : []),
@@ -394,14 +440,14 @@ function brevKjoringSeksjon(
     `#### Brev ${k.nr}`,
     "",
     `- **Status:** ${k.status}${k.feilkode ? ` (${k.feilkode})` : ""}`,
-    `- **Modellversjon:** ${versjonVisning(versjon(k), meta)}`,
+    `- **Modellversjon:** ${versjonVisning(versjon(k), meta, brevModell(meta))}`,
     `- **Tokens:** ${tall(k.inputTokens)} inn, ${tall(k.outputTokens)} ut${
       k.outputTokens !== null && k.outputTokens >= MAKS_UTDATA_TOKENS_BREV
         ? " (nådde taket for output-tokens)"
         : ""
     }`,
     `- **Varighet:** ${k.varighetMs} ms`,
-    `- **Kostnad:** ${kroner(kjoringKostnad(k, meta))}`,
+    `- **Kostnad:** ${kroner(brevKostnad(k, meta))}`,
   ];
   const b = k.brev;
   if (!b) return [...linjer, ""];
@@ -490,7 +536,7 @@ function brevOppsummering(
     `- **Brev:** ${brev.length}, **feil:** ${feil.length}${
       feil.length ? ` (${feil.map((k) => `brev ${k.nr}: ${k.feilkode}`).join(", ")})` : ""
     }`,
-    `- **Gjennomsnittlig kostnad:** ${snittMedUkjente(brev.map((k) => kjoringKostnad(k, meta)))}`,
+    `- **Gjennomsnittlig kostnad:** ${snittMedUkjente(brev.map((k) => brevKostnad(k, meta)))}`,
     `- **Lengste varighet:** ${Math.max(0, ...brev.map((k) => k.varighetMs))} ms`,
     `- **Høyeste output-tokens:** ${output.length ? Math.max(...output) : "–"}`,
     `- **Ord per brev:** ${ord.length ? ord.join(", ") : "–"}`,
@@ -674,9 +720,9 @@ function totaltBrev(meta: Metadata, par: readonly ParResultat[]): string[] {
     const output = k.map((x) => x.outputTokens).filter((t): t is number => t !== null);
     return output.length ? String(Math.max(...output)) : "–";
   };
-  const kostnader = alle.map((k) => kjoringKostnad(k, meta));
+  const kostnader = [...gap.map((k) => kjoringKostnad(k, meta)), ...brev.map((k) => brevKostnad(k, meta))];
   const sum = kostnader.reduce<number>((s, k) => s + (k ?? 0), 0);
-  const brevKostnader = brev.map((k) => kjoringKostnad(k, meta));
+  const brevKostnader = brev.map((k) => brevKostnad(k, meta));
   const brevSum = brevKostnader.reduce<number>((s, k) => s + (k ?? 0), 0);
 
   return [

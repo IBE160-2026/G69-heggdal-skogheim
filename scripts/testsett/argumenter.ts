@@ -25,6 +25,12 @@ export type Valg = {
   del: Del;
   // Mappen med testparene (story 5.1). Uten flagget brukes `testdata`.
   testdata?: string;
+  // Story 5.4 del A: egen modell og egne priser for brevkallene, bare med `--del brev`.
+  // Gap-analysen bruker fortsatt `modell`, `prisInn` og `prisUt`. Uten `--modell-brev`
+  // er feltene ikke med, og testsettet er som før.
+  modellBrev?: string;
+  prisInnBrev?: number;
+  prisUtBrev?: number;
 };
 
 export type Tolket = { ok: true; valg: Valg } | { ok: false; melding: string };
@@ -45,9 +51,27 @@ export const BRUK = `Bruk: npm run testsett -- --leverandor mistral|openai [valg
                                (standard testdata). Bare parene i mappen kjøres
   --pris-inn <kr>              kroner per million input-tokens (påkrevd uten --mock)
   --pris-ut <kr>               kroner per million output-tokens (påkrevd uten --mock)
+  --modell-brev <navn>         egen modell for brevkallene, bare med --del brev.
+                               Gap-analysen bruker fortsatt --modell
+  --pris-inn-brev <kr>         kroner per million input-tokens for brevet (påkrevd
+                               med --modell-brev uten --mock)
+  --pris-ut-brev <kr>          kroner per million output-tokens for brevet (påkrevd
+                               med --modell-brev uten --mock)
   --mock                       tørrkjøring med demosvaret, uten nøkkel og nettverk`;
 
-const MED_VERDI = new Set(["leverandor", "modell", "ganger", "par", "pris-inn", "pris-ut", "del", "testdata"]);
+const MED_VERDI = new Set([
+  "leverandor",
+  "modell",
+  "ganger",
+  "par",
+  "pris-inn",
+  "pris-ut",
+  "del",
+  "testdata",
+  "modell-brev",
+  "pris-inn-brev",
+  "pris-ut-brev",
+]);
 
 function feil(melding: string): Tolket {
   return { ok: false, melding: `${melding}\n\n${BRUK}` };
@@ -136,6 +160,29 @@ export function lesArgumenter(
     priser[navn] = tall;
   }
 
+  // Story 5.4 del A: brevmodellen og brevprisene. Sjekkes etter de vanlige prisene, så
+  // meldingene for dem kommer først, som før.
+  const modellBrev = verdier.get("modell-brev");
+  // Bare mellomrom blir tomt etter trim, og en tom modell ville gitt standardmodellen i stillhet.
+  if (modellBrev === "") return feil("--modell-brev mangler en verdi.");
+  if (modellBrev !== undefined && del !== "brev") return feil("--modell-brev gjelder bare --del brev.");
+  const brevpriser: Record<"pris-inn-brev" | "pris-ut-brev", number> = { "pris-inn-brev": 0, "pris-ut-brev": 0 };
+  for (const navn of ["pris-inn-brev", "pris-ut-brev"] as const) {
+    const tekst = verdier.get(navn);
+    if (tekst === undefined) {
+      if (modellBrev !== undefined && !mock) {
+        return feil(`--${navn} er påkrevd ved ekte kjøring med --modell-brev (kroner per million tokens).`);
+      }
+      continue;
+    }
+    if (modellBrev === undefined) return feil(`--${navn} krever --modell-brev.`);
+    const tall = pris(tekst);
+    if (tall === null) {
+      return feil(`--${navn} må være et tall som er 0 eller større, ikke ${tekst}.`);
+    }
+    brevpriser[navn] = tall;
+  }
+
   return {
     ok: true,
     valg: {
@@ -148,6 +195,11 @@ export function lesArgumenter(
       prisUt: priser["pris-ut"],
       del,
       ...(testdata !== undefined && { testdata }),
+      ...(modellBrev !== undefined && {
+        modellBrev,
+        prisInnBrev: brevpriser["pris-inn-brev"],
+        prisUtBrev: brevpriser["pris-ut-brev"],
+      }),
     },
   };
 }

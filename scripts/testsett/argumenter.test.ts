@@ -148,3 +148,81 @@ describe("lesArgumenter", () => {
     expect(melding("--leverandor", "openai", "--del", "brev")).toContain("--pris-inn er påkrevd");
   });
 });
+
+describe("lesArgumenter med modellflagget for brevet (story 5.4 del A)", () => {
+  const BREV = ["--leverandor", "openai", "--del", "brev", ...PRISER];
+  const BREVPRISER = ["--pris-inn-brev", "19,35", "--pris-ut-brev", "77.4"];
+
+  it("AK 1: --modell-brev med brevpriser gir egen modell og egne priser for brevet", () => {
+    const tolket = les(...BREV, "--modell-brev", "gpt-4.1", ...BREVPRISER);
+    expect(tolket.ok && tolket.valg).toMatchObject({
+      modell: "gpt-4.1-mini",
+      prisInn: 4,
+      prisUt: 20,
+      modellBrev: "gpt-4.1",
+      prisInnBrev: 19.35,
+      prisUtBrev: 77.4,
+    });
+  });
+
+  it("AK 1: uten de nye flaggene har valget ingen felt for brevet", () => {
+    const tolket = les(...BREV);
+    expect(tolket.ok).toBe(true);
+    if (!tolket.ok) return;
+    expect(Object.keys(tolket.valg)).not.toContain("modellBrev");
+    expect(Object.keys(tolket.valg)).not.toContain("prisInnBrev");
+    expect(Object.keys(tolket.valg)).not.toContain("prisUtBrev");
+  });
+
+  it("AK 1: --mock med --modell-brev og uten brevpriser gir brevpriser 0", () => {
+    const tolket = les("--leverandor", "openai", "--mock", "--del", "brev", "--modell-brev", "gpt-4.1");
+    expect(tolket.ok && tolket.valg).toMatchObject({ modellBrev: "gpt-4.1", prisInnBrev: 0, prisUtBrev: 0 });
+  });
+
+  it.each(["gap", "cv", "ats"])("AK 1: --modell-brev med --del %s gir melding om bruk", (del) => {
+    expect(melding("--leverandor", "openai", "--mock", "--del", del, "--modell-brev", "gpt-4.1")).toContain(
+      "--modell-brev gjelder bare --del brev.",
+    );
+  });
+
+  it("AK 1: --modell-brev uten --del gir melding om bruk", () => {
+    expect(melding("--leverandor", "openai", "--mock", "--modell-brev", "gpt-4.1")).toContain(
+      "--modell-brev gjelder bare --del brev.",
+    );
+  });
+
+  it("AK 1: ekte kjøring med --modell-brev krever begge brevprisene", () => {
+    expect(melding(...BREV, "--modell-brev", "gpt-4.1")).toContain(
+      "--pris-inn-brev er påkrevd ved ekte kjøring med --modell-brev",
+    );
+    expect(melding(...BREV, "--modell-brev", "gpt-4.1", "--pris-inn-brev", "19,35")).toContain(
+      "--pris-ut-brev er påkrevd ved ekte kjøring med --modell-brev",
+    );
+  });
+
+  it("AK 1: brevpriser uten --modell-brev gir melding om bruk", () => {
+    expect(melding(...BREV, "--pris-inn-brev", "19,35")).toContain("--pris-inn-brev krever --modell-brev.");
+    expect(melding(...BREV, "--pris-ut-brev", "77,4")).toContain("--pris-ut-brev krever --modell-brev.");
+  });
+
+  it("AK 1: ugyldig brevpris, tom modell og dobbelt flagg gir melding om bruk", () => {
+    expect(melding(...BREV, "--modell-brev", "gpt-4.1", "--pris-inn-brev", "-1", "--pris-ut-brev", "1")).toContain(
+      "--pris-inn-brev må være et tall som er 0 eller større, ikke -1.",
+    );
+    expect(melding(...BREV, "--modell-brev")).toContain("--modell-brev mangler en verdi");
+    expect(melding(...BREV, "--modell-brev", "a", "--modell-brev", "b")).toContain("mer enn én gang");
+  });
+
+  it("AK 1: bruksteksten nevner de nye flaggene", () => {
+    const tekst = melding("--leverandor", "openai", "--mock", "--ukjent");
+    for (const flagg of ["--modell-brev", "--pris-inn-brev", "--pris-ut-brev"]) expect(tekst).toContain(flagg);
+  });
+});
+
+describe("lesArgumenter: tom brevmodell (kodegjennomgang 5.4 del A)", () => {
+  it("AK 3: --modell-brev med bare mellomrom gir melding om bruk, ikke standardmodellen", () => {
+    expect(melding("--leverandor", "openai", "--mock", "--del", "brev", "--modell-brev", "   ")).toContain(
+      "--modell-brev mangler en verdi.",
+    );
+  });
+});

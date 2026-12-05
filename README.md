@@ -80,6 +80,7 @@ npm run testsett -- --leverandor openai --pris-inn <kr> --pris-ut <kr>
 - `--leverandor mistral|openai` er påkrevd.
 - `--pris-inn` og `--pris-ut` er kroner per million input- og output-tokens. De er påkrevd ved ekte kjøring og står ikke i koden.
 - `--modell <navn>`, `--ganger <antall>` (standard 3), `--par <mappe>` (for eksempel `par-2-it-support`) og `--del gap|brev|cv|ats` (standard `gap`) er valgfrie.
+- `--modell-brev <navn>` sender brevkallene til en egen modell med samme leverandør, og gjelder bare `--del brev`. Gap-analysen bruker fortsatt `--modell`. Ved ekte kjøring kreves `--pris-inn-brev` og `--pris-ut-brev`, og rapporten viser begge modellene og priser brevet for seg (story 5.4).
 
 Rapporter fra ekte målinger committes. Tørrkjøringer får `-mock` i filnavnet og ignoreres av git. Fremgangsmåten og leverandørvalget står i kjørebøkene for story 2.4 ([del B](_bmad-output/implementation-artifacts/kjorebok-2-4-del-b.md), [del C](_bmad-output/implementation-artifacts/kjorebok-2-4-del-c.md)) og i [vurderingen av leverandørvalget](_bmad-output/implementation-artifacts/vurdering-2-4-leverandorvalg.md).
 
