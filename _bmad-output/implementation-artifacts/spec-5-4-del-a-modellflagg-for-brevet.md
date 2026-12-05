@@ -10,7 +10,7 @@ context:
   - '{project-root}/_bmad-output/implementation-artifacts/kjorebok-betalte-tester.md'
 ---
 
-> **Utkast, ikke godkjent.** Ingen kode skrives før Kevin og Sondre har godkjent spec-en.
+> **Utkast.** Godkjent av Kevin 2026-12-05, venter på Sondre. Ingen kode skrives før begge har godkjent spec-en.
 
 ## Intent
 

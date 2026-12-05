@@ -160,7 +160,7 @@ Punkt 4 i kriteriet er «Svartiden er innenfor 45 sekunder» (`epics.md`, avklar
 - Gap-analysen er uendret, og NFR-4 er allerede verifisert i 5.1.
 - B svarer ikke til hvordan appen lager brevet.
 
-Kevin og Sondre avgjør. Planen låses ikke før det.
+**Kevin (2026-12-05): støtter A.** Hvert brevkall skal være innenfor 45 s. Gap-analysen måles fortsatt mot NFR-4 (30 s), og eventuelle avvik dokumenteres for seg. **Venter på Sondre.** Planen låses ikke før han har svart.
 
 | | Godkjenning av hele planen | Dato |
 |---|---|---|
