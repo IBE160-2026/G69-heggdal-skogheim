@@ -10,7 +10,7 @@ source_brief: _bmad-output/planning-artifacts/briefs/brief-G69-heggdal-skogheim-
 
 # PRD: AI CV & Job Application Assistant
 
-> **Status: final.** Sist oppdatert 2026-12-05 etter correct-course for sluttmålingen av gap-analysen i story 5.1 (`sprint-change-proposal-2026-12-05.md`). §11 lister beslutningene som gjelder, §12 er en kort endringslogg, og begrunnelsene står i `.memlog.md`. Merket `[ANTAKELSE]` brukes bare om det som ikke er avklart.
+> **Status: final.** Sist oppdatert 2026-12-05 etter correct-course for sluttmålingen av gap-analysen i story 5.1 (`sprint-change-proposal-2026-12-05.md`), avslutningen av story 5.4 og sluttgjennomgangen før innlevering. §11 lister beslutningene som gjelder, §12 er en kort endringslogg, og begrunnelsene står i `.memlog.md`. Merket `[ANTAKELSE]` brukes bare om det som ikke er avklart.
 
 ## 0. Om dokumentet
 
@@ -34,6 +34,8 @@ Det som skiller verktøyet fra Jobscan, Teal og lignende, er ikke flere funksjon
 **Hvorfor ikke bare bruke en generell chatbot?** Med en generell chatbot må brukeren selv skrive gode instrukser, sjekke at ingenting er diktet opp og vite hva det er lurt å be om. Her er strukturen bygget inn: annonsen brytes ned i annonsekrav, hvert belegg kontrolleres i kode mot CV-teksten (FR-9), treffprosenten regnes ut i kode og ikke av språkmodellen (FR-12), fødselsnummer maskeres før sending (FR-6), og appen lagrer ingenting (NFR-1).
 
 Verktøyet krever ingen konto og lagrer ingenting. Brukeren får vite før opplasting at CV-teksten sendes til en ekstern språkmodell, og alt slettes når økten er over.
+
+> **Avvik i v1 (2026-12-05):** Visjonen beskriver hele produktet. I v1 får egen CV bare gap-analysen med nøkkelord og treffprosent. Søknadsbrevet, CV-forbedringene og ATS-forslagene vises bare for demoeksempelet, fordi SM-2 ikke ble oppfylt for dem (§4.3, §4.4 og §7.2).
 
 ## 2. Målgruppe
 
@@ -64,12 +66,16 @@ Treffprosenten viser hvilke nøkkelord som er funnet og hvilke som mangler. **H�
 
 Hun åpner fanen *Søknadsbrev*. Brevet genereres der og da, nevner butikkjobben og vervet og påstår ikke at hun har AFR. Under brevet står en liste over hvilke deler av CV-en det bygger på. Hun endrer en setning og kopierer brevet. **Avslutning:** Hun lukker fanen, og ingenting ligger igjen.
 
+> **Avvik i v1:** Med egen CV slutter reisen etter gap-analysen. Fanen *Søknadsbrev* vises bare for demoeksempelet (§4.3 og §7.2). Høydepunktet i gap-analysen er verifisert med SM-10 i story 2.8.
+
 **Kanttilfelle:** Hvis språkmodellen ikke svarer, ser Ida en norsk feilmelding og en *Prøv igjen*-knapp. CV-teksten og annonsen ligger fortsatt i feltene.
 
 **UJ-2. Mina laster opp en CV med to kolonner.** (testpar 4)
 Mina studerer reiselivsledelse og har en PDF-CV med to kolonner som hun har laget i et designverktøy. Hun skal søke deltidsjobb i resepsjonen på Hotell Testfjord. I kontrollsteget ser hun at hele venstre kolonne (kontakt, ferdigheter, språk og kurs) kommer før høyre kolonne (profil, utdanning og erfaring), og at ingen linjer er flettet sammen. Hun analyserer.
 
 Annonsen ønsker erfaring med bookingsystemer, gjerne Opera. Det står ikke i CV-en, så annonsekravet får **Mangler**. Annonsen krever også gode kunnskaper i engelsk og tysk. Mina har bare grunnleggende tysk, så det annonsekravet får **Delvis oppfylt**. Verken brevet eller CV-forslagene sier at hun kan Opera eller snakker godt tysk.
+
+> **Avvik i v1:** Med egen CV får Mina bare gap-analysen. Brevet og CV-forslagene vises bare for demoeksempelet (§4.3, §4.4 og §7.2).
 
 **Kanttilfelle:** Hvis PDF-en er skannet og nesten ikke gir tekst, får Mina beskjed om dette. Hun får forslag om å lime inn CV-teksten selv, og hun kan gjøre det i samme felt.
 
@@ -376,7 +382,7 @@ Med i MVP er alt i §4 og §5, i rekkefølgen grunnmur (4.1, 4.7) → 4.2 → 4.
 
 **Avvik i v1 (2026-12-01):** Søknadsbrevet for egen CV (FR-14 og FR-15) er tatt ut av v1 fordi SM-2 ikke ble oppfylt. Brevet finnes for demoeksempelet. Det kunne slås på igjen bare hvis story 5.4 besto. Story 5.4 er avsluttet 2026-12-05 med F: `gpt-4.1` for brevet (E) besto ikke kriteriet, og Kevin og Sondre valgte sammen F framfor C-fjerne. Brevet forblir av for egen CV, og avviket står (`vurdering-5-4-brev.md`).
 
-**Avvik i v1 (2026-12-02):** CV-forbedringene for egen CV (FR-16) er kuttet fra v1, fordi SM-2 ikke ble oppfylt. De finnes for demoeksempelet. FR-16 ble kuttet før FR-17 på grunn av måleresultatet, ikke på grunn av tid. FR-17 avgjøres etter målingen i story 4.2.
+**Avvik i v1 (2026-12-02):** CV-forbedringene for egen CV (FR-16) er kuttet fra v1, fordi SM-2 ikke ble oppfylt. De finnes for demoeksempelet. FR-16 ble kuttet før FR-17 på grunn av måleresultatet, ikke på grunn av tid. FR-17 ble avgjort etter målingen i story 4.2 (neste avsnitt).
 
 **Avvik i v1 (2026-12-03):** ATS-forslagene for egen CV (FR-17) er også kuttet fra v1, fordi SM-2 ikke ble oppfylt i story 4.2. De finnes for demoeksempelet. Egen CV får dermed gap-analysen i v1.
 
@@ -415,6 +421,7 @@ Med i MVP er alt i §4 og §5, i rekkefølgen grunnmur (4.1, 4.7) → 4.2 → 4.
 - **SM-6 Kjørbar uten nøkkel.** En medstudent utenfor gruppen starter appen i demomodus på en maskin uten prosjektet, etter README-en, med høyst tre kommandoer. Validerer FR-23 til FR-26 og NFR-7.
 - **SM-7 Robusthet.** Hvert feiltilfelle i FR-22 gir en norsk melding uten krasj og uten at data går tapt. Validerer FR-22.
 - **SM-8 Kostnad.** Målt kostnad per full kjøring er 1 kr eller mindre, og det totale forbruket holder seg innenfor budsjettet. Kostnaden regnes ut fra loggført antall tokens ganger leverandørens pris, som gjennomsnitt over tre kjøringer per testpar. Validerer NFR-3.
+  - **Resultat (2026-12-05):** Bestått. Gap-analysen koster 0,0192 kr per kall i sluttmålingen (story 5.1). I v1 er en kjøring med egen CV bare gap-analysen, ca. 0,02 kr. Med alle fire delene ville den kostet ca. 0,08 kr. Hele prosjektet har brukt ca. 4,99 kr fram til 5.1 (`vurdering-5-1-gap.md`), og målingene i story 5.4 kommer i tillegg (`verifisering-sm-9.md`, NFR-3).
 - **SM-9 Alle PRD-krav verifisert.** Før innlevering er hver konsekvens som kan testes i FR-1 til FR-27 og NFR-1 til NFR-10 verifisert på den måten tabellen under viser. Resultatet noteres i sesjonsloggen. Validerer alle FR og NFR.
 - **SM-10 Brukeren får verdi.** Før innlevering bruker tre medstudenter utenfor gruppen appen med egen CV-tekst og annonsen fra testpar 1. Minst to av dem svarer at de fant en erfaring de ikke hadde tenkt på som relevant. Svarene noteres i sesjonsloggen, uten CV-tekst. Validerer høydepunktet i UJ-1.
 
@@ -481,12 +488,12 @@ Med i MVP er alt i §4 og §5, i rekkefølgen grunnmur (4.1, 4.7) → 4.2 → 4.
    - **Med prompten fra PR #27, uten eksempelblokken** (PR #34, testsettet 2026-11-23, i produksjonen fra `5de48e0`): **SM-1 8 av 12, SM-2 11 av 12 og SM-3 9 av 12. Ingen av dem er bestått.** B4 del 2 (NFR-9) er bestått i produksjonen. Se `_bmad-output/implementation-artifacts/vurdering-2-4-uten-eksempelblokk.md`.
    - **Avgjort 2026-11-23 (Sondre og Kevin):** avvikene godtas som kjente svakheter (`_bmad-output/implementation-artifacts/kjente-svakheter-2-4.md`), og SM-1, SM-2 og SM-3 måles på nytt på den endelige versjonen i story 5.1. Det blir ingen flere justeringer av prompten i story 2.4. Beslutningen står i spørsmål 2 i `_bmad-output/implementation-artifacts/beslutningsark-2-4-sondre.md`.
    - **Målt på nytt i story 5.1 og avgjort 2026-12-05 (Sondre og Kevin):** med samme prompt (frosset i `3bdaae4`) og 24 kjøringer ble SM-1 5 av 24, SM-2 22 av 24, SM-3 20 av 24 og SM-4 6 av 24 (74,0 %). NFR-9 er bestått (3 av 3). Avvikene er godtatt som kjente svakheter (`_bmad-output/planning-artifacts/sprint-change-proposal-2026-12-05.md`, `_bmad-output/implementation-artifacts/vurdering-5-1-gap.md`).
-   - Informasjonsteksten i FR-5 er på plass i produksjonen («CV-teksten sendes til OpenAI i USA. Det betyr at opplysningene overføres ut av EØS.», kontrollert 2026-11-20 i C4 i `kjorebok-2-4-del-c.md`). Grunnlaget for tredjelandsoverføringen skal med i refleksjonsrapporten (§6): punkt 4.1 i DPA-en, SCC eller art. 45 med DPF. Hvilket av dem som brukes, er ikke kontrollert.
+   - Informasjonsteksten i FR-5 er på plass i produksjonen («CV-teksten sendes til OpenAI i USA. Det betyr at opplysningene overføres ut av EØS.», kontrollert 2026-11-20 i C4 i `kjorebok-2-4-del-c.md`). Grunnlaget for tredjelandsoverføringen skal med i refleksjonsrapporten (§6): punkt 4.1 i DPA-en, SCC eller art. 45 med DPF. **Kontrollert 2026-11-24 (Sondre, PR #39):** OpenAI står i DPF-lista med status *Active*, så overføringen er dekket av DPF, med SCC i DPA-en i tillegg (spørsmål 11 i `beslutningsark-2-4-sondre.md`).
 2. **Skisser av opplasting, resultatside og redigering.** Løst 2026-10-30 i `bmad-ux`.
 3. **Testpar 4 og DOCX.** Løst 2026-10-29: `testdata/par-4-tokolonne-hotell/` og `testdata/par-1-butikk-bank/cv.docx`.
 4. **Forventet treffprosent i fasit.** Løst 2026-10-29: par 1 22 %, par 2 11 %, par 3 8 %, par 4 33 %.
 5. **Godkjenning.** Løst 2026-10-29: Kevin har godkjent briefen og PRD-en.
-6. **Brukerinnsikt.** Ingen intervjuer er gjort ennå. Testen i SM-10 skal gjøres før innlevering, helst før søknadsbrevet bygges, så resultatet kan påvirke det.
+6. **Brukerinnsikt.** Løst 2026-11-30: brukertesten i SM-10 ble gjort i story 2.8 med tre medstudenter, før søknadsbrevet ble bygget. To av tre fant en erfaring de ikke hadde tenkt på som relevant, så SM-10 er oppfylt, akkurat på grensen (`brukertest-2-8-resultater.md`). Det er ikke gjort egne intervjuer utover testen.
 7. **Datatilsynet.** Sjekk om Datatilsynet har ny veiledning om generativ KI som påvirker informasjonsteksten i FR-5.
 8. **Tilbake til kontrollsteget etter analysen.** Løst 2026-10-30: knappen *Endre CV-tekst* i FR-3.
 
@@ -522,6 +529,7 @@ Alle er bekreftet av Sondre og Kevin, med mindre noe annet står. Begrunnelsene 
 - **FR-14, FR-15 og SM-2 for søknadsbrevet (2026-12-01):** Brevet for egen CV er av i v1. SM-2 for brevet er dokumentert som ikke oppfylt. Story 5.4 prøver en sterkere modell (E) og deretter eventuelt et kontrollkall som fjerner påstandene (C-fjerne). Taket er 4 kr samlet for alle målingene av brevet, og målingen stoppes ved 3,50 kr. Hvert alternativ får høyst én runde. Markering teller ikke. Besluttet og signert av Sondre og Kevin (`beslutningsgrunnlag-3-2-sm-2.md`). **Resultat 2026-12-05:** E besto ikke (punkt 2), C-fjerne ble ikke prøvd, og Kevin og Sondre valgte sammen F (beslutning 5 i `maaleplan-5-4-brev.md`).
 - **FR-16 og SM-2 for CV-forbedringene (2026-12-02):** CV-forbedringene for egen CV er av i v1, og SM-2 er dokumentert som ikke oppfylt. Runde 1 ga færre funn (0 i klasse A og 6 i klasse B, mot 10 og 19), men 36 av 46 forslag var uten reell nytteverdi. Det gjøres ingen runde 2, og det er ingen ny story i v1. Besluttet av Kevin, med Sondres kontroll av `vurdering-4-1-cv.md`.
 - **FR-17, SM-2 og NFR-9 for ATS-forslagene (2026-12-03):** ATS-forslagene for egen CV er av i v1, og SM-2 er dokumentert som ikke oppfylt (6 funn i klasse A og 15 i klasse B i 36 forslag). 5 av 13 ATS-kall ga ugyldig svar, også robusthetskallet, så NFR-9 er ikke bekreftet for ATS. Det gjøres ingen ny promptrunde, og det er ingen ny story i v1. Besluttet av Kevin og Sondre (`vurdering-4-2-ats.md`).
+- **SM-1 til SM-4 for gap-analysen (2026-12-05):** Sluttmålingen i story 5.1 med frosset prompt og 24 kjøringer ga SM-1 5 av 24, SM-2 22 av 24, SM-3 20 av 24 og SM-4 6 av 24 (74,0 %). Avvikene er godtatt som kjente svakheter med målt nivå. Kriteriene er ikke endret, og det gjøres ingen flere promptrunder i v1. Besluttet av Sondre og Kevin (`sprint-change-proposal-2026-12-05.md`, `vurdering-5-1-gap.md`).
 - **SM-6 og SM-10:** Testene gjøres av medstudenter utenfor gruppen (SM-10 avklart av Sondre 2026-11-18).
 - **SM-9:** Tabell over hvordan hvert PRD-krav verifiseres.
 
@@ -538,3 +546,4 @@ Alle er bekreftet av Sondre og Kevin, med mindre noe annet står. Begrunnelsene 
 - **2026-12-03, correct-course for ATS-forslagene:** SM-2 ble ikke oppfylt i story 4.2 del B (én måling), og NFR-9 er ikke bekreftet for ATS. ATS-forslagene for egen CV er av i v1, og avviket står i §4.4, §7.2, §8 og §11. Kravteksten i FR-17, FR-27, NFR-9 og SM-2 er uendret.
 - **2026-12-05, correct-course for sluttmålingen i story 5.1:** SM-1 til SM-4 ble ikke bestått for gap-analysen over 24 kjøringer med frosset prompt, etter to promptrunder som begge ble forkastet. Avvikene er godtatt som kjente svakheter, og avvikslinjene står i §8 og §11. Kravteksten i SM-1 til SM-4 er uendret.
 - **2026-12-05, story 5.4 avsluttet med F:** E (`gpt-4.1` for brevet, uendret prompt) ble målt med røyktest, full måling og robusthetstest. Det var ingen funn i klasse A eller B, men punkt 2 i kriteriet ble ikke bestått (feil stilling i 3 av 12 brev). Kevin og Sondre valgte sammen F framfor C-fjerne, i tråd med beslutning 5 i den låste måleplanen. Søknadsbrevet forblir av for egen CV i v1, og avviket i §4.3, §7.2, §8 og §11 står. Kravteksten i FR-14, FR-15, FR-27 og SM-2 og kriteriet for 5.4 er uendret. Ingen ny sprint change proposal, fordi F er et av de avtalte utfallene i story 5.4 (`vurdering-5-4-brev.md`, `kjorebok-betalte-tester.md`).
+- **2026-12-05, sluttgjennomgangen før innlevering:** Avviksmerknader i visjonen og i UJ-1 og UJ-2. §10.1 har fått kontrollen av DPF, og §10.6 resultatet av SM-10. SM-8 har fått en resultatlinje, og §11 beslutningen om SM-1 til SM-4, som endringsloggen for 5.1 allerede viste til. Ingen krav er endret (`sluttgjennomgang-2026-12-05.md`).

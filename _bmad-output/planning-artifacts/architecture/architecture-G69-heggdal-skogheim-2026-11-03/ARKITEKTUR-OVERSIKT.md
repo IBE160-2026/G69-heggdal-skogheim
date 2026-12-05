@@ -1,6 +1,7 @@
 ---
 title: Arkitekturoversikt — AI CV & Job Application Assistant
 created: 2026-11-03
+updated: 2026-12-05
 authors: Sondre Skogheim, Kevin Heggdal (arkitekturvalgene delegert til Claude)
 companion: ARCHITECTURE-SPINE.md
 ---
@@ -79,8 +80,14 @@ flowchart LR
 
 API-nøkkelen finnes bare i produksjonsmiljøet på Vercel. En forhåndsvisning kan derfor ikke bruke opp budsjettet. Sensor kan kjøre appen i demomodus uten nøkkel (NFR-7).
 
-## Dette er ikke bestemt ennå
+## Det som ble avgjort underveis
 
-- Hvilken modell hos leverandøren: avgjøres ved målingen.
-- EU-regionen på Vercel (Frankfurt eller Stockholm): velges når prosjektet opprettes.
-- Om Vercel logger IP-adresser i sine egne logger: sjekkes etter første publisering, og nevnes i så fall i personvernteksten.
+Disse tre punktene sto åpne da arkitekturen ble skrevet 2026-11-03. Utfallene står også i ARCHITECTURE-SPINE.md (AD-11 og «Utsatt»).
+
+- **Modellen:** OpenAI `gpt-4.1-mini-2025-04-14` med temperatur 0, valgt ved målingen 2026-11-19 (AD-11). Mistral besto ikke. OpenAI stenger modellen 2027-01-14, og et modellbytte er videre arbeid.
+- **Regionen på Vercel:** `arn1` (Stockholm), satt i `vercel.json`.
+- **IP-adresser i Vercels logger:** sjekket 2026-12-03. Loggene viser ingen IP-adresse, så personvernteksten trenger ingen endring.
+
+## Endringer etter målingene
+
+Målingene i epic 3 og 4 viste at brevet, CV-forbedringene og ATS-forslagene diktet opp kvalifikasjoner for egen CV (SM-2). De er derfor slått av for egen CV i v1 med tre flagg i `lib/kontrakt/egenCvFlagg.ts`. Pipelinen avviser egen CV for disse delene på serveren, og fanene skjules. Demoeksempelet har fortsatt alle fire delene, fordi det bruker lagrede svar. Strukturen i arkitekturen er uendret: én pipeline, én port og samme avhengighetsretning (se tillegget under AD-4).

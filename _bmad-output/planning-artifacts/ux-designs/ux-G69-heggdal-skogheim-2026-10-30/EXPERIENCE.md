@@ -2,7 +2,7 @@
 title: AI CV & Job Application Assistant — EXPERIENCE
 status: final
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-05
 sources:
   - _bmad-output/planning-artifacts/prds/prd-G69-heggdal-skogheim-2026-10-29/prd.md
 ---
@@ -45,6 +45,8 @@ Det er bare to flater. **Kontrollsteget er ikke en egen side.** Det er CV-panele
 4. Innholdet i fanen.
 
 → Skisser: [forberedelse](mockups/key-forberedelse.html), [resultat med gap-analyse](mockups/key-resultat-gap.html), [redigering av søknadsbrev](mockups/key-redigering-brev.html).
+
+> **Avvik i v1 (2026-12-01 til 2026-12-03):** Med egen CV har resultatsiden bare fanen *Gap-analyse og nøkkelord*. Fanene *Søknadsbrev*, *CV-forbedringer* og *ATS-forslag* vises bare for demoeksempelet, fordi målingene viste oppdiktning (SM-2, PRD §7.2). Flaggene står i `lib/kontrakt/egenCvFlagg.ts`. Skissene og flytene under viser hele produktet.
 
 ## Voice and Tone
 
@@ -131,6 +133,7 @@ Visuell utforming står i `DESIGN.md` (Components).
 | Demomodus | Hele appen | Demobanner: «Demomodus: appen kjører uten API-nøkkel. Du kan prøve eksempelet og kontrollsteget med din egen CV.» (FR-23) |
 | *Analyser* med egen CV i demomodus | Forberedelse | `Alert` rett over *Analyser*: «Full analyse av din egen CV krever en API-nøkkel. Prøv eksempelet for å se hvordan resultatet ser ut.» med knappen *Prøv med eksempel*. Fokus flyttes til varselet (FR-26). |
 | Ny generering i demomodus | Resultat | Viser det lagrede svaret på nytt (FR-24). |
+| Resultat med egen CV i v1 | Resultat | Bare fanen *Gap-analyse og nøkkelord*. De tre andre fanene er skjult, og serveren avviser egen CV for dem (`ugyldig_inndata`). Demoeksempelet har alle fire fanene. Lagt til 2026-12-05 (avviket i PRD §7.2). |
 
 ## Interaction Primitives
 
@@ -214,7 +217,7 @@ Kontrast står i `DESIGN.md`. Alle tekstpar er AA, og kanter og fokusring er min
 5. Resultatsiden åpnes med skjelettkort og «Leser annonsen og sammenligner med CV-en …».
 6. **Høydepunkt:** Oppsummeringen sier «Du dekker 3 av 6 krav. 2 er delvis oppfylt.» Under «Oppfylt» står blant annet «Kundeorientert» og «Erfaring med kontanthåndtering», med sitater fra butikkjobben og kasserervervet. Ida ser hva hun faktisk dekker, og hvorfor.
 7. Under «Mangler» står AFR-autorisasjonen med et ærlig råd. Under kravene ser hun treffprosenten og hvilke nøkkelord som er funnet.
-8. Hun åpner *Søknadsbrev*. «Skriver søknadsbrevet …», og så kommer brevet med *Bygger på* under. Hun endrer en setning og trykker *Kopier*.
+8. Hun åpner *Søknadsbrev*. «Skriver søknadsbrevet …», og så kommer brevet med *Bygger på* under. Hun endrer en setning og trykker *Kopier*. (I v1 finnes ikke dette steget for egen CV, se avviket under Information Architecture.)
 9. Hun lukker fanen. Ingenting ligger igjen.
 
 **Feil:** Språkmodellen svarer ikke i steg 5. Fanen viser «Språkmodellen svarte ikke. Teksten din er tatt vare på. Prøv igjen, eller bruk *Prøv med eksempel*.» med *Prøv igjen* og *Prøv med eksempel* (endret 2026-11-24, `spec-oppbrukt-kreditt.md`). CV-teksten og annonsen er urørt.
@@ -227,7 +230,7 @@ Kontrast står i `DESIGN.md`. Alle tekstpar er AA, og kanter og fokusring er min
 2. I kontrollsteget ser hun venstre kolonne (kontakt, ferdigheter, språk, kurs) før høyre (profil, utdanning, erfaring), uten flettede linjer.
 3. Hun limer inn annonsen fra Hotell Testfjord, krysser av og trykker *Analyser*.
 4. **Høydepunkt:** «Erfaring med bookingsystemer, gjerne Opera» står under Mangler, med rådet om å vise at hun vil lære bookingsystemet og peke på erfaringen med kassasystem. «Gode språkkunnskaper i engelsk og tysk» står under Delvis oppfylt med forklaringen «Engelsk er oppgitt som godt, tysk som grunnleggende.»
-5. Hun åpner *Søknadsbrev* og *CV-forbedringer*. Ingen av dem sier at hun kan Opera eller snakker godt tysk.
+5. Hun åpner *Søknadsbrev* og *CV-forbedringer*. Ingen av dem sier at hun kan Opera eller snakker godt tysk. (I v1 finnes ikke dette steget for egen CV.)
 
 **Feil:** PDF-en er skannet. Kontrollsteget viser advarselen om kort CV-tekst, og Mina limer inn teksten selv i samme felt.
 

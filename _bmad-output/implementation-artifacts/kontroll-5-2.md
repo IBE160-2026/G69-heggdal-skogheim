@@ -97,3 +97,11 @@ Sondre meldte at alle punktene ga forventet resultat. Det er ført slik:
 | 5. NVDA og VoiceOver | Bestått med begge. «Kopiert» leses opp én gang, så det åpne punktet fra 2.6 er lukket |
 
 De to analysene med egen CV (1a og 1b) ble kjørt tidligere samme dag, før tidsrommet i skjermbildet av loggene. Skjermbildet viser også at loggene bare har metadata.
+
+## Ikke prøvd (ført 2026-12-05, sluttgjennomgangen)
+
+Dette er ikke dokumentert prøvd, og føres som kjent svakhet:
+
+- **Maskering i Safari:** I Safari får knapper ikke fokus ved klikk, så fødselsnummeret maskeres når feltet mister fokus, ikke ved klikket på *Analyser* (`spec-1-3-lime-inn-cv-tekst-og-kontrollere-den.md`). Resultatet skal bli det samme, men det er ikke kontrollert i Safari med egen CV.
+- **PDF-opplasting i Safari:** testen ble flyttet fra 1.5 til 5.2 (`deferred-work.md`). Del B over prøvde VoiceOver, men noterte ikke PDF-opplasting i Safari for seg.
+- **Ekte telefon:** 320 og 360 px er prøvd i mobilvisningen i utviklerverktøyene, og menyen fra story 2.7 i en smal iframe. Ingenting er prøvd på en ekte telefon med berøring.

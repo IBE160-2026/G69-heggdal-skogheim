@@ -82,14 +82,14 @@ Fra `vurdering-2-4-kontroll-ny-prompt.md`, avsnitt 4:
 
 - 67 %, 67 %, 69 % og 92 % av de forventede nøkkelordene er hentet ut for par 1–4, 74 % til sammen. Målet er 80 %.
 - De som mangler, er stort sett arbeidsoppgaver (periodeavslutning, fakturering, årsoppgjør, førstelinje).
-- Målt på den gamle prompten, og ikke vurdert på nytt med den nye.
+- Målt på den gamle prompten. Tallene for den endelige prompten står i oppdateringen over (sluttmålingen i 5.1).
 - Kilde: `vurdering-2-4-kontroll-temperatur-0.md` avsnitt 8, og `deferred-work.md`.
 
 ## 7. Robusthet og brukeropplevelse
 
 - **En annonse uten krav** gir `ugyldig_svar` med Prøv igjen (`.min(1)` fra PR #27). Med temperatur 0 hjelper det trolig ikke å prøve igjen, og hvert forsøk telles og koster. Det er Kevins beslutning om den skal få en egen melding (`issues.md`).
 - **En tom analyse som kommer fram på en annen vei,** vises fortsatt uten melding i fanen (`issues.md`).
-- **Oppbrukt kreditt** gir `llm_feil` med Prøv igjen, uten henvisning til Prøv med eksempel (`deferred-work.md`, fra story 2.5).
+- **Oppbrukt kreditt** ga `llm_feil` med Prøv igjen, uten henvisning til Prøv med eksempel (`deferred-work.md`, fra story 2.5). **Rettet 2026-11-24** (PR #42, `spec-oppbrukt-kreditt.md`): feil fra språkmodellen viser nå vei til Prøv med eksempel.
 - **Like krav** fjernes bare av prompten, ikke i koden (`issues.md`, del B).
 - **B4 del 2 (NFR-9), en annonse med en innplantet instruks:**
   - Bestått i produksjonen etter PR #28 (`b50e34a`), og på nytt uten eksempelblokken etter PR #34 (`5de48e0`, 2026-11-23, 1 kall, `vurdering-2-4-uten-eksempelblokk.md` avsnitt 3).
@@ -115,8 +115,8 @@ Status per funn står i Review Findings i `spec-2-4-velge-leverandor-ved-maaling
 
 ## 9. Personvern
 
-- **Behandlingen skjer i USA** (tredjeland). Grunnlaget er punkt 4.1 i DPA-en: SCC eller art. 45 med DPF. Hvilket av dem som brukes, er ikke kontrollert. Det skal med i refleksjonsrapporten (PRD §6).
-- **Loggene for misbruk** hos OpenAI lagres i opptil 30 dager, og personvernboksen nevner dem ikke (spørsmål 9 i beslutningsarket).
+- **Behandlingen skjer i USA** (tredjeland). Grunnlaget er punkt 4.1 i DPA-en: SCC eller art. 45 med DPF. **Kontrollert 2026-11-24** (PR #39): OpenAI står i DPF-lista med status *Active*, og SCC i DPA-en kommer i tillegg (spørsmål 11 i beslutningsarket). Det skal med i refleksjonsrapporten (PRD §6).
+- **Loggene for misbruk** hos OpenAI lagres i opptil 30 dager (spørsmål 9 i beslutningsarket). **Rettet 2026-11-24** (PR #38): personvernboksen nevner nå de 30 dagene.
 - **56 forespørsler** ble lagret hos OpenAI før `store: false` (spørsmål 8 i beslutningsarket).
 
 ## 10. Modellen avvikles 2027-01-14 (ført 2026-12-04)

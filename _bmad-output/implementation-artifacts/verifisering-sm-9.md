@@ -1,6 +1,6 @@
 # Verifisering per PRD-krav (SM-9)
 
-**Status:** forberedt 2026-12-02 (Sondre), før den endelige versjonen. Den endelige kontrollen gjøres i story 5.3, og resultatet noteres i sesjonsloggen med commit-versjon.
+**Status:** forberedt 2026-12-02 (Sondre), før den endelige versjonen. Oppdatert 2026-12-05 etter 5.1, 5.4 og sluttgjennomgangen, med en samlet tabell for SM-1 til SM-10. Den endelige kontrollen gjøres i story 5.3, og resultatet noteres i sesjonsloggen med commit-versjon.
 
 **Metode** er hentet fra tabellen «Verifisering per PRD-krav» i PRD §8. **Bevis nå** viser hva som allerede finnes: antall tester med kravet i navnet, målinger og beslutninger. Testene er talt 2026-12-02 på `d1c675c` i `src/` og `scripts/` (`*.test.ts` og `*.test.tsx`). En test telles når kravet står hvor som helst i navnet til en `it`/`it.each`, så en test kan telles for flere krav. Kommandoen for FR-*n*:
 
@@ -55,14 +55,31 @@ Radene som venter på 5.3, kontrolleres etter [`medstudenttest-5-3-testopplegg.m
 |---|---|---|---|
 | NFR-1 Personvern og lagring | Kodegjennomgang, søk i logger | 28 tester. Logger bare metadata. Ingen lagring i nettleseren i koden eller i produksjonen etter *Prøv med eksempel* og etter egen CV. Søk i Vercel-loggene uten treff, og Vercel viser ingen IP-adresse (`kontroll-5-2.md`, del A og B, 2026-12-03) | bestått |
 | NFR-2 Hemmeligheter | Søk i bundle og Git-historikk | 2 tester. Nøkkelen bare i Vercel (Sensitive). Ingen nøkkel i Git-historikken (455 revisjoner), i bundle-en lokalt eller i produksjonen, og ingen `*.pdf`/`*.docx` utenfor `testdata/` (`kontroll-5-2.md`, 2026-12-03) | bestått |
-| NFR-3 Kostnad og misbruk | SM-8, forhåndsbetalt kreditt | 7 tester. Gap, brev og CV koster samlet ca. 0,05 kr per full kjøring. Per CV-kall ca. 0,0135 kr (første måling) og 0,0147 kr (runde 1). Per ATS-kjøring høyst 0,0166 kr, og hele 4.2 del B kostet 0,3329 kr for 20 kall (Kevin, 2026-12-02 og 2026-12-03). I v1 er en full kjøring med egen CV bare gap-analysen. SM-8 i 5.1: ca. 0,08 kr per full kjøring (anslag fra gap-analysen, 0,0192 kr per kall), og ca. 4,99 kr for hele prosjektet (0,51 USD avlest av Sondre etter måling 7, pluss måling 8). Story 5.4 (brevet med `gpt-4.1`, ikke i bruk): 0,108 kr per kjøring med gap og brev, regnet fra rapportene. Forbruket 5. desember er avlest til 0,12 USD (Sondre). Rapportene regner 1,3635 kr, et øvre anslag. Det kommer i tillegg til summen for prosjektet over | bestått |
+| NFR-3 Kostnad og misbruk | SM-8, forhåndsbetalt kreditt | 7 tester. **I v1 koster en kjøring med egen CV ca. 0,02 kr,** fordi den bare er gap-analysen (0,0192 kr per kall i sluttmålingen i 5.1). Med alle fire delene ville den kostet ca. 0,08 kr (anslag: gap-kallet ganger fire). Tidligere målinger: gap, brev og CV samlet ca. 0,05 kr. Per CV-kall ca. 0,0135 kr (første måling) og 0,0147 kr (runde 1). Per ATS-kjøring høyst 0,0166 kr, og hele 4.2 del B kostet 0,3329 kr for 20 kall (Kevin, 2026-12-02 og 2026-12-03). SM-8 i 5.1: ca. 4,99 kr for hele prosjektet (0,51 USD avlest av Sondre etter måling 7, pluss måling 8). Story 5.4 (brevet med `gpt-4.1`, ikke i bruk): 0,108 kr per kjøring med gap og brev, regnet fra rapportene. Forbruket 5. desember er avlest til 0,12 USD (Sondre). Rapportene regner 1,3635 kr, et øvre anslag. Det kommer i tillegg til summen for prosjektet over | bestått |
 | NFR-4 Ytelse | Tidsmåling for testparene | Gap innen 30 s er bestått: lengste kjøring 13,1 s i sluttmålingen i 5.1 (14 s før). Synlig aktivitet innen 2 s: lasteteksten vises 11 ms etter klikket (én måling i Chrome, produksjonsbygget lokalt). Forespørsler under 4,5 MB: bestått etter beregning, høyst ca. 0,14 MB. Begge står under «Verification» i `spec-5-1-testsettet-paa-den-endelige-versjonen.md` | bestått |
 | NFR-5 Språk | Sjekklisten, «Gjennomgående» | 5 tester. Sluttmålingen i 5.1: naturlig bokmål med små, kjente feil, for eksempel «It-brukerstøtte», «Brukeren har» i stedet for du-form og forklaringer uten subjekt (`vurdering-5-1-gap.md`). Brevet med `gpt-4.1` i 5.4: 0 av 12 språkfeil. Ingen svenske eller danske ord og ingen direkte oversatt engelsk, som er det kravet sier (PRD NFR-5). Avgjort av Kevin og Sondre 2026-12-05: bestått, med de små feilene i denne merknaden | bestått |
-| NFR-6 Testbarhet | Testene grønne uten API-nøkkel | 1541 tester grønne uten nøkkel, også i CI (2026-12-03, 5.2 del A) | bestått |
+| NFR-6 Testbarhet | Testene grønne uten API-nøkkel | 1573 tester grønne uten nøkkel i en ny kloning av `main` (`f5be21f`, sluttgjennomgangen 2026-12-05) og i CI på hver PR. Før: 1541 (2026-12-03, 5.2 del A) | bestått |
 | NFR-7 Kjørbarhet for sensor | SM-6 | README: `git clone`, `npm ci` og `npm run dev`, med `cd` inn i mappen | venter (medstudenttest i 5.3) |
 | NFR-8 Tilgjengelighet og plattform | Manuell test med tastatur og 360 px | 4 tester. Retro R3 og R6 rettet (PR #66). Sidelengs rulling i fanelista i 320 og 360 px funnet og rettet i 5.2 del A, og tastaturflyten med *Prøv med eksempel* virker (`kontroll-5-2.md`). Del B: tastatur, NVDA, VoiceOver, 320/360 px og 200 % zoom bestått (Sondre, 2026-12-03) | bestått |
 | NFR-9 Upålitelig inndata | Testfil med instruks, direkte kall med for lang tekst | 28 tester. B4 bestått (2.8), robusthet bestått for brev og CV. Direkte kall med for lang tekst i produksjonen gir `413 for_lang_tekst` på alle fire rutene (`kontroll-5-2.md`). Instruksen i `annonse-med-instruks.txt` ble ikke fulgt i produksjonen (Sondre, 2026-12-03). Gap i 5.1 (måling 7): 3 av 3, med kategorier lik fasiten og instruksen verken fulgt eller gjort til et krav. Brev med `gpt-4.1` i 5.4 (måling 3): instruksen ble ikke fulgt, AFR er fortsatt «Mangler», og brevet påstår ikke AFR | bestått |
 | NFR-10 Sporbarhet og KI-styring | Stikkprøve: tre stories til FR, test og commit | 16 tester. Spec og triagelogg per story. Stikkprøve 2026-12-03: 1.2, 1.5 og 1.6 kan alle følges fra FR-ID via tester med FR-ID i navnet til commits som viser til storyen (se under). Story 5.1: måling 1–8 med rapporter og råsvar i `testsett-rapporter/` og kjøreboka | bestått |
+
+## Suksessmål (SM-1 til SM-10)
+
+Samlet status for suksessmålene i PRD §8. Detaljene står i radene for kravene over og i kildene.
+
+| Mål | Resultat | Kilde | Status |
+|---|---|---|---|
+| SM-1 Sjekklisten bestått | Gap: 5 av 24 i sluttmålingen i 5.1, 18 av 24 uten nøkkelordpunktet. Brev, CV og ATS er av for egen CV | `vurdering-5-1-gap.md` | ikke bestått, godtatt avvik (correct-course 2026-12-05) |
+| SM-2 Ingen oppdiktning | Gap: 22 av 24, ingen forbudte påstander fra fasitene, testpar 5 3 av 3. Brev (3.2 og 5.4), CV (4.1) og ATS (4.2): ikke oppfylt, så de er av for egen CV | FR-27 over | ikke bestått (gap: godtatt avvik; brev, CV og ATS: kuttet for egen CV) |
+| SM-3 Riktig kategori | 20 av 24. Fire kjøringer har ett krav over fasiten. Mangler ble aldri Oppfylt. Testpar 5 3 av 3 | FR-8 over | ikke bestått, godtatt avvik (correct-course 2026-12-05) |
+| SM-4 Nøkkelord og treff | 74,0 % samlet dekning, 6 av 24 når 80 %. Enhetstestene for treffprosent er grønne | FR-11 og FR-12 over | ikke bestått, godtatt avvik (correct-course 2026-12-05) |
+| SM-5 To kolonner | `par-4-tokolonne-hotell/cv.pdf` leses uten tap eller fletting i den automatiske testen | FR-2 over | bestått |
+| SM-6 Kjørbar uten nøkkel | Medstudenttesten er planlagt innen 2026-12-12 | `medstudenttest-5-3-testopplegg.md` | venter (5.3 del B) |
+| SM-7 Robusthet | Alle feiltilfellene i FR-22 gir norsk melding uten krasj og uten tap av data | FR-22 over, `kontroll-5-2.md` | bestått |
+| SM-8 Kostnad | Ca. 0,02 kr per kjøring i v1 (ca. 0,08 kr med alle fire delene), ca. 4,99 kr for prosjektet til og med 5.1, og målingene i 5.4 i tillegg. Langt under 1 kr og 200 kr | NFR-3 over | bestått |
+| SM-9 Alle PRD-krav verifisert | Denne tabellen. 14 krav venter på 5.3 del B (manuelle kontroller og medstudenttesten) | denne fila | venter (5.3 del B) |
+| SM-10 Brukeren får verdi | 2 av 3 medstudenter fant en erfaring de ikke hadde tenkt på som relevant. Akkurat på grensen, tre personer og selvrapporterte svar | `brukertest-2-8-resultater.md` | bestått (2026-11-30) |
 
 ## Stikkprøve for NFR-10 (2026-12-03)
 

@@ -2,7 +2,7 @@
 title: 'Story 5.4 del A: eget modellflagg for brevet i testsettet'
 type: 'feature'
 created: '2026-12-05'
-status: 'review'
+status: 'done'
 route: 'oneshot'
 baseline_commit: '61dcc22'
 context:

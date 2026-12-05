@@ -503,6 +503,8 @@ slik at valget av språkmodell bygger på data og kan begrunnes i rapporten.
 **Så** er vilkårene sjekket direkte (API-data brukes ikke til trening, og det finnes en databehandleravtale), `LLM_LEVERANDOR`, `LLM_MODELL` og nøkkelen er satt i Production på Vercel, og det er forhåndsbetalt kreditt uten automatisk påfylling, satt under 200 kr
 **Og** personvernboksen i produksjon viser riktig leverandør og land
 
+**Status (2026-11-24): `done` med godtatte avvik.** OpenAI `gpt-4.1-mini-2025-04-14` med temperatur 0 er valgt etter AD-11, fordi Mistral ikke besto SM-3. Vilkårene, kreditten, nøkkelen i Vercel Production og personvernboksen er kontrollert. SM-1, SM-2 og SM-3 ble ikke bestått med prompten i produksjonen og ble godtatt som kjente svakheter 2026-11-23, med ny måling i story 5.1 (`kjente-svakheter-2-4.md`, `vurdering-2-4-kontroll-temperatur-0.md`, `beslutningsark-2-4-sondre.md`).
+
 ### Story 2.5: Forståelige feil uten tap av data
 
 Som jobbsøker,
@@ -616,6 +618,8 @@ slik at vi vet om høydepunktet i UJ-1 holder før søknadsbrevet bygges.
 **Gitt** færre enn to ja-svar
 **Når** resultatet er notert
 **Så** vurderer gruppen endringer i prompten eller i visningen før epic 3, og vurderingen noteres i sesjonsloggen
+
+**Status (2026-11-30): `done`.** Tre gyldige tester med medstudenter. SM-10 er oppfylt med 2 av 3 ja, akkurat på grensen. Vurderingen av prompten og visningen står i beslutningsgrunnlaget (`brukertest-2-8-resultater.md`, `beslutningsgrunnlag-2-8-sm-10.md`).
 
 ## Epic 3: Brukeren får et søknadsbrev som bare bygger på CV-en
 
@@ -817,7 +821,7 @@ slik at CV-en blir lettere å lese for et ATS-system, uten at jeg legger til ord
 
 ## Epic 5: Sensor kan verifisere at løsningen holder det den lover
 
-Testsettet kjøres tre ganger per testpar mot den valgte leverandøren. Robusthet og tilgjengelighet testes på tvers av flatene, hvert krav verifiseres som i SM-9, og en medstudent starter appen fra README-en. Epicen er den siste samlede kontrollen før innlevering og virker også hvis epic 4 er kuttet helt eller delvis.
+Testsettet kjøres tre ganger per testpar mot den valgte leverandøren (i sluttmålingen i 5.1 ble det seks, se statusen der). Robusthet og tilgjengelighet testes på tvers av flatene, hvert krav verifiseres som i SM-9, og en medstudent starter appen fra README-en. Epicen er den siste samlede kontrollen før innlevering og virker også hvis epic 4 er kuttet helt eller delvis.
 
 ### Story 5.1: Testsettet på den endelige versjonen
 
@@ -857,6 +861,8 @@ slik at jeg kan stole på at appen ikke dikter opp.
 | AK 4: Hver kjøring dokumentert med commit, leverandør, modell og resultat (NFR-10) | Oppfylt. Rapporter og råsvar for måling 1–8, og kjøreboka |
 | Tillegg: testpar 5, aldri brukt i promptarbeidet | SM-2 og SM-3 3/3, nøkkelord 8 av 12. Ført for seg |
 
+**Merknad om antall kjøringer:** akseptansekriteriet sier tre kjøringer per testpar. Sluttmålingen (måling 5 og 6) kjørte seks per testpar, 24 til sammen, slik `maaleplan-5-1-gap.md` fastsatte før målingen (godkjent 2026-12-03).
+
 ### Story 5.2: Personvern, hemmeligheter, robusthet og tilgjengelighet er kontrollert
 
 Som sensor,
@@ -886,6 +892,8 @@ slik at jeg vet at de holder i praksis og ikke bare på papiret.
 **Så** kan alt gjøres uten mus, alle felt har synlige etiketter, fanene og meldingene leses opp riktig, og ingenting gir sidelengs rulling (NFR-8)
 **Og** funnene og eventuelle avvik er notert i sesjonsloggen
 
+**Status (2026-12-03): `done`.** Personvern (NFR-1), hemmeligheter (NFR-2), robusthet (NFR-9 og SM-7) og tilgjengelighet (NFR-8) er kontrollert i koden og i produksjonen og er bestått. Sidelengs rulling i fanelista i 320 og 360 px ble funnet og rettet (`kontroll-5-2.md`, `spec-5-2-del-a-personvern-hemmeligheter-robusthet-tilgjengelighet.md`).
+
 ### Story 5.3: Medstudenttest og verifiseringstabellen
 
 Som sensor,
@@ -908,6 +916,8 @@ slik at jeg kan vurdere prosjektet uten hjelp fra gruppen.
 **Gitt** sporet fra brief via PRD og stories til kode
 **Når** tre stories trekkes som stikkprøve
 **Så** kan hver følges til FR-ID-ene, testene som har FR-ID i navnet, og commits som viser til storyen (NFR-10)
+
+**Status (2026-12-05): `in-progress`.** Del A er gjort: testopplegget, resultatskjemaet og README-linjen om at modellen stenges (`spec-5-3-medstudenttest-forberedelse.md`). Stikkprøven for NFR-10 er bestått (`verifisering-sm-9.md`). Del B gjenstår: medstudenttesten (SM-6), de manuelle kontrollene og den endelige tabellen.
 
 ### Story 5.4: Søknadsbrev for egen CV med sterkere modell eller kontrollkall
 

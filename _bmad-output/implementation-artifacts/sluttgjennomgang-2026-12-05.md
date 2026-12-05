@@ -9,7 +9,7 @@
 
 Claude kontrollerte de viktigste funnene selv (2026-12-05, `main` @ `f5be21f`). Ingenting er rettet ennå. Kevin og Sondre avgjør hva som rettes.
 
-**Status:** forslag. Hvert punkt avgjøres som «rett», «før som kjent svakhet» eller «dropp».
+**Status:** avgjort 2026-12-05. Kevin og Sondre er enige i alle punktene og vil rette dem, ikke føre dem som kjente svakheter. Arbeidet er delt i tre PR-er (se «Utført» nederst).
 
 ## Det som holder
 
@@ -73,3 +73,18 @@ Claude kontrollerte de viktigste funnene selv (2026-12-05, `main` @ `f5be21f`). 
 2. **PR 2, liten kode** (bmad-build): A4, B1, B5, og eventuelt A12 og B10.
 3. **PR 3, del B av 5.3** (etter testen): A2, A3 og A12 hvis det ikke er rettet i PR 2. Deretter settes 5.3 og epic 5 til `done`.
 4. **Til slutt:** slett de gamle greinene (B9). Eventuelt en retro for epic 5, og deretter refleksjonsrapporten.
+
+## Utført
+
+| PR | Punkter | Status |
+|---|---|---|
+| PR 1, dokumentasjon (`nfr-5-bestatt`) | A1, A5–A11, B2–B4, B6–B8, NFR-5 og en samlet tabell for SM-1 til SM-10 i `verifisering-sm-9.md` | klar for gjennomgang |
+| PR 2, liten kode | A4, B1, B5, A12 og B10 | ikke startet |
+| PR 3, del B av 5.3 | A2 og A3 | etter medstudenttesten |
+
+**Fordelt til Kevin** (avtalt 2026-12-05): oppryddingen i `deferred-work.md`, Kevins `issues.md` og dokumentasjonsfeilene hans Claude fant i filer som ikke er med i PR 1–3. B8 er ført i `kontroll-5-2.md`, ikke i `deferred-work.md`, for å unngå konflikter.
+
+**Merknader om PR 1:**
+- **A1:** fila er ikke flyttet. Den har fått en merknad øverst, fordi faglærer la den inn.
+- **A11:** signaturlinjene er ikke signert i ettertid. De er erstattet med en forklaring: valget ble tatt samlet etter `vurdering-2-4-kontroll-temperatur-0.md`.
+- **A2 (tallet):** 14 krav venter, ikke 17. NFR-4 og NFR-5 er bestått siden gjennomgangen ble skrevet.
