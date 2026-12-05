@@ -17,6 +17,8 @@
 - [ ] 2026-12-04 [sperre-flettet-og-plan](951-2026-12-04-22-22-17-sperre-flettet-og-plan.md) — Oppdater disposisjon-refleksjonsrapport.md med sluttall fra 5.1, testpar 5, retro epic 3–4 og resultatet av 5.4
 - [ ] 2026-12-05 [disposisjon-etter-malen](949-2026-12-05-13-21-54-disposisjon-etter-malen.md) — Spør om det finnes en egen sensorveiledning for del 2 (refleksjonsrapporten)
 - [ ] 2026-12-05 [correct-course-5-1](950-2026-12-05-13-13-45-correct-course-5-1.md) — 5.4: ta med avvikene fra gap-analysen når kriteriet, antall runder og stoppunktet låses i kjøreboka (Kevin, gjennomgangen av PR #86)
+- [ ] 2026-12-05 [948-2026-12-05-13-58-49-story-5-3-del-a](948-2026-12-05-13-58-49-story-5-3-del-a.md) — Del B av 5.3: medstudenttest innen 2026-12-12, manuelle kontroller, nye skjermbilder og endelig status for alle rader i verifisering-sm-9.md
+- [ ] 2026-12-05 [948-2026-12-05-13-58-49-story-5-3-del-a](948-2026-12-05-13-58-49-story-5-3-del-a.md) — NFR-5 «bestått med forbehold»: avgjør endelig status (Kevin og Sondre) i del B av 5.3
 
 ## Løst
 
