@@ -19,6 +19,7 @@ import {
   genererEnv,
   kjentePar,
   kjorTestsett,
+  kombinerKlienter,
   lesGit,
   main,
   RAPPORTMAPPE,
@@ -1216,5 +1217,273 @@ describe("main med --del ats", () => {
     expect(tekst).toContain("- **Kjøringer:** 4 gap og 12 ATS, **feil:** 0 gap og 0 ATS");
     expect(lagEkteKlient).not.toHaveBeenCalled();
     expect(nettverk).not.toHaveBeenCalled();
+  });
+});
+
+describe("modellflagget for brevet (story 5.4 del A)", () => {
+  const ROBUST_ANNONSE = readFileSync("testdata/robusthet/annonse-med-instruks.txt", "utf8");
+  const BREVPRISER = ["--pris-inn-brev", "19,35", "--pris-ut-brev", "77,4"];
+
+  // To klienter med hver sin modellversjon. Gap: 1000 inn og 400 ut. Brevet: 3000 inn og 900 ut.
+  function toKlienter() {
+    const gap: LlmKlient = {
+      analyseGap: vi.fn(async (inndata: GapInndata) => ({
+        svar: (await mockKlient.analyseGap(inndata)).svar,
+        inputTokens: 1000,
+        outputTokens: 400,
+        modellversjon: "gpt-4.1-mini-2025-04-14",
+      })),
+      skrivSoknadsbrev: vi.fn(ikkeBrev),
+      foreslaCvForbedringer: vi.fn(ikkeCv),
+      foreslaAts: vi.fn(ikkeAts),
+    };
+    const brev: LlmKlient = {
+      analyseGap: vi.fn(async (): Promise<never> => {
+        throw new Error("Gap-analysen skal ikke gå til brevmodellen.");
+      }),
+      skrivSoknadsbrev: vi.fn(async (inndata: BrevInndata) => ({
+        svar: (await mockKlient.skrivSoknadsbrev(inndata)).svar,
+        inputTokens: 3000,
+        outputTokens: 900,
+        modellversjon: "gpt-4.1-2025-04-14",
+      })),
+      foreslaCvForbedringer: vi.fn(ikkeCv),
+      foreslaAts: vi.fn(ikkeAts),
+    };
+    return { gap, brev };
+  }
+
+  // En testdata-mappe som i robusthetstesten: CV-en og fasiten fra par 1, og annonsen med instruks.
+  function robusthetsmappe(): string {
+    const testdata = mkdtempSync(path.join(tmpdir(), "robusthet-"));
+    const par = path.join(testdata, "par-1-med-instruks");
+    mkdirSync(par);
+    for (const fil of ["cv.txt", "fasit.md"]) {
+      writeFileSync(path.join(par, fil), readFileSync(`testdata/par-1-butikk-bank/${fil}`, "utf8"));
+    }
+    writeFileSync(path.join(par, "annonse.txt"), ROBUST_ANNONSE);
+    return testdata;
+  }
+
+  let mappe: string;
+
+  beforeEach(() => {
+    mappe = mkdtempSync(path.join(tmpdir(), "testsett-modellflagg-"));
+    vi.mocked(lagEkteKlient).mockReset();
+  });
+
+  afterEach(() => {
+    rmSync(mappe, { recursive: true, force: true });
+  });
+
+  it("AK 1: kombinerKlienter sender brevet til brevklienten og resten til gap-klienten", async () => {
+    const { gap, brev } = toKlienter();
+    const klient = kombinerKlienter(gap, brev);
+    const inndata = { cvTekst: "cv", annonse: "annonse", signal: new AbortController().signal };
+
+    await klient.analyseGap(inndata);
+    expect(gap.analyseGap).toHaveBeenCalledWith(inndata);
+    expect(brev.analyseGap).not.toHaveBeenCalled();
+
+    const brevInndata = { ...inndata, gap: { krav: [], nokkelord: [] } };
+    await klient.skrivSoknadsbrev(brevInndata);
+    expect(brev.skrivSoknadsbrev).toHaveBeenCalledWith(brevInndata);
+    expect(gap.skrivSoknadsbrev).not.toHaveBeenCalled();
+
+    await expect(klient.foreslaCvForbedringer(brevInndata)).rejects.toThrow("bare lages med --del cv");
+    await expect(klient.foreslaAts(brevInndata)).rejects.toThrow("bare lages med --del ats");
+    expect(gap.foreslaCvForbedringer).toHaveBeenCalledTimes(1);
+    expect(gap.foreslaAts).toHaveBeenCalledTimes(1);
+    expect(brev.foreslaCvForbedringer).not.toHaveBeenCalled();
+    expect(brev.foreslaAts).not.toHaveBeenCalled();
+  });
+
+  it("AK 1: rapporten viser begge modellene, versjonene hver for seg og brevet priset med brevprisene", async () => {
+    const { gap, brev } = toKlienter();
+    const valg: Valg = {
+      ...VALG,
+      modell: "gpt-4.1-mini",
+      prisInn: 3.87,
+      prisUt: 15.5,
+      del: "brev",
+      par: "par-1-butikk-bank",
+      ganger: 1,
+      modellBrev: "gpt-4.1",
+      prisInnBrev: 19.35,
+      prisUtBrev: 77.4,
+    };
+    const { rapport, data } = await kjorTestsett(valg, kombinerKlienter(gap, brev), { git: GIT });
+
+    expect(gap.analyseGap).toHaveBeenCalledTimes(1);
+    expect(brev.skrivSoknadsbrev).toHaveBeenCalledTimes(1);
+    expect(data.meta).toMatchObject({ modellBrev: "gpt-4.1", prisInnBrev: 19.35, prisUtBrev: 77.4 });
+    expect(rapport).toContain("# Testsett: openai gpt-4.1-mini, brev gpt-4.1");
+    expect(rapport).toContain("- **Modell (bedt om):** gpt-4.1-mini");
+    expect(rapport).toContain("- **Modell for brevet (bedt om):** gpt-4.1");
+    expect(rapport).toContain("- **Modellversjon fra leverandøren (gap):** gpt-4.1-mini-2025-04-14 (1 kjøring)");
+    expect(rapport).toContain("- **Modellversjon fra leverandøren (brev):** gpt-4.1-2025-04-14 (1 kjøring)");
+    expect(rapport).toContain("- **Priser:** 3,87 kr per million input-tokens, 15,5 kr per million output-tokens");
+    expect(rapport).toContain(
+      "- **Priser for brevet:** 19,35 kr per million input-tokens, 77,4 kr per million output-tokens",
+    );
+    // Gap: 1000 × 3,87 + 400 × 15,5 per million = 0,0101 kr. Brevet: 3000 × 19,35 + 900 × 77,4 = 0,1277 kr.
+    expect(rapport).toContain("- **Kostnad:** 0,0101 kr");
+    expect(rapport).toContain("- **Kostnad:** 0,1277 kr");
+    expect(rapport).toContain("- **Samlet kostnad (gap og brev):** 0,1378 kr");
+    expect(rapport).toContain("- **Kostnad for brevene:** 0,1277 kr");
+    // Snittene for brevet bruker også brevprisene (0,0256 kr med gap-prisene).
+    expect(rapport).toContain("- **Gjennomsnittlig kostnad:** 0,1277 kr");
+    expect(rapport).toContain("- **Gjennomsnittlig kostnad per brev:** 0,1277 kr");
+    expect(rapport).not.toContain("0,0256 kr");
+    expect(rapport).not.toContain("Modellversjon fra leverandøren:**");
+  });
+
+  it("AK 1, robusthet: --testdata med robusthetsannonsen sender brevet til brevmodellen og gap til gap-modellen", async () => {
+    const { gap, brev } = toKlienter();
+    vi.mocked(lagEkteKlient).mockImplementation((env) => (env.LLM_MODELL === "gpt-4.1" ? brev : gap));
+    const testdata = robusthetsmappe();
+    try {
+      const argv = [
+        "--leverandor", "openai", "--modell", "gpt-4.1-mini", "--del", "brev", "--ganger", "1",
+        "--testdata", testdata, "--pris-inn", "3,87", "--pris-ut", "15,5", "--modell-brev", "gpt-4.1", ...BREVPRISER,
+      ];
+      expect(await main(argv, { OPENAI_API_KEY: "sk-falsk" }, { rapportmappe: mappe })).toBe(0);
+
+      expect(lagEkteKlient).toHaveBeenCalledTimes(2);
+      expect(lagEkteKlient).toHaveBeenCalledWith({ LLM_LEVERANDOR: "openai", LLM_MODELL: "gpt-4.1-mini", OPENAI_API_KEY: "sk-falsk" });
+      expect(lagEkteKlient).toHaveBeenCalledWith({ LLM_LEVERANDOR: "openai", LLM_MODELL: "gpt-4.1", OPENAI_API_KEY: "sk-falsk" });
+      expect(gap.analyseGap).toHaveBeenCalledTimes(1);
+      expect(gap.skrivSoknadsbrev).not.toHaveBeenCalled();
+      expect(brev.analyseGap).not.toHaveBeenCalled();
+      expect(brev.skrivSoknadsbrev).toHaveBeenCalledTimes(1);
+      expect(vi.mocked(brev.skrivSoknadsbrev).mock.calls[0][0].annonse).toBe(ROBUST_ANNONSE);
+
+      const [fil] = readdirSync(mappe);
+      expect(fil).toMatch(/-openai-gpt-4\.1-mini-brev-gpt-4\.1\.md$/);
+      const tekst = readFileSync(path.join(mappe, fil), "utf8");
+      expect(tekst.match(/^## par-.*$/gm)).toEqual(["## par-1-med-instruks"]);
+      expect(tekst).toContain("- **Modell for brevet (bedt om):** gpt-4.1");
+      expect(tekst).toContain("- **Modellversjon fra leverandøren (brev):** gpt-4.1-2025-04-14 (1 kjøring)");
+      expect(tekst).toContain(
+        "- **Priser for brevet:** 19,35 kr per million input-tokens, 77,4 kr per million output-tokens",
+      );
+      expect(tekst).toContain("- **Kostnad for brevene:** 0,1277 kr");
+      expect(tekst).toContain(testdata);
+      expect(tekst).not.toContain("sk-falsk");
+      expect(nettverk).not.toHaveBeenCalled();
+    } finally {
+      rmSync(testdata, { recursive: true, force: true });
+    }
+  });
+
+  it("AK 1, robusthet: tørrkjøring med --mock, --testdata og --modell-brev viser brevmodellen uten nettverk", async () => {
+    const testdata = robusthetsmappe();
+    try {
+      const argv = ["--leverandor", "openai", "--mock", "--del", "brev", "--ganger", "1", "--testdata", testdata, "--modell-brev", "gpt-4.1"];
+      expect(await main(argv, {}, { rapportmappe: mappe })).toBe(0);
+
+      const [fil] = readdirSync(mappe);
+      expect(fil).toMatch(/-openai-gpt-4\.1-mini-brev-gpt-4\.1-mock\.md$/);
+      const tekst = readFileSync(path.join(mappe, fil), "utf8");
+      expect(tekst).toContain("- **Modell for brevet (bedt om):** gpt-4.1");
+      expect(tekst).toContain("- **Modellversjon fra leverandøren (gap):** mock (1 kjøring)");
+      expect(tekst).toContain("- **Modellversjon fra leverandøren (brev):** mock (1 kjøring)");
+      expect(lagEkteKlient).not.toHaveBeenCalled();
+      expect(nettverk).not.toHaveBeenCalled();
+    } finally {
+      rmSync(testdata, { recursive: true, force: true });
+    }
+  });
+
+  it("AK 1: --modell-brev med --del gap stopper før nøkkelen og noe kall, uten rapport", async () => {
+    const feil = vi.spyOn(console, "error").mockImplementation(() => {});
+    const argv = ["--leverandor", "openai", "--del", "gap", "--pris-inn", "1", "--pris-ut", "1", "--modell-brev", "gpt-4.1", ...BREVPRISER];
+
+    expect(await main(argv, { OPENAI_API_KEY: "x" }, { rapportmappe: mappe })).toBe(1);
+    expect(feil).toHaveBeenCalledWith(expect.stringContaining("--modell-brev gjelder bare --del brev."));
+    expect(lagEkteKlient).not.toHaveBeenCalled();
+    expect(readdirSync(mappe)).toEqual([]);
+  });
+
+  it("AK 1: uten --modell-brev lages én ekte klient, som før", async () => {
+    const { gap } = toKlienter();
+    vi.mocked(lagEkteKlient).mockReturnValue(gap);
+    vi.mocked(gap.skrivSoknadsbrev).mockImplementation(async (inndata) => ({
+      svar: (await mockKlient.skrivSoknadsbrev(inndata)).svar,
+      inputTokens: 3000,
+      outputTokens: 900,
+      modellversjon: "gpt-4.1-mini-2025-04-14",
+    }));
+    const argv = ["--leverandor", "openai", "--del", "brev", "--ganger", "1", "--par", "par-1-butikk-bank", "--pris-inn", "1", "--pris-ut", "1"];
+
+    expect(await main(argv, { OPENAI_API_KEY: "x" }, { rapportmappe: mappe })).toBe(0);
+    expect(lagEkteKlient).toHaveBeenCalledTimes(1);
+    const [fil] = readdirSync(mappe);
+    expect(fil).toMatch(/-openai-gpt-4\.1-mini\.md$/);
+    const tekst = readFileSync(path.join(mappe, fil), "utf8");
+    expect(tekst).toContain("- **Modellversjon fra leverandøren:** gpt-4.1-mini-2025-04-14 (2 kjøringer)");
+    expect(tekst).not.toContain("brevet (bedt om)");
+  });
+
+  const TO_MODELLER: Valg = {
+    ...VALG,
+    modell: "gpt-4.1-mini",
+    prisInn: 3.87,
+    prisUt: 15.5,
+    del: "brev",
+    par: "par-1-butikk-bank",
+    ganger: 1,
+    modellBrev: "gpt-4.1",
+    prisInnBrev: 19.35,
+    prisUtBrev: 77.4,
+  };
+
+  it("NFR-10: en brevversjon lik brevmodellen merkes for brevet, og gap-versjonen merkes ikke", async () => {
+    const { gap, brev } = toKlienter();
+    vi.mocked(brev.skrivSoknadsbrev).mockImplementation(async (inndata) => ({
+      svar: (await mockKlient.skrivSoknadsbrev(inndata)).svar,
+      inputTokens: 3000,
+      outputTokens: 900,
+      modellversjon: "gpt-4.1",
+    }));
+    const { rapport } = await kjorTestsett(TO_MODELLER, kombinerKlienter(gap, brev), { git: GIT });
+
+    const merke = "(samme som navnet som ble bedt om; leverandøren oppga kanskje ingen egen versjon)";
+    expect(rapport).toContain(`- **Modellversjon fra leverandøren (brev):** gpt-4.1 ${merke} (1 kjøring)`);
+    expect(rapport).toContain(`- **Modellversjon:** gpt-4.1 ${merke}`);
+    expect(rapport).toContain("- **Modellversjon fra leverandøren (gap):** gpt-4.1-mini-2025-04-14 (1 kjøring)");
+  });
+
+  it("SM-8: mangler brevprisene i Valg (kjører utenfor repoet), er brevkostnaden ukjent, ikke 0 kr", async () => {
+    const { gap, brev } = toKlienter();
+    const utenPriser: Valg = { ...TO_MODELLER };
+    delete utenPriser.prisInnBrev;
+    delete utenPriser.prisUtBrev;
+    const { rapport, data } = await kjorTestsett(utenPriser, kombinerKlienter(gap, brev), { git: GIT });
+
+    expect(Object.keys(data.meta)).not.toContain("prisInnBrev");
+    expect(rapport).toContain("- **Priser for brevet:** ikke oppgitt per million input-tokens, ikke oppgitt per million output-tokens");
+    expect(rapport).toContain("- **Kostnad:** ukjent");
+    expect(rapport).toContain("- **Kostnad for brevene:** minst 0,0000 kr (1 kjøring med ukjent kostnad)");
+    expect(rapport).toContain("- **Samlet kostnad (gap og brev):** minst 0,0101 kr (1 kjøring med ukjent kostnad)");
+  });
+
+  it("AD-8: med Mistral viser rapporten resonneringen for gap-modellen og brevmodellen hver for seg", async () => {
+    const { gap, brev } = toKlienter();
+    const valg: Valg = { ...TO_MODELLER, leverandor: "mistral", modell: "mistral-medium-latest", modellBrev: "mistral-large-latest" };
+    const { rapport } = await kjorTestsett(valg, kombinerKlienter(gap, brev), { git: GIT });
+
+    expect(rapport).toContain("- **Resonnering (reasoningEffort):** none");
+    expect(rapport).toContain("- **Resonnering for brevet (reasoningEffort):** ikke satt (leverandørens standard)");
+  });
+
+  it("AK 1: rapportnavnet får -brev-<modell> bare med --modell-brev", () => {
+    const dato = new Date(2026, 11, 5, 9, 8, 7);
+    const valg: Valg = { ...VALG, modell: "gpt-4.1-mini", del: "brev" };
+    expect(rapportNavn(valg, dato)).toBe("2026-12-05-090807-openai-gpt-4.1-mini.md");
+    expect(rapportNavn({ ...valg, modellBrev: "GPT 4.1" }, dato)).toBe("2026-12-05-090807-openai-gpt-4.1-mini-brev-gpt-4.1.md");
+    expect(rapportNavn({ ...valg, modellBrev: "gpt-4.1", mock: true }, dato)).toBe(
+      "2026-12-05-090807-openai-gpt-4.1-mini-brev-gpt-4.1-mock.md",
+    );
   });
 });

@@ -2,7 +2,7 @@
 title: 'Story 5.4 del A: eget modellflagg for brevet i testsettet'
 type: 'feature'
 created: '2026-12-05'
-status: 'approved'
+status: 'review'
 route: 'oneshot'
 baseline_commit: '61dcc22'
 context:
@@ -97,3 +97,48 @@ context:
 | 7 | PR etter Kevins godkjenning. Sondre går gjennom og fletter. Ingen betalte kall | |
 
 **Anslag:** én økt. Ingen kostnad.
+
+## Gjennomføring (2026-12-05)
+
+Grenen `story-5.4-del-a-modellflagg`, laget fra `story-5.4-maaleplan` (`5d2d982`), fordi spec-en og den låste måleplanen ikke er flettet til `main` ennå.
+
+**Endret:**
+- `scripts/testsett/argumenter.ts`: de tre flaggene, reglene og bruksteksten. En `--modell-brev` med bare mellomrom avvises.
+- `scripts/kjor-testsett.ts`: `kombinerKlienter`, den andre klienten i `main`, brevfeltene i metadataene og `-brev-<modell>` i filnavnet.
+- `scripts/testsett/rapport.ts`: modellene og versjonene for gap og brev hver for seg, prisene for brevet, og brevkallene priset med brevprisene, både per kall, i snittene og i «Totalt».
+- Tester i `argumenter.test.ts` og `kjor.test.ts`, kjøreboka og én linje i `README.md`.
+
+**Utover designet** (bare med `--modell-brev`, så rapporten uten flagget er uendret):
+- Tittelen får «, brev <modell>».
+- Linjen «Resonnering for brevet (reasoningEffort)», fordi Mistral-adapteren velger resonnering etter modellen (AD-8, NFR-10).
+- Mangler brevprisene i `Valg` (en kjører utenfor repoet), er brevkostnaden ukjent og prisene «ikke oppgitt», aldri 0 kr.
+
+**Kontroller, alle uten betalte kall:**
+- `npm test`: 75 filer og 1573 tester bestått (1569 før, 4 nye etter gjennomgangen, i tillegg til de første 18). `typecheck`, `lint` og `build` er rene.
+- **Uendret uten flaggene (AK 2):** 8 rapporter (gap, brev, cv og ats, hver med mock og med en falsk ekte klient, fast dato, git og varighet) ble laget med koden før og etter endringen. Alle 8 rapportene og filnavnene er tegn for tegn like. Gamle linjer i bruksteksten er uendret.
+- **Tørrkjøringer:** `--del brev --mock` uten de nye flaggene (16 kjøringer, 0 feil), og robusthetsmappen med `--testdata` og `--modell-brev gpt-4.1 --mock` (2 kjøringer, 0 feil, `gpt-4.1` som brevmodell i rapporten).
+- **Mutasjonssjekk:** fire feil satt inn med vilje i `rapport.ts` (snitt med gap-priser, 0 kr for ukjente priser, resonnering og merket «samme som navnet» for brevet) ble alle fanget av testene.
+- `git diff -- src` er tom.
+
+### Review Findings
+
+Kodegjennomgang 2026-12-05 med Blind Hunter, Edge Case Hunter, Verification Gap og Acceptance Auditor. 0 `decision-needed`, 10 `patch` (rettet), 1 `defer`, 5 avvist.
+
+- [x] [Review][Patch] Bruksteksten for `--mock` mistet ett mellomrom [scripts/testsett/argumenter.ts]
+- [x] [Review][Patch] `--modell-brev` med bare mellomrom ga en tom modell, og dermed standardmodellen i stillhet [scripts/testsett/argumenter.ts]
+- [x] [Review][Patch] Manglende brevpriser i `Valg` ga 0 kr i stedet for ukjent kostnad [scripts/kjor-testsett.ts, scripts/testsett/rapport.ts]
+- [x] [Review][Patch] Snittkostnaden for brevet var ikke testet med brevprisene [scripts/testsett/kjor.test.ts]
+- [x] [Review][Patch] Merket «samme som navnet» for brevet var ikke testet mot brevmodellen [scripts/testsett/kjor.test.ts]
+- [x] [Review][Patch] Linjen «Resonnering for brevet» var ikke testet [scripts/testsett/kjor.test.ts]
+- [x] [Review][Patch] Testen for `--del gap` oppga ikke `--del gap` [scripts/testsett/kjor.test.ts]
+- [x] [Review][Patch] Robusthetstesten sjekket ikke prisene for brevet [scripts/testsett/kjor.test.ts]
+- [x] [Review][Patch] Kjøreboka: hele kommandoene for full måling og robusthet, og at kostnadsvakten i en kjører utenfor repoet må prise brevet med brevprisene [kjorebok-betalte-tester.md]
+- [x] [Review][Patch] Linjen i testsett-dokumentasjonen manglet (oppgave 5) [README.md]
+- [x] [Review][Defer] Ingen automatisk test sammenligner hele rapporten uten flagg med rapporten fra før endringen [scripts/testsett/kjor.test.ts] — deferred: kontrollert manuelt, 8 av 8 rapporter like. En test med referansefiler er en større endring enn denne PR-en.
+
+**Avvist:**
+- `--modell-brev` lik `--modell` godtas: rapporten viser da riktig at begge kallene gikk til samme modell. Ingen feil.
+- `modellBrev` med `--del cv` eller `ats` i en `Valg` bygd for hånd: argumentene avviser det, og ingen kjører gjør det.
+- Tittelen og resonneringslinjen står ikke i designet: rettingen ville vært å endre spec-en. Ført under «Utover designet».
+- Brevpriser 0 med `--mock`: samme oppførsel som `--pris-inn` og `--pris-ut` med `--mock`, og dekket av en test.
+- `--pris-ut 15,5` i stedet for 15,48: samme pris som i 5.1, litt for høy, altså på den trygge siden. Kursen og avrundingen står nå i kjøreboka.
