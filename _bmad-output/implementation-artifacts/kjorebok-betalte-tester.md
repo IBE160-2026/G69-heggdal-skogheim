@@ -1339,7 +1339,7 @@ Rapport: [`2026-12-04-165737-openai-gpt-4.1-mini-gap.md`](../../testsett-rapport
 - **Nøkkelordene:** enig i 8 av 12 i alle tre. «Helsefaglig» regnes som samme stamme som «helsefag». Uten det blir det 7 av 12, og konklusjonen er den samme.
 - **Sondres ønske:** det skal stå i rapporten at et par som aldri ble brukt i promptarbeidet, ga SM-2 og SM-3 3 av 3.
 
-- **Kontrolloggen:** [`954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md`](../../.logs/sondre-skogheim/954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md) (PR #80). Den oppgir 41 kall for 5.1. Råsvarene viser 56 (1 + 12 + 1 + 12 + 12 + 12 + 3 + 3). Beløpet er det samme. Sondre må kontrollere avviket.
+- **Kontrolloggen:** [`954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md`](../../.logs/sondre-skogheim/954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md) (PR #80). Den oppgir 41 kall for 5.1. Råsvarene viser 56 (1 + 12 + 1 + 12 + 12 + 12 + 3 + 3). Beløpet er det samme. Avviket er avklart: 56 er riktig, og logg 954 er rettet (2026-12-05, `7f516ac`).
 - **SM-8 med måling 8:** totalforbruket på ca. 4,93 kr ble lest av før måling 8. Med den blir det ca. 4,99 kr (regnet ut).
 
 **Alle betalte målinger i måleplanen for 5.1 er gjennomført.** Den samlede vurderingen står i [`vurdering-5-1-gap.md`](vurdering-5-1-gap.md). Etter avtale mellom Kevin og Sondre tar Sondre correct-course for SM-1 til SM-4 når målegrenen er flettet. 5.1 settes ikke til `done` før det.

@@ -14,7 +14,7 @@
 
 ## 1. Suksesskriteriene som ikke er bestått med prompten i produksjonen
 
-> **Oppdatert 2026-12-05:** sluttmålingen i 5.1 gir SM-3 20/24 og SM-4 74,0 % med samme prompt, over 24 kjøringer (`vurdering-5-1-gap.md`). Avvikene er godtatt (`sprint-change-proposal-2026-12-05.md`).
+> **Oppdatert 2026-12-05:** sluttmålingen i 5.1 gir SM-1 5/24 (18/24 uten nøkkelordpunktet), SM-2 22/24, SM-3 20/24 og SM-4 74,0 % (6/24) med samme prompt, over 24 kjøringer (`vurdering-5-1-gap.md`). Avvikene er godtatt (`sprint-change-proposal-2026-12-05.md`).
 
 **Oppdatert 2026-11-23, med prompten uten eksempelblokken** (PR #34, `5de48e0`, i produksjonen). Fra [`vurdering-2-4-uten-eksempelblokk.md`](vurdering-2-4-uten-eksempelblokk.md) (testsettet 2026-11-23, 12 kjøringer). **Godtatt som kjente svakheter 2026-11-23** (Sondre: «ja, kjør», gitt videre av Kevin). De måles på nytt i story 5.1.
 

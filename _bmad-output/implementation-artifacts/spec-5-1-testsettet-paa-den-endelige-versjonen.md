@@ -71,8 +71,8 @@ context:
 - [x] Vurdere grensene på 30 krav og 40 nøkkelord (R2) og korte nøkkelord i treffprosenten (R4) ut fra resultatene, uten nye kall (avsnitt 5 i vurderingen)
 - [x] Regne ut SM-8, også totalforbruket så langt (bestått, avsnitt 4 i vurderingen)
 - [x] Avgjøre produksjonssetting etter avsnitt 7 i måleplanen (ikke aktuelt, prompten er uendret)
-- [ ] Correct-course for SM-1 til SM-4. Sondre har ansvaret, og starter når målegrenen er flettet. `5-1` står som `in-progress` til det er gjort
-- [ ] Oppdatere `deferred-work.md`, `kjente-svakheter-2-4.md` og `sprint-status.yaml`. Sondre oppdaterer `verifisering-sm-9.md`
+- [x] Correct-course for SM-1 til SM-4 (`sprint-change-proposal-2026-12-05.md`, godkjent av Sondre og Kevin 2026-12-05). `5-1` er `done`
+- [x] Oppdatere `deferred-work.md`, `kjente-svakheter-2-4.md`, `sprint-status.yaml` og `verifisering-sm-9.md` (correct-course 2026-12-05)
 
 ## Acceptance Criteria
 

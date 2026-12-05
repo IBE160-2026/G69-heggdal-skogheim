@@ -76,7 +76,7 @@ Under **SM-2**, etter de tre avvikene som står der:
 > - **Avvik (2026-12-05):** Ikke oppfylt for gap-analysen i sluttmålingen (story 5.1): 22 av 24. Det er ingen forbudte påstander fra fasitene, men to forklaringer i par 2 bruker annonsens ord om søkeren. Godtatt som kjent svakhet. Gap-analysen er den eneste delen som er på for egen CV.
 
 Under **SM-3**:
-> - **Avvik (2026-12-05):** Ikke bestått i sluttmålingen (story 5.1): 20 av 24. Fire kjøringer har ett krav over fasiten (brukerstøtte i par 2 to ganger, samarbeid i par 3 og selvstendighet i par 4). Mangler ble aldri Oppfylt, og ingen kjøring har mer enn ett krav under. Godtatt som kjent svakhet.
+> - **Avvik (2026-12-05):** Ikke bestått i sluttmålingen (story 5.1): 20 av 24. Fire kjøringer har ett krav over fasiten (brukerstøtte i par 2 to ganger, samarbeid i par 3 og selvstendighet i par 4). Mangler ble Delvis oppfylt én gang (samarbeid i par 3), aldri Oppfylt, og ingen kjøring har mer enn ett krav under. Godtatt som kjent svakhet.
 
 Under **SM-4**:
 > - **Avvik (2026-12-05):** Ikke bestått i sluttmålingen (story 5.1): 6 av 24 kjøringer når 80 %, og alle er i par 4. Samlet dekning er 74,0 %. Nøkkelord som bare står under arbeidsoppgavene i annonsen, hentes ikke ut. En promptendring for dette ble forkastet etter regresjon. Enhetstestene for treffprosent er grønne. Godtatt som kjent svakhet.
@@ -100,7 +100,7 @@ Etter akseptansekriteriene legges det til:
 
 | Rad | Ny status |
 |---|---|
-| FR-8 | Sluttmålingen i 5.1: 4 av 24 med ett krav over fasiten, Mangler aldri Oppfylt. **Ikke bestått, godtatt avvik** (correct-course 2026-12-05) |
+| FR-8 | Sluttmålingen i 5.1: 4 av 24 med ett krav over fasiten. Mangler ble Delvis oppfylt én gang (samarbeid i par 3), aldri Oppfylt. **Ikke bestått, godtatt avvik** (correct-course 2026-12-05) |
 | FR-11 | Sluttmålingen i 5.1: samlet dekning 74,0 %, 6 av 24 kjøringer når 80 % (alle i par 4). Testpar 5: 8 av 12. **Ikke bestått, godtatt avvik** |
 | FR-27 | Gap: 22 av 24 i sluttmålingen. Resten uendret. Status **ikke bestått** (gap: godtatt avvik) |
 | NFR-3 | Tillegg: ca. 0,08 kr per full kjøring for gap-analysen (anslag) og ca. 4,99 kr for hele prosjektet. **Bestått** |

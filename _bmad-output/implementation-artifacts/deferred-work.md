@@ -109,6 +109,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-4-del-c-resultat-c3-c4-og-sm-4.md`
   summary: SM-4 is not met with the chosen setup (OpenAI `gpt-4.1-mini`, temperature 0): 67 %, 67 %, 69 % and 92 % of the expected keywords extracted for pairs 1–4 (74 % overall), against the 80 % target; follow up in epic 3 (ATS, FR-17) and story 5.1.
   evidence: Section 8 of `vurdering-2-4-kontroll-temperatur-0.md`, counted manually from `testsett-rapporter/2026-11-19-225914-openai-gpt-4.1-mini.md`. The missing keywords are mostly job tasks (periodeavslutning, fakturering, årsoppgjør, førstelinje). Hypothesis, not verified: the round 1 prompt change (`246e58b`, only qualifications are requirements) also narrowed the keywords. Decide whether the prompt or the answer-key lists should change.
+  status: Measured again in story 5.1 (2026-12-05): 74.0 % overall, 6 of 24 runs reach 80 %, all in par 4. A prompt change for keywords from the job tasks (round 2) was discarded after regression. Accepted as a known weakness in `sprint-change-proposal-2026-12-05.md`. Follow-up below.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-4-gjennomgang-for-pr-b4-resultat.md`
   summary: Update the SM-1 line in prd.md (§10.1, around line 459). It still says SM-1 is not passed because par 3 gave 9 of 12, and a future epic-context recompile would bring that stale status back.
@@ -118,6 +119,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-4-avslutning-maaling.md`
   summary: Story 5.1 re-measures SM-1, SM-2 and SM-3 on the final version. With the prompt in production (`5de48e0`, without the example block) they were 8, 11 and 9 of 12, accepted on 2026-11-23 as known weaknesses. Check the failing runs and error types specifically, and run B4 del 2 (NFR-9) again. Without the example block it passed in one call only.
   evidence: `vurdering-2-4-uten-eksempelblokk.md` and § 1 of `kjente-svakheter-2-4.md`. The error types are «Gode samarbeidsevner» Delvis oppfylt from a related job (par 3, key: Mangler), «Selvstendig og ansvarsbevisst» Oppfylt from a self-assessment (par 4, key: Delvis oppfylt), and «forståelse av Windows» in the ad's words (par 2). Decision: Sondre («ja, kjør») and Kevin, 2026-11-23, alternative a in question 2 of `beslutningsark-2-4-sondre.md`. No further prompt tuning in 2.4.
+  status: Done in story 5.1 (2026-12-05). SM-1 5 of 24, SM-2 22 of 24, SM-3 20 of 24 over 24 runs with the frozen prompt; the same error types recur (`vurdering-5-1-gap.md`). NFR-9 for gap passed 3 of 3 (måling 7). Accepted as known weaknesses in `sprint-change-proposal-2026-12-05.md`.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-personvernboks-misbrukslogger.md`
   summary: In demo mode the privacy box says the text is sent to and may be kept by the named provider, although nothing is sent.
@@ -185,3 +187,9 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-5-1-testsettet-paa-den-endelige-versjonen.md`
   summary: Replace `gpt-4.1-mini` before 2027-01-14 if the app is to run after the project; check that the new model supports temperature 0, the answer schema and `store: false`, and rerun the test set.
   evidence: OpenAI shuts down `gpt-4.1-mini-2025-04-14` on 2027-01-14 and recommends `gpt-6-luna` (deprecations page read 2026-12-04). Kevin decided 2026-12-04 that the app does not need to work after that date, so this is future maintenance and not part of v1. See section 10 in `kjente-svakheter-2-4.md`.
+
+## Deferred from: correct-course 5.1 (2026-12-05)
+
+- source_spec: `_bmad-output/planning-artifacts/sprint-change-proposal-2026-12-05.md`
+  summary: Improve keyword coverage (SM-4, FR-11). Keywords that appear only under the job tasks in the ad are not extracted: 74.0 % overall against 80 %, and 8 of 12 in testpar 5.
+  evidence: `vurdering-5-1-gap.md` sections 1–3. Round 2 in 5.1 reached 77.5 % but broke the locked regression limits (more requirements above the key, SM-2 breaches). Options: a newer or stronger model (also needed before 2027-01-14), or a separate keyword call. Either needs a new provider assessment under AD-11 and a full re-measurement of the gap analysis. Future work, not part of v1.
