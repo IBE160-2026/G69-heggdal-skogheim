@@ -36,7 +36,7 @@
 - [ ] 2026-11-30 [story-2-8-brukertest](990-2026-11-24-18-25-17-story-2-8-brukertest.md) — Retro epic 2, tiltak 7 (eiere Kevin og Sondre): refleksjonsrapporten skal ta med at SM-1–SM-3 ikke er bestått (godtatt avvik), at SM-10 er 2 av 3 på grensen, og prosesslærdommene P1–P7. Se `epic-2-retro-2026-11-30.md`
 - [ ] 2026-12-03 [story-5-1-planlegging](986-2026-12-03-15-54-57-story-5-1-planlegging.md) — Kort, felles retro for epic 3 og 4 etter 5.1 (Kevin og Sondre er enige)
 - [ ] 2026-12-04 [story-5-1-planlegging](986-2026-12-03-15-54-57-story-5-1-planlegging.md) — Story 5.1: Sondre tar correct-course for SM-1 til SM-4 når målegrenen er flettet. 5.1 settes til `done` først etter det
-- [ ] 2026-12-04 [story-5-1-planlegging](986-2026-12-03-15-54-57-story-5-1-planlegging.md) — Sondres kontrollogg (954) sier 41 kall for 5.1, men råsvarene viser 56. Sondre retter tallet
+- [ ] 2026-12-04 [story-5-1-planlegging](986-2026-12-03-15-54-57-story-5-1-planlegging.md) — Sondres kontrollogg (954) sier 41 kall for 5.1, men råsvarene viser 56. Sondre må kontrollere avviket
 - [ ] 2026-12-04 [story-5-1-planlegging](986-2026-12-03-15-54-57-story-5-1-planlegging.md) — Sondre sjekker sensurfristen. Er den etter 2027-01-14, legges det inn en linje i README-en om at analysen med egen CV virker til den datoen, og at eksempelet alltid virker
 - [ ] 2026-12-03 [story-5-1-planlegging](986-2026-12-03-15-54-57-story-5-1-planlegging.md) — Story 5.1: Sondre fører NFR-4 og SM-5 i `verifisering-sm-9.md`, og FR-11 etter sluttmålingen
 
