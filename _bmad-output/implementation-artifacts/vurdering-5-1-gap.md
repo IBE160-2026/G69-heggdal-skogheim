@@ -78,6 +78,7 @@ Se «Testpar 5: gjennomgang av fasiten» og «Resultat av måling 8» i kjørebo
 | Testpar 5 (måling 8) | 3 | 0,0571 kr |
 | **Story 5.1** | **56** | **1,0914 kr** av taket på 2,00 kr |
 
+- **Antall kall:** 56 er talt i råsvarene. Sondres kontrollogg (954) oppgir 41, og Sondre må kontrollere avviket.
 - **Per full kjøring:** ca. 0,08 kr, mot kravet på 1 kr. Det er et anslag: gap-analysen koster 0,0192 kr i snitt, ganget med fire genereringer.
 - **Hele prosjektet:** ca. 4,93 kr (0,51 USD hos OpenAI og 0 hos Mistral), lest av Sondre etter måling 7. Måling 8 er ikke med i det tallet. Med den blir totalen **ca. 4,99 kr** av 200 kr. Den totalen er regnet ut, ikke lest av på nytt.
 
