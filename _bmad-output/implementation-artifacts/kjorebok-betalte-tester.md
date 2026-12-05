@@ -205,7 +205,11 @@ Rapport: [`2026-12-05-151537-openai-gpt-4.1-mini-brev-gpt-4.1.md`](../../testset
 - **Story 5.4 avsluttes som `done`** med dokumentert avvik.
 
 **Gjenstår etter 5.4:**
-- **Nøkkelen `kevin-maaling-4-1`** skal slettes hos OpenAI (måleplanen §6, punkt 5) og fjernes fra `.env.local`. **Ikke bekreftet slettet ennå.**
+- **Nøkkelen `kevin-maaling-4-1` er tilbakekalt** (måleplanen §6, punkt 5).
+  - Sondre bekreftet 2026-12-05 at den er tilbakekalt hos OpenAI, og at produksjonen fortsatt virker uten demobanner. Produksjonen bruker altså ikke denne nøkkelen.
+  - Samme dag ble verdien til `OPENAI_API_KEY` tømt i Kevins `.env.local`. Den var den eneste OpenAI-nøkkelen i fila.
+  - Koblingen til `kevin-maaling-4-1` bygger på dokumentasjonen: nøkkelen ble lagt inn etter oppryddingen 2026-11-24, forbruket under det nøkkelnavnet har stemt med målingene, og ingen senere nøkkelbytte er dokumentert.
+  - Ingen andre variabler er endret, og verdien er ikke vist. Nye betalte målinger krever en ny nøkkel.
 - **Refleksjonsrapporten:** økningen i klasse C-funn med `gpt-4.1` skal med.
 
 ## Før målingen
