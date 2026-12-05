@@ -33,7 +33,8 @@ export function Personvernbekreftelse() {
     );
   }
 
-  // Samtykket skal gjelde teksten med leverandør og land, ikke den generelle.
+  // Samtykket skal gjelde teksten som vises når statusen er hentet: leverandør og land i
+  // ekte modus, demoteksten i demomodus. Ikke den generelle teksten uten status.
   if (!leverandor) {
     return (
       <p className="text-sm text-muted-foreground">

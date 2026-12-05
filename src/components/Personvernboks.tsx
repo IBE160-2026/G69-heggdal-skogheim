@@ -20,8 +20,8 @@ export function Personvernboks() {
       </AlertTitle>
       <AlertDescription className="mt-1 text-foreground">
         <ul className="list-disc space-y-1 pl-4">
-          <li>{overforingstekst(tilstand.okt.leverandor)}</li>
-          <li>{lagringstekst(tilstand.okt.leverandor)}</li>
+          <li>{overforingstekst(tilstand.okt.leverandor, tilstand.okt.modus)}</li>
+          <li>{lagringstekst(tilstand.okt.leverandor, tilstand.okt.modus)}</li>
           <li>
             Du bør fjerne fødselsnummer, adresse, bilde og helseopplysninger før
             du analyserer.

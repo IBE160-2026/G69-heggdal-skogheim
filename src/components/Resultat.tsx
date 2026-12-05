@@ -8,7 +8,7 @@ import { AtsFane } from "@/components/AtsFane";
 import { BrevFane } from "@/components/BrevFane";
 import { CvFane } from "@/components/CvFane";
 import { CV_FELT_ID, VELG_CV_ID } from "@/components/CvPanel";
-import { INNHOLD } from "@/components/Forberedelse";
+import { INNHOLD } from "@/components/innhold";
 import { GapAnalyseFane } from "@/components/GapAnalyseFane";
 import {
   delLages,
@@ -85,6 +85,33 @@ const GAP_FANER: {
   { del: "ats", Fane: AtsFane, forEgenCv: () => ATS_FOR_EGEN_CV },
 ];
 
+// Navnene på delene i merknaden for egen CV, slik de står inne i en setning.
+const DELNAVN: Record<GapAvhengigDel, string> = {
+  brev: "søknadsbrevet",
+  cv: "CV-forbedringene",
+  ats: "ATS-forslagene",
+};
+
+function liste(navn: string[]): string {
+  return navn.length > 1 ? `${navn.slice(0, -1).join(", ")} og ${navn.at(-1)}` : navn[0];
+}
+
+// A4 i sluttgjennomgangen: med egen CV forklarer én linje over fanene hvorfor delene
+// mangler. Den nevner bare delene som er skjult, og forsvinner når ingen er det (når et
+// flagg i `lib/kontrakt/egenCvFlagg.ts` er skrudd på). Eksempelet får ingen merknad.
+export function merknadForEgenCv(skjulte: GapAvhengigDel[]): string | null {
+  if (skjulte.length === 0) return null;
+  const vises = GAP_FANER.map(({ del }) => del).filter((del) => !skjulte.includes(del));
+  const skjult = liste(skjulte.map((del) => DELNAVN[del]));
+  const pronomen = skjulte.length === 1 && skjulte[0] === "brev" ? "det" : "de";
+
+  return (
+    `For din egen CV viser appen ${liste(["gap-analysen", ...vises.map((del) => DELNAVN[del])])}. ` +
+    `${skjult[0].toUpperCase()}${skjult.slice(1)} vises bare i eksempelet, fordi målingene ` +
+    `viste at ${pronomen} kan dikte opp ting som ikke står i CV-en.`
+  );
+}
+
 // Resultatsiden (UX-DR9, UX-DR10). Fanene er gap-analysen, søknadsbrevet (story 3.1 og
 // 3.2), CV-forbedringene (story 4.1) og ATS-forslagene (story 4.2). Toppfeltet har
 // *Endre CV-tekst* og *Ny analyse* (FR-3, FR-21), under 640 px i menyen «Valg».
@@ -107,6 +134,9 @@ export function Resultat() {
   // av flagget til hver fane (`forEgenCv`), som er skrudd av til målingene er bestått.
   const erEksempel = tilstand.innhold.kjoring?.erEksempel === true;
   const synlige = GAP_FANER.filter(({ forEgenCv }) => erEksempel || forEgenCv());
+  const merknad = erEksempel
+    ? null
+    : merknadForEgenCv(GAP_FANER.filter(({ forEgenCv }) => !forEgenCv()).map(({ del }) => del));
   const [valgtFane, setValgtFane] = useState<GenerertResultatdel>("gap");
   const fane = synlige.some(({ del }) => del === valgtFane) ? valgtFane : "gap";
   // UX-DR23: en feil i en del som bygger på gap, mens en annen fane er åpen. Varselet
@@ -262,6 +292,7 @@ export function Resultat() {
         </AlertDialogContent>
       </AlertDialog>
       <main className={`${INNHOLD} flex flex-1 flex-col pt-5 pb-8`}>
+        {merknad ? <p className="mb-4 text-muted-foreground">{merknad}</p> : null}
         {feiletIBakgrunn.map(({ del }) => (
           <Alert key={del} variant="destructive" className="mb-4">
             <CircleAlert aria-hidden="true" />

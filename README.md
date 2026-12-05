@@ -26,7 +26,7 @@ Den publiserte appen bruker OpenAI `gpt-4.1-mini`. CV-teksten sendes til OpenAI 
 
 ## Kjøre appen lokalt
 
-**Krav:** Node.js 24 (`"engines": { "node": "24.x" }`) og npm.
+**Krav:** Node.js 24.15 eller nyere (24.x, `"engines": { "node": ">=24.15 <25" }`) og npm. Eldre 24-versjoner gir advarselen EBADENGINE ved `npm ci`, fordi jsdom krever 24.15.
 
 Tre kommandoer, `git clone`, `npm ci` og `npm run dev`, med `cd` inn i mappen etter kloningen:
 
@@ -87,7 +87,7 @@ npm run testsett -- --leverandor openai --pris-inn <kr> --pris-ut <kr>
 - `--testdata <mappe>` bruker en annen mappe med testpar. Testpar 5 ligger i `testdata/sluttmaling/` og ble holdt utenfor promptarbeidet. Det ble bare kjørt i sluttmålingen i story 5.1, med `--testdata testdata/sluttmaling`.
 - `--modell-brev <navn>` sender brevkallene til en egen modell med samme leverandør, og gjelder bare `--del brev`. Gap-analysen bruker fortsatt `--modell`. Ved ekte kjøring kreves `--pris-inn-brev` og `--pris-ut-brev`, og rapporten viser begge modellene og priser brevet for seg (story 5.4).
 
-Rapporter fra ekte målinger committes. [`testsett-rapporter/README.md`](testsett-rapporter/README.md) viser hvilke rapporter som er de endelige. Tørrkjøringer får `-mock` i filnavnet og ignoreres av git. Fremgangsmåten og leverandørvalget står i kjørebøkene for story 2.4 ([del B](_bmad-output/implementation-artifacts/kjorebok-2-4-del-b.md), [del C](_bmad-output/implementation-artifacts/kjorebok-2-4-del-c.md)) og i [vurderingen av leverandørvalget](_bmad-output/implementation-artifacts/vurdering-2-4-leverandorvalg.md).
+Rapporter fra ekte målinger committes. [`testsett-rapporter/README.md`](testsett-rapporter/README.md) viser hvilke rapporter som er de endelige. Tørrkjøringer får `-mock` i filnavnet og ignoreres av git. Loggen fra en tørrkjøring med `--mock` viser `"modus":"ekte"`. Det er ventet: skriptet setter en falsk nøkkel, så par 2–4 ikke avvises med `demo_krever_nokkel`, men når mock-klienten. Rapporten er merket som tørrkjøring i overskriften og i en merknad. Fremgangsmåten og leverandørvalget står i kjørebøkene for story 2.4 ([del B](_bmad-output/implementation-artifacts/kjorebok-2-4-del-b.md), [del C](_bmad-output/implementation-artifacts/kjorebok-2-4-del-c.md)) og i [vurderingen av leverandørvalget](_bmad-output/implementation-artifacts/vurdering-2-4-leverandorvalg.md).
 
 ## Mappestruktur
 

@@ -61,6 +61,7 @@ afterEach(() => {
   Reflect.deleteProperty(navigator, "clipboard");
   flagg.BREV_FOR_EGEN_CV = false;
   flagg.CV_FOR_EGEN_CV = false;
+  flagg.ATS_FOR_EGEN_CV = false;
 });
 
 async function vent() {
@@ -426,10 +427,29 @@ describe("CV-forbedringer for egen CV", () => {
   it("FR-16: med brevet på og CV-forbedringene av vises bare brevfanen i tillegg", async () => {
     flagg.BREV_FOR_EGEN_CV = true;
     expect(await egenCv()).toEqual(["Gap-analyse og nøkkelord, genereres", "Søknadsbrev"]);
+    // A4: merknaden nevner bare delene som fortsatt er skjult.
+    expect(
+      screen.getByText(
+        "For din egen CV viser appen gap-analysen og søknadsbrevet. CV-forbedringene og ATS-forslagene vises bare i eksempelet, fordi målingene viste at de kan dikte opp ting som ikke står i CV-en.",
+      ),
+    ).toBeTruthy();
   });
 
   it("FR-16: med flagget på vises CV-fanen", async () => {
     flagg.CV_FOR_EGEN_CV = true;
     expect(await egenCv()).toEqual(["Gap-analyse og nøkkelord, genereres", "CV-forbedringer"]);
+  });
+
+  it("FR-14, FR-16, FR-17: med alle tre flaggene på vises alle fanene og ingen merknad", async () => {
+    flagg.BREV_FOR_EGEN_CV = true;
+    flagg.CV_FOR_EGEN_CV = true;
+    flagg.ATS_FOR_EGEN_CV = true;
+    expect(await egenCv()).toEqual([
+      "Gap-analyse og nøkkelord, genereres",
+      "Søknadsbrev",
+      "CV-forbedringer",
+      "ATS-forslag",
+    ]);
+    expect(screen.queryByText(/^For din egen CV/)).toBeNull();
   });
 });
