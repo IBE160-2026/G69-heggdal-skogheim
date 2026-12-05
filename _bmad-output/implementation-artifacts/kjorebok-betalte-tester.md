@@ -15,6 +15,30 @@
 6. **Ingen persondata.** Bare fiktive testdata fra `testdata/`. Ekte CV-er brukes aldri i målinger.
 7. **Stopp ved feil.** Hvis en kjøring feiler med `llm_feil`, 401, 429 eller oppbrukt kreditt, stoppes målingen og årsaken avklares før noe kjøres på nytt.
 
+### Sperren for egen CV i testsettet (ført 2026-12-05)
+
+- **I appen:** søknadsbrevet, CV-forbedringene og ATS-forslagene er av for egen CV i v1. Sperren ligger på serveren, så et direkte kall med egen CV avvises med `ugyldig_inndata` (brevet fra PR #82, CV og ATS fra 4.1 og 4.2). Demoeksempelet slipper alltid gjennom.
+- **I testsettet:** `--del brev`, `--del cv` og `--del ats` overstyrer sperren for den delen som måles (`egenCvFor`), bare for de kallene. Gap-analysen påvirkes ikke.
+- **Følgen:** en måling med `--del brev` sender brevet til modellen selv om `BREV_FOR_EGEN_CV` er `false`. Den er dermed et betalt kall og følger alle reglene over. Overstyringen finnes bare i testsettet og ikke i appen.
+
+## Story 5.4: plan for målingen (utkast, ikke godkjent)
+
+Utkastet står i [`maaleplan-5-4-brev.md`](maaleplan-5-4-brev.md). Det låses først når Kevin og Sondre har godkjent det. Ingen betalte kall før det.
+
+**Godkjent av Kevin og Sondre 2026-12-05** (Sondre via Kevin), spørsmål 1–6 i avsnitt 10:
+1. Funn i brevet teller uansett årsak, og årsaken dokumenteres for seg.
+2. Et funn i røyktesten stopper videre måling til resultatet er vurdert.
+3. Høyst 1 av 12 brev med brukerens egne kontaktopplysninger, som i det signerte kriteriet.
+4. Stoppunktene og budsjettet: taket er 4,00 kr samlet for brevet, med stopp og avklaring ved 3,50 kr. Sondre har bekreftet kostnadsanslagene.
+5. E gjennomføres innen 2026-12-07. Stryker E, heller de mot F framfor C-fjerne, og det avgjøres sammen etter målingen.
+6. Modellflagget lages i en egen liten PR før målingen.
+
+**Spørsmål 7, godkjent av Kevin og Sondre 2026-12-05:** «svartiden er innenfor 45 sekunder» gjelder hvert brevkall (lesning A). Gap-analysen måles fortsatt mot NFR-4 (30 s), og avvik dokumenteres for seg.
+
+**Spec-en for modellflagget er godkjent 2026-12-05,** med Sondres tillegg: `--modell-brev` og brevprisene gjelder også robusthetstesten (`--testdata` med robusthetsannonsen), så robusthetsbrevet skrives av `gpt-4.1`.
+
+**Måleplanen er låst 2026-12-05.** Endringer krever ny godkjenning fra Kevin og Sondre. Hver betalt måling krever fortsatt Kevins godkjenning.
+
 ## Før målingen
 
 | # | Sjekk | Hvem | Utført |
