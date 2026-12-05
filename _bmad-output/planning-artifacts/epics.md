@@ -157,7 +157,7 @@ Brukeren trykker *Analyser* og får gap-analysen: hvert krav med Oppfylt, Delvis
 ### Epic 3: Brukeren får et søknadsbrev som bare bygger på CV-en
 Fanen *Søknadsbrev* genererer et nøkternt brev på 250–400 ord med listen *Bygger på*. Belegg uten treff fjernes, og brevet kan redigeres, kopieres og genereres på nytt, også i demomodus.
 **FR som dekkes:** FR-14, FR-15, FR-18 (brev), FR-19 (brev), FR-20 (brev), FR-24 (brev), FR-27 (brev)
-**Avvik i v1 (correct-course 2026-12-01):** Brevet for egen CV er av (`BREV_FOR_EGEN_CV = false`), fordi SM-2 ikke ble oppfylt i story 3.2. Brevet vises bare for demoeksempelet. FR-14 og FR-15 for egen CV videreføres i story 5.4.
+**Avvik i v1 (correct-course 2026-12-01):** Brevet for egen CV er av (`BREV_FOR_EGEN_CV = false`), fordi SM-2 ikke ble oppfylt i story 3.2. Brevet vises bare for demoeksempelet. FR-14 og FR-15 for egen CV videreføres i story 5.4. Story 5.4 er avsluttet 2026-12-05 med F: E (`gpt-4.1` for brevet) besto ikke punkt 2 i kriteriet, og Kevin og Sondre valgte sammen F framfor C-fjerne (beslutning 5 i `maaleplan-5-4-brev.md`). Brevet forblir av for egen CV, kravene er uendret, og avviket står (`vurdering-5-4-brev.md`).
 
 ### Epic 4: Brukeren får konkrete forslag til CV-en
 Fanene *CV-forbedringer* og *ATS-forslag* gir få, konkrete forslag med belegg og én setning om hvorfor, uten å legge til noe nytt. Kan kuttes fra slutten etter PRD §7.2: ATS-forslag først.
@@ -167,7 +167,7 @@ Fanene *CV-forbedringer* og *ATS-forslag* gir få, konkrete forslag med belegg o
 
 ### Epic 5: Sensor kan verifisere at løsningen holder det den lover
 Testsettet kjøres tre ganger per testpar mot den valgte leverandøren. Robusthet og tilgjengelighet testes på tvers av flatene, hvert krav verifiseres som i SM-9, og en medstudent starter appen fra README-en.
-**FR som dekkes:** FR-14, FR-15 og FR-27 for søknadsbrevet med egen CV (story 5.4, avvik fra epic 3). Ellers verifiseres FR-1 til FR-27 og NFR-1 til NFR-10 (SM-1 til SM-9). SM-10 verifiseres i story 2.8.
+**FR som dekkes:** FR-14, FR-15 og FR-27 for søknadsbrevet med egen CV (story 5.4, avvik fra epic 3; avsluttet med F 2026-12-05, avviket står). Ellers verifiseres FR-1 til FR-27 og NFR-1 til NFR-10 (SM-1 til SM-9). SM-10 verifiseres i story 2.8.
 
 ## Epic 1: Brukeren kan forberede en analyse trygt
 
@@ -621,7 +621,7 @@ slik at vi vet om høydepunktet i UJ-1 holder før søknadsbrevet bygges.
 
 Fanen *Søknadsbrev* genererer et nøkternt brev på 250–400 ord med listen *Bygger på*. Belegg uten treff fjernes, og brevet kan redigeres, kopieres og genereres på nytt, også i demomodus.
 
-**Avvik i v1 (correct-course 2026-12-01):** Brevet for egen CV er av (`BREV_FOR_EGEN_CV = false`), fordi SM-2 ikke ble oppfylt i story 3.2. Brevet vises bare for demoeksempelet. FR-14 og FR-15 for egen CV videreføres i story 5.4 (`sprint-change-proposal-2026-12-01.md`).
+**Avvik i v1 (correct-course 2026-12-01):** Brevet for egen CV er av (`BREV_FOR_EGEN_CV = false`), fordi SM-2 ikke ble oppfylt i story 3.2. Brevet vises bare for demoeksempelet. FR-14 og FR-15 for egen CV videreføres i story 5.4 (`sprint-change-proposal-2026-12-01.md`). Story 5.4 er avsluttet 2026-12-05 med F: E (`gpt-4.1` for brevet) besto ikke punkt 2 i kriteriet, og Kevin og Sondre valgte sammen F framfor C-fjerne (beslutning 5 i `maaleplan-5-4-brev.md`). Brevet forblir av for egen CV, kravene er uendret, og avviket står (`vurdering-5-4-brev.md`).
 
 ### Story 3.1: Søknadsbrevet for demoeksempelet
 
@@ -683,7 +683,7 @@ slik at jeg kan stå inne for alt i et intervju.
 | AK 2: Hvert brev består brevdelen og punktet «Gjennomgående» i sjekklisten | **Ikke oppfylt.** 11–12 av 12 brev er under 250 ord (FR-14). Kontaktopplysninger fra CV-en står i 1–3 av 12 brev (FR-14) |
 | AK 2: Ingen forbudte påstander (SM-2) | **Ikke oppfylt** etter Kevins vurdering. Ingen påstander står ordrett fra listene over forbudte påstander, men det er funn i klasse A (oppdiktet, FR-27) og B (nær en forbudt påstand) i alle tre versjonene av prompten (`vurdering-3-2-brev.md`) |
 | AK 2: Resultatet noteres i sesjonsloggen med commit-versjon | Oppfylt |
-| Brukerhistorien: et ekte brev for egen CV | **Ikke levert i v1.** `BREV_FOR_EGEN_CV` er `false`, og brevet vises bare for demoeksempelet. Videre arbeid skjer i story 5.4 |
+| Brukerhistorien: et ekte brev for egen CV | **Ikke levert i v1.** `BREV_FOR_EGEN_CV` er `false`, og brevet vises bare for demoeksempelet. Videre arbeid skjedde i story 5.4, som ble avsluttet med F 2026-12-05: brevet forblir av for egen CV |
 
 ### Story 3.3: Redigere, kopiere og lage søknadsbrevet på nytt
 
@@ -959,3 +959,10 @@ slik at brevet kan slås på igjen uten å bryte SM-2.
 **Gitt** at verken E eller C-fjerne er bestått, eller at taket er nådd
 **Når** storyen avsluttes
 **Så** forblir `BREV_FOR_EGEN_CV` `false`, avviket i PRD-en og i epic 3 står, og resultatet dokumenteres i vurderingen og i refleksjonsrapporten
+
+**Resultat (2026-12-05): F.** Story 5.4 er avsluttet som `done` med dokumentert avvik.
+- **E er ikke bestått.** Røyktesten, den fulle målingen og robusthetstesten er gjennomført. Punkt 2 stryker: stillingen er feil i 3 av 12 brev («Kundehandler» i par 1), mot 0 av 12 i måling 2. Punkt 1 (ingen funn i klasse A eller B i 13 brev), punkt 3 (0,108 kr per kjøring), punkt 4 (brevkallene høyst 6,8 s) og robustheten er bestått (`vurdering-5-4-brev.md`).
+- **C-fjerne er ikke prøvd.** Kevin og Sondre valgte sammen F framfor C-fjerne etter målingen, i tråd med beslutning 5 i den låste måleplanen (`maaleplan-5-4-brev.md`). Akseptansekriteriet over («verken E eller C-fjerne er bestått») er dermed oppfylt ved et felles valg, ikke ved en måling av C-fjerne.
+- **`BREV_FOR_EGEN_CV` forblir `false`,** og sperren på serveren står. FR-14, FR-15, FR-27, SM-2 og kriteriet over er uendret. Avviket står i PRD-en, i epic 3 og i `verifisering-sm-9.md`.
+- **Forbruket:** taket på 4 kr er ikke nådd. Forbruket er regnet fra rapportene til 2,3845 kr for brevet samlet, hvorav 1,3635 kr i 5.4. Det er et øvre anslag. Hos OpenAI er forbruket 5. desember avlest til 0,12 USD (kjøreboka).
+- **Til refleksjonsrapporten:** økningen i klasse C-funn med `gpt-4.1` og tittelfeilen.
