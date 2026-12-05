@@ -18,6 +18,7 @@
 - [ ] 2026-12-04 [sperre-flettet-og-plan](951-2026-12-04-22-22-17-sperre-flettet-og-plan.md) — 5.3: README-linje om at gpt-4.1-mini stenges 2027-01-14 (analysen med egen CV virker til da, eksempelet alltid)
 - [ ] 2026-12-04 [sperre-flettet-og-plan](951-2026-12-04-22-22-17-sperre-flettet-og-plan.md) — Sjekk kravene til refleksjonsrapporten i oppgaveteksten (lengde, overskrifter, KI-bruk); levering 15. des
 - [ ] 2026-12-04 [sperre-flettet-og-plan](951-2026-12-04-22-22-17-sperre-flettet-og-plan.md) — Oppdater disposisjon-refleksjonsrapport.md med sluttall fra 5.1, testpar 5, retro epic 3–4 og resultatet av 5.4
+- [ ] 2026-12-05 [disposisjon-etter-malen](949-2026-12-05-13-21-54-disposisjon-etter-malen.md) — Spør om det finnes en egen sensorveiledning for del 2 (refleksjonsrapporten)
 
 ## Løst
 
