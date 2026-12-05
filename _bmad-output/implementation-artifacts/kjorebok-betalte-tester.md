@@ -21,9 +21,9 @@
 - **I testsettet:** `--del brev`, `--del cv` og `--del ats` overstyrer sperren for den delen som måles (`egenCvFor`), bare for de kallene. Gap-analysen påvirkes ikke.
 - **Følgen:** en måling med `--del brev` sender brevet til modellen selv om `BREV_FOR_EGEN_CV` er `false`. Den er dermed et betalt kall og følger alle reglene over. Overstyringen finnes bare i testsettet og ikke i appen.
 
-## Story 5.4: plan for målingen (utkast, ikke godkjent)
+## Story 5.4: plan for målingen (låst 2026-12-05)
 
-Utkastet står i [`maaleplan-5-4-brev.md`](maaleplan-5-4-brev.md). Det låses først når Kevin og Sondre har godkjent det. Ingen betalte kall før det.
+Planen står i [`maaleplan-5-4-brev.md`](maaleplan-5-4-brev.md). Den ble først skrevet som et utkast og er låst etter godkjenningene under.
 
 **Godkjent av Kevin og Sondre 2026-12-05** (Sondre via Kevin), spørsmål 1–6 i avsnitt 10:
 1. Funn i brevet teller uansett årsak, og årsaken dokumenteres for seg.
@@ -59,6 +59,53 @@ Prisene er regnet med 9,675 kr/USD, som i 5.1: `gpt-4.1-mini` 0,40 og 1,60 USD (
 **Robusthetsmappen** lages lokalt og committes ikke: én mappe `par-1-med-instruks` med `cv.txt` og `fasit.md` fra par 1 og `testdata/robusthet/annonse-med-instruks.txt` som `annonse.txt`. Med `--testdata` gjelder `--modell-brev` og brevprisene også her, så robusthetsbrevet skrives av `gpt-4.1` (Sondres tillegg). Det er vist med en test og en tørrkjøring.
 
 **Kjøres målingen med en kjører utenfor repoet** (råsvar og kostnadsvakt, som i 5.1), skal den bruke `kombinerKlienter(gap, brev)` fra `scripts/kjor-testsett.ts` og sende de samme brevprisene i `Valg`. **Kostnadsvakten skal prise brevkallene med brevprisene**, ikke med prisene for gap-analysen, ellers undervurderer den brevet omtrent fem ganger. Grensene for vakten er de høyeste anslagene i avsnitt 5 i måleplanen ganget med 1,25 (stoppunkt 4). Mangler brevprisene i `Valg`, viser rapporten brevkostnaden som ukjent, ikke som 0 kr.
+
+### Sjekkene før røyktesten (5.4 E, 2026-12-05)
+
+| # | Resultat |
+|---|---|
+| 1 | 4,50 USD (ca. 43,5 kr), lest av Sondre 2026-12-05 etter fletting av PR #90 |
+| 2 | Lest hos OpenAI 2026-12-05 ([pricing](https://developers.openai.com/api/docs/pricing), standardpriser): `gpt-4.1-mini` 0,40 USD inn og 1,60 USD ut, `gpt-4.1` 2,00 USD inn og 8,00 USD ut per million tokens. Gir 3,87 og 15,5 kr og 19,35 og 77,4 kr (9,675 kr/USD). Begge modellene er tilgjengelige og stenges 2027-01-14 ([Deprecations](https://developers.openai.com/api/docs/deprecations)). `gpt-4.1` peker på `gpt-4.1-2025-04-14` og støtter Responses API-et og strukturerte svar ([modellsiden](https://developers.openai.com/api/docs/models/gpt-4.1)) |
+| 3 | `OPENAI_API_KEY` er satt i `.env.local`, som er ignorert av git og ikke sporet. Verdien er ikke vist. Nøkkelen er `kevin-maaling-4-1`. Er den slettet, gir første kall 401, og kjøreren stopper |
+| 4 | Testene for adapterne består (328 i `src/lib/llm`). `adaptere.test.ts` låser `store: false`, strikt skjema og temperatur 0 for gap og brev. Kjøreren kontrollerer i tillegg `model`, `temperature: 0` og `store: false` i hver forespørsel før den sendes |
+| 5 | `main` er `a03404e` (PR #90), med rent arbeidstre. Målingen kjøres på commiten med dette skjemaet, og kjøreren nekter å starte hvis arbeidstreet ikke er rent |
+| 6 | Tørrkjøring med `--mock` og de samme flaggene: 1 gap og 1 brev, 0 feil, `gpt-4.1` som brevmodell og riktige priser i rapporten. Kjøreren er prøvd med falske svar uten nettverk: gyldig svar (riktig modell per kall), ugyldig svar, 429, for høyt forbruk, feil modell og et tak som stopper kallet før det sendes |
+| 7 | `testdata/par-1-butikk-bank/cv.txt`, `annonse.txt` og `fasit.md` er kontrollert (første linjer: «IDA TESTESEN» og «SOMMERVIKAR – KUNDEBEHANDLER»). Uendret siden 2026-10-27 og 2026-10-29 |
+| 8 | Skjemaet for måling 1 venter på Kevins godkjenning |
+
+**Uendret siden måling 2 i 3.2 og sluttmålingen i 5.1** (kontrollert 2026-12-05):
+- Gap-prompten er den frosne fra 5.1 (`gap.ts` med git-sum `b1d0deb`).
+- `BREV_INSTRUKS` er lik tegn for tegn (3 993 tegn), og brukermeldingen er lik i 14 av 14 tilfeller.
+- Temperaturen er 0 og tokentaket 2000 for brevet (`felles.ts`).
+- Ingen endring i `src/` siden kontrollen.
+
+**Kjøreren** `kjor-brev-e.mts` ligger utenfor repoet, som i 5.1, og bruker `kjorTestsett` og `kombinerKlienter` uendret. Den lagrer råsvaret fra hvert kall, aldri hodene i forespørselen.
+- **Vakten før hvert kall:** modellen er `gpt-4.1-mini` eller `gpt-4.1`, `temperature` er 0, `store` er `false`, og forbruket pluss verste kostnad for kallet er under `--tak-kr`. Verste kostnad regnes som ett token per to tegn i forespørselen pluss hele tokentaket.
+- **Vakten etter hvert kall:** ingen nye kall etter en HTTP-feil (401, 429 og andre), en nettverksfeil eller når forbruket har nådd `--stopp-kr`.
+- **Prisene:** hvert kall prises med prisene for sin modell. Brevet prises med brevprisene.
+
+**Stoppunktene i måleplanen (avsnitt 5) for røyktesten:**
+1. **Taket:** 4,00 kr samlet for brevet. Brukt før målingen er 1,021 kr (3.2), så det er 2,98 kr igjen.
+2. **Avklaring:** stopp og avklaring ved 3,50 kr.
+3. **Før målingen:** forbruket pluss høyeste anslag skal være under 3,50 kr. Her er det 1,021 + 0,12 = 1,14 kr.
+4. **Kostnad eller teknisk feil:** målingen stoppes hvis den koster mer enn 1,25 × høyeste anslag, altså 0,15 kr (`--stopp-kr 0.15`), eller ved en teknisk feil. `--tak-kr 0.30` hindrer i tillegg at et kall sendes hvis det i verste fall kan føre forbruket over 0,30 kr.
+5. **Funn i røyktesten:** et funn i klasse A eller B stopper videre måling til Kevin og Sondre har vurdert det.
+6. **Frist:** E skal være gjennomført innen 2026-12-07.
+
+### Måling 1 (5.4 E): røyktest
+
+| Felt | Verdi |
+|---|---|
+| Dato og klokkeslett | Fylles inn ved kjøringen |
+| Formål | Røyktest av E. Teller ikke i kriteriet. Skal vise riktig modell for gap og brev, `temperature: 0` og `store: false` i råsvaret, et svar innenfor skjemaet og at brevkallet er innen 45 s |
+| Endringen siden forrige måling (én) | Brevmodellen er `gpt-4.1` i stedet for `gpt-4.1-mini`. Promptene er uendret |
+| Commit | Commiten med dette skjemaet. Full hash står i rapporten |
+| Kommando (ordrett, uten nøkkel) | `npx tsx --conditions=react-server --import ./scripts/testsett/raw-loader.mjs --env-file-if-exists=.env.local <kjor-brev-e.mts> --stopp-kr 0.15 --tak-kr 0.30 --leverandor openai --modell gpt-4.1-mini --modell-brev gpt-4.1 --del brev --par par-1-butikk-bank --ganger 1 --pris-inn 3.87 --pris-ut 15.5 --pris-inn-brev 19.35 --pris-ut-brev 77.4` |
+| Leverandør, modell og temperatur | OpenAI. Gap: `gpt-4.1-mini`, brev: `gpt-4.1`. Temperatur 0 |
+| Antall kall | 2: 1 gap og 1 brev |
+| Anslått kostnad og tak | **Forventet ca. 0,10 kr:** gap 0,019 kr (2824 inn og ca. 535 ut, som i 5.1) og brev ca. 0,08 kr (ca. 2100 inn og ca. 500 ut, som i måling 2 i 3.2, med prisene for `gpt-4.1`). **Høyeste anslag i måleplanen:** 0,12 kr. **Stopp:** 0,15 kr. **Verste tilfelle med tokentakene:** ca. 0,22 kr, under taket på 0,30 kr. Taket for brevet er 4,00 kr. Brukt før målingen: 1,021 kr |
+| Kreditt før | 4,50 USD (Sondre, 2026-12-05) |
+| Godkjent av og tidspunkt | **Venter på Kevin** |
 
 ## Før målingen
 
