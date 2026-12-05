@@ -37,7 +37,7 @@
 - [ ] 2026-12-04 [story-5-1-planlegging](986-2026-12-03-15-54-57-story-5-1-planlegging.md) — Sondre sjekker sensurfristen. Er den etter 2027-01-14, legges det inn en linje i README-en om at analysen med egen CV virker til den datoen, og at eksempelet alltid virker
 - [ ] 2026-12-03 [story-5-1-planlegging](986-2026-12-03-15-54-57-story-5-1-planlegging.md) — Story 5.1: Sondre fører NFR-4 og SM-5 i `verifisering-sm-9.md`, og FR-11 etter sluttmålingen
 - [ ] 2026-12-05 [story-5-1-planlegging](986-2026-12-03-15-54-57-story-5-1-planlegging.md) — PRD §12, linjen for 2026-12-05: «§8 og §11» skal være «§8 og §10.1», eller §11 får en beslutningslinje. Rettes i neste dokumentasjons-PR
-- [ ] 2026-12-05 [story-5-4-maaleplan](985-2026-12-05-13-34-47-story-5-4-maaleplan.md) — Story 5.4: Sondre svarer på spørsmål 7 i `maaleplan-5-4-brev.md` (hva «svartiden er innenfor 45 sekunder» gjelder). Spørsmål 1–6 er godkjent 2026-12-05, og Kevin støtter A. Planen låses når 7 er avgjort, og ingen betalte kall før det
+- [x] 2026-12-05 [story-5-4-maaleplan](985-2026-12-05-13-34-47-story-5-4-maaleplan.md) — Story 5.4: Sondre svarer på spørsmål 7 i `maaleplan-5-4-brev.md` (hva «svartiden er innenfor 45 sekunder» gjelder). Spørsmål 1–6 er godkjent 2026-12-05, og Kevin støtter A. Planen låses når 7 er avgjort, og ingen betalte kall før det — **Løst 2026-12-05:** A er godkjent av Kevin og Sondre, og måleplanen er låst.
 - [ ] 2026-12-05 [story-5-4-maaleplan](985-2026-12-05-13-34-47-story-5-4-maaleplan.md) — Story 5.4: Sondre godkjenner `spec-5-4-del-a-modellflagg-for-brevet.md` (godkjent av Kevin 2026-12-05). Deretter implementering i en egen PR før målingen (pris, utfasing og brukermeldingen er kontrollert 2026-12-05)
 
 ## Løst
