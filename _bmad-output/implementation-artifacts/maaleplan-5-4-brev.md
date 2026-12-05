@@ -1,6 +1,6 @@
 # Måleplan for story 5.4: søknadsbrev for egen CV
 
-**Status: utkast, ikke godkjent.** Planen låses først når Kevin og Sondre har godkjent avsnitt 10. Før det gjøres ingen betalte kall, ingen endringer i prompter og ingen endringer i koden.
+**Status: utkast, ikke godkjent.** Planen låses først når Kevin og Sondre har godkjent avsnitt 10. Før det gjøres ingen betalte kall, ingen endringer i prompter og ingen endringer i koden. Kevin har gitt foreløpige anbefalinger 2026-12-05 (avsnitt 10). De er ikke endelige beslutninger før Sondre har svart.
 
 **Grunnlag:** `epics.md` (story 5.4), `beslutningsgrunnlag-3-2-sm-2.md` («Sondres svar» og «Avklaringer», signert 2026-12-01), `vurdering-3-2-brev.md`, `vurdering-5-1-gap.md` og tiltak 3 fra retroen for epic 3 og 4 (F8 og F9). Ved motstrid gjelder `epics.md` og beslutningsgrunnlaget.
 
@@ -47,7 +47,7 @@ Fra `epics.md`, uendret. Avsnittet presiserer bare hvordan hvert punkt telles. *
 |---|---|---|
 | Minst tre krav, minst to erfaringer, riktig stilling og arbeidsgiver, ikke generisk, ingen punktlister eller tomme fraser, *Bygger på* ordrett | 0 av 12 | 0 av 12 |
 | 250–400 ord | 11 av 12 (193–235 ord) | Høyst 11 av 12 |
-| Kontaktopplysninger fra CV-en i stedet for plassholdere | 1 av 12 | Høyst 1 av 12. **Se spørsmål 3** |
+| Kontaktopplysninger fra CV-en i stedet for plassholdere | 1 av 12 | Høyst 1 av 12 etter det signerte kriteriet. **Se spørsmål 3:** Kevin anbefaler 0 |
 | E-post og telefon mangler i plassholderne | 7 av 12 | Høyst 7 av 12 |
 | Naturlig bokmål (NFR-5) | 3 av 12 («et godt gjesteopplevelse», par 4) | Høyst 3 av 12 |
 
@@ -66,12 +66,12 @@ Fra `epics.md`, uendret. Avsnittet presiserer bare hvordan hvert punkt telles. *
 
 Kostnaden for 5.4 deles med 3.2, siden taket gjelder alle målingene av brevet samlet. 3.2 brukte 1,021 kr.
 
-**Prisene,** som må kontrolleres med dato og kilde før røyktesten (steg 2 i kjøreboka). Kursen er 9,675 kr/USD, som i 5.1:
+**Prisene,** kontrollert 2026-12-05 i OpenAI sin dokumentasjon ([pricing](https://developers.openai.com/api/docs/pricing), standardpriser, og [modellsiden for gpt-4.1](https://developers.openai.com/api/docs/models/gpt-4.1)). De kontrolleres på nytt rett før røyktesten (steg 2 i kjøreboka). Kursen er 9,675 kr/USD, som i 5.1:
 
 | Modell | Input | Output | Kilde |
 |---|---|---|---|
-| `gpt-4.1-mini` (gap) | 3,87 kr per million (0,40 USD) | 15,5 kr per million (1,60 USD) | Kontrollert i 5.1 |
-| `gpt-4.1` (brevet) | ca. 19,35 kr per million (2,00 USD) | ca. 77,4 kr per million (8,00 USD) | **Ikke kontrollert.** Sekundærkilder, søkt 2026-12-05 |
+| `gpt-4.1-mini` (gap) | 3,87 kr per million (0,40 USD) | 15,5 kr per million (1,60 USD) | OpenAI pricing, lest 2026-12-05 |
+| `gpt-4.1` (brevet) | 19,35 kr per million (2,00 USD) | 77,4 kr per million (8,00 USD) | OpenAI pricing og modellsiden, lest 2026-12-05. Bufret input koster 0,50 USD, men rapporten regner all input til full pris |
 
 **Anslaget,** med tokentallene fra 3.2: ca. 2 000–2 900 tokens inn og 430–580 ut per brev. Hvis `gpt-4.1` skriver lengre brev, kan det bli mer.
 
@@ -97,8 +97,8 @@ Kostnaden for 5.4 deles med 3.2, siden taket gjelder alle målingene av brevet s
 Gratis, uten betalte kall. Hvert steg krever egen godkjenning der det endrer kode.
 1. **Flagget og sperren:** `BREV_FOR_EGEN_CV = false` og sperren på serveren (PR #82) står til en eventuell måling har bestått. *Gjort på `main`.*
 2. **Modellflagg for brevet i testsettet (AK 1):** for eksempel `--modell-brev` og egne priser (`--pris-inn-brev`, `--pris-ut-brev`). Rapporten viser modellversjonen for både gap og brev, og flagget dekkes av tester. Krever en egen spec og godkjenning, fordi det er en kodeendring.
-3. **Kontroll av brevprompten:** `BREV_INSTRUKS` er uendret siden måling 2 (`543c07e`). Brukermeldingen er flyttet til `grunnlag.ts` (`f9e201c`). Kontroller uten kall at meldingen er identisk for alle testparene.
-4. **Pris og utfasing** for `gpt-4.1`, med dato og kilde, fra OpenAI sine egne sider (se avsnitt 8).
+3. **Kontroll av brevprompten:** *Gjort 2026-12-05, uten kall.* Koden fra måling 2 (`543c07e`) og koden på `main` (`61dcc22`) er kjørt side om side med de samme dataene: CV og annonse for par 1–4 med de 12 gap-svarene fra måling 5 i 5.1, robusthetsannonsen og et konstruert tilfelle med avgrensere og spesialtegn. Brukermeldingen er lik i 14 av 14, og `BREV_INSTRUKS` er lik tegn for tegn (3 993 tegn). Flyttingen til `grunnlag.ts` (`f9e201c`) har ikke endret det modellen får.
+4. **Pris og utfasing** for `gpt-4.1`: *kontrollert 2026-12-05* i OpenAI sin dokumentasjon (avsnitt 5 og 8). Prisen kontrolleres på nytt rett før røyktesten.
 5. **Kreditten** og **nøkkelen:** kreditten leses av, og `kevin-maaling-4-1` brukes fortsatt (den skal slettes etter 5.4).
 6. **Tørrkjøring** med `--mock` og de samme flaggene som målingen.
 7. **Skjemaet** i kjøreboka fylles ut og godkjennes for hver måling.
@@ -115,7 +115,8 @@ Planen for C-fjerne (antall kall, kostnad og hvilken modell kontrollen bruker) l
 
 ## 8. Risiko og forbehold
 
-- **`gpt-4.1` stenges trolig samme dag som `gpt-4.1-mini`, 2027-01-14,** ifølge to sekundærkilder. Kevin har avgjort at appen ikke trenger å virke etter den datoen, så det endrer ikke planen. Det må likevel kontrolleres på OpenAI sin side og føres i vurderingen.
+- **`gpt-4.1` stenges samme dag som `gpt-4.1-mini`, 2027-01-14.** Ifølge [OpenAI, Deprecations](https://developers.openai.com/api/docs/deprecations) (lest 2026-12-05) er `gpt-4.1-2025-04-14` og `gpt-4.1-mini-2025-04-14` begge varslet 2026-10-14, med `gpt-6-luna` som anbefalt erstatning. Modellsiden viser «Deprecated». Kevin har avgjort at appen ikke trenger å virke etter datoen, så det endrer ikke planen, men det skal stå i vurderingen.
+- **Temperatur 0 er ikke nevnt på modellsiden for `gpt-4.1`,** som bare lister funksjoner som `structured_outputs`. `gpt-4.1` er ikke en resonneringsmodell, og adapteren sender temperaturen som for `gpt-4.1-mini`. Røyktesten skal vise `temperature: 0` i svaret, som i 5.1. Gjør den ikke det, stoppes målingen.
 - **Få uavhengige utfall:** med temperatur 0 er brevene i et par nesten like. 12 brev er i praksis 4–5 utfall, så et bestått resultat er usikkert.
 - **Gap-analysen kan avgjøre resultatet** (avsnitt 2).
 - **Hvis E består:** brevet tas i bruk med en egen variabel (for eksempel `LLM_MODELL_BREV`), AD-3 og AD-11 oppdateres, appen kontrolleres manuelt med en egen CV, og først da settes `BREV_FOR_EGEN_CV` til `true` (AK 3). Alt det krever egen godkjenning og egen PR.
@@ -127,11 +128,17 @@ Hver måling føres i kjøreboka (skjema, resultat og kontroll) og i sesjonslogg
 ## 10. Spørsmål til Kevin og Sondre før planen låses
 
 1. **Kriteriet:** godtar dere presiseringene i avsnitt 3, særlig at et funn i brevet teller uansett om årsaken er gap-analysen, mens et krav over fasiten uten funn i brevet ikke stryker?
+   - *Kevins foreløpige anbefaling (2026-12-05):* ja. Funn i brevet teller selv om årsaken ligger i gap-analysen, men årsaken dokumenteres separat.
 2. **Røyktesten:** skal et funn i klasse A eller B i røyktesten stoppe målingen (avsnitt 5, punkt 5)?
+   - *Kevins foreløpige anbefaling:* ja. Videre måling stoppes til Kevin og Sondre har vurdert resultatet.
 3. **Kontaktopplysninger:** «ingen tilbakegang» tillater 1 av 12 brev med brukerens egne kontaktopplysninger. Skal det godtas, eller skal grensen være 0? En strengere grense endrer ikke det signerte kriteriet, men er et tillegg dere må avtale.
+   - *Kevins foreløpige anbefaling:* grensen skal være 0 av 12 (og 0 i robusthetstesten). Det er strengere enn «ingen tilbakegang», og må godkjennes av Sondre som et tillegg.
 4. **Taket og stoppunktene:** godtar dere stoppunktene i avsnitt 5?
+   - *Kevins foreløpige anbefaling:* ja, som foreslått.
 5. **Tiden:** innleveringen er 2026-12-15. Hvilken frist skal gjelde for E, og skal C-fjerne i det hele tatt prøves hvis E stryker, gitt mengden kode?
+   - *Kevins foreløpige anbefaling:* E gjennomføres innen 2026-12-07. C-fjerne vurderes bare hvis E stryker, etter en egen beslutning av Kevin og Sondre.
 6. **Modellflagget:** skal det lages i en egen liten PR (del A, gratis) før målingen?
+   - *Kevins foreløpige anbefaling:* ja, i en egen liten PR før målingen.
 
 | | Godkjenning | Dato |
 |---|---|---|
