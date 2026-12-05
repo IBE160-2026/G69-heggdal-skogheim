@@ -14,13 +14,13 @@
 - [ ] 2026-12-04 [retro-epic-3-4](953-2026-12-04-21-30-40-retro-epic-3-4.md) — Story 5.4 (Kevin): flagget av og serversperre fra start; lås kriterium, antall runder og stopp i kjøreboka før første betalte kall
 - [ ] 2026-12-04 [retro-f1-brevsperre](952-2026-12-04-21-50-38-retro-f1-brevsperre.md) — Kevin: kjøreboka bør si at --del brev overstyrer sperren for egen CV, før story 5.4
 - [ ] 2026-12-04 [sperre-flettet-og-plan](951-2026-12-04-22-22-17-sperre-flettet-og-plan.md) — 5.3: README-linje om at gpt-4.1-mini stenges 2027-01-14 (analysen med egen CV virker til da, eksempelet alltid)
-- [ ] 2026-12-04 [sperre-flettet-og-plan](951-2026-12-04-22-22-17-sperre-flettet-og-plan.md) — Sjekk kravene til refleksjonsrapporten i oppgaveteksten (lengde, overskrifter, KI-bruk); levering 15. des
 - [ ] 2026-12-04 [sperre-flettet-og-plan](951-2026-12-04-22-22-17-sperre-flettet-og-plan.md) — Oppdater disposisjon-refleksjonsrapport.md med sluttall fra 5.1, testpar 5, retro epic 3–4 og resultatet av 5.4
 - [ ] 2026-12-05 [disposisjon-etter-malen](949-2026-12-05-13-21-54-disposisjon-etter-malen.md) — Spør om det finnes en egen sensorveiledning for del 2 (refleksjonsrapporten)
 - [ ] 2026-12-05 [correct-course-5-1](950-2026-12-05-13-13-45-correct-course-5-1.md) — 5.4: ta med avvikene fra gap-analysen når kriteriet, antall runder og stoppunktet låses i kjøreboka (Kevin, gjennomgangen av PR #86)
 
 ## Løst
 
+- [x] 2026-12-04 [sperre-flettet-og-plan](951-2026-12-04-22-22-17-sperre-flettet-og-plan.md) — Sjekk kravene til refleksjonsrapporten i oppgaveteksten (lengde, overskrifter, KI-bruk); levering 15. des (løst 2026-12-05: malen og sensorveiledningen for del 1 er gjennomgått, se [disposisjon-etter-malen](949-2026-12-05-13-21-54-disposisjon-etter-malen.md))
 - [x] 2026-12-05 [correct-course-5-1](950-2026-12-05-13-13-45-correct-course-5-1.md) — Kevin går gjennom PR-en for correct-course 5.1 før fletting (løst 2026-12-05: PR #86 flettet etter rettinger)
 - [x] 2026-12-04 [kontroll-maalinger-5-1](954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md) — Oppdater verifisering-sm-9.md etter 5.1: FR-11, SM-1 til SM-4, SM-8, NFR-4, NFR-5 med forbehold og NFR-9 (løst 2026-12-05: [correct-course-5-1](950-2026-12-05-13-13-45-correct-course-5-1.md))
 - [x] 2026-12-04 [kontroll-maalinger-5-1](954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md) — Correct-course for SM-1 til SM-4 med de endelige tallene fra 5.1 (sammen med Kevin) (løst 2026-12-05: [correct-course-5-1](950-2026-12-05-13-13-45-correct-course-5-1.md))
