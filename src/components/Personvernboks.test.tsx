@@ -3,16 +3,16 @@ import { describe, expect, it } from "vitest";
 
 import { OktProvider } from "@/lib/okt/OktProvider";
 import { startTilstand } from "@/lib/okt/tilstand";
-import type { LeverandorInfo } from "@/lib/kontrakt/status";
+import type { LeverandorInfo, Modus } from "@/lib/kontrakt/status";
 
 import { Personvernboks } from "./Personvernboks";
 
-function vis(leverandor: LeverandorInfo | null) {
+function vis(leverandor: LeverandorInfo | null, modus: Modus | null = null) {
   return renderToStaticMarkup(
     <OktProvider
       startTilstand={{
         ...startTilstand,
-        okt: { ...startTilstand.okt, leverandor },
+        okt: { ...startTilstand.okt, leverandor, modus },
       }}
     >
       <Personvernboks />
@@ -73,5 +73,31 @@ describe("Personvernboks", () => {
     expect(html).not.toContain("<button");
     expect(html).not.toContain('role="alert"');
     expect(html).toContain('data-slot="alert"');
+  });
+});
+
+describe("Personvernboks i demomodus", () => {
+  it("FR-5: sier at ingenting sendes, og nevner verken leverandør eller lagringsperiode", () => {
+    const html = vis({ navn: "OpenAI", land: "USA", tredjeland: true }, "demo");
+
+    expect(html.match(/<li>/g)).toHaveLength(3);
+    expect(html).toContain(
+      "<li>I demomodus sendes ingenting til en språkmodell. Eksempelet bruker lagrede svar.</li>",
+    );
+    expect(html).toContain(
+      "<li>Appen lagrer ingenting, og alt er borte når du lukker fanen.</li>",
+    );
+    expect(html).not.toContain("OpenAI");
+    expect(html).not.toContain("30 dager");
+    expect(html).not.toContain(EOS);
+  });
+
+  it("FR-5: i ekte modus er teksten den samme som før", () => {
+    const html = vis({ navn: "OpenAI", land: "USA", tredjeland: true }, "ekte");
+
+    expect(html).toContain(`<li>CV-teksten sendes til OpenAI i USA. ${EOS}</li>`);
+    expect(html).toContain(
+      "<li>Appen lagrer ingenting, og alt er borte når du lukker fanen. OpenAI kan likevel beholde teksten i opptil 30 dager for å oppdage misbruk.</li>",
+    );
   });
 });

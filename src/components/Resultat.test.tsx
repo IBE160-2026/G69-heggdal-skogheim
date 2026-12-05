@@ -23,6 +23,7 @@ import { apiMock, demoSvar, gapKall } from "@/testhjelp/gap";
 
 import { ANALYSER_ID, CV_FELT_ID, VELG_CV_ID } from "./CvPanel";
 import { Kunngjoring } from "./Kunngjoring";
+import { merknadForEgenCv } from "./Resultat";
 
 let svar: GapAnalyse;
 let mock: ReturnType<typeof apiMock>;
@@ -125,6 +126,8 @@ describe("Resultat", () => {
     expect(faner[3].textContent).toBe("ATS-forslag");
     expect(faner[3].getAttribute("aria-selected")).toBe("false");
     expect(screen.getByRole("tablist")).toBeTruthy();
+    // A4: eksempelet har alle delene og får ingen merknad om egen CV.
+    expect(screen.queryByText(/^For din egen CV/)).toBeNull();
   });
 
   it("UX-DR10, NFR-8: tablisten har flex-wrap og overstyrer den faste høyden fra shadcn, så fanene kan brytes over flere linjer", async () => {
@@ -724,5 +727,67 @@ describe("Resultat", () => {
     expect(screen.getByRole("heading", { level: 2 }).textContent).toBe(
       svar.stilling,
     );
+  });
+});
+
+const MERKNAD =
+  "For din egen CV viser appen gap-analysen. Søknadsbrevet, CV-forbedringene og ATS-forslagene vises bare i eksempelet, fordi målingene viste at de kan dikte opp ting som ikke står i CV-en.";
+
+describe("Resultat med egen CV", () => {
+  it("FR-14, FR-16, FR-17, UX-DR10: egen CV gir bare gap-fanen og én merknad over fanene om delene som bare vises i eksempelet", async () => {
+    mock = apiMock(async () => Response.json(svar), "ekte");
+    vi.stubGlobal("fetch", mock);
+    await act(async () => {
+      render(
+        <OktProvider>
+          <Home />
+          <Kunngjoring />
+        </OktProvider>,
+      );
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Lim inn CV-teksten" }));
+    fireEvent.change(screen.getByLabelText("CV-tekst"), {
+      target: { value: "Kari Nordmann\nButikkmedarbeider i fem år." },
+    });
+    fireEvent.change(screen.getByLabelText("Annonse"), {
+      target: { value: "Vi søker en kundebehandler. ".repeat(10) },
+    });
+    fireEvent.click(screen.getByRole("checkbox"));
+    fireEvent.click(document.getElementById(ANALYSER_ID)!);
+    await vent();
+
+    const faner = screen.getAllByRole("tab");
+    expect(faner).toHaveLength(1);
+    expect(faner[0].textContent).toBe("Gap-analyse og nøkkelord");
+    const merknad = screen.getByText(MERKNAD);
+    // Merknaden står i main, foran tablisten.
+    expect(merknad.closest("main")).not.toBeNull();
+    expect(
+      merknad.compareDocumentPosition(screen.getByRole("tablist")) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(screen.getAllByText(/^For din egen CV/)).toHaveLength(1);
+  });
+});
+
+describe("merknadForEgenCv", () => {
+  it("FR-14: alle tre delene skjult gir den faste teksten", () => {
+    expect(merknadForEgenCv(["brev", "cv", "ats"])).toBe(MERKNAD);
+  });
+
+  it("FR-14: med søknadsbrevet skrudd på nevnes bare delene som fortsatt er skjult", () => {
+    expect(merknadForEgenCv(["cv", "ats"])).toBe(
+      "For din egen CV viser appen gap-analysen og søknadsbrevet. CV-forbedringene og ATS-forslagene vises bare i eksempelet, fordi målingene viste at de kan dikte opp ting som ikke står i CV-en.",
+    );
+  });
+
+  it("FR-14: bare søknadsbrevet skjult gir entall", () => {
+    expect(merknadForEgenCv(["brev"])).toBe(
+      "For din egen CV viser appen gap-analysen, CV-forbedringene og ATS-forslagene. Søknadsbrevet vises bare i eksempelet, fordi målingene viste at det kan dikte opp ting som ikke står i CV-en.",
+    );
+  });
+
+  it("FR-14: ingen skjulte deler gir ingen merknad", () => {
+    expect(merknadForEgenCv([])).toBeNull();
   });
 });

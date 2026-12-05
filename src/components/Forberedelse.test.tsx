@@ -30,7 +30,7 @@ describe("Forberedelse", () => {
       "<header",
       "<h1",
       "Se hva CV-en din dekker i en stillingsannonse",
-      "Last opp CV-en og lim inn annonsen. Du ser krav for krav hva du dekker, og får et utkast til søknadsbrev.",
+      "Last opp CV-en og lim inn annonsen. Appen går gjennom kravene i annonsen og viser hva CV-en din dekker, med sitater fra CV-en som belegg.",
       "<main",
       "Om personvern",
       ">CV</h2>",

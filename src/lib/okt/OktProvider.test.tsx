@@ -49,10 +49,23 @@ describe("OktProvider", () => {
     expect(fetch).toHaveBeenCalledWith("/api/status", { cache: "no-store" });
   });
 
-  it("FR-23: demosvar viser banneret, leverandør og land", async () => {
+  it("FR-23: demosvar viser banneret og personvernteksten for demomodus", async () => {
     await monter(async () => Response.json(DEMO));
 
     expect(screen.getByText(/^Demomodus:/)).toBeTruthy();
+    expect(
+      screen.getByText(
+        "I demomodus sendes ingenting til en språkmodell. Eksempelet bruker lagrede svar.",
+      ),
+    ).toBeTruthy();
+    expect(screen.queryByText(/Mistral AI/)).toBeNull();
+    expect(screen.getByRole("checkbox")).toBeTruthy();
+  });
+
+  it("FR-23: ekte svar viser leverandør og land", async () => {
+    await monter(async () => Response.json({ ...DEMO, modus: "ekte" }));
+
+    expect(screen.queryByText(/^Demomodus:/)).toBeNull();
     expect(
       screen.getByText("CV-teksten sendes til Mistral AI i Frankrike."),
     ).toBeTruthy();

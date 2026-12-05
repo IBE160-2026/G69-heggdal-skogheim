@@ -3,7 +3,7 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 
-import { INNHOLD } from "@/components/Forberedelse";
+import { INNHOLD } from "@/components/innhold";
 import { Button } from "@/components/ui/button";
 
 const MORK = "(prefers-color-scheme: dark)";

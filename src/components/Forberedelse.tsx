@@ -5,9 +5,10 @@ import { Annonsepanel } from "@/components/Annonsepanel";
 import { CvPanel } from "@/components/CvPanel";
 import { Personvernbekreftelse } from "@/components/Personvernbekreftelse";
 import { Personvernboks } from "@/components/Personvernboks";
+import { INNHOLD } from "@/components/innhold";
 import { ProvEksempelKnapp } from "@/components/ProvEksempelKnapp";
 
-export const INNHOLD = "mx-auto w-full max-w-content-max px-4";
+export { INNHOLD };
 
 export function Forberedelse() {
   return (
@@ -20,8 +21,9 @@ export function Forberedelse() {
             Se hva CV-en din dekker i en stillingsannonse
           </h1>
           <p className="mt-1.5 text-muted-foreground">
-            Last opp CV-en og lim inn annonsen. Du ser krav for krav hva du
-            dekker, og får et utkast til søknadsbrev.
+            Last opp CV-en og lim inn annonsen. Appen går gjennom kravene i
+            annonsen og viser hva CV-en din dekker, med sitater fra CV-en som
+            belegg.
           </p>
         </div>
         <ProvEksempelKnapp className="self-start" />
