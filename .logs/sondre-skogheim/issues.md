@@ -15,10 +15,10 @@
 - [ ] 2026-12-05 [948-2026-12-05-13-58-49-story-5-3-del-a](948-2026-12-05-13-58-49-story-5-3-del-a.md) — Del B av 5.3: medstudenttest innen 2026-12-12, manuelle kontroller, nye skjermbilder og endelig status for alle rader i verifisering-sm-9.md
 - [ ] 2026-12-05 [sluttgjennomgang](946-2026-12-05-18-38-23-sluttgjennomgang.md) — Til slutt: slett flettede greiner på GitHub (B9) og kjør retro for epic 5 før refleksjonsrapporten
 - [ ] 2026-12-05 [sluttgjennomgang](946-2026-12-05-18-38-23-sluttgjennomgang.md) — Oppdater Node på egen maskin til 24.15 eller nyere før neste npm ci
-- [ ] 2026-12-05 [story-5-3-del-a](948-2026-12-05-13-58-49-story-5-3-del-a.md) — Flett PR-en om skriftlig medstudenttest før Kevin sender melding B
 
 ## Løst
 
+- [x] 2026-12-05 [story-5-3-del-a](948-2026-12-05-13-58-49-story-5-3-del-a.md) — Flett PR-en om skriftlig medstudenttest før Kevin sender melding B (løst 2026-12-05, PR #98)
 - [x] 2026-12-05 [sluttgjennomgang](946-2026-12-05-18-38-23-sluttgjennomgang.md) — PR 2 (bmad-build): introteksten og melding for egen CV (A4), Node 24.15 (B1), norske not-found/error (B5), personvernboksen i demomodus (A12), modus ved --mock (B10) (løst 2026-12-05, commit b35dac1)
 - [x] 2026-11-19 [manuelle-tester-1-6](978-2026-11-19-21-53-41-manuelle-tester-1-6.md) — 1.6 i Safari: fødselsnummer med to trykk (krever Mac eller iPhone) (løst 2026-12-05, ført som kjent svakhet i kontroll-5-2.md)
 - [x] 2026-11-19 [beslutningsark-2-4](971-2026-11-23-16-41-55-beslutningsark-2-4.md) — Tomme signaturlinjer i rundevurderingene 1–5 og vurdering-2-4-leverandorvalg.md: avklar med Kevin om de skal signeres (løst 2026-12-05, erstattet med forklaring, ikke signert i ettertid)
