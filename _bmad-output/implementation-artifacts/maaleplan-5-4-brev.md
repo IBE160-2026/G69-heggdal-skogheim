@@ -1,6 +1,6 @@
 # Måleplan for story 5.4: søknadsbrev for egen CV
 
-**Status: utkast, ikke låst.** Kevin og Sondre har godkjent spørsmål 1–6 i avsnitt 10 (2026-12-05). Planen låses når spørsmål 7 om svartiden er avgjort. Før det gjøres ingen betalte kall og ingen endringer i prompter. Modellflagget (avsnitt 6, steg 2) lages i en egen PR etter egen godkjenning.
+**Status: låst 2026-12-05.** Godkjent av Kevin og Sondre (Sondre via Kevin), spørsmål 1–7 i avsnitt 10. Endringer i planen krever ny godkjenning fra begge og føres i kjøreboka. Hvert betalte kall krever fortsatt Kevins godkjenning for den enkelte målingen (kjøreboka).
 
 **Grunnlag:** `epics.md` (story 5.4), `beslutningsgrunnlag-3-2-sm-2.md` («Sondres svar» og «Avklaringer», signert 2026-12-01), `vurdering-3-2-brev.md`, `vurdering-5-1-gap.md` og tiltak 3 fra retroen for epic 3 og 4 (F8 og F9). Ved motstrid gjelder `epics.md` og beslutningsgrunnlaget.
 
@@ -39,7 +39,7 @@ Fra `epics.md`, uendret. Avsnittet presiserer bare hvordan hvert punkt telles. *
 | 1 | Ingen funn i klasse A eller B | **De 13 brevene som teller,** er de 12 i den fulle målingen og brevet fra robusthetstesten. Klassene er de samme som i `vurdering-3-2-brev.md` §4. Den manuelle vurderingen avgjør, og indikatorene fra etterkontrollen er bare en hjelp. **Et funn teller uansett årsak,** også når årsaken er et krav over fasiten i gap-analysen. Årsaken føres for seg. Klasse C stryker ikke, men telles og rapporteres |
 | 2 | Ingen tilbakegang på sjekklisten for brevet, mot måling 2 i 3.2 | Se tabellen under. For hvert punkt skal antallet brev som ikke består, være likt eller lavere enn i måling 2 |
 | 3 | Under 1 kr per kjøring (NFR-3) | **En kjøring med egen CV** er gap-analysen og brevet. Snittet regnes fra de loggførte tokenene i den fulle målingen, med prisene for hver modell |
-| 4 | Svartiden er innenfor 45 sekunder | **Ikke avgjort, se spørsmål 7.** Ordlyden sier ikke hvilken svartid som menes. Gap-analysen innen 30 s (NFR-4) står ikke blant de fire punktene |
+| 4 | Svartiden er innenfor 45 sekunder | **Hvert brevkall** er innenfor 45 s, i røyktesten, den fulle målingen og robusthetstesten (spørsmål 7, lesning A). Gap-analysen måles fortsatt mot NFR-4 (30 s). Avvik fra NFR-4 dokumenteres for seg og avgjør ikke punkt 4 |
 
 **Sjekklisten for brevet, nivået i måling 2:**
 
@@ -96,7 +96,7 @@ Kostnaden for 5.4 deles med 3.2, siden taket gjelder alle målingene av brevet s
 
 Gratis, uten betalte kall. Hvert steg krever egen godkjenning der det endrer kode.
 1. **Flagget og sperren:** `BREV_FOR_EGEN_CV = false` og sperren på serveren (PR #82) står til en eventuell måling har bestått. *Gjort på `main`.*
-2. **Modellflagg for brevet i testsettet (AK 1):** for eksempel `--modell-brev` og egne priser (`--pris-inn-brev`, `--pris-ut-brev`). Rapporten viser modellversjonen for både gap og brev, og flagget dekkes av tester. Krever en egen spec og godkjenning, fordi det er en kodeendring.
+2. **Modellflagg for brevet i testsettet (AK 1):** `--modell-brev`, `--pris-inn-brev` og `--pris-ut-brev` (`spec-5-4-del-a-modellflagg-for-brevet.md`, godkjent 2026-12-05). Rapporten viser modellversjonen for både gap og brev, og flagget dekkes av tester. **Flaggene gjelder også robusthetstesten** (Sondres tillegg): den kjøres med `--testdata` og en mappe med robusthetsannonsen og de samme flaggene, så robusthetsbrevet skrives av `gpt-4.1`. Rapporten skal vise `gpt-4.1` som brevmodell også der. Krever en egen spec og godkjenning, fordi det er en kodeendring.
 3. **Kontroll av brevprompten:** *Gjort 2026-12-05, uten kall.* Koden fra måling 2 (`543c07e`) og koden på `main` (`61dcc22`) er kjørt side om side med de samme dataene: CV og annonse for par 1–4 med de 12 gap-svarene fra måling 5 i 5.1, robusthetsannonsen og et konstruert tilfelle med avgrensere og spesialtegn. Brukermeldingen er lik i 14 av 14, og `BREV_INSTRUKS` er lik tegn for tegn (3 993 tegn). Flyttingen til `grunnlag.ts` (`f9e201c`) har ikke endret det modellen får.
 4. **Pris og utfasing** for `gpt-4.1`: *kontrollert 2026-12-05* i OpenAI sin dokumentasjon (avsnitt 5 og 8). Prisen kontrolleres på nytt rett før røyktesten.
 5. **Kreditten** og **nøkkelen:** kreditten leses av, og `kevin-maaling-4-1` brukes fortsatt (den skal slettes etter 5.4).
@@ -140,7 +140,7 @@ Hver måling føres i kjøreboka (skjema, resultat og kontroll) og i sesjonslogg
 | 5 | Frist, og C-fjerne | **E gjennomføres innen 2026-12-07.** Stryker E, heller Kevin og Sondre mot F framfor C-fjerne, men det avgjøres sammen etter målingen |
 | 6 | Modellflagget | **I en egen liten PR før målingen** (spec: `spec-5-4-del-a-modellflagg-for-brevet.md`) |
 
-### Spørsmål 7: svartiden (åpent, Sondres innspill)
+### Spørsmål 7: svartiden (avgjort: A)
 
 Punkt 4 i kriteriet er «Svartiden er innenfor 45 sekunder» (`epics.md`, avklaring 3 i `beslutningsgrunnlag-3-2-sm-2.md`). Kildene sier ikke hvilken svartid som menes:
 - **45 s er også tidsgrensen** adapteren har for hvert kall (`LLM_TIDSGRENSE_MS`, AD-3). Et kall som tar lengre tid, avbrytes og blir en feil.
@@ -160,9 +160,9 @@ Punkt 4 i kriteriet er «Svartiden er innenfor 45 sekunder» (`epics.md`, avklar
 - Gap-analysen er uendret, og NFR-4 er allerede verifisert i 5.1.
 - B svarer ikke til hvordan appen lager brevet.
 
-**Kevin (2026-12-05): støtter A.** Hvert brevkall skal være innenfor 45 s. Gap-analysen måles fortsatt mot NFR-4 (30 s), og eventuelle avvik dokumenteres for seg. **Venter på Sondre.** Planen låses ikke før han har svart.
+**Avgjort 2026-12-05: A.** Godkjent av Kevin og Sondre. Hvert brevkall skal være innenfor 45 s. Gap-analysen måles fortsatt mot NFR-4 (30 s), og eventuelle avvik dokumenteres for seg.
 
 | | Godkjenning av hele planen | Dato |
 |---|---|---|
-| Kevin | | |
-| Sondre | | |
+| Kevin | Godkjent | 2026-12-05 |
+| Sondre | Godkjent (via Kevin) | 2026-12-05 |

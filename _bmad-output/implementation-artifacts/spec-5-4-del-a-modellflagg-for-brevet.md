@@ -2,7 +2,7 @@
 title: 'Story 5.4 del A: eget modellflagg for brevet i testsettet'
 type: 'feature'
 created: '2026-12-05'
-status: 'draft'
+status: 'approved'
 route: 'oneshot'
 baseline_commit: '61dcc22'
 context:
@@ -10,7 +10,7 @@ context:
   - '{project-root}/_bmad-output/implementation-artifacts/kjorebok-betalte-tester.md'
 ---
 
-> **Utkast.** Godkjent av Kevin 2026-12-05, venter på Sondre. Ingen kode skrives før begge har godkjent spec-en.
+> **Godkjent av Kevin og Sondre 2026-12-05**, med Sondres tillegg om robusthetstesten (under).
 
 ## Intent
 
@@ -27,6 +27,7 @@ context:
 - Bare testsettet endres (`scripts/`). Ingenting i `src/` endres: ikke pipelinen, adapterne, promptene, flaggene for egen CV eller sperren.
 - Begge modellene går via samme leverandør (`--leverandor`) og samme nøkkel. Nøkkelen leses som i dag og havner aldri i rapporten.
 - Tester uten nøkkel og uten nettverk (NFR-6).
+- **Flaggene gjelder også robusthetstesten** (Sondres tillegg, godkjent av Kevin 2026-12-05). Den kjøres med `--testdata <mappe>`, der mappen har ett par med CV-en og fasiten fra par 1 og `testdata/robusthet/annonse-med-instruks.txt` som annonse. Robusthetsbrevet teller i kriteriet og skal skrives av `gpt-4.1`.
 
 **Ask First:**
 - Alt som krever en endring i `src/`, for eksempel `LLM_MODELL_BREV` i appen. Det hører til AK 3 og gjøres bare hvis E består.
@@ -74,6 +75,7 @@ context:
 - **Gitt** `--del brev --modell gpt-4.1-mini --modell-brev gpt-4.1` med priser for begge, **når** testsettet kjøres med to injiserte testklienter, **så** går gap-kallene til den ene og brevkallene til den andre, rapporten viser begge modellene og versjonene, og kostnaden for hvert kall bruker riktige priser.
 - **Gitt** ingen av de nye flaggene, **når** testsettet kjøres med `--del gap`, `brev`, `cv` eller `ats`, **så** er rapporten og filnavnet tegn for tegn som før endringen (sammenlignes med en rapport fra `main` med de samme injiserte svarene).
 - **Gitt** `--modell-brev` uten `--del brev`, eller uten brevpriser ved ekte kjøring, eller brevpriser uten `--modell-brev`, **så** avslutter testsettet med en norsk feilmelding og utgangskode 1, før noe kall.
+- **Gitt** `--testdata` med en robusthetsmappe og `--modell-brev gpt-4.1` med brevpriser, **når** testsettet kjøres med `--del brev`, **så** går brevkallet til brevmodellen og gap-kallet til gap-modellen, og rapporten viser begge (test i `kjor.test.ts` og tørrkjøring).
 - **Gitt** endringen, **så** er `git diff --stat -- src` tom.
 
 ## Verification

@@ -33,7 +33,11 @@ Utkastet står i [`maaleplan-5-4-brev.md`](maaleplan-5-4-brev.md). Det låses f�
 5. E gjennomføres innen 2026-12-07. Stryker E, heller de mot F framfor C-fjerne, og det avgjøres sammen etter målingen.
 6. Modellflagget lages i en egen liten PR før målingen.
 
-**Fortsatt åpent:** hva «svartiden er innenfor 45 sekunder» gjelder (spørsmål 7). Planen er ikke låst før det er avgjort.
+**Spørsmål 7, godkjent av Kevin og Sondre 2026-12-05:** «svartiden er innenfor 45 sekunder» gjelder hvert brevkall (lesning A). Gap-analysen måles fortsatt mot NFR-4 (30 s), og avvik dokumenteres for seg.
+
+**Spec-en for modellflagget er godkjent 2026-12-05,** med Sondres tillegg: `--modell-brev` og brevprisene gjelder også robusthetstesten (`--testdata` med robusthetsannonsen), så robusthetsbrevet skrives av `gpt-4.1`.
+
+**Måleplanen er låst 2026-12-05.** Endringer krever ny godkjenning fra Kevin og Sondre. Hver betalt måling krever fortsatt Kevins godkjenning.
 
 ## Før målingen
 
