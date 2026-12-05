@@ -46,7 +46,9 @@
 - [x] 2026-12-05 [story-5-4-maaleplan](985-2026-12-05-13-34-47-story-5-4-maaleplan.md) — Story 5.4: Kevin og Sondre tar stilling til at E ikke er bestått og velger veien videre (beslutning 5: heller mot F). Vurder også par 3 brev 2 (C) og grensetilfellet i par 2 — **Løst 2026-12-05:** E dokumenteres som ikke bestått, og de låste kriteriene beholdes. Veien videre avklares med Sondre
 - [ ] 2026-12-05 [story-5-4-maaleplan](985-2026-12-05-13-34-47-story-5-4-maaleplan.md) — Story 5.4: avklar veien videre etter E med Sondre (beslutning 5 heller mot F). F og C-fjerne er ikke startet
 - [ ] 2026-12-05 [story-5-4-maaleplan](985-2026-12-05-13-34-47-story-5-4-maaleplan.md) — Story 5.4: kontroller forbruket og kreditten hos OpenAI etter måling 2 og 3 (ca. 0,13 USD, kreditten ca. 4,36 USD)
-- [ ] 2026-12-05 [story-5-4-maaleplan](985-2026-12-05-13-34-47-story-5-4-maaleplan.md) — Story 5.4: når Sondre har merget PR #91 (gjennomgått, kan merges): oppdater `story-5.4-maaling-e` mot main, og push og lag PR etter godkjenning
+- [x] 2026-12-05 [story-5-4-maaleplan](985-2026-12-05-13-34-47-story-5-4-maaleplan.md) — Story 5.4: når Sondre har merget PR #91 (gjennomgått, kan merges): oppdater `story-5.4-maaling-e` mot main, og push og lag PR etter godkjenning — **Løst 2026-12-05:** main er flettet inn og grenen er pushet
+- [ ] 2026-12-05 [story-5-4-maaleplan](985-2026-12-05-13-34-47-story-5-4-maaleplan.md) — Story 5.4: Sondre går gjennom og fletter PR-en for `story-5.4-maaling-e` (resultatene av E)
+- [ ] 2026-12-05 [story-5-4-maaleplan](985-2026-12-05-13-34-47-story-5-4-maaleplan.md) — Valgfritt: fjern brukernavnet fra stiene i den gamle loggen 989 (3.2) i en egen liten endring
 
 ## Løst
 - [x] 2026-12-05 [story-5-1-planlegging](986-2026-12-03-15-54-57-story-5-1-planlegging.md) — Story 5.1: gå gjennom Sondres PR for correct-course (`correct-course-5-1`) med Kevin før flettingen. 5.1 blir `done` med den (løst 2026-12-05: PR #86 er gjennomgått og flettet. 5.1 er `done`)
