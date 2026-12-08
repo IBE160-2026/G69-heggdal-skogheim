@@ -28,7 +28,7 @@ Den publiserte appen bruker OpenAI `gpt-4.1-mini`. CV-teksten sendes til OpenAI 
 
 ## Kjøre appen lokalt
 
-**Krav:** Node.js 24.15 eller nyere (24.x, `"engines": { "node": ">=24.15 <25" }`) og npm. Eldre 24-versjoner gir advarselen EBADENGINE ved `npm ci`, fordi jsdom krever 24.15.
+**Krav:** Node.js 24, versjon 24.15 eller nyere, ikke 25 eller 26 (`"engines": { "node": ">=24.15 <25" }`), og npm. Velg versjon 24 når du laster ned Node.js, ikke den nyeste. Med en annen versjon gir `npm ci` advarselen EBADENGINE. Eldre 24-versjoner gir den fordi jsdom krever 24.15.
 
 Tre kommandoer, `git clone`, `npm ci` og `npm run dev`, med `cd` inn i mappen etter kloningen:
 
@@ -42,6 +42,10 @@ npm run dev
 Åpne http://localhost:3000. Uten API-nøkkel kjører appen i **demomodus**: et banner sier fra, og **Prøv med eksempel** virker fullt ut med alle fire fanene. Med egen CV i demomodus virker kontrollsteget, men analysen krever en nøkkel. Du trenger ingen `.env`-fil for å prøve appen.
 
 Får du feilen «running scripts is disabled on this system» i PowerShell på Windows, bruk `npm.cmd` i stedet for `npm` (`npm.cmd ci` og `npm.cmd run dev`).
+
+Med nyere npm avslutter `npm ci` med en advarsel om at `esbuild` har et installasjonsskript som ikke er godkjent: «1 package has install scripts not yet covered by allowScripts», med `esbuild@0.28.2 (postinstall: node install.js)` på linjen under. Den er ventet. Nyere npm kjører ikke installasjonsskript som ikke er godkjent, så skriptet til esbuild hoppes over. Advarselen hindrer ikke oppstarten, for `npm run dev` bruker ikke esbuild. Bare testverktøyene bruker den (`npm test` og `npm run testsett`), og de virker også uten skriptet. Du trenger ikke godkjenne skriptet for å prøve appen. Kommandoen advarselen foreslår, varierer med npm-versjonen: `npm install-scripts approve` eller `npm approve-scripts`.
+
+Kontrollert 2026-12-08 i en ny klone med Node 24.19.0, både med npm 11.17.0 og med npm 11.21.3, som var versjonen i medstudenttesten. Advarselen kom med begge. Med begge virket `npm ci`, `npm run dev`, `npm test` og en tørrkjøring av testsettet med `--mock`. Skriptet ble ikke godkjent.
 
 ### Miljøvariabler (valgfrie)
 
@@ -61,7 +65,7 @@ Nøkkelen leses bare på serveren og sendes aldri til nettleseren.
 ## Tester og kvalitetssjekker
 
 ```bash
-npm test            # Vitest: 1573 enhets- og komponenttester
+npm test            # Vitest: 1588 enhets- og komponenttester
 npm run lint        # ESLint, også regler for lag og forbudte klasser
 npm run typecheck   # TypeScript
 npm run build       # produksjonsbygg
@@ -73,7 +77,7 @@ Kvaliteten på svarene fra språkmodellen måles med testsettet under, mot fasit
 
 ### Testsettet (måling av språkmodellen)
 
-`npm run testsett` kjører de fire testparene i `testdata/` tre ganger gjennom den samme pipelinen som appen, og skriver en rapport til [`testsett-rapporter/`](testsett-rapporter/). Standard er gap-analysen, med kategorier, belegg, nøkkelord, treffprosent, tokens, varighet og kostnad. Med `--del brev`, `--del cv` eller `--del ats` lages gap-analysen én gang per par, og så måles den valgte delen med sjekklisten og indikatorer for mulige udokumenterte påstander. Skriptet kjøres ikke i CI. Betalte målinger følger [kjøreboka](_bmad-output/implementation-artifacts/kjorebok-betalte-tester.md).
+`npm run testsett` kjører testpar 1–4, som ligger rett under `testdata/`, tre ganger gjennom den samme pipelinen som appen (testpar 5 kjøres med `--testdata`, se under), og skriver en rapport til [`testsett-rapporter/`](testsett-rapporter/). Standard er gap-analysen, med kategorier, belegg, nøkkelord, treffprosent, tokens, varighet og kostnad. Med `--del brev`, `--del cv` eller `--del ats` lages gap-analysen én gang per par, og så måles den valgte delen med sjekklisten og indikatorer for mulige udokumenterte påstander. Skriptet kjøres ikke i CI. Betalte målinger følger [kjøreboka](_bmad-output/implementation-artifacts/kjorebok-betalte-tester.md).
 
 ```bash
 # Tørrkjøring uten nøkkel og uten nettverk (demosvaret for alle parene)
@@ -136,7 +140,10 @@ Vi bruker [BMAD](https://github.com/bmad-code-org/BMAD-METHOD) med Claude Code. 
 **Gjennomføring** ([`_bmad-output/implementation-artifacts/`](_bmad-output/implementation-artifacts/)):
 
 - [`sprint-status.yaml`](_bmad-output/implementation-artifacts/sprint-status.yaml) viser status for hver story.
-- Hver story har en **spec** (`spec-*.md`). Spec-en er godkjent av en av oss før koden skrives, og den er instruksen KI-agenten implementerer fra. Seksjonen **Review Triage Log** viser hvert funn fra kodegjennomgangen og hva vi gjorde med det: rettet, utsatt eller avvist med begrunnelse. Se for eksempel [story 2.6](_bmad-output/implementation-artifacts/spec-2-6-redigere-kopiere-og-generere-gap-analysen-paa-nytt.md).
+- Hver story har en **spec** (`spec-*.md`). Spec-en er godkjent av en av oss før koden skrives, og den er instruksen KI-agenten implementerer fra. Seksjonen **Review Triage Log** viser hvert funn fra kodegjennomgangen og hva vi gjorde med det: rettet, utsatt eller avvist med begrunnelse. Se for eksempel [story 2.6](_bmad-output/implementation-artifacts/spec-2-6-redigere-kopiere-og-generere-gap-analysen-paa-nytt.md). I noen spec-er heter seksjonen **Review Findings**. Tre spec-er har ingen slik seksjon:
+  - [Spec-en for 2.4 del C](_bmad-output/implementation-artifacts/spec-2-4-del-c-nokkel-bare-i-vercel-og-forbruk-per-nokkel.md) deler gjennomgangen med [spec-en for SM-1](_bmad-output/implementation-artifacts/spec-2-4-sm-1-fasit-par-3-samarbeid.md), og triageloggen står der.
+  - [Spec-en for 5.4 del A](_bmad-output/implementation-artifacts/spec-5-4-del-a-modellflagg-for-brevet.md) har funnene under **Review Findings**.
+  - [Spec-en for 5.1](_bmad-output/implementation-artifacts/spec-5-1-testsettet-paa-den-endelige-versjonen.md) er en måling og har ingen triagelogg. Kontrollen av målingen står i [vurderingen](_bmad-output/implementation-artifacts/vurdering-5-1-gap.md).
 - [`deferred-work.md`](_bmad-output/implementation-artifacts/deferred-work.md) samler funn vi har valgt å utsette.
 - [`verifisering-sm-9.md`](_bmad-output/implementation-artifacts/verifisering-sm-9.md) viser hvordan hvert krav (FR-1 til FR-27, NFR-1 til NFR-10) og hvert suksessmål (SM-1 til SM-10) er verifisert, og status (SM-9).
 - [`kjente-svakheter-2-4.md`](_bmad-output/implementation-artifacts/kjente-svakheter-2-4.md) samler svakhetene vi har godtatt, med målt nivå.
@@ -150,7 +157,7 @@ Vi bruker [BMAD](https://github.com/bmad-code-org/BMAD-METHOD) med Claude Code. 
 - **Åpne punkter:** [`.logs/sondre-skogheim/issues.md`](.logs/sondre-skogheim/issues.md) og [`.logs/kevin-heggdal/issues.md`](.logs/kevin-heggdal/issues.md). Vi bruker disse i stedet for GitHub Issues.
 - **Arbeidsflyt per story:** egen gren, spec, implementering med KI, kodegjennomgang i tre lag (Blind Hunter, Edge Case Hunter og Verification Gap), retting, PR og manuell test før fletting.
 - **Eksempler på at vi har overstyrt eller rettet KI-agenten (Claude Code):**
-  - **Funn fra kodegjennomgangen avvist:** Review Triage Log i hver spec viser funn vi avviste med begrunnelse, for eksempel funn 12 i [spec-en for 5.3](_bmad-output/implementation-artifacts/spec-5-3-medstudenttest-forberedelse.md).
+  - **Funn fra kodegjennomgangen avvist:** Review Triage Log i spec-ene viser funn vi avviste med begrunnelse, for eksempel funn 12 i [spec-en for 5.3](_bmad-output/implementation-artifacts/spec-5-3-medstudenttest-forberedelse.md).
   - **Feil tall fra agenten:** kontrolloggen for 5.1 sa 41 kall. Kevin sjekket råsvarene, fant 56, og tallet ble rettet ([Kevins logg](.logs/kevin-heggdal/986-2026-12-03-15-54-57-story-5-1-planlegging.md)).
   - **Feil fakta om dokumentasjonen:** Kevin rettet en faktafeil fra agenten om hvor avsnittet om generelle chatboter står. Det står i PRD §1, ikke i README-en (PR #50, [retroen for epic 2](_bmad-output/implementation-artifacts/epic-2-retro-2026-11-30.md)).
   - **Beslutninger tatt av oss, ikke av agenten:** agenten la fram alternativer, og vi valgte, for eksempel F i stedet for et nytt kontrollkall i story 5.4 ([måleplanen](_bmad-output/implementation-artifacts/maaleplan-5-4-brev.md), beslutning 5) og løsning B for [fasiten for par 3](_bmad-output/implementation-artifacts/beslutningsgrunnlag-2-4-fasit-par-3.md). Hver betalt måling ble godkjent for seg i [kjøreboka](_bmad-output/implementation-artifacts/kjorebok-betalte-tester.md).

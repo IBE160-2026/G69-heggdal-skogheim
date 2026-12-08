@@ -14,6 +14,10 @@ Det som var uklart i README-en, rettes etterpå (akseptansekriteriet i `epics.md
 > - **Det vi taper:** vi ser ikke hvor personen nøler, leser på nytt eller gjetter. Vi får bare det personen selv husker og forteller, og vi kan ikke kontrollere at README-en ble fulgt bokstavelig. Dette føres som en svakhet i resultatfilen og i refleksjonsrapporten.
 > - **Uendret:** målet, de tre punktene for å bestå og regelen i punkt 5.
 
+> **Presisert 2026-12-08, etter M1 og før M2 (Kevin og Sondre):** melding B sier nå uttrykkelig at KI-assistenter ikke skal brukes, og spørsmål 11 spør om det.
+> - **Grunnen:** M1 brukte en KI-assistent. Den leste README-en og ga stegene ett om gangen, og den utførte det meste av punkt 2 og 3 i nettleseren. Etter regelen i punkt 5 gir M1 ikke SM-6 bestått. Alle svarene fra M1 beholdes og føres i resultatfilen.
+> - **Uendret:** målet, de tre punktene for å bestå og regelen i punkt 5. Presiseringen gjelder fra M2. M2 får README-en med rettingene etter M1.
+
 **Varighet:** 15–30 minutter for medstudenten, mest installasjon. Ett gyldig forsøk er nok.
 
 **Frist:** testen er gjennomført innen 2026-12-12, så README-rettinger rekker innleveringen 2026-12-15. Finnes det ingen medstudent innen fristen, eller består ikke testen, føres SM-6, NFR-7 og FR-23 til FR-26 som ikke bestått med begrunnelse i `verifisering-sm-9.md` og i refleksjonsrapporten.
@@ -48,7 +52,7 @@ Kevin sender **melding A** først. Når personen har sagt ja, sender han **meldi
 
 **Melding B, oppgaven og skjemaet:**
 
-> Takk! Vi tester README-en, ikke deg. Gjør dette alene, og spør oss ikke underveis, fordi vi vil se om README-en holder uten hjelp. Står du helt fast, skriv det ned i skjemaet og stopp der.
+> Takk! Vi tester README-en, ikke deg. Gjør dette alene, og spør oss ikke underveis, fordi vi vil se om README-en holder uten hjelp. Ikke bruk KI-assistenter (som ChatGPT, Claude eller Copilot) eller hjelp fra andre, verken til å lese README-en, kjøre kommandoene, bruke appen eller svare på skjemaet. Hjelp til å installere Git eller Node.js er greit. Står du helt fast, skriv det ned i skjemaet og stopp der.
 >
 > Repoet: https://github.com/IBE160-2026/G69-heggdal-skogheim
 >
@@ -69,7 +73,7 @@ Kevin sender **melding A** først. Når personen har sagt ja, sender han **meldi
 > 8. Omtrent hvor lang tid tok det fra du klonet til appen kjørte?
 > 9. Fikk du feilmeldinger? Hvilke? (skriv dem, ikke lim inn noe fra CV-en)
 > 10. Var noe i README-en uklart eller feil, eller måtte du gjette deg til noe? Hvor?
-> 11. Spurte du noen om hjelp underveis? Om hva?
+> 11. Brukte du en KI-assistent, eller spurte du noen om hjelp underveis? Til hva?
 > 12. I eksempelet står noen krav under *Mangler*. Hva tror du det betyr for deg som søker?
 
 ## 3. Når svaret kommer
@@ -89,4 +93,12 @@ Spørsmål 12 er fra retroen for epic 2 (P6) og avgjør ikke SM-6. Noter om svar
   - **Bestått:** de tre punktene under «Mål» holder uten hjelp til noe README-en skulle dekket.
   - **Ble det gitt slik hjelp:** README-en rettes, og SM-6 er bestått først når en ny medstudent (M2) klarer det uten hjelp. Rekker vi ikke M2 innen fristen, føres SM-6 som ikke bestått, med rettingen beskrevet.
   - FR-23 til FR-26, NFR-7 og SM-6 får status i `verifisering-sm-9.md` i del B.
-- **Personvern før PR-en:** Kevin kjører `git grep -i -F --untracked -f -` fra roten av repoet, og `git log --all --format=%B | grep -i -F -f -` for commit-meldingene. PR-teksten leses gjennom før den sendes. Personens navn, e-post og telefonnummer skrives inn på standard inn, ett per linje, og avsluttes med Ctrl+Z og Enter i PowerShell eller Ctrl+D i Git Bash. Resultatet skal være tomt. Søkeordene skrives aldri på kommandolinjen og lagres ikke noe sted.
+- **Personvern før PR-en:** Kevin kjører `git grep -i -F --untracked -f -` fra roten av repoet. For commit-meldingene skriver han først meldingene til en midlertidig fil utenfor repoet med `git log --all --format=%B --output=<fil>`, søker i fila med `grep -i -F -n -f - <fil>`, og sletter den etterpå. I PowerShell kalles grep med `& "C:\Program Files\Git\usr\bin\grep.exe"`. Fila inneholder bare commit-meldingene, ikke søkeordene. PR-teksten leses gjennom før den sendes. Personens navn, e-post og telefonnummer skrives inn på standard inn, ett per linje, og avsluttes med Ctrl+Z og Enter i PowerShell eller Ctrl+D i Git Bash. Resultatet skal være tomt. Søkeordene skrives aldri på kommandolinjen og lagres ikke noe sted.
+  - **Kommandoen rettet 2026-12-08, før kontrollen ble kjørt:** den opprinnelige kommandoen for commit-meldingene, `git log --all --format=%B | grep -i -F -f -`, kan ikke virke. Røret gjør loggen til standard inn for grep, og da kan ikke søkeordene leses inn der. Bare måten kommandoen kjøres på er endret. Hva som søkes etter og hvor, og kravene om tomt resultat og om at søkeordene ikke lagres, er uendret.
+  - **Metoden i Windows PowerShell 5.1, 2026-12-08:** søket i commit-meldingene med `grep.exe` fra Git for Windows feilet i PowerShell 5.1. Første forsøk ga «Interrupted system call», og det andre ga exitkode 768. Grep leste altså ikke søkeordene pålitelig fra konsollen. I PowerShell gjøres søket derfor med et skript uten grep og uten midlertidig fil:
+    - Skriptet leser søkeordene skjult med `Read-Host -AsSecureString`.
+    - Det henter meldingene med `git log --all` som UTF-8 og sammenligner uten hensyn til store og små bokstaver.
+    - Det skriver bare commit-hash og søkeordets nummer, aldri søkeordet eller teksten som traff.
+
+    Metoden er prøvd med ufarlige ord, og antallet treff stemte med `git log --all -i -F --grep`. Skriptet og prøven står i sesjonsloggen `983-2026-12-08-17-52-10-readme-rettinger-for-m2.md`.
+  - **Treff i filene som ikke gjelder personen:** et fornavn alene kan finnes i filer som ikke har med testen å gjøre, som fiktive navn i BMADs testkode. Et slikt treff er avklart først når filene er listet med `git grep -l`, og det er bekreftet at treffet ikke gjelder personen. Kontrollen er ikke ferdig før alle treff er avklart og commit-meldingene er kontrollert.
