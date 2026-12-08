@@ -1,6 +1,6 @@
 # Verifisering per PRD-krav (SM-9)
 
-**Status:** forberedt 2026-12-02 (Sondre), før den endelige versjonen. Oppdatert 2026-12-05 etter 5.1, 5.4 og sluttgjennomgangen, med en samlet tabell for SM-1 til SM-10. Den endelige kontrollen gjøres i story 5.3, og resultatet noteres i sesjonsloggen med commit-versjon.
+**Status:** forberedt 2026-12-02 (Sondre), før den endelige versjonen. Oppdatert 2026-12-05 etter 5.1, 5.4 og sluttgjennomgangen, med en samlet tabell for SM-1 til SM-10. Den endelige kontrollen gjøres i story 5.3, og resultatet noteres i sesjonsloggen med commit-versjon. De manuelle kontrollene ble gjort 2026-12-08 av Sondre i Chrome på Windows mot produksjonen (`f6debd2`), se del 2 i [`medstudenttest-5-3-resultater.md`](medstudenttest-5-3-resultater.md).
 
 **Metode** er hentet fra tabellen «Verifisering per PRD-krav» i PRD §8. **Bevis nå** viser hva som allerede finnes: antall tester med kravet i navnet, målinger og beslutninger. Testene er talt 2026-12-02 på `d1c675c` i `src/` og `scripts/` (`*.test.ts` og `*.test.tsx`). En test telles når kravet står hvor som helst i navnet til en `it`/`it.each`, så en test kan telles for flere krav. Kommandoen for FR-*n*:
 
@@ -21,11 +21,11 @@ Radene som venter på 5.3, kontrolleres etter [`medstudenttest-5-3-testopplegg.m
 
 | Krav | Metode (PRD §8) | Bevis nå | Status |
 |---|---|---|---|
-| FR-1 Laste opp CV-fil | Manuell test i nettleseren | 28 tester | venter (5.3, manuell) |
+| FR-1 Laste opp CV-fil | Manuell test i nettleseren | 28 tester. Manuell kontroll 2026-12-08 | bestått |
 | FR-2 Lese ut tekst, også to kolonner | Automatisk test av uttrekk og SM-5 | 31 tester. SM-5: `par-4-tokolonne-hotell/cv.pdf` leses riktig i den automatiske testen i `src/lib/innlesing/innlesing.test.ts` (kontrollen 2026-12-03 i spec 5.1). Opplasting i nettleseren hører til FR-1 og prøves i 5.3 | bestått |
-| FR-3 Kontrollsteg | Manuell test i nettleseren | 34 tester | venter (5.3, manuell) |
-| FR-4 Legge inn annonse | Manuell test i nettleseren | 47 tester | venter (5.3, manuell) |
-| FR-5 Personvern og bekreftelse | Manuell test i nettleseren | 18 tester | venter (5.3, manuell) |
+| FR-3 Kontrollsteg | Manuell test i nettleseren | 34 tester. Manuell kontroll 2026-12-08 | bestått |
+| FR-4 Legge inn annonse | Manuell test i nettleseren | 47 tester. Manuell kontroll 2026-12-08 | bestått |
+| FR-5 Personvern og bekreftelse | Manuell test i nettleseren | 18 tester. Manuell kontroll 2026-12-08 | bestått |
 | FR-6 Maskere fødselsnummer | Enhetstester | 36 tester, grønne | bestått |
 | FR-7 Hente ut alle annonsekrav | Sjekklisten (SM-1) | Alle 42 gap-kjøringer i målingene for 3.2 og 4.1 har med 6 av 6 krav (Kevin, 2026-12-02). Sluttmålingen i 5.1: alle krav er med i 24 av 24, og i testpar 5 i 3 av 3 (`vurdering-5-1-gap.md`) | bestått |
 | FR-8 Kategori med belegg | SM-1, SM-3 | Sluttmålingen i 5.1 (24 kjøringer, frosset prompt): 4 av 24 har ett krav over fasiten. Mangler ble Delvis oppfylt én gang (samarbeid i par 3), aldri Oppfylt. Ingen har mer enn ett krav under (`vurdering-5-1-gap.md`). Før 5.1: 9 av 42. Kjent svakhet, `kjente-svakheter-2-4.md` | ikke bestått, godtatt avvik (correct-course 2026-12-05) |
@@ -33,15 +33,15 @@ Radene som venter på 5.3, kontrolleres etter [`medstudenttest-5-3-testopplegg.m
 | FR-10 Ærlige råd ved Mangler | Sjekklisten (SM-1) | 1 test. Forklaringen under Mangler (PR #49). Sluttmålingen i 5.1: punktet er oppfylt i 24 av 24. Ingen råd ber brukeren påstå kvalifikasjonen (kjøreboka, «Resultat av måling 5, 6 og 7») | bestått |
 | FR-11 Hente ut nøkkelord | SM-4 | 1 test. Sluttmålingen i 5.1: samlet dekning 74,0 % (191 av 258), og 6 av 24 kjøringer når 80 %, alle i par 4. Nøkkelord som bare står under arbeidsoppgavene, hentes ikke ut. Testpar 5: 8 av 12. Avviket i treffprosent for par 2 (25 % mot 11 %) gjelder FR-12/SM-C1, ikke dekningen | ikke bestått, godtatt avvik (correct-course 2026-12-05) |
 | FR-12 Treffprosent i kode | Enhetstester | 9 tester, grønne | bestått |
-| FR-13 Treffprosent som veiledende | Sjekklisten (SM-1) | 2 tester. Teksten vises i appen og ikke i testsettets rapporter, så den ble ikke vurdert i 5.1 | venter (5.3, i nettleseren) |
+| FR-13 Treffprosent som veiledende | Sjekklisten (SM-1) | 2 tester. Teksten vises i appen og ikke i testsettets rapporter, så den ble ikke vurdert i 5.1. Manuell kontroll 2026-12-08: teksten står ved treffprosenten i eksempelet | bestått |
 | FR-14 Generere søknadsbrev | SM-1, SM-2 | 20 tester. Brevet virker for demoeksempelet. Story 5.4 (E, `gpt-4.1` for brevet): ikke bestått, fordi stillingen var feil i 3 av 12 brev (punkt 2 i kriteriet). Kevin og Sondre valgte sammen F framfor C-fjerne 2026-12-05 (`vurdering-5-4-brev.md`) | kuttet for egen CV i v1 (correct-course 2026-12-01, PR #64; story 5.4 avsluttet med F 2026-12-05, avviket står). Demoeksempelet verifiseres under FR-24 |
 | FR-15 Brevet bygger bare på belegg | SM-2 | 7 tester. SM-2 ikke oppfylt etter tre promptversjoner (`vurdering-3-2-brev.md`). I 5.4 (E) sto alle belegg i *Bygger på* ordrett i CV-en i alle 13 brevene, men E besto ikke kriteriet (se FR-14) | kuttet for egen CV i v1, som FR-14 (F i story 5.4) |
 | FR-16 CV-forbedringer | SM-1, SM-2 | 25 tester. To målerunder i 4.1 del B (`vurdering-4-1-cv.md`): første måling 10 A og 19 B, runde 1 0 A og 6 B, og 36 av 46 forslag uten reell nytte. Kontrollert av Sondre 2026-12-02 | kuttet for egen CV i v1 (correct-course 2026-12-02, `sprint-change-proposal-2026-12-02.md`, PR #70). SM-2 ikke oppfylt etter to målte versjoner av prompten. `CV_FOR_EGEN_CV = false`. Demoeksempelet verifiseres under FR-24 |
 | FR-17 ATS-forslag | SM-1, SM-2 | 60 tester, også nøkkelordregelen i kode. Én målerunde i 4.2 del B (`vurdering-4-2-ats.md`): 6 A og 15 B i 36 forslag, alle 8 kjøringer med svar har funn, 8 av 36 forslag med nytte, og 5 av 13 kall ga `ugyldig_svar`. Kontrollert av Sondre 2026-12-03 | kuttet for egen CV i v1 (correct-course 2026-12-03, punkt 7 i `sprint-change-proposal-2026-12-02.md`, PR #77). `ATS_FOR_EGEN_CV = false`. Demoeksempelet verifiseres under FR-24 |
-| FR-18 Redigere alt | Manuell test, også i demomodus | 20 tester | venter (5.3, manuell) |
-| FR-19 Generere én del på nytt | Manuell test, også i demomodus | 26 tester | venter (5.3, manuell) |
-| FR-20 Kopiere | Manuell test, også i demomodus | 9 tester | venter (5.3, manuell) |
-| FR-21 Ny analyse | Manuell test, også i demomodus | 5 tester | venter (5.3, manuell) |
+| FR-18 Redigere alt | Manuell test, også i demomodus | 20 tester. Manuell kontroll 2026-12-08 | bestått |
+| FR-19 Generere én del på nytt | Manuell test, også i demomodus | 26 tester. Manuell kontroll 2026-12-08 | bestått |
+| FR-20 Kopiere | Manuell test, også i demomodus | 9 tester. Manuell kontroll 2026-12-08 | bestått |
+| FR-21 Ny analyse | Manuell test, også i demomodus | 5 tester. Manuell kontroll 2026-12-08 | bestått |
 | FR-22 Feilmeldinger uten tap av data | SM-7 | 18 tester. Feiltilfellene i nettleseren gir norsk melding uten krasj og uten tap av data (`kontroll-5-2.md`, Sondre, 2026-12-03) | bestått |
 | FR-23 Demomodus automatisk | SM-6 og flyttesten med mock | 24 tester, flyttesten grønn | venter (SM-6, medstudenttest i 5.3) |
 | FR-24 Alle resultatdeler i demomodus | SM-6 og flyttesten med mock | 11 tester. Alle fire fanene virker for eksempelet | venter (SM-6) |
@@ -78,7 +78,7 @@ Samlet status for suksessmålene i PRD §8. Detaljene står i radene for kravene
 | SM-6 Kjørbar uten nøkkel | Medstudenttesten er planlagt innen 2026-12-12 | `medstudenttest-5-3-testopplegg.md` | venter (5.3 del B) |
 | SM-7 Robusthet | Alle feiltilfellene i FR-22 gir norsk melding uten krasj og uten tap av data | FR-22 over, `kontroll-5-2.md` | bestått |
 | SM-8 Kostnad | Ca. 0,02 kr per kjøring i v1 (ca. 0,08 kr med alle fire delene), ca. 4,99 kr for prosjektet til og med 5.1, og målingene i 5.4 i tillegg. Langt under 1 kr og 200 kr | NFR-3 over | bestått |
-| SM-9 Alle PRD-krav verifisert | Denne tabellen. 14 krav venter på 5.3 del B (manuelle kontroller og medstudenttesten) | denne fila | venter (5.3 del B) |
+| SM-9 Alle PRD-krav verifisert | Denne tabellen. De manuelle kontrollene er bestått 2026-12-08. 5 krav venter på medstudenttesten (FR-23 til FR-26 og NFR-7) | denne fila | venter (5.3 del B) |
 | SM-10 Brukeren får verdi | 2 av 3 medstudenter fant en erfaring de ikke hadde tenkt på som relevant. Akkurat på grensen, tre personer og selvrapporterte svar | `brukertest-2-8-resultater.md` | bestått (2026-11-30) |
 
 ## Stikkprøve for NFR-10 (2026-12-03)

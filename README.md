@@ -4,9 +4,11 @@ Gruppe G69 (Kevin Heggdal og Sondre Skogheim) i **IBE160 Programmering med KI** 
 
 Appen er for studenter og nyutdannede som søker jobb. Brukeren laster opp CV-en og limer inn en stillingsannonse. Appen viser krav for krav om CV-en dekker kravet (**Oppfylt**, **Delvis oppfylt** eller **Mangler**), siterer ordrett fra CV-en som belegg og gir ærlige råd der noe mangler. Belegget kontrolleres i kode, så et sitat som ikke står i CV-en, blir fjernet. Kjente svakheter står i [`kjente-svakheter-2-4.md`](_bmad-output/implementation-artifacts/kjente-svakheter-2-4.md). Appen har også et søknadsbrev, CV-forbedringer og ATS-forslag. I v1 vises de bare for eksempelet, se under.
 
-| Forside | Resultat (*Prøv med eksempel*) |
-|---|---|
-| ![Forsiden med personvernboks, CV-panel og annonsefelt](docs/skjermbilder/forside.png) | ![Gap-analysen med kategorier, belegg fra CV-en og verktøylinje](docs/skjermbilder/resultat.png) |
+| Forside | *Prøv med eksempel*: alle fire fanene | Egen CV i v1: bare gap-analysen |
+|---|---|---|
+| ![Forsiden med introteksten, personvernboksen, CV-panelet og annonsefeltet](docs/skjermbilder/forside.png) | ![Eksempelet med søknadsbrevet åpent og fanene for gap-analyse, søknadsbrev, CV-forbedringer og ATS-forslag](docs/skjermbilder/eksempel-brev.png) | ![Resultatet for en fiktiv CV fra testdata, med merknaden om at de andre delene bare vises i eksempelet, og gap-analysen med belegg fra CV-en](docs/skjermbilder/resultat-egen-cv.png) |
+
+Skjermbildene er tatt 2026-12-08 i produksjonen (`f6debd2`), med fiktive data.
 
 ## Prøv appen
 
