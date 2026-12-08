@@ -1,6 +1,6 @@
 # Resultater: medstudenttest og manuelle kontroller (story 5.3)
 
-**Status:** del 2 (manuelle kontroller) er gjennomført 2026-12-08. Del 1 venter på M2, fordi M1 ikke er gyldig. Fylles ut i del B av story 5.3. Opplegget står i [`medstudenttest-5-3-testopplegg.md`](medstudenttest-5-3-testopplegg.md).
+**Status:** del 2 (manuelle kontroller) er gjennomført 2026-12-08. Del 1: M1 er ført og er ikke gyldig (KI-hjelp). SM-6 venter på M2. Fylles ut i del B av story 5.3. Opplegget står i [`medstudenttest-5-3-testopplegg.md`](medstudenttest-5-3-testopplegg.md).
 
 **Personvern:** ingen navn, ingen kontaktinformasjon, ingen CV-tekst og ingen skjermbilder med CV-en. Bare typer og steg.
 
@@ -8,35 +8,38 @@
 
 **Form:** skriftlig. Medstudenten gjør testen alene og svarer på skjemaet i melding B i opplegget (endret 2026-12-05, før testen). Ingen fra gruppen så på, så funnene bygger på det medstudenten selv rapporterte.
 
-**Versjonen** (commit på `main` da melding B ble sendt): ______
+**Versjonen** (commit på `main` da melding B ble sendt): `2130cd1`. Melding B ble sendt på Discord 2026-12-07 kl. 22:04. Testen ble gjort 2026-12-08, og før det ble bare dokumentasjon flettet (`f6debd2`, PR #100), så README-en og appen var de samme.
 
 | Felt | M1 |
 |---|---|
-| Dato | |
-| Sendt og ført av | |
-| Medstudent utenfor gruppen bekreftet før testen | ja / nei |
-| Operativsystem, Node-versjon før og etter | |
-| Prosjektet og nøkkel fantes ikke fra før (spørsmål 1) | ja / nei |
-| README-en har den publiserte adressen, og lenken virker | ja / nei |
-| **Kommandoene som ble kjørt** (antall utenom `cd`) | |
-| Appen startet i demomodus, banneret ble vist | ja / nei |
-| *Prøv med eksempel*: alle fire fanene vises | ja / nei |
-| Kontrollsteget med egen CV (eller CV fra `testdata/`, si hvilken) | ja / nei, egen / testdata |
-| *Analyser* ga meldingen om at nøkkel kreves (forventet) | ja / nei |
-| Tid fra kloning til appen kjørte (oppgitt av medstudenten) | |
-| Hvor personen sto fast eller måtte gjette (spørsmål 10) | |
-| Hjelp underveis (spørsmål 11, hvert punkt om README-innhold er et funn) | |
-| Skjermbilde av eksempelet mottatt og sett (ikke committet) | ja / nei |
-| Oppfølgingsspørsmål fra Kevin, og svaret | |
-| Feilmeldinger | |
-| Valgfritt: forsto «Mangler» (P6, spørsmål 12) | ja / nei / ikke svart |
-| Annet | |
+| Dato | 2026-12-08 |
+| Sendt og ført av | Kevin sendte meldingene og samlet svarene. Sondre førte dem |
+| Medstudent utenfor gruppen bekreftet før testen | ja. M1 tar ikke IBE160 dette semesteret, men tok emnet høsten 2025 (se «Annet») |
+| Operativsystem, Node-versjon før og etter | Windows, npm 11.21.3. Node før: v22.19.0. Node etter: v26.14.0 |
+| Prosjektet og nøkkel fantes ikke fra før (spørsmål 1) | ja, verken prosjektet eller en nøkkel fantes fra før |
+| README-en har den publiserte adressen, og lenken virker | ja (kontrollert av Sondre 2026-12-08) |
+| **Kommandoene som ble kjørt** (antall utenom `cd`) | `git --version`, `node -v`, ny Node installert, `cd ~`, `git clone https://github.com/IBE160-2026/G69-heggdal-skogheim.git`, `cd G69-heggdal-skogheim`, `npm ci`, `npm run dev`. Tre kommandoer fra README-en utenom `cd`, i tillegg til to versjonssjekker. M1 kjørte kommandoene selv |
+| Appen startet i demomodus, banneret ble vist | ja |
+| *Prøv med eksempel*: alle fire fanene vises | ja |
+| Kontrollsteget med egen CV (eller CV fra `testdata/`, si hvilken) | ja, `testdata/par-2-it-support`, limt inn som tekst. Ikke testet med egen CV |
+| *Analyser* ga meldingen om at nøkkel kreves (forventet) | ja. M1 krysset selv av for personvern |
+| Tid fra kloning til appen kjørte (oppgitt av medstudenten) | ca. 2 minutter, i tillegg til noen minutter for å installere Node |
+| Hvor personen sto fast eller måtte gjette (spørsmål 10) | Node-versjonen: M1 installerte Node 26, som er utenfor `>=24.15 <25` (funn 1) |
+| Hjelp underveis (spørsmål 11, hvert punkt om README-innhold er et funn) | **Ja, KI-assistent.** Claude ga instruksjonene fra README-en steg for steg, gjorde det meste av testen i nettleseren, tok skjermbildet og hjalp med å formulere svarene. Hjelpen gjaldt det README-en skal dekke, så forsøket er ikke gyldig (regelen i punkt 5) |
+| Skjermbilde av eksempelet mottatt og sett (ikke committet) | ja, mottatt av Kevin. Tatt av Claude for M1 |
+| Oppfølgingsspørsmål fra Kevin, og svaret | Kevin ba om utdypning av hjelpen. Svaret står under «Hjelp underveis». Kevin fikk også hele esbuild-advarselen (under «Feilmeldinger») |
+| Feilmeldinger | Advarsler ved `npm ci`: EBADENGINE (Node 26) og esbuild: «npm warn install-scripts 1 package has install scripts not yet covered by allowScripts: esbuild@0.28.2 (postinstall: node install.js). Run npm install-scripts ls to review, or npm install-scripts approve <pkg> to allow.» Appen startet og virket likevel |
+| Valgfritt: forsto «Mangler» (P6, spørsmål 12) | ja, men svaret ble formulert med hjelp fra Claude, så det sier lite om ordet alene. Svaret: CV-en viser ikke at kravet er oppfylt (AFR-autorisasjon). Har man det, bør det stå i CV-en. Hvis ikke, kan man skrive i søknadsbrevet at man er villig til å ta det, fordi annonsen sier det er en fordel og ikke et krav |
+| Annet | **Ikke gyldig forsøk.** Etter M1 presiserte Kevin og Sondre i melding B at KI-assistenter ikke skal brukes. Presiseringen kom før M2, og kriteriene er uendret. Merk: opplegget sier at «en kjenning som ikke tar emnet» ikke teller. M1 tok emnet høsten 2025 og tar det ikke nå. Det har ingen betydning for M1, som er ugyldig av en annen grunn, men Kevin og Sondre bør avklare før M2 om en tidligere student teller |
 
 **README-funn og rettinger:**
 
 | # | Funn | Retting (PR eller commit) |
 |---|---|---|
-| | | |
+| 1 | README-en sier «Node.js 24.15 eller nyere (24.x)». M1 leste «eller nyere» og installerte Node 26, som er utenfor `engines` (`>=24.15 <25`), og fikk EBADENGINE | Kevin, før M2: egen PR, ikke flettet ennå 2026-12-08 |
+| 2 | `npm ci` gir en advarsel om at esbuild-skriptet «not yet covered by allowScripts». README-en sier ikke om den er ufarlig | Kevin, før M2: egen PR, ikke flettet ennå 2026-12-08 |
+
+**M1:** ikke gyldig. Appen startet og alle tre punktene under «Mål» holdt, men med hjelp fra en KI-assistent til det README-en skal dekke. SM-6 avgjøres av M2.
 
 **Konklusjon SM-6:** ______ (bestått / ikke bestått, med begrunnelse etter regelen i punkt 5 i opplegget)
 

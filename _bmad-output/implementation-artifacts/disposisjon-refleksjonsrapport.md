@@ -157,7 +157,7 @@ Velg 2–3. For hver: problem, løsning og hva KI-en gjorde.
 
 - **Effektivitet og produktivitet:**
   - KI var god til kode, tester, gjennomgang og dokumentasjon.
-  - Eksempler: 1573 tester, nesten alle med krav-ID i navnet, og spec per story.
+  - Eksempler: 1588 tester, nesten alle med krav-ID i navnet, og spec per story.
 - **Læring og forståelse:** **mangler stoff**. Skriv hva dere lærte, for eksempel om evaluering av språkmodeller, personvern og testing.
 - **Kvalitet på koden:**
   - Gjennomgangen i tre lag fant reelle feil før fletting (triageloggene i specene).
