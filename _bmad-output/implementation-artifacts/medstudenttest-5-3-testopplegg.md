@@ -14,6 +14,10 @@ Det som var uklart i README-en, rettes etterpå (akseptansekriteriet i `epics.md
 > - **Det vi taper:** vi ser ikke hvor personen nøler, leser på nytt eller gjetter. Vi får bare det personen selv husker og forteller, og vi kan ikke kontrollere at README-en ble fulgt bokstavelig. Dette føres som en svakhet i resultatfilen og i refleksjonsrapporten.
 > - **Uendret:** målet, de tre punktene for å bestå og regelen i punkt 5.
 
+> **Presisert 2026-12-08, etter M1 og før M2 (Kevin og Sondre):** melding B sier nå uttrykkelig at KI-assistenter ikke skal brukes, og spørsmål 11 spør om det.
+> - **Grunnen:** M1 brukte en KI-assistent. Den leste README-en og ga stegene ett om gangen, og den utførte det meste av punkt 2 og 3 i nettleseren. Etter regelen i punkt 5 gir M1 ikke SM-6 bestått. Alle svarene fra M1 beholdes og føres i resultatfilen.
+> - **Uendret:** målet, de tre punktene for å bestå og regelen i punkt 5. Presiseringen gjelder fra M2. M2 får README-en med rettingene etter M1.
+
 **Varighet:** 15–30 minutter for medstudenten, mest installasjon. Ett gyldig forsøk er nok.
 
 **Frist:** testen er gjennomført innen 2026-12-12, så README-rettinger rekker innleveringen 2026-12-15. Finnes det ingen medstudent innen fristen, eller består ikke testen, føres SM-6, NFR-7 og FR-23 til FR-26 som ikke bestått med begrunnelse i `verifisering-sm-9.md` og i refleksjonsrapporten.
@@ -48,7 +52,7 @@ Kevin sender **melding A** først. Når personen har sagt ja, sender han **meldi
 
 **Melding B, oppgaven og skjemaet:**
 
-> Takk! Vi tester README-en, ikke deg. Gjør dette alene, og spør oss ikke underveis, fordi vi vil se om README-en holder uten hjelp. Står du helt fast, skriv det ned i skjemaet og stopp der.
+> Takk! Vi tester README-en, ikke deg. Gjør dette alene, og spør oss ikke underveis, fordi vi vil se om README-en holder uten hjelp. Ikke bruk KI-assistenter (som ChatGPT, Claude eller Copilot) eller hjelp fra andre, verken til å lese README-en, kjøre kommandoene, bruke appen eller svare på skjemaet. Hjelp til å installere Git eller Node.js er greit. Står du helt fast, skriv det ned i skjemaet og stopp der.
 >
 > Repoet: https://github.com/IBE160-2026/G69-heggdal-skogheim
 >
@@ -69,7 +73,7 @@ Kevin sender **melding A** først. Når personen har sagt ja, sender han **meldi
 > 8. Omtrent hvor lang tid tok det fra du klonet til appen kjørte?
 > 9. Fikk du feilmeldinger? Hvilke? (skriv dem, ikke lim inn noe fra CV-en)
 > 10. Var noe i README-en uklart eller feil, eller måtte du gjette deg til noe? Hvor?
-> 11. Spurte du noen om hjelp underveis? Om hva?
+> 11. Brukte du en KI-assistent, eller spurte du noen om hjelp underveis? Til hva?
 > 12. I eksempelet står noen krav under *Mangler*. Hva tror du det betyr for deg som søker?
 
 ## 3. Når svaret kommer
