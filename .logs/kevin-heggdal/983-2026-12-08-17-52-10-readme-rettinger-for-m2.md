@@ -38,6 +38,7 @@ M1 i medstudenttesten for story 5.3 del B er ikke gyldig, fordi en KI-assistent 
   - En datert presisering 2026-12-08, etter M1 og før M2, med grunnen. Målet, de tre punktene og regelen i punkt 5 er uendret.
   - Melding B forbyr KI-assistenter og hjelp fra andre. Hjelp til å installere Git eller Node.js er fortsatt greit.
   - Spørsmål 11 spør om KI-assistenter.
+  - **Punkt 5, personvernkontrollen:** kommandoen for commit-meldingene er rettet, med en datert merknad. Den gamle kommandoen, `git log … | grep -f -`, kunne ikke virke, fordi røret tar standard inn som grep trenger til søkeordene. Nå skrives meldingene til en midlertidig fil utenfor repoet med `git log --all --format=%B --output=<fil>`, fila søkes med `grep -i -F -n -f - <fil>` og slettes etterpå. Hva som søkes etter, kravet om tomt resultat og regelen om at søkeordene ikke lagres, er uendret. Kevin kjører kontrollen selv i et eget PowerShell-vindu, med et kontrollsøk på `Heggdal` først.
 - **Kontrollene:**
   - `lint` og `typecheck` er grønne, `npm test` ga 1588 av 1588, og `git diff --check` er ren.
   - Alle lokale lenker i de to filene finnes.
