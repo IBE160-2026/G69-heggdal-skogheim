@@ -27,10 +27,11 @@ M1 i medstudenttesten for story 5.3 del B er ikke gyldig, fordi en KI-assistent 
   - esbuild virker uten postinstall-skriptet: `transformSync` gikk, `tsx` startet, og `npm test` ga 1588 av 1588.
   - En tørrkjøring av testsettet med `--leverandor mistral --mock` ga 12 kjøringer og 0 feil, uten nøkkel og nettverk.
   - esbuild brukes bare av `tsx` og `vitest`/`vite`. `npm run dev` er `next dev` og bruker den ikke.
+  - **Etter den nøyaktige advarselen fra M1** (Windows, Node v26.14.0, npm 11.21.3: `npm warn install-scripts … esbuild@0.28.2 (postinstall: node install.js)`, med forslaget `npm install-scripts ls` eller `npm install-scripts approve <pkg>`) ble kontrollen gjentatt i den samme klonen med `npx npm@11.21.3 ci` på Node 24.19.0. Advarselen kom ordrett likt også på støttet Node-versjon, og uten EBADENGINE. Med npm 11.17.0 er ordlyden den samme, men prefikset er `allow-scripts` og forslaget er `npm approve-scripts`. Advarselen følger altså npm-versjonen, ikke Node-versjonen. Etter installasjonen med npm 11.21.3 ga `npm run dev` 200 med demokomponenten, esbuild `transformSync` gikk, `npm test` ga 1588 av 1588, og tørrkjøringen med `--mock` ga 12 kjøringer og 0 feil. Skriptet ble ikke godkjent, og ingen npm-innstillinger ble endret. Node 24.15.0 nøyaktig er ikke prøvd. 24.19.0 er innenfor `>=24.15 <25`.
   - Observasjon: `next dev` lager en usporet `AGENTS.md` i en ny klone (Next 16.4). Den er ufarlig, og ingenting er endret for den.
 - **`README.md`:**
   - Kravet er nå «Node.js 24, versjon 24.15 eller nyere, ikke 25 eller 26», med en setning om å velge versjon 24 ved nedlasting. README-en sier også at EBADENGINE kommer med alle andre versjoner.
-  - Et nytt avsnitt forklarer esbuild-advarselen, med kontrollen over og at `npm approve-scripts` ikke trengs.
+  - Et nytt avsnitt forklarer esbuild-advarselen: hva den betyr, at den følger nyere npm, at den ikke hindrer oppstarten, og at skriptet ikke trenger godkjenning. Begge formene av kommandoen nevnes (`npm install-scripts approve` og `npm approve-scripts`), og kontrollen med npm 11.17.0 og 11.21.3 står med dato.
   - Testsettet: testpar 1–4 er standard, og testpar 5 kjøres med `--testdata`.
   - Review Triage Log: README-en nevner at seksjonen heter Review Findings i noen spec-er, og forklarer de tre spec-ene uten seksjonen. Spec-en for 2.4 del C deler gjennomgangen med spec-en for SM-1, 5.4 del A har funnene under Review Findings, og 5.1 er en måling med kontrollen i `vurdering-5-1-gap.md`. «I hver spec» er endret til «i spec-ene».
 - **`medstudenttest-5-3-testopplegg.md`:**
