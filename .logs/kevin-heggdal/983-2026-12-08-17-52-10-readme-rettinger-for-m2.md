@@ -144,6 +144,11 @@ M1 i medstudenttesten for story 5.3 del B er ikke gyldig, fordi en KI-assistent 
     | `1226084` | `012b593` | 1588 tester og søkemetoden for PowerShell 5.1 |
     | `2ed104f` | `8325acc` | Logg |
     | `f2b5f5b` | `52b6af1` | Logg |
+- **Personvernkontrollen etter rebasen** (Kevin, i et eget PowerShell-vindu, med grenen på `036efb9` og Sondres PR #102 med):
+  - **Filene:** `git grep` ga exitkode 0, men bare med treff i `.claude/skills/bmad-forge-idea/scripts/tests/test_resolve_personas.py`, som er avklart som falskt positivt over. Det var ingen nye treff, heller ikke i `medstudenttest-5-3-resultater.md`.
+  - **Commit-meldingene** (med skriptet): 680 commit-meldinger søkt med 7 søkeord ga 0 treff og exitkode 1. De 680 er alle greinene, også Sondres tre commits fra PR #102 og reservegrenen.
+  - **Konklusjon:** søket etter M1 i filene og i commit-meldingene er bestått, og alle treff er avklart. PR-teksten leses gjennom av Kevin før den sendes, og det er det siste kravet i punkt 5.
+  - **Reservegrenen** `backup-for-rebase-readme` er slettet etter en ny kontroll. `git range-diff` viste «=» for alle 9 commits, og `README.md` og testopplegget var like på reservegrenen og på grenen.
 - **Kontrollene:**
   - `lint` og `typecheck` er grønne, `npm test` ga 1588 av 1588, og `git diff --check` er ren.
   - Alle lokale lenker i de to filene finnes.
@@ -152,10 +157,7 @@ M1 i medstudenttesten for story 5.3 del B er ikke gyldig, fordi en KI-assistent 
 - **`issues.md`:** tre punkter er lukket: Review Triage Log, «de fire testparene» og testantallet. Punktet om personvernkontrollen er oppdatert og står åpent. Punktene om DPF og SM-3 har fått Sondres bekreftelse som merknad.
 
 ### Åpne punkter
-- **Personvernkontrollen før PR-en er ikke ferdig.** Søket i filene og i 666 commit-meldinger er bestått, og treffet i BMADs testkode er avklart. Gjenstår:
-  - ~~Oppdatere grenen mot `origin/main` (PR #102).~~ Gjort med rebase, se Resultat.
-  - Kjøre søket i filene og i commit-meldingene på nytt, så Sondres tre commits og `medstudenttest-5-3-resultater.md` er med.
-  - Lese gjennom PR-teksten før den sendes.
+- **PR-teksten** leses gjennom av Kevin før den sendes (punkt 5 i opplegget). Søkene er bestått, se Resultat.
 - **M2 innen 2026-12-12:**
   - Testen tas etter at README-PR-en er flettet, med melding B slik den står nå.
   - Personen bør helst ta IBE160 dette semesteret.
