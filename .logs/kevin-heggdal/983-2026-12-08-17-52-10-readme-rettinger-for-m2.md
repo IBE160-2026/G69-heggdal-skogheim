@@ -39,17 +39,96 @@ M1 i medstudenttesten for story 5.3 del B er ikke gyldig, fordi en KI-assistent 
   - Melding B forbyr KI-assistenter og hjelp fra andre. Hjelp til å installere Git eller Node.js er fortsatt greit.
   - Spørsmål 11 spør om KI-assistenter.
   - **Punkt 5, personvernkontrollen:** kommandoen for commit-meldingene er rettet, med en datert merknad. Den gamle kommandoen, `git log … | grep -f -`, kunne ikke virke, fordi røret tar standard inn som grep trenger til søkeordene. Nå skrives meldingene til en midlertidig fil utenfor repoet med `git log --all --format=%B --output=<fil>`, fila søkes med `grep -i -F -n -f - <fil>` og slettes etterpå. Hva som søkes etter, kravet om tomt resultat og regelen om at søkeordene ikke lagres, er uendret. Kevin kjører kontrollen selv i et eget PowerShell-vindu, med et kontrollsøk på `Heggdal` først.
+- **Personvernkontrollen, oppdatert etter Kevins forsøk:**
+  - **Søket i filene:** kontrollsøket på Kevins etternavn ga treff, så innlesingen virket. Søket med opplysningene om M1 ga først exitkode 0, med synlige treff på et fiktivt fornavn i BMADs testkode. Treffene gjelder etter det Kevin så ikke M1, men de er ikke avklart fil for fil ennå. Et nytt søk uten fornavnet alene ga exitkode 1, altså ingen treff. Kontrollen er ikke ferdig.
+  - **Søket i commit-meldingene:** `grep.exe` fra Git for Windows feilet i Windows PowerShell 5.1. Første forsøk ga «Interrupted system call», og det andre ga exitkode 768. Årsaken er ikke undersøkt nærmere. Grep leste ikke søkeordene pålitelig fra konsollen, så metoden ble byttet ut.
+  - **Ny metode:** et skript i Windows PowerShell 5.1 uten grep, uten rør inn på standard inn og uten midlertidig fil. Det ligger utenfor repoet. Søkeordene leses skjult med `Read-Host -AsSecureString`, og `git log --all` leses som UTF-8. Sammenligningen tar ikke hensyn til store og små bokstaver, og utskriften er bare commit-hash og søkeordets nummer. Exitkodene er 0 for treff, 1 for ingen treff og 2 for feil.
+  - **Prøven med ufarlige data** (`-Testord`, PowerShell 5.1.26100):
+    - Skriptet søkte i 664 commit-meldinger.
+    - Treffene var 4 for `heggdal` og 105 for `MÅLING`, og begge tallene stemte med `git log --all -i -F --grep`. Det viser at både store og små bokstaver og æøå virker.
+    - Et ord som ikke finnes, ga 0 treff og exitkode 1.
+    - Omformingen av den skjulte inndataen ble prøvd for seg, også med en tom linje.
+    - En første prøve med `-File` var ugyldig, fordi lista med testord ble sendt som én tekst. Den ble gjentatt med `-Command`.
+  - **`medstudenttest-5-3-testopplegg.md`, punkt 5:** problemet med grep er ført inn, med den nye metoden for PowerShell. Opplegget sier også at et treff på et fornavn alene er avklart først når filene er listet med `git grep -l` og det er bekreftet at treffet ikke gjelder personen. Kravene er uendret.
+  - **Skriptet** (inneholder ingen personopplysninger):
+
+    ```powershell
+    # Søker etter søkeord i alle commit-meldinger (git log --all) i repoet i gjeldende mappe.
+    # Bare Windows PowerShell 5.1 og git.exe: ingen grep.exe, ingen rør inn på standard inn, ingen midlertidig fil.
+    # Interaktivt (uten -Testord): søkeordene leses skjult med Read-Host -AsSecureString, ett per linje,
+    # og en tom linje avslutter. De vises ikke på skjermen, havner ikke i historikken og skrives ikke til fil.
+    # Utskriften viser bare commit-hash og søkeordets nummer, aldri søkeordet eller teksten som traff.
+    # Exitkode som grep: 0 = treff, 1 = ingen treff, 2 = feil.
+    param([string[]]$Testord)
+
+    $ErrorActionPreference = 'Stop'
+    try {
+        if (-not (Test-Path .git)) { throw 'Kjør skriptet fra roten av repoet.' }
+
+        $ord = @()
+        if ($Testord) {
+            $ord = $Testord
+        } else {
+            $i = 1
+            while ($true) {
+                $s = Read-Host -AsSecureString "Søkeord $i (tom linje = ferdig)"
+                $t = [Net.NetworkCredential]::new('', $s).Password
+                $s.Dispose()
+                if ([string]::IsNullOrEmpty($t)) { break }
+                $ord += $t.Trim()
+                $i++
+            }
+        }
+        if ($ord.Count -eq 0) { throw 'Ingen søkeord.' }
+
+        # git skriver UTF-8. Uten dette leser PowerShell 5.1 utdataene med konsollens tegntabell, og æøå blir feil.
+        $forrige = [Console]::OutputEncoding
+        [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+        try {
+            # %x1e skiller commits, %x1f skiller hash og melding.
+            $raa = (& git log --all --format='%H%x1f%B%x1e') -join "`n"
+            if ($LASTEXITCODE -ne 0) { throw "git log feilet med kode $LASTEXITCODE." }
+        } finally {
+            [Console]::OutputEncoding = $forrige
+        }
+
+        $commits = $raa -split [char]0x1e | Where-Object { $_.Trim() }
+        $treff = 0
+        foreach ($c in $commits) {
+            $deler = $c.Trim() -split [char]0x1f, 2
+            $hash = $deler[0].Substring(0, 7)
+            $melding = $deler[1]
+            for ($n = 0; $n -lt $ord.Count; $n++) {
+                if ($melding.IndexOf($ord[$n], [StringComparison]::OrdinalIgnoreCase) -ge 0) {
+                    "Treff: commit $hash, søkeord nr. $($n + 1)"
+                    $treff++
+                }
+            }
+        }
+        "Søkte i $($commits.Count) commit-meldinger med $($ord.Count) søkeord. Treff: $treff."
+        $ord = $null; $t = $null
+        if ($treff -gt 0) { exit 0 } else { exit 1 }
+    } catch {
+        "Feil: $($_.Exception.Message)"
+        exit 2
+    }
+    ```
+- **Testantallet:** `README.md` sier nå «1588 enhets- og komponenttester», etter Sondres godkjenning. Sondre har rettet tallet i `verifisering-sm-9.md` og disposisjonen på sin gren, og de filene er ikke endret her.
+- **Fra Sondre:** M1 er ferdig dokumentert av Sondre, og testen gjaldt commit `2130cd1`. M2 bør helst ta IBE160 dette semesteret. Kravene til testpersonen og beståttkriteriene er uendret.
 - **Kontrollene:**
   - `lint` og `typecheck` er grønne, `npm test` ga 1588 av 1588, og `git diff --check` er ren.
   - Alle lokale lenker i de to filene finnes.
   - Skanningen av diffen etter nøkler, e-post, telefonnumre, fødselsnumre og brukernavn i stier ga ingen treff.
 - **Ingen betalte kall.** Resultatfila, verifiseringstabellen og `sprint-status.yaml` er ikke endret.
-- **`issues.md`:** to punkter er lukket, Review Triage Log og «de fire testparene». Punktene om DPF og SM-3 har fått Sondres bekreftelse som merknad.
+- **`issues.md`:** tre punkter er lukket: Review Triage Log, «de fire testparene» og testantallet. Punktet om personvernkontrollen er oppdatert og står åpent. Punktene om DPF og SM-3 har fått Sondres bekreftelse som merknad.
 
 ### Åpne punkter
-- **Før PR-en:** Kevin kjører personvernsøket fra punkt 5 i opplegget med navnet og kontaktinformasjonen til M1 på standard inn. Det kan ikke agenten gjøre.
+- **Personvernkontrollen før PR-en er ikke ferdig.**
+  - Treffene på fornavnet alene skal avklares. Kevin lister filene med `git grep -l -i -F --untracked -f -` og bare fornavnet på standard inn, og bekrefter at hver fil er fiktive data som ikke gjelder M1.
+  - Commit-meldingene skal søkes med det nye skriptet.
+  - Begge resultatene meldes uten søkeord.
 - **M2 innen 2026-12-12:**
   - Testen tas etter at README-PR-en er flettet, med melding B slik den står nå.
+  - Personen bør helst ta IBE160 dette semesteret.
   - Commit-SHA-en føres, og egen CV brukes hvis personen vil.
   - Rekker vi ikke M2, føres SM-6 som ikke bestått.
-- **Nytt funn, ikke rettet:** `README.md` sier «1573 enhets- og komponenttester», men `npm test` gir 1588. Det hører ikke til de godkjente rettingene, så det avklares med Sondre.
