@@ -43,7 +43,9 @@ npm run dev
 
 Får du feilen «running scripts is disabled on this system» i PowerShell på Windows, bruk `npm.cmd` i stedet for `npm` (`npm.cmd ci` og `npm.cmd run dev`).
 
-`npm ci` avslutter med advarselen «1 package has install scripts not yet covered by allowScripts» for `esbuild`. Den er ventet: nyere npm kjører ikke installasjonsskript uten godkjenning. Advarselen hindrer ikke oppstarten, for `npm run dev` bruker ikke esbuild. Bare testverktøyene bruker den (`npm test` og `npm run testsett`), og de virker også uten skriptet. Du trenger ikke kjøre `npm approve-scripts`. Kontrollert 2026-12-08 i en ny klone med Node 24.19.0 og npm 11.17.0: `npm ci`, `npm run dev`, `npm test` og en tørrkjøring av testsettet med `--mock`.
+Med nyere npm avslutter `npm ci` med en advarsel om at `esbuild` har et installasjonsskript som ikke er godkjent: «1 package has install scripts not yet covered by allowScripts», med `esbuild@0.28.2 (postinstall: node install.js)` på linjen under. Den er ventet. Nyere npm kjører ikke installasjonsskript som ikke er godkjent, så skriptet til esbuild hoppes over. Advarselen hindrer ikke oppstarten, for `npm run dev` bruker ikke esbuild. Bare testverktøyene bruker den (`npm test` og `npm run testsett`), og de virker også uten skriptet. Du trenger ikke godkjenne skriptet for å prøve appen. Kommandoen advarselen foreslår, varierer med npm-versjonen: `npm install-scripts approve` eller `npm approve-scripts`.
+
+Kontrollert 2026-12-08 i en ny klone med Node 24.19.0, både med npm 11.17.0 og med npm 11.21.3, som var versjonen i medstudenttesten. Advarselen kom med begge. Med begge virket `npm ci`, `npm run dev`, `npm test` og en tørrkjøring av testsettet med `--mock`. Skriptet ble ikke godkjent.
 
 ### Miljøvariabler (valgfrie)
 
