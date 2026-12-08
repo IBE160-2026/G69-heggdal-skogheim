@@ -11,10 +11,12 @@
 - [ ] 2026-12-05 [948-2026-12-05-13-58-49-story-5-3-del-a](948-2026-12-05-13-58-49-story-5-3-del-a.md) — Del B av 5.3: medstudenttest innen 2026-12-12, manuelle kontroller, nye skjermbilder og endelig status for alle rader i verifisering-sm-9.md
 - [ ] 2026-12-05 [sluttgjennomgang](946-2026-12-05-18-38-23-sluttgjennomgang.md) — Til slutt: slett flettede greiner på GitHub (B9) og kjør retro for epic 5 før refleksjonsrapporten
 - [ ] 2026-12-05 [sluttgjennomgang](946-2026-12-05-18-38-23-sluttgjennomgang.md) — Oppdater Node på egen maskin til 24.15 eller nyere før neste npm ci
-- [ ] 2026-12-08 [story-5-3-del-b](945-2026-12-08-16-09-27-story-5-3-del-b.md) — Før M1 som «ikke gyldig, KI-hjelp» med README-funnene (Node-kravet og esbuild-advarselen) når Kevin sender feltene
+- [ ] 2026-12-08 [story-5-3-del-b](945-2026-12-08-16-09-27-story-5-3-del-b.md) — Før M2: avklar om en tidligere IBE160-student teller som medstudent (opplegget sier at «en kjenning som ikke tar emnet» ikke teller), og skriv det i testopplegget før testen
+- [ ] 2026-12-08 [story-5-3-del-b](945-2026-12-08-16-09-27-story-5-3-del-b.md) — Før Kevins PR-nummer for README-rettingen ved funn 1 og 2 i resultatfila, og lag PR-en for M1 (greina story-5-3-m1)
 
 ## Løst
 
+- [x] 2026-12-08 [story-5-3-del-b](945-2026-12-08-16-09-27-story-5-3-del-b.md) — Før M1 som «ikke gyldig, KI-hjelp» med README-funnene (Node-kravet og esbuild-advarselen) når Kevin sender feltene (løst 2026-12-08, ført på greina story-5-3-m1)
 - [x] 2026-12-02 [epic-4-del-a-og-sm-2-beslutning](962-2026-12-01-16-08-03-epic-4-del-a-og-sm-2-beslutning.md) — Slett kevin-maaling-4-1 hos OpenAI og DM-en med den etter målingene i epic 4 og story 5.4 (løst 2026-12-08, tilbakekalt av Kevin, se PR #100)
 - [x] 2026-12-04 [retro-epic-3-4](953-2026-12-04-21-30-40-retro-epic-3-4.md) — Story 5.4 (Kevin): flagget av og serversperre fra start; lås kriterium, antall runder og stopp i kjøreboka før første betalte kall (løst 2026-12-08, gjort i 5.4, bekreftet i Kevins PR #100)
 - [x] 2026-12-04 [retro-f1-brevsperre](952-2026-12-04-21-50-38-retro-f1-brevsperre.md) — Kevin: kjøreboka bør si at --del brev overstyrer sperren for egen CV, før story 5.4 (løst 2026-12-08, står i kjorebok-betalte-tester.md, bekreftet i Kevins PR #100)
