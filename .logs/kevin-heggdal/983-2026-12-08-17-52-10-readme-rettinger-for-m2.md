@@ -115,6 +115,16 @@ M1 i medstudenttesten for story 5.3 del B er ikke gyldig, fordi en KI-assistent 
     ```
 - **Testantallet:** `README.md` sier nå «1588 enhets- og komponenttester», etter Sondres godkjenning. Sondre har rettet tallet i `verifisering-sm-9.md` og disposisjonen på sin gren, og de filene er ikke endret her.
 - **Fra Sondre:** M1 er ferdig dokumentert av Sondre, og testen gjaldt commit `2130cd1`. M2 bør helst ta IBE160 dette semesteret. Kravene til testpersonen og beståttkriteriene er uendret.
+- **Personvernkontrollen, resultat** (Kevin, i et eget PowerShell-vindu, søkeordene bare skrevet inn):
+  - **Filene:** fornavnet alene ga ett treff, i `.claude/skills/bmad-forge-idea/scripts/tests/test_resolve_personas.py`. Treffet er falskt positivt. Fila kom inn med `0dcc9c7` 2026-10-27, «Legg til BMAD-oppsett», som Sondres installasjon av BMAD (92 filer under `.claude/skills/bmad*`). Den er ikke endret siden og er en enhetstest for BMADs personas, lagt inn før testopplegget fantes. Ingen andre filer ga treff. Søket med resten av opplysningene om M1 ga exitkode 1.
+  - **Commit-meldingene** (med skriptet): kontrollsøket på `Heggdal` ga 4 treff og exitkode 0. Søket med opplysningene om M1 i 666 commit-meldinger ga ingen treff. 666 er de 664 fra prøven og `1226084` og `2ed104f`.
+  - **Opprydding:** den midlertidige fila fra forsøket med grep er slettet, og vinduet er lukket.
+  - **Ikke dekket:** sluttkontrollen fant at `origin/main` hadde fått tre commits fra Sondre etter søket (`7824ff9`, `a3a1d09` og fletten `12bbd2d`, PR #102). De fører M1 inn i `medstudenttest-5-3-resultater.md`, og verken meldingene eller filene var med i søket. Søket må derfor gjentas når grenen er oppdatert mot `origin/main`.
+- **Sluttkontrollen før push:**
+  - Grenen er 8 commits foran `origin/main` og 3 bak. En prøvefletting med `git merge-tree` gir ingen konflikt, fordi PR #102 endrer andre filer.
+  - Grenen endrer 4 filer: `README.md`, `medstudenttest-5-3-testopplegg.md`, denne loggen og `issues.md`. Ingen av Sondres filer, ingen kode, ingen `package.json` og ingen prompter er endret.
+  - `lint` og `typecheck` er grønne, `npm test` ga 1588 av 1588, og `git diff --check` er ren.
+  - Alle lokale lenker finnes. Skanningen av diffen etter nøkler og personopplysninger ga ingen treff.
 - **Kontrollene:**
   - `lint` og `typecheck` er grønne, `npm test` ga 1588 av 1588, og `git diff --check` er ren.
   - Alle lokale lenker i de to filene finnes.
@@ -123,10 +133,10 @@ M1 i medstudenttesten for story 5.3 del B er ikke gyldig, fordi en KI-assistent 
 - **`issues.md`:** tre punkter er lukket: Review Triage Log, «de fire testparene» og testantallet. Punktet om personvernkontrollen er oppdatert og står åpent. Punktene om DPF og SM-3 har fått Sondres bekreftelse som merknad.
 
 ### Åpne punkter
-- **Personvernkontrollen før PR-en er ikke ferdig.**
-  - Treffene på fornavnet alene skal avklares. Kevin lister filene med `git grep -l -i -F --untracked -f -` og bare fornavnet på standard inn, og bekrefter at hver fil er fiktive data som ikke gjelder M1.
-  - Commit-meldingene skal søkes med det nye skriptet.
-  - Begge resultatene meldes uten søkeord.
+- **Personvernkontrollen før PR-en er ikke ferdig.** Søket i filene og i 666 commit-meldinger er bestått, og treffet i BMADs testkode er avklart. Gjenstår:
+  - Oppdatere grenen mot `origin/main` (PR #102).
+  - Kjøre søket i filene og i commit-meldingene på nytt, så Sondres tre commits og `medstudenttest-5-3-resultater.md` er med.
+  - Lese gjennom PR-teksten før den sendes.
 - **M2 innen 2026-12-12:**
   - Testen tas etter at README-PR-en er flettet, med melding B slik den står nå.
   - Personen bør helst ta IBE160 dette semesteret.
