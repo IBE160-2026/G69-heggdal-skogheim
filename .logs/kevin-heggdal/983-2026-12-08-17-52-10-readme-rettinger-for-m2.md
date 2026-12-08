@@ -149,6 +149,12 @@ M1 i medstudenttesten for story 5.3 del B er ikke gyldig, fordi en KI-assistent 
   - **Commit-meldingene** (med skriptet): 680 commit-meldinger søkt med 7 søkeord ga 0 treff og exitkode 1. De 680 er alle greinene, også Sondres tre commits fra PR #102 og reservegrenen.
   - **Konklusjon:** søket etter M1 i filene og i commit-meldingene er bestått, og alle treff er avklart. PR-teksten leses gjennom av Kevin før den sendes, og det er det siste kravet i punkt 5.
   - **Reservegrenen** `backup-for-rebase-readme` er slettet etter en ny kontroll. `git range-diff` viste «=» for alle 9 commits, og `README.md` og testopplegget var like på reservegrenen og på grenen.
+- **Push og PR, godkjent av Kevin:**
+  - Rett før pushen var `origin/main` fortsatt `12bbd2d`, og skanningen av den siste loggcommiten `6e9600a` ga ingen treff.
+  - Grenen er pushet, og PR #103 er opprettet mot `main`: https://github.com/IBE160-2026/G69-heggdal-skogheim/pull/103. GitHub CLI finnes ikke på maskinen, så PR-en ble opprettet via GitHub-APIet med legitimasjonen git bruker.
+  - PR-teksten er godkjent av Kevin med én presisering: M1 brukte Node 26, men årsaken er ukjent, fordi KI-assistenten anbefalte 24.x. Den gamle formuleringen i README-en var uansett upresis.
+  - Status ved opprettelsen: åpen, kan flettes, CI-jobben `kontroll` i kø, og Vercel Preview Comments vellykket.
+  - Sondre gjennomgår PR-en og fletter. Agenten fletter ikke.
 - **Kontrollene:**
   - `lint` og `typecheck` er grønne, `npm test` ga 1588 av 1588, og `git diff --check` er ren.
   - Alle lokale lenker i de to filene finnes.
@@ -157,7 +163,7 @@ M1 i medstudenttesten for story 5.3 del B er ikke gyldig, fordi en KI-assistent 
 - **`issues.md`:** tre punkter er lukket: Review Triage Log, «de fire testparene» og testantallet. Punktet om personvernkontrollen er oppdatert og står åpent. Punktene om DPF og SM-3 har fått Sondres bekreftelse som merknad.
 
 ### Åpne punkter
-- **PR-teksten** leses gjennom av Kevin før den sendes (punkt 5 i opplegget). Søkene er bestått, se Resultat.
+- **PR #103** venter på Sondres gjennomgang og fletting.
 - **M2 innen 2026-12-12:**
   - Testen tas etter at README-PR-en er flettet, med melding B slik den står nå.
   - Personen bør helst ta IBE160 dette semesteret.
