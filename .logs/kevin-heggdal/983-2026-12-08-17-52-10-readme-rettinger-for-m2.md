@@ -125,6 +125,25 @@ M1 i medstudenttesten for story 5.3 del B er ikke gyldig, fordi en KI-assistent 
   - Grenen endrer 4 filer: `README.md`, `medstudenttest-5-3-testopplegg.md`, denne loggen og `issues.md`. Ingen av Sondres filer, ingen kode, ingen `package.json` og ingen prompter er endret.
   - `lint` og `typecheck` er grønne, `npm test` ga 1588 av 1588, og `git diff --check` er ren.
   - Alle lokale lenker finnes. Skanningen av diffen etter nøkler og personopplysninger ga ingen treff.
+- **Rebase på `origin/main` @ `12bbd2d` (PR #102), godkjent av Kevin:**
+  - Rebasen er bare lokal og ga ingen konflikter. Grenen er nå 9 commits foran `origin/main` og 0 bak.
+  - `git range-diff` viser «=» for alle 9 commits, og hele diffen mot `origin/main` er identisk med diffen før rebasen.
+  - Commitene på grenen endrer bare de 4 filene våre, ingen av Sondres.
+  - `git diff --check` er ren, og arbeidskopien er ren.
+  - En lokal reservegren, `backup-for-rebase-readme`, peker på de gamle commitene og er ikke pushet.
+  - Hashene over i denne loggen er fra før rebasen. Slik svarer de til de nye:
+
+    | Før | Etter | Commit |
+    |---|---|---|
+    | `166b092` | `41255b2` | README-rettinger og presisert testopplegg |
+    | `43bedad` | `c04bd87` | Logg |
+    | `73fb328` | `397ae62` | esbuild-advarselen for begge npm-versjonene |
+    | `b43b075` | `e306296` | Logg |
+    | `eae2f00` | `69a42ee` | Kommandoen for personvernsøket rettet |
+    | `c19db36` | `c9fd8fa` | Logg |
+    | `1226084` | `012b593` | 1588 tester og søkemetoden for PowerShell 5.1 |
+    | `2ed104f` | `8325acc` | Logg |
+    | `f2b5f5b` | `52b6af1` | Logg |
 - **Kontrollene:**
   - `lint` og `typecheck` er grønne, `npm test` ga 1588 av 1588, og `git diff --check` er ren.
   - Alle lokale lenker i de to filene finnes.
@@ -134,7 +153,7 @@ M1 i medstudenttesten for story 5.3 del B er ikke gyldig, fordi en KI-assistent 
 
 ### Åpne punkter
 - **Personvernkontrollen før PR-en er ikke ferdig.** Søket i filene og i 666 commit-meldinger er bestått, og treffet i BMADs testkode er avklart. Gjenstår:
-  - Oppdatere grenen mot `origin/main` (PR #102).
+  - ~~Oppdatere grenen mot `origin/main` (PR #102).~~ Gjort med rebase, se Resultat.
   - Kjøre søket i filene og i commit-meldingene på nytt, så Sondres tre commits og `medstudenttest-5-3-resultater.md` er med.
   - Lese gjennom PR-teksten før den sendes.
 - **M2 innen 2026-12-12:**
