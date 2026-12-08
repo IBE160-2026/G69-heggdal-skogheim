@@ -65,7 +65,7 @@ Nøkkelen leses bare på serveren og sendes aldri til nettleseren.
 ## Tester og kvalitetssjekker
 
 ```bash
-npm test            # Vitest: 1573 enhets- og komponenttester
+npm test            # Vitest: 1588 enhets- og komponenttester
 npm run lint        # ESLint, også regler for lag og forbudte klasser
 npm run typecheck   # TypeScript
 npm run build       # produksjonsbygg
