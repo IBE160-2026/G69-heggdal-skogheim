@@ -5,19 +5,20 @@
 - [ ] 2026-10-29 [prd-finalize](995-2026-10-29-15-15-11-prd-finalize.md) — Valgfritt: full språkvask med bmad-review (structure, prose) på prd.md og addendum.md
 - [ ] 2026-11-19 [beslutningsark-2-4](971-2026-11-23-16-41-55-beslutningsark-2-4.md) — Refleksjonsrapporten: SM-3 9/12 med prompten i produksjonen (tre krav over fasiten) må stå tydelig
 - [ ] 2026-11-19 [brukertest-2-8](972-2026-11-20-20-38-53-brukertest-2-8.md) — Refleksjonsrapporten: SM-10 2 av 3 akkurat på grensen, og T3s innvending om ChatGPT
-- [ ] 2026-12-02 [epic-4-del-a-og-sm-2-beslutning](962-2026-12-01-16-08-03-epic-4-del-a-og-sm-2-beslutning.md) — Slett kevin-maaling-4-1 hos OpenAI og DM-en med den etter målingene i epic 4 og story 5.4
-- [ ] 2026-12-02 [story-4-2-del-b-kode](960-2026-12-02-18-38-44-story-4-2-del-b-kode.md) — 5.3: ta nye skjermbilder til README-en på den endelige versjonen (alle fire fanene for eksempelet), og fyll ut verifisering-sm-9.md
 - [ ] 2026-12-04 [kontroll-maalinger-5-1](954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md) — Refleksjonsrapporten: testpar 5 (ikke brukt i promptarbeidet) ga SM-2 og SM-3 3/3; begge promptrundene forkastet etter låste grenser
 - [ ] 2026-12-04 [kontroll-maalinger-5-1](954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md) — Finn en medstudent til testen i 5.3
-- [ ] 2026-12-04 [retro-epic-3-4](953-2026-12-04-21-30-40-retro-epic-3-4.md) — Story 5.4 (Kevin): flagget av og serversperre fra start; lås kriterium, antall runder og stopp i kjøreboka før første betalte kall
-- [ ] 2026-12-04 [retro-f1-brevsperre](952-2026-12-04-21-50-38-retro-f1-brevsperre.md) — Kevin: kjøreboka bør si at --del brev overstyrer sperren for egen CV, før story 5.4
 - [ ] 2026-12-05 [disposisjon-etter-malen](949-2026-12-05-13-21-54-disposisjon-etter-malen.md) — Spør om det finnes en egen sensorveiledning for del 2 (refleksjonsrapporten)
 - [ ] 2026-12-05 [948-2026-12-05-13-58-49-story-5-3-del-a](948-2026-12-05-13-58-49-story-5-3-del-a.md) — Del B av 5.3: medstudenttest innen 2026-12-12, manuelle kontroller, nye skjermbilder og endelig status for alle rader i verifisering-sm-9.md
 - [ ] 2026-12-05 [sluttgjennomgang](946-2026-12-05-18-38-23-sluttgjennomgang.md) — Til slutt: slett flettede greiner på GitHub (B9) og kjør retro for epic 5 før refleksjonsrapporten
 - [ ] 2026-12-05 [sluttgjennomgang](946-2026-12-05-18-38-23-sluttgjennomgang.md) — Oppdater Node på egen maskin til 24.15 eller nyere før neste npm ci
+- [ ] 2026-12-08 [story-5-3-del-b](945-2026-12-08-16-09-27-story-5-3-del-b.md) — Før M1 som «ikke gyldig, KI-hjelp» med README-funnene (Node-kravet og esbuild-advarselen) når Kevin sender feltene
 
 ## Løst
 
+- [x] 2026-12-02 [epic-4-del-a-og-sm-2-beslutning](962-2026-12-01-16-08-03-epic-4-del-a-og-sm-2-beslutning.md) — Slett kevin-maaling-4-1 hos OpenAI og DM-en med den etter målingene i epic 4 og story 5.4 (løst 2026-12-08, tilbakekalt av Kevin, se PR #100)
+- [x] 2026-12-04 [retro-epic-3-4](953-2026-12-04-21-30-40-retro-epic-3-4.md) — Story 5.4 (Kevin): flagget av og serversperre fra start; lås kriterium, antall runder og stopp i kjøreboka før første betalte kall (løst 2026-12-08, gjort i 5.4, bekreftet i Kevins PR #100)
+- [x] 2026-12-04 [retro-f1-brevsperre](952-2026-12-04-21-50-38-retro-f1-brevsperre.md) — Kevin: kjøreboka bør si at --del brev overstyrer sperren for egen CV, før story 5.4 (løst 2026-12-08, står i kjorebok-betalte-tester.md, bekreftet i Kevins PR #100)
+- [x] 2026-12-02 [story-4-2-del-b-kode](960-2026-12-02-18-38-44-story-4-2-del-b-kode.md) — 5.3: ta nye skjermbilder til README-en på den endelige versjonen (alle fire fanene for eksempelet), og fyll ut verifisering-sm-9.md (løst 2026-12-08, skjermbildene er tatt; resten av verifiseringen følges under del B)
 - [x] 2026-12-05 [story-5-3-del-a](948-2026-12-05-13-58-49-story-5-3-del-a.md) — Flett PR-en om skriftlig medstudenttest før Kevin sender melding B (løst 2026-12-05, PR #98)
 - [x] 2026-12-05 [sluttgjennomgang](946-2026-12-05-18-38-23-sluttgjennomgang.md) — PR 2 (bmad-build): introteksten og melding for egen CV (A4), Node 24.15 (B1), norske not-found/error (B5), personvernboksen i demomodus (A12), modus ved --mock (B10) (løst 2026-12-05, commit b35dac1)
 - [x] 2026-11-19 [manuelle-tester-1-6](978-2026-11-19-21-53-41-manuelle-tester-1-6.md) — 1.6 i Safari: fødselsnummer med to trykk (krever Mac eller iPhone) (løst 2026-12-05, ført som kjent svakhet i kontroll-5-2.md)
