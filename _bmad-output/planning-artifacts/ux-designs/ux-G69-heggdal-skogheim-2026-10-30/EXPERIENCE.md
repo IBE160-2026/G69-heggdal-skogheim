@@ -2,7 +2,7 @@
 title: AI CV & Job Application Assistant — EXPERIENCE
 status: final
 created: 2026-10-30
-updated: 2026-12-05
+updated: 2026-12-08
 sources:
   - _bmad-output/planning-artifacts/prds/prd-G69-heggdal-skogheim-2026-10-29/prd.md
 ---
@@ -81,7 +81,7 @@ Visuell utforming står i `DESIGN.md` (Components).
 | Annonsefelt | Annonsepanel | Synlig etikett «Annonse» og hjelpetekst «Lim inn hele annonsen». Tegnteller (200–8 000). |
 | Avkrysning for personvern | Over *Analyser* | «Jeg har lest informasjonen om personvern.» Gjelder resten av økten, også etter *Ny analyse* (FR-5, FR-21). Etter første avkrysning vises den som avkrysset og låst. |
 | *Analyser* | Forberedelse | Primærknapp. Er vilkårene ikke oppfylt, har den `aria-disabled="true"`, men kan fortsatt få fokus. Under knappen står alle årsakene som en liste, for eksempel «Annonsen må være minst 200 tegn» og «Kryss av for personvern», knyttet til knappen med `aria-describedby`. Trykk når den er deaktivert, gjør ingenting. I demomodus med egen CV vises i stedet en `Alert` over knappen (se State Patterns). |
-| *Tilbake til resultatet* | Forberedelse | Sekundærknapp. Vises bare når det finnes resultater og CV-teksten og annonsen er uendret. Går tilbake til resultatet uten ny kjøring. Når teksten endres, forsvinner knappen, og en linje sier «Du har endret teksten. Trykk *Analyser* for en ny analyse.» |
+| *Tilbake til resultatet* | Forberedelse | Sekundærknapp. Vises når det finnes en kjøring og CV-teksten og annonsen er uendret, også mens resultatet genereres og etter en feil (alternativ A i story 2.7, Kevin 2026-11-24). Vises også når CV-feltet er tomt etter *Bytt fil* eller en mislykket innlesing og annonsen er uendret (R6). Går tilbake til resultatet uten ny kjøring. Når teksten endres, forsvinner knappen, og en linje sier «Du har endret teksten. Trykk *Analyser* for en ny analyse.» |
 | *Prøv med eksempel* | Forberedelse | Sekundærknapp. Fyller inn demoeksempelet og går rett til resultatet med lagrede svar, uten kall til språkmodellen (FR-24, FR-25). Har brukeren tekst i feltene eller resultater, vises dialogen «Erstatte teksten din med eksempelet?» først. |
 | Faner | Resultat | shadcn `Tabs` med `activationMode="manual"`: piltaster flytter fokus, og fanen åpnes først med Enter eller mellomrom. En resultatdel genereres første gang fanen åpnes (PRD §3 Kjøring). *Søknadsbrev*, *CV-forbedringer* og *ATS-forslag* trenger gap-analysen (FR-18). Åpnes de mens den genereres, viser de «Venter på gap-analysen …» og starter av seg selv når den er klar. Har gap-analysen feilet, viser de «Denne delen bygger på gap-analysen. Prøv gap-analysen på nytt først.» med en knapp til den fanen. |
 | Fanemerke | Fanetittel | Under generering vises en spinner med `aria-hidden="true"` og visuelt skjult tekst «, genereres». Etter redigering vises «· redigert», som også leses opp. Brukeren kan bytte fane mens en annen genereres. |
