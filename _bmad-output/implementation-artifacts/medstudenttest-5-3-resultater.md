@@ -1,6 +1,6 @@
 # Resultater: medstudenttest og manuelle kontroller (story 5.3)
 
-**Status:** del 2 (manuelle kontroller) er gjennomført 2026-12-08. Del 1: M1 er ført og er ikke gyldig (KI-hjelp). SM-6 venter på M2. Fylles ut i del B av story 5.3. Opplegget står i [`medstudenttest-5-3-testopplegg.md`](medstudenttest-5-3-testopplegg.md).
+**Status:** del 2 (manuelle kontroller) er gjennomført 2026-12-08. Del 1 er gjennomført 2026-12-12: M1 er ikke gyldig, og M2 fikk KI-hjelp til noe README-en dekker. SM-6 er ikke bestått (se konklusjonen). Fylles ut i del B av story 5.3. Opplegget står i [`medstudenttest-5-3-testopplegg.md`](medstudenttest-5-3-testopplegg.md).
 
 **Personvern:** ingen navn, ingen kontaktinformasjon, ingen CV-tekst og ingen skjermbilder med CV-en. Bare typer og steg.
 
@@ -36,12 +36,42 @@
 
 | # | Funn | Retting (PR eller commit) |
 |---|---|---|
-| 1 | README-en sier «Node.js 24.15 eller nyere (24.x)». M1 leste «eller nyere» og installerte Node 26, som er utenfor `engines` (`>=24.15 <25`), og fikk EBADENGINE | Kevin, før M2: egen PR, ikke flettet ennå 2026-12-08 |
-| 2 | `npm ci` gir en advarsel om at esbuild-skriptet «not yet covered by allowScripts». README-en sier ikke om den er ufarlig | Kevin, før M2: egen PR, ikke flettet ennå 2026-12-08 |
+| 1 | README-en sier «Node.js 24.15 eller nyere (24.x)». M1 leste «eller nyere» og installerte Node 26, som er utenfor `engines` (`>=24.15 <25`), og fikk EBADENGINE | PR #103 (`4a0efff`), før M2: «Node.js 24, versjon 24.15 eller nyere, ikke 25 eller 26» og «Velg versjon 24 når du laster ned Node.js» |
+| 2 | `npm ci` gir en advarsel om at esbuild-skriptet «not yet covered by allowScripts». README-en sier ikke om den er ufarlig | PR #103 (`4a0efff`), før M2: eget avsnitt som sier at advarselen er ventet og ikke hindrer oppstarten |
+| 3 | M2 brukte Node v26.15.0, selv om README-en etter funn 1 sier «ikke 25 eller 26». Appen virket likevel | Ingen. M2 hadde Node 26 fra før, la merke til at README-en sa at 25 og 26 ikke skal brukes, og brukte den likevel. Teksten var altså forstått. Appen virket på Node 26 |
+| 4 | M2 fikk feilen «npm.ps1 cannot be loaded because running scripts is disabled on this system» i PowerShell. README-en har løsningen (`npm.cmd`), men linjen står etter kommandoene, og M2 er usikker på om den ble sett | Rettet etter testen i en egen PR (greina `readme-powershell-linje`): linjen står nå i setningen rett over kommandoene, og den sier at ExecutionPolicy ikke trenger å endres. Rettingen er ikke prøvd av en medstudent |
 
 **M1:** ikke gyldig. Appen startet og alle tre punktene under «Mål» holdt, men med hjelp fra en KI-assistent til det README-en skal dekke. SM-6 avgjøres av M2.
 
-**Konklusjon SM-6:** ______ (bestått / ikke bestått, med begrunnelse etter regelen i punkt 5 i opplegget)
+### M2
+
+**Versjonen:** `5c2301e` (PR #104). Melding B ble sendt 2026-12-11 kl. 19:36, og svaret kom kl. 21:39 samme dag. Fra `4a0efff` (PR #103) er bare loggen endret, så README-en og appen var de samme som etter rettingene. M2 fikk melding B med forbudet mot KI-assistenter og hjelp fra andre.
+
+| Felt | M2 |
+|---|---|
+| Dato | 2026-12-11 |
+| Sendt og ført av | Kevin sendte meldingene og samlet svarene. Sondre førte dem |
+| Medstudent utenfor gruppen bekreftet før testen | ja. M2 tar IBE160 nå |
+| Operativsystem, Node-versjon | Windows 11, Node v26.15.0 (bekreftet med skjermbilde), installert fra før. Utenfor `>=24.15 <25` (funn 3) |
+| Prosjektet og nøkkel fantes ikke fra før (spørsmål 1) | ja, verken prosjektet eller en nøkkel fantes fra før |
+| **Kommandoene som ble kjørt** (antall utenom `cd`) | `git clone`, `cd`, `npm ci`, `npm run dev`. Tre kommandoer fra README-en utenom `cd` |
+| Appen startet i demomodus, banneret ble vist | ja |
+| *Prøv med eksempel*: alle fire fanene vises | ja |
+| Kontrollsteget med egen CV (eller CV fra `testdata/`, si hvilken) | ja, med en fiktiv CV M2 laget selv. Ikke testet med en ekte CV |
+| *Analyser* ga meldingen om at nøkkel kreves (forventet) | ja |
+| Tid fra kloning til appen kjørte (oppgitt av medstudenten) | ca. 10 minutter for hele oppsettet |
+| Hvor personen sto fast eller måtte gjette (spørsmål 10) | M2 opplevde ikke README-en som uklar |
+| Hjelp underveis (spørsmål 11) | **Ja, KI-assistent,** til «et lokalt problem med kjøring av scripts i Windows». Ingen hjelp fra andre personer. KI-assistenten foreslo `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned`, og M2 kjørte den. README-en dekker feilen med `npm.cmd` ([README-en](../../README.md), under «Kjøre appen lokalt»), og M2 er usikker på om linjen ble sett. **Hjelpen gjaldt altså noe README-en dekker** (regelen i punkt 5) |
+| Skjermbilder mottatt og sett (ikke committet) | ja, mottatt og kontrollert av Kevin |
+| Oppfølgingsspørsmål fra Kevin, og svaret | **Avvik fra opplegget:** opplegget tillater ett oppfølgingsspørsmål. Kevin stilte åtte, alle etter testen. Først fire om kontrollsteget og CV-en, hjelpen underveis, et skjermbilde av resultatet og Node-versjonen. Så fire for å avgjøre SM-6: feilmeldingen, hva KI-assistenten foreslo, om linjen i README-en ble sett, og om Node 26 fantes fra før. Ingen av dem hjalp M2 med oppsettet |
+| Feilmeldinger | `npm.ps1 cannot be loaded because running scripts is disabled on this system.` (PSSecurityException / UnauthorizedAccess) i PowerShell |
+| Valgfritt: forsto «Mangler» (P6, spørsmål 12) | ja (Kevin) |
+
+**Konklusjon SM-6: ikke bestått** (avgjort 2026-12-12 etter regelen i punkt 5, låst før testen).
+- **M2 klarte alle tre punktene under «Mål»:** tre kommandoer, alle fire fanene og kontrollsteget med en fiktiv CV.
+- **Men ikke uten hjelp til noe README-en dekker.** PowerShell-feilen ble løst med en KI-assistent, og README-en har løsningen. Melding B forbød KI-assistenter, unntatt til å installere Git eller Node.js.
+- **Ingen M3 innen fristen 2026-12-12,** så SM-6, NFR-7 og FR-23 til FR-26 føres som ikke bestått (fristregelen i opplegget).
+- **Funksjonene virket for begge:** demomodus, alle fire fanene og meldingen om nøkkel. Både M1 og M2 fikk appen til å kjøre fra README-en med de tre kommandoene. Det som ikke holdt, er at det skjedde uten hjelp.
 
 **Skjermbilder:** nye skjermbilder av den endelige versjonen i `docs/skjermbilder/` (forsiden og alle fire fanene i eksempelet). Tatt: 2026-12-08 av Sondre i produksjonen (`f6debd2`). `forside.png` er byttet ut, `eksempel-brev.png` viser eksempelet med alle fire fanene og brevfanen åpen, og `resultat-egen-cv.png` viser resultatet med egen CV i v1 (fiktiv CV fra `testdata/par-2-it-support`). Det gamle `resultat.png` fra 2026-11-20 er slettet. Alle viser bare fiktive data.
 
