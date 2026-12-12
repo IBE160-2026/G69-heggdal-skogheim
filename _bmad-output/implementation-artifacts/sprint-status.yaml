@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-03-2026 14:28
-last_updated: 12-12-2026 12:00
+last_updated: 12-12-2026 21:16
 project: G69-heggdal-skogheim
 project_key: NOKEY
 tracking_system: file-system
@@ -74,7 +74,7 @@ development_status:
   5-2-personvern-hemmeligheter-robusthet-og-tilgjengelighet-er-kon: done
   5-3-medstudenttest-og-verifiseringstabellen: done
   5-4-soknadsbrev-for-egen-cv-sterkere-modell-eller-kontrollkall: done
-  epic-5-retrospective: optional
+  epic-5-retrospective: done
 action_items:
   - id: "epic-2-retro-item-1-én-hjelpefunksjon-i-tilstand-ts-for-synl"
     epic: 2
@@ -138,7 +138,7 @@ action_items:
     action: "Refleksjonsrapporten: epic 3 og 4 – tre funksjoner slått av, brevet i
       produksjonen før måling, del A/del B, FR-17-filteret (F5, F6, F8, F10)"
     owner: "Kevin og Sondre"
-    status: open
+    status: in-progress
     ref: "_bmad-output/implementation-artifacts/epic-3-4-retro-2026-12-04.md"
   - id: "epic-4-retro-item-10-story-5-4-flagget-av-og-serversperre-fra"
     epic: 4
@@ -147,3 +147,11 @@ action_items:
     owner: "Kevin"
     status: done
     ref: "_bmad-output/implementation-artifacts/epic-3-4-retro-2026-12-04.md"
+  - id: "epic-5-retro-item-11-refleksjonsrapporten-for-epic-5-låste-gr"
+    epic: 5
+    action: "Refleksjonsrapporten for epic 5: låste grenser i 5.1, lærdommen fra 3–4
+      i 5.4, SM-6 ikke bestått fordi begge brukte KI, svakheten ved skriftlig test,
+      sluttgjennomgangen, og agenten rettet (41→56, feil sjekkliste)"
+    owner: "Kevin og Sondre"
+    status: open
+    ref: "_bmad-output/implementation-artifacts/epic-5-retro-2026-12-12.md"
