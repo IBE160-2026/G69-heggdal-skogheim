@@ -7,12 +7,12 @@
 - [ ] 2026-11-19 [brukertest-2-8](972-2026-11-20-20-38-53-brukertest-2-8.md) — Refleksjonsrapporten: SM-10 2 av 3 akkurat på grensen, og T3s innvending om ChatGPT
 - [ ] 2026-12-04 [kontroll-maalinger-5-1](954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md) — Refleksjonsrapporten: testpar 5 (ikke brukt i promptarbeidet) ga SM-2 og SM-3 3/3; begge promptrundene forkastet etter låste grenser
 - [ ] 2026-12-05 [disposisjon-etter-malen](949-2026-12-05-13-21-54-disposisjon-etter-malen.md) — Spør om det finnes en egen sensorveiledning for del 2 (refleksjonsrapporten)
-- [ ] 2026-12-05 [sluttgjennomgang](946-2026-12-05-18-38-23-sluttgjennomgang.md) — Til slutt: slett flettede greiner på GitHub (B9) og kjør retro for epic 5 før refleksjonsrapporten
 - [ ] 2026-12-05 [sluttgjennomgang](946-2026-12-05-18-38-23-sluttgjennomgang.md) — Oppdater Node på egen maskin til 24.15 eller nyere før neste npm ci
 - [ ] 2026-12-08 [story-5-3-del-b](945-2026-12-08-16-09-27-story-5-3-del-b.md) — Refleksjonsrapporten: skriv egne avsnitt (1, 2.1, 2.3, 2.4, 4.3, 4.4, 5.1, 5.3–5.5, 6.1–6.3, 7.4, 8) innen 2026-12-12
 
 ## Løst
 
+- [x] 2026-12-05 [sluttgjennomgang](946-2026-12-05-18-38-23-sluttgjennomgang.md) — Til slutt: slett flettede greiner på GitHub (B9) og kjør retro for epic 5 før refleksjonsrapporten (løst 2026-12-12, 89 greiner slettet og retroen kjørt: epic-5-retro-2026-12-12.md)
 - [x] 2026-12-05 [948-2026-12-05-13-58-49-story-5-3-del-a](948-2026-12-05-13-58-49-story-5-3-del-a.md) — Del B av 5.3: medstudenttest innen 2026-12-12, manuelle kontroller, nye skjermbilder og endelig status for alle rader i verifisering-sm-9.md (løst 2026-12-12, 5.3 done, SM-6 ikke bestått)
 - [x] 2026-12-04 [kontroll-maalinger-5-1](954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md) — Finn en medstudent til testen i 5.3 (løst 2026-12-12, M1 og M2 gjennomført)
 - [x] 2026-12-08 [story-5-3-del-b](945-2026-12-08-16-09-27-story-5-3-del-b.md) — Før PR #103 (Kevins README-retting) ved funn 1 og 2 i resultatfila, sammen med M2 (løst 2026-12-12)
