@@ -169,3 +169,44 @@ M1 i medstudenttesten for story 5.3 del B er ikke gyldig, fordi en KI-assistent 
   - Personen bør helst ta IBE160 dette semesteret.
   - Commit-SHA-en føres, og egen CV brukes hvis personen vil.
   - Rekker vi ikke M2, føres SM-6 som ikke bestått.
+
+## 2026-12-12 kl. 21:15 — Kevin Heggdal
+
+### Oppgave
+Kontrollere Sondres PR #105 (M2, SM-6, story 5.3 og epic 5) og PR #106 (PowerShell-linjen i README-en), gjennomføre personvernsøket med opplysningene om M2, flette PR-ene og få lokal `main` i takt. Deretter føre logg og `issues.md` før arbeidet med refleksjonsrapporten fortsetter.
+
+### Plan
+- Gjennomgangen av PR-ene og statusen på `main` var i lesemodus.
+- Personvernsøket følger punkt 5 i [`medstudenttest-5-3-testopplegg.md`](../../_bmad-output/implementation-artifacts/medstudenttest-5-3-testopplegg.md). Kevin kjørte det selv i et eget PowerShell-vindu, og søkeordene er ikke delt med agenten.
+- Sondre fører resultatene, `verifisering-sm-9.md` og statusene. Kevin fører bare sin egen logg og `issues.md`.
+
+### Resultat
+- **Gjennomgangen av PR #105** (`4b3270f`, 7 dokumentasjonsfiler):
+  - SM-6 er riktig ført som ikke bestått etter den låste regelen. M2 klarte de tre punktene, men fikk KI-hjelp til PowerShell-feilen, som README-en dekker.
+  - Agenten anbefalte først bestått, fordi opplysningene den hadde da, sa at M2 ikke hadde fått hjelp. Oppfølgingen viste KI-hjelpen, og anbefalingen falt bort.
+  - Alle rader i `verifisering-sm-9.md` har endelig status, så SM-9 kan stå som bestått. Story 5.3 og epic 5 kan stå som `done`.
+  - Fem valgfrie forbedringer ble vurdert og droppet. Ingen av dem påvirket konklusjonen.
+- **Gjennomgangen av PR #106** (`1be2e59`, bare `README.md`): linjen om `npm.cmd` er flyttet til rett over kommandoene, og den sier at ExecutionPolicy ikke trenger å endres. Endringen er riktig og avgrenset.
+- **Personvernsøket** (Kevin, før flettingen):
+  - **Avvik:** opplegget sier at søket kjøres før PR-en. Her var PR-ene allerede opprettet, så søket ble kjørt på grenene på GitHub før flettingen.
+  - **Filene:** kontrollsøket ga treff og exitkode 0. Søket etter M2 på `origin/story-5-3-m2` og `origin/readme-powershell-linje` ga ingen treff og exitkode 1.
+  - **Commit-meldingene** (med skriptet over): kontrollsøket ga 4 treff og exitkode 0. Søket etter M2 i 680 commit-meldinger med 5 søkeord ga 0 treff og exitkode 1.
+  - **PR-tekstene:** agenten så ingen personopplysninger i titlene og beskrivelsene, men kjenner ikke opplysningene om M2. Kevin har lest dem manuelt og bekrefter at det ikke var funn av personopplysninger om M2.
+- **Testmaterialet** fra medstudenttestingen er slettet. Det er bekreftet av Kevin, og ikke teknisk kontrollert av agenten.
+- **Flettingen:** Kevin flettet PR #106 (`5587154`) og deretter PR #105 (`cc3c4fc`), begge 2026-12-12 kl. 21:10. Sondre er informert.
+- **Lokal `main`** er oppdatert med `git pull --ff-only` til `cc3c4fc`, er lik `origin/main` og hadde rent arbeidstre.
+- **Kontrollen etter flettingen:**
+  - Innholdet på `main` er likt det som ble gjennomgått. CI og Vercel er grønne på `cc3c4fc`, produksjonen svarer, og ingen PR-er er åpne.
+  - Story 5.1–5.4 og epic 5 er `done`. Ingen stories er åpne.
+  - Alle 91 grenene på GitHub utenom `main` er flettet. Lokalt har bare `logg-5-1-etter-fletting` en egen commit (`a209c3a`), og loggteksten i den står på `main`.
+  - Innholdet i stashen fra 2.8 kom inn på `main` med PR #53. Ingen grener og ingen stash er slettet.
+- **`issues.md`:** M2-punktet er lukket. De to Safari-punktene er lukket som ikke prøvd, ikke som løst. Opprydding av lokale grener og stashen er ført som nytt åpent punkt. Punktene om `EXPERIENCE.md` og logg 989 er lukket.
+- **To dokumentasjonsrettelser i PR #108,** anbefalt av Sondre og godkjent av Kevin:
+  - `EXPERIENCE.md`, punkt 5 for forberedelsessiden, stemmer nå med komponenttabellen og `kanGaaTilbake`: *Tilbake til resultatet* vises når det finnes en kjøring, også mens resultatet genereres og etter en feil.
+  - Logg 989: brukernavnet er fjernet fra fem filstier i engangsskriptet. Stiene ligger fortsatt i git-historikken, som ikke er skrevet om.
+- **Avklart med Sondre:** produksjonsmiljøet i Vercel står uendret til etter sensuren, retroen for epic 5 er grunnlag for 7.1–7.3 i refleksjonsrapporten, og SM-6 omtales i rapporten, for eksempel i 4.2 eller 7.2.
+- **Ingen betalte kall.** Ingen kode er endret. Av dokumentene er bare `EXPERIENCE.md`, logg 989, denne loggen og `issues.md` endret av Kevin og agenten.
+
+### Åpne punkter
+- **Opprydding til slutt:** lokale grener og `stash@{0}` slettes først når Kevin godkjenner det. De flettede grenene på GitHub (B9) er slettet av Sondre 2026-12-12 (PR #107).
+- Punktene om refleksjonsrapporten står fortsatt åpne i `issues.md`.
