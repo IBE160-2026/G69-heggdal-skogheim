@@ -39,7 +39,7 @@
 | 1 | README-en sier «Node.js 24.15 eller nyere (24.x)». M1 leste «eller nyere» og installerte Node 26, som er utenfor `engines` (`>=24.15 <25`), og fikk EBADENGINE | PR #103 (`4a0efff`), før M2: «Node.js 24, versjon 24.15 eller nyere, ikke 25 eller 26» og «Velg versjon 24 når du laster ned Node.js» |
 | 2 | `npm ci` gir en advarsel om at esbuild-skriptet «not yet covered by allowScripts». README-en sier ikke om den er ufarlig | PR #103 (`4a0efff`), før M2: eget avsnitt som sier at advarselen er ventet og ikke hindrer oppstarten |
 | 3 | M2 brukte Node v26.15.0, selv om README-en etter funn 1 sier «ikke 25 eller 26». Appen virket likevel | Ingen. M2 hadde Node 26 fra før, la merke til at README-en sa at 25 og 26 ikke skal brukes, og brukte den likevel. Teksten var altså forstått. Appen virket på Node 26 |
-| 4 | M2 fikk feilen «npm.ps1 cannot be loaded because running scripts is disabled on this system» i PowerShell. README-en har løsningen (`npm.cmd`), men linjen står etter kommandoene, og M2 er usikker på om den ble sett | Ikke rettet før innleveringen. Mulig retting: flytte linjen opp, rett over kommandoene |
+| 4 | M2 fikk feilen «npm.ps1 cannot be loaded because running scripts is disabled on this system» i PowerShell. README-en har løsningen (`npm.cmd`), men linjen står etter kommandoene, og M2 er usikker på om den ble sett | Rettet etter testen i en egen PR (greina `readme-powershell-linje`): linjen står nå i setningen rett over kommandoene, og den sier at ExecutionPolicy ikke trenger å endres. Rettingen er ikke prøvd av en medstudent |
 
 **M1:** ikke gyldig. Appen startet og alle tre punktene under «Mål» holdt, men med hjelp fra en KI-assistent til det README-en skal dekke. SM-6 avgjøres av M2.
 
