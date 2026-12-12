@@ -138,7 +138,7 @@ action_items:
     action: "Refleksjonsrapporten: epic 3 og 4 – tre funksjoner slått av, brevet i
       produksjonen før måling, del A/del B, FR-17-filteret (F5, F6, F8, F10)"
     owner: "Kevin og Sondre"
-    status: open
+    status: in-progress
     ref: "_bmad-output/implementation-artifacts/epic-3-4-retro-2026-12-04.md"
   - id: "epic-4-retro-item-10-story-5-4-flagget-av-og-serversperre-fra"
     epic: 4
