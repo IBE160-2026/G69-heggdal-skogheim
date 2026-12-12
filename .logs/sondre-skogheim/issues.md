@@ -9,6 +9,7 @@
 - [ ] 2026-12-05 [disposisjon-etter-malen](949-2026-12-05-13-21-54-disposisjon-etter-malen.md) — Spør om det finnes en egen sensorveiledning for del 2 (refleksjonsrapporten)
 - [ ] 2026-12-05 [sluttgjennomgang](946-2026-12-05-18-38-23-sluttgjennomgang.md) — Oppdater Node på egen maskin til 24.15 eller nyere før neste npm ci
 - [ ] 2026-12-08 [story-5-3-del-b](945-2026-12-08-16-09-27-story-5-3-del-b.md) — Refleksjonsrapporten: skriv egne avsnitt (1, 2.1, 2.3, 2.4, 4.3, 4.4, 5.1, 5.3–5.5, 6.1–6.3, 7.4, 8) innen 2026-12-12
+- [ ] 2026-12-12 [retro-epic-5](944-2026-12-12-21-16-40-retro-epic-5.md) — La produksjonen stå til sensuren er ferdig: nøkkelen i Vercel skal ikke slettes eller roteres, og kreditten hos OpenAI skal holde (modellen stenges 2027-01-14)
 
 ## Løst
 
