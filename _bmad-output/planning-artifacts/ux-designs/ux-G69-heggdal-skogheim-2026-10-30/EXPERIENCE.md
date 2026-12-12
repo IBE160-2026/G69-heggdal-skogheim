@@ -2,7 +2,7 @@
 title: AI CV & Job Application Assistant — EXPERIENCE
 status: final
 created: 2026-10-30
-updated: 2026-12-08
+updated: 2026-12-12
 sources:
   - _bmad-output/planning-artifacts/prds/prd-G69-heggdal-skogheim-2026-10-29/prd.md
 ---
@@ -36,7 +36,7 @@ Det er bare to flater. **Kontrollsteget er ikke en egen side.** Det er CV-panele
 2. Tittel og en kort tekst om hva appen gjør, og knappen *Prøv med eksempel*. Teksten: «Last opp CV-en og lim inn annonsen. Appen går gjennom kravene i annonsen og viser hva CV-en din dekker, med sitater fra CV-en som belegg.» Endret 2026-12-05: teksten lovet før et utkast til søknadsbrev, som bare vises i eksempelet i v1 (A4 i `sluttgjennomgang-2026-12-05.md`).
 3. Personvernboksen (FR-5).
 4. CV-panelet og annonsepanelet, side om side på PC og stablet på mobil.
-5. Avkrysning for personvern og knappen *Analyser*. Finnes det resultater fra før, og er CV-teksten og annonsen uendret, står også *Tilbake til resultatet* her.
+5. Avkrysning for personvern og knappen *Analyser*. Finnes det en kjøring fra før, og er CV-teksten og annonsen uendret, står også *Tilbake til resultatet* her, også mens resultatet genereres og etter en feil.
 
 **Resultat**, ovenfra og ned:
 1. Toppfelt med fast overskrift «Resultat» (`h1`), stilling og arbeidsgiver under, og knappene *Endre CV-tekst* og *Ny analyse*. Stilling og arbeidsgiver er felt i svaret fra gap-analysen. Til de finnes, vises et skjelett. Feiler gap-analysen, vises bare «Resultat».

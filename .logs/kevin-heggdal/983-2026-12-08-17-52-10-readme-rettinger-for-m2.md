@@ -200,9 +200,13 @@ Kontrollere Sondres PR #105 (M2, SM-6, story 5.3 og epic 5) og PR #106 (PowerShe
   - Story 5.1–5.4 og epic 5 er `done`. Ingen stories er åpne.
   - Alle 91 grenene på GitHub utenom `main` er flettet. Lokalt har bare `logg-5-1-etter-fletting` en egen commit (`a209c3a`), og loggteksten i den står på `main`.
   - Innholdet i stashen fra 2.8 kom inn på `main` med PR #53. Ingen grener og ingen stash er slettet.
-- **`issues.md`:** M2-punktet er lukket. De to Safari-punktene er lukket som ikke prøvd, ikke som løst. Opprydding av lokale grener og stashen er ført som nytt åpent punkt.
-- **Ingen betalte kall.** Ingen kode og ingen andre dokumenter er endret av Kevin eller agenten.
+- **`issues.md`:** M2-punktet er lukket. De to Safari-punktene er lukket som ikke prøvd, ikke som løst. Opprydding av lokale grener og stashen er ført som nytt åpent punkt. Punktene om `EXPERIENCE.md` og logg 989 er lukket.
+- **To dokumentasjonsrettelser i PR #108,** anbefalt av Sondre og godkjent av Kevin:
+  - `EXPERIENCE.md`, punkt 5 for forberedelsessiden, stemmer nå med komponenttabellen og `kanGaaTilbake`: *Tilbake til resultatet* vises når det finnes en kjøring, også mens resultatet genereres og etter en feil.
+  - Logg 989: brukernavnet er fjernet fra fem filstier i engangsskriptet. Stiene ligger fortsatt i git-historikken, som ikke er skrevet om.
+- **Avklart med Sondre:** produksjonsmiljøet i Vercel står uendret til etter sensuren, retroen for epic 5 er grunnlag for 7.1–7.3 i refleksjonsrapporten, og SM-6 omtales i rapporten, for eksempel i 4.2 eller 7.2.
+- **Ingen betalte kall.** Ingen kode er endret. Av dokumentene er bare `EXPERIENCE.md`, logg 989, denne loggen og `issues.md` endret av Kevin og agenten.
 
 ### Åpne punkter
 - **Opprydding til slutt:** lokale grener og `stash@{0}` slettes først når Kevin godkjenner det. De flettede grenene på GitHub (B9) er slettet av Sondre 2026-12-12 (PR #107).
-- Refleksjonsrapporten og punktet om `EXPERIENCE.md` står fortsatt åpne i `issues.md`.
+- Punktene om refleksjonsrapporten står fortsatt åpne i `issues.md`.
