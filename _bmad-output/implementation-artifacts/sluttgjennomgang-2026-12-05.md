@@ -79,8 +79,8 @@ Claude kontrollerte de viktigste funnene selv (2026-12-05, `main` @ `f5be21f`). 
 | PR | Punkter | Status |
 |---|---|---|
 | PR 1, dokumentasjon (`nfr-5-bestatt`) | A1, A5–A11, B2–B4, B6–B8, NFR-5 og en samlet tabell for SM-1 til SM-10 i `verifisering-sm-9.md` | flettet (PR #95) |
-| PR 2, liten kode (`sluttgjennomgang-pr2-kode`) | A4, B1, B5, A12 og B10 (B10 som forklaring i README-en) | klar for gjennomgang |
-| PR 3, del B av 5.3 | A2 og A3 | etter medstudenttesten |
+| PR 2, liten kode (`sluttgjennomgang-pr2-kode`) | A4, B1, B5, A12 og B10 (B10 som forklaring i README-en) | flettet (PR #96) |
+| PR 3, del B av 5.3 | A2 og A3 | flettet i tre deler: de manuelle kontrollene og skjermbildene (PR #101), M1 (PR #102), og M2 med de endelige statusene (2026-12-12). SM-6 er ikke bestått |
 
 **Fordelt til Kevin** (avtalt 2026-12-05): oppryddingen i `deferred-work.md`, Kevins `issues.md` og dokumentasjonsfeilene hans Claude fant i filer som ikke er med i PR 1–3. B8 er ført i `kontroll-5-2.md`, ikke i `deferred-work.md`, for å unngå konflikter.
 

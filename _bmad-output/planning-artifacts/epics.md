@@ -917,7 +917,14 @@ slik at jeg kan vurdere prosjektet uten hjelp fra gruppen.
 **Når** tre stories trekkes som stikkprøve
 **Så** kan hver følges til FR-ID-ene, testene som har FR-ID i navnet, og commits som viser til storyen (NFR-10)
 
-**Status (2026-12-05): `in-progress`.** Del A er gjort: testopplegget, resultatskjemaet og README-linjen om at modellen stenges (`spec-5-3-medstudenttest-forberedelse.md`). Stikkprøven for NFR-10 er bestått (`verifisering-sm-9.md`). Del B gjenstår: medstudenttesten (SM-6), de manuelle kontrollene og den endelige tabellen.
+**Status (2026-12-12): `done`, SM-6 ikke bestått.** Del A: testopplegget, resultatskjemaet og README-linjen om at modellen stenges (`spec-5-3-medstudenttest-forberedelse.md`). Stikkprøven for NFR-10 er bestått. Del B:
+- De manuelle kontrollene er bestått 2026-12-08.
+- Skjermbildene er nye.
+- Medstudenttesten besto ikke etter den låste regelen. M1 var ikke gyldig, fordi en KI-assistent gjorde det meste. M2 klarte de tre punktene, men med KI-hjelp til en PowerShell-feil som README-en dekker. Det var ingen M3 innen fristen.
+- SM-6, NFR-7 og FR-23 til FR-26 er derfor ikke bestått, selv om funksjonene virket.
+- Alle rader har endelig status, så SM-9 er bestått.
+
+Se `medstudenttest-5-3-resultater.md` og `verifisering-sm-9.md`.
 
 ### Story 5.4: Søknadsbrev for egen CV med sterkere modell eller kontrollkall
 

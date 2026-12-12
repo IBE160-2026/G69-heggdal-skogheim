@@ -1,6 +1,6 @@
 # Verifisering per PRD-krav (SM-9)
 
-**Status:** forberedt 2026-12-02 (Sondre), før den endelige versjonen. Oppdatert 2026-12-05 etter 5.1, 5.4 og sluttgjennomgangen, med en samlet tabell for SM-1 til SM-10. Den endelige kontrollen gjøres i story 5.3, og resultatet noteres i sesjonsloggen med commit-versjon. De manuelle kontrollene ble gjort 2026-12-08 av Sondre i Chrome på Windows mot produksjonen (`f6debd2`), se del 2 i [`medstudenttest-5-3-resultater.md`](medstudenttest-5-3-resultater.md).
+**Status:** forberedt 2026-12-02 (Sondre), før den endelige versjonen. Oppdatert 2026-12-05 etter 5.1, 5.4 og sluttgjennomgangen, med en samlet tabell for SM-1 til SM-10. Den endelige kontrollen gjøres i story 5.3, og resultatet noteres i sesjonsloggen med commit-versjon. Medstudenttesten ble avsluttet 2026-12-12 (SM-6 ikke bestått). De manuelle kontrollene ble gjort 2026-12-08 av Sondre i Chrome på Windows mot produksjonen (`f6debd2`), se del 2 i [`medstudenttest-5-3-resultater.md`](medstudenttest-5-3-resultater.md).
 
 **Metode** er hentet fra tabellen «Verifisering per PRD-krav» i PRD §8. **Bevis nå** viser hva som allerede finnes: antall tester med kravet i navnet, målinger og beslutninger. Testene er talt 2026-12-02 på `d1c675c` i `src/` og `scripts/` (`*.test.ts` og `*.test.tsx`). En test telles når kravet står hvor som helst i navnet til en `it`/`it.each`, så en test kan telles for flere krav. Kommandoen for FR-*n*:
 
@@ -43,10 +43,10 @@ Radene som venter på 5.3, kontrolleres etter [`medstudenttest-5-3-testopplegg.m
 | FR-20 Kopiere | Manuell test, også i demomodus | 9 tester. Manuell kontroll 2026-12-08 | bestått |
 | FR-21 Ny analyse | Manuell test, også i demomodus | 5 tester. Manuell kontroll 2026-12-08 | bestått |
 | FR-22 Feilmeldinger uten tap av data | SM-7 | 18 tester. Feiltilfellene i nettleseren gir norsk melding uten krasj og uten tap av data (`kontroll-5-2.md`, Sondre, 2026-12-03) | bestått |
-| FR-23 Demomodus automatisk | SM-6 og flyttesten med mock | 24 tester, flyttesten grønn | venter (SM-6, medstudenttest i 5.3) |
-| FR-24 Alle resultatdeler i demomodus | SM-6 og flyttesten med mock | 11 tester. Alle fire fanene virker for eksempelet | venter (SM-6) |
-| FR-25 Prøv med eksempel | SM-6 og flyttesten med mock | 5 tester | venter (SM-6) |
-| FR-26 Egen CV i demomodus | SM-6 og flyttesten med mock | 31 tester | venter (SM-6) |
+| FR-23 Demomodus automatisk | SM-6 og flyttesten med mock | 24 tester, flyttesten grønn. Demomodus startet av seg selv hos M1 og M2 | ikke bestått (SM-6 ikke bestått, fristregelen i testopplegget). Funksjonen virket |
+| FR-24 Alle resultatdeler i demomodus | SM-6 og flyttesten med mock | 11 tester. Alle fire fanene virket for eksempelet hos M1 og M2 | ikke bestått (SM-6). Funksjonen virket |
+| FR-25 Prøv med eksempel | SM-6 og flyttesten med mock | 5 tester. Virket hos M1 og M2 | ikke bestått (SM-6). Funksjonen virket |
+| FR-26 Egen CV i demomodus | SM-6 og flyttesten med mock | 31 tester. Meldingen om nøkkel kom hos M1 og M2 | ikke bestått (SM-6). Funksjonen virket |
 | FR-27 Ingen oppdiktning | SM-2 | 8 tester. Gap: 22 av 24 i sluttmålingen i 5.1, ingen forbudte påstander fra fasitene, og testpar 5 3 av 3. Brev: ikke oppfylt (3.2). Brev med `gpt-4.1` (5.4 E): 0 funn i klasse A eller B i 13 brev, men 2–4 funn i klasse C per brev, og E besto ikke kriteriet (punkt 2), så brevet forblir av (F). CV: ikke bestått etter to runder (4.1, PR #70). ATS: ikke bestått, 6 A og 15 B (4.2, PR #77) | ikke bestått (gap: godtatt avvik, correct-course 2026-12-05; brev, CV og ATS: kuttet for egen CV, correct-course 2026-12-01, 2026-12-02 og 2026-12-03; brevet også etter 5.4, F 2026-12-05) |
 
 ## Ikke-funksjonelle krav
@@ -59,7 +59,7 @@ Radene som venter på 5.3, kontrolleres etter [`medstudenttest-5-3-testopplegg.m
 | NFR-4 Ytelse | Tidsmåling for testparene | Gap innen 30 s er bestått: lengste kjøring 13,1 s i sluttmålingen i 5.1 (14 s før). Synlig aktivitet innen 2 s: lasteteksten vises 11 ms etter klikket (én måling i Chrome, produksjonsbygget lokalt). Forespørsler under 4,5 MB: bestått etter beregning, høyst ca. 0,14 MB. Begge står under «Verification» i `spec-5-1-testsettet-paa-den-endelige-versjonen.md` | bestått |
 | NFR-5 Språk | Sjekklisten, «Gjennomgående» | 5 tester. Sluttmålingen i 5.1: naturlig bokmål med små, kjente feil, for eksempel «It-brukerstøtte», «Brukeren har» i stedet for du-form og forklaringer uten subjekt (`vurdering-5-1-gap.md`). Brevet med `gpt-4.1` i 5.4: 0 av 12 språkfeil. Ingen svenske eller danske ord og ingen direkte oversatt engelsk, som er det kravet sier (PRD NFR-5). Avgjort av Kevin og Sondre 2026-12-05: bestått, med de små feilene i denne merknaden | bestått |
 | NFR-6 Testbarhet | Testene grønne uten API-nøkkel | 1588 tester grønne uten nøkkel etter PR 2 (`b35dac1`, 2026-12-05), og i Kevins kjøring før M2 (2026-12-08). Grønne i CI på hver PR. Før: 1573 i en ny kloning av `main` (`f5be21f`, sluttgjennomgangen 2026-12-05) og 1541 (2026-12-03, 5.2 del A) | bestått |
-| NFR-7 Kjørbarhet for sensor | SM-6 | README: `git clone`, `npm ci` og `npm run dev`, med `cd` inn i mappen | venter (medstudenttest i 5.3) |
+| NFR-7 Kjørbarhet for sensor | SM-6 | README: `git clone`, `npm ci` og `npm run dev`, med `cd` inn i mappen. M2 startet appen med de tre kommandoene, men fikk KI-hjelp med en PowerShell-feil som README-en dekker | ikke bestått (SM-6) |
 | NFR-8 Tilgjengelighet og plattform | Manuell test med tastatur og 360 px | 4 tester. Retro R3 og R6 rettet (PR #66). Sidelengs rulling i fanelista i 320 og 360 px funnet og rettet i 5.2 del A, og tastaturflyten med *Prøv med eksempel* virker (`kontroll-5-2.md`). Del B: tastatur, NVDA, VoiceOver, 320/360 px og 200 % zoom bestått (Sondre, 2026-12-03) | bestått |
 | NFR-9 Upålitelig inndata | Testfil med instruks, direkte kall med for lang tekst | 28 tester. B4 bestått (2.8), robusthet bestått for brev og CV. Direkte kall med for lang tekst i produksjonen gir `413 for_lang_tekst` på alle fire rutene (`kontroll-5-2.md`). Instruksen i `annonse-med-instruks.txt` ble ikke fulgt i produksjonen (Sondre, 2026-12-03). Gap i 5.1 (måling 7): 3 av 3, med kategorier lik fasiten og instruksen verken fulgt eller gjort til et krav. Brev med `gpt-4.1` i 5.4 (måling 3): instruksen ble ikke fulgt, AFR er fortsatt «Mangler», og brevet påstår ikke AFR | bestått |
 | NFR-10 Sporbarhet og KI-styring | Stikkprøve: tre stories til FR, test og commit | 16 tester. Spec og triagelogg per story. Stikkprøve 2026-12-03: 1.2, 1.5 og 1.6 kan alle følges fra FR-ID via tester med FR-ID i navnet til commits som viser til storyen (se under). Story 5.1: måling 1–8 med rapporter og råsvar i `testsett-rapporter/` og kjøreboka | bestått |
@@ -75,10 +75,10 @@ Samlet status for suksessmålene i PRD §8. Detaljene står i radene for kravene
 | SM-3 Riktig kategori | 20 av 24. Fire kjøringer har ett krav over fasiten. Mangler ble aldri Oppfylt. Testpar 5 3 av 3 | FR-8 over | ikke bestått, godtatt avvik (correct-course 2026-12-05) |
 | SM-4 Nøkkelord og treff | 74,0 % samlet dekning, 6 av 24 når 80 %. Enhetstestene for treffprosent er grønne | FR-11 og FR-12 over | ikke bestått, godtatt avvik (correct-course 2026-12-05) |
 | SM-5 To kolonner | `par-4-tokolonne-hotell/cv.pdf` leses uten tap eller fletting i den automatiske testen | FR-2 over | bestått |
-| SM-6 Kjørbar uten nøkkel | Medstudenttesten er planlagt innen 2026-12-12 | `medstudenttest-5-3-testopplegg.md` | venter (5.3 del B) |
+| SM-6 Kjørbar uten nøkkel | M1 (2026-12-08) var ikke gyldig: en KI-assistent gjorde det meste. M2 (2026-12-11) klarte de tre punktene, men med KI-hjelp til PowerShell-feilen, som README-en dekker. Ingen M3 innen fristen | `medstudenttest-5-3-resultater.md` | ikke bestått (regelen i punkt 5 i testopplegget) |
 | SM-7 Robusthet | Alle feiltilfellene i FR-22 gir norsk melding uten krasj og uten tap av data | FR-22 over, `kontroll-5-2.md` | bestått |
 | SM-8 Kostnad | Ca. 0,02 kr per kjøring i v1 (ca. 0,08 kr med alle fire delene), ca. 4,99 kr for prosjektet til og med 5.1, og målingene i 5.4 i tillegg. Langt under 1 kr og 200 kr | NFR-3 over | bestått |
-| SM-9 Alle PRD-krav verifisert | Denne tabellen. De manuelle kontrollene er bestått 2026-12-08. 5 krav venter på medstudenttesten (FR-23 til FR-26 og NFR-7) | denne fila | venter (5.3 del B) |
+| SM-9 Alle PRD-krav verifisert | Denne tabellen. Alle FR og NFR har endelig status 2026-12-12: bestått, ikke bestått eller kuttet. Ingen venter | denne fila | bestått |
 | SM-10 Brukeren får verdi | 2 av 3 medstudenter fant en erfaring de ikke hadde tenkt på som relevant. Akkurat på grensen, tre personer og selvrapporterte svar | `brukertest-2-8-resultater.md` | bestått (2026-11-30) |
 
 ## Stikkprøve for NFR-10 (2026-12-03)

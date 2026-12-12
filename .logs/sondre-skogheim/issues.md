@@ -6,16 +6,16 @@
 - [ ] 2026-11-19 [beslutningsark-2-4](971-2026-11-23-16-41-55-beslutningsark-2-4.md) — Refleksjonsrapporten: SM-3 9/12 med prompten i produksjonen (tre krav over fasiten) må stå tydelig
 - [ ] 2026-11-19 [brukertest-2-8](972-2026-11-20-20-38-53-brukertest-2-8.md) — Refleksjonsrapporten: SM-10 2 av 3 akkurat på grensen, og T3s innvending om ChatGPT
 - [ ] 2026-12-04 [kontroll-maalinger-5-1](954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md) — Refleksjonsrapporten: testpar 5 (ikke brukt i promptarbeidet) ga SM-2 og SM-3 3/3; begge promptrundene forkastet etter låste grenser
-- [ ] 2026-12-04 [kontroll-maalinger-5-1](954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md) — Finn en medstudent til testen i 5.3
 - [ ] 2026-12-05 [disposisjon-etter-malen](949-2026-12-05-13-21-54-disposisjon-etter-malen.md) — Spør om det finnes en egen sensorveiledning for del 2 (refleksjonsrapporten)
-- [ ] 2026-12-05 [948-2026-12-05-13-58-49-story-5-3-del-a](948-2026-12-05-13-58-49-story-5-3-del-a.md) — Del B av 5.3: medstudenttest innen 2026-12-12, manuelle kontroller, nye skjermbilder og endelig status for alle rader i verifisering-sm-9.md
 - [ ] 2026-12-05 [sluttgjennomgang](946-2026-12-05-18-38-23-sluttgjennomgang.md) — Til slutt: slett flettede greiner på GitHub (B9) og kjør retro for epic 5 før refleksjonsrapporten
 - [ ] 2026-12-05 [sluttgjennomgang](946-2026-12-05-18-38-23-sluttgjennomgang.md) — Oppdater Node på egen maskin til 24.15 eller nyere før neste npm ci
-- [ ] 2026-12-08 [story-5-3-del-b](945-2026-12-08-16-09-27-story-5-3-del-b.md) — Før PR #103 (Kevins README-retting) ved funn 1 og 2 i resultatfila, sammen med M2
 - [ ] 2026-12-08 [story-5-3-del-b](945-2026-12-08-16-09-27-story-5-3-del-b.md) — Refleksjonsrapporten: skriv egne avsnitt (1, 2.1, 2.3, 2.4, 4.3, 4.4, 5.1, 5.3–5.5, 6.1–6.3, 7.4, 8) innen 2026-12-12
 
 ## Løst
 
+- [x] 2026-12-05 [948-2026-12-05-13-58-49-story-5-3-del-a](948-2026-12-05-13-58-49-story-5-3-del-a.md) — Del B av 5.3: medstudenttest innen 2026-12-12, manuelle kontroller, nye skjermbilder og endelig status for alle rader i verifisering-sm-9.md (løst 2026-12-12, 5.3 done, SM-6 ikke bestått)
+- [x] 2026-12-04 [kontroll-maalinger-5-1](954-2026-12-04-17-36-37-kontroll-maalinger-5-1.md) — Finn en medstudent til testen i 5.3 (løst 2026-12-12, M1 og M2 gjennomført)
+- [x] 2026-12-08 [story-5-3-del-b](945-2026-12-08-16-09-27-story-5-3-del-b.md) — Før PR #103 (Kevins README-retting) ved funn 1 og 2 i resultatfila, sammen med M2 (løst 2026-12-12)
 - [x] 2026-12-08 [story-5-3-del-b](945-2026-12-08-16-09-27-story-5-3-del-b.md) — Før M2: avklar om en tidligere IBE160-student teller som medstudent (opplegget sier at «en kjenning som ikke tar emnet» ikke teller), og skriv det i testopplegget før testen (løst 2026-12-08, M2 tar emnet nå, så spørsmålet er ikke aktuelt)
 - [x] 2026-12-08 [story-5-3-del-b](945-2026-12-08-16-09-27-story-5-3-del-b.md) — Før M1 som «ikke gyldig, KI-hjelp» med README-funnene (Node-kravet og esbuild-advarselen) når Kevin sender feltene (løst 2026-12-08, ført på greina story-5-3-m1)
 - [x] 2026-12-02 [epic-4-del-a-og-sm-2-beslutning](962-2026-12-01-16-08-03-epic-4-del-a-og-sm-2-beslutning.md) — Slett kevin-maaling-4-1 hos OpenAI og DM-en med den etter målingene i epic 4 og story 5.4 (løst 2026-12-08, tilbakekalt av Kevin, se PR #100)
