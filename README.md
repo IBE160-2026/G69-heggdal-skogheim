@@ -30,7 +30,7 @@ Den publiserte appen bruker OpenAI `gpt-4.1-mini`. CV-teksten sendes til OpenAI 
 
 **Krav:** Node.js 24, versjon 24.15 eller nyere, ikke 25 eller 26 (`"engines": { "node": ">=24.15 <25" }`), og npm. Velg versjon 24 når du laster ned Node.js, ikke den nyeste. Med en annen versjon gir `npm ci` advarselen EBADENGINE. Eldre 24-versjoner gir den fordi jsdom krever 24.15.
 
-Tre kommandoer, `git clone`, `npm ci` og `npm run dev`, med `cd` inn i mappen etter kloningen:
+Tre kommandoer, `git clone`, `npm ci` og `npm run dev`, med `cd` inn i mappen etter kloningen. **På Windows i PowerShell:** får du feilen «running scripts is disabled on this system», bruk `npm.cmd` i stedet for `npm` (`npm.cmd ci` og `npm.cmd run dev`). Du trenger ikke endre ExecutionPolicy.
 
 ```bash
 git clone https://github.com/IBE160-2026/G69-heggdal-skogheim.git
@@ -40,8 +40,6 @@ npm run dev
 ```
 
 Åpne http://localhost:3000. Uten API-nøkkel kjører appen i **demomodus**: et banner sier fra, og **Prøv med eksempel** virker fullt ut med alle fire fanene. Med egen CV i demomodus virker kontrollsteget, men analysen krever en nøkkel. Du trenger ingen `.env`-fil for å prøve appen.
-
-Får du feilen «running scripts is disabled on this system» i PowerShell på Windows, bruk `npm.cmd` i stedet for `npm` (`npm.cmd ci` og `npm.cmd run dev`).
 
 Med nyere npm avslutter `npm ci` med en advarsel om at `esbuild` har et installasjonsskript som ikke er godkjent: «1 package has install scripts not yet covered by allowScripts», med `esbuild@0.28.2 (postinstall: node install.js)` på linjen under. Den er ventet. Nyere npm kjører ikke installasjonsskript som ikke er godkjent, så skriptet til esbuild hoppes over. Advarselen hindrer ikke oppstarten, for `npm run dev` bruker ikke esbuild. Bare testverktøyene bruker den (`npm test` og `npm run testsett`), og de virker også uten skriptet. Du trenger ikke godkjenne skriptet for å prøve appen. Kommandoen advarselen foreslår, varierer med npm-versjonen: `npm install-scripts approve` eller `npm approve-scripts`.
 
