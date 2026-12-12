@@ -204,5 +204,5 @@ Kontrollere Sondres PR #105 (M2, SM-6, story 5.3 og epic 5) og PR #106 (PowerShe
 - **Ingen betalte kall.** Ingen kode og ingen andre dokumenter er endret av Kevin eller agenten.
 
 ### Åpne punkter
-- **Opprydding til slutt:** lokale grener og `stash@{0}` slettes først når Kevin godkjenner det. Grenene på GitHub (B9) står i Sondres `issues.md`.
+- **Opprydding til slutt:** lokale grener og `stash@{0}` slettes først når Kevin godkjenner det. De flettede grenene på GitHub (B9) er slettet av Sondre 2026-12-12 (PR #107).
 - Refleksjonsrapporten og punktet om `EXPERIENCE.md` står fortsatt åpne i `issues.md`.

@@ -11,7 +11,7 @@
 - [ ] 2026-12-05 [story-5-4-maaleplan](985-2026-12-05-13-34-47-story-5-4-maaleplan.md) — Valgfritt: fjern brukernavnet fra stiene i den gamle loggen 989 (3.2) i en egen liten endring
 - [ ] 2026-12-05 [story-5-4-maaleplan](985-2026-12-05-13-34-47-story-5-4-maaleplan.md) — Refleksjonsrapporten: ta med økningen i klasse C-funn med `gpt-4.1` (2–4 per brev, mot 10 funn i 7 av 12 brev i 3.2) og tittelfeilen som stoppet E (`disposisjon-refleksjonsrapport.md`, kandidat 1)
 - [ ] 2026-12-08 [opprydding-sluttgjennomgang](984-2026-12-08-00-57-05-opprydding-sluttgjennomgang.md) — `EXPERIENCE.md`, punkt 5 i oppsummeringen av forberedelsessiden: «Finnes det resultater fra før» skal sies som i komponenttabellen (en kjøring, også under generering og etter en feil). Ikke rettet i oppryddingen, fordi bare linjen i komponenttabellen var godkjent. Avgjøres med Sondre
-- [ ] 2026-12-12 [readme-rettinger-for-m2](983-2026-12-08-17-52-10-readme-rettinger-for-m2.md) — Opprydding til slutt: slett flettede lokale grener og `stash@{0}` fra 2.8 etter Kevins godkjenning. Innholdet er kontrollert og står på `main`. Grenene på GitHub tas av Sondre (B9)
+- [ ] 2026-12-12 [readme-rettinger-for-m2](983-2026-12-08-17-52-10-readme-rettinger-for-m2.md) — Opprydding til slutt: slett flettede lokale grener og `stash@{0}` fra 2.8 etter Kevins godkjenning. Innholdet er kontrollert og står på `main`. De flettede grenene på GitHub (B9) er slettet av Sondre 2026-12-12 (PR #107)
 
 ## Løst
 
